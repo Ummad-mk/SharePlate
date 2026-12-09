@@ -7,6 +7,8 @@ import { sanitizeInput } from './middleware/sanitize.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
+import donationRoutes from './routes/donations.js';
+import uploadRoutes from './routes/upload.js';
 
 export function createApp() {
   const app = express();
@@ -28,6 +30,8 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/users', userRoutes);
+  app.use('/api/donations', donationRoutes);
+  app.use('/api/upload', uploadRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
