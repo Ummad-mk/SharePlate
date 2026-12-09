@@ -4,7 +4,14 @@
  */
 
 const SharePlateUI = {
+  _initialized: false,
+
   init() {
+    // Guard against double initialisation (some pages also call init() manually),
+    // which bound every click handler twice: hamburger/theme/bell toggled open
+    // and immediately closed again, so they appeared to do nothing.
+    if (this._initialized) return;
+    this._initialized = true;
     this.initTheme();
     this.initMobileNav();
     this.initNotifications();
@@ -219,7 +226,7 @@ const SharePlateUI = {
     // Smart Auto-Hide Top Navigation Bar on Scroll (Mobile, Tablet & Desktop)
     // ------------------------------------------------------------------------
     const navbar = document.querySelector('.navbar');
-    if (navbar && !navbar.dataset.autohideBound) {
+    if (navbar && !navbar.dataset.autohideBound && navbar.getAttribute('data-no-autohide') !== 'true') {
       navbar.dataset.autohideBound = 'true';
       let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
       let ticking = false;
@@ -342,3 +349,7 @@ if (document.readyState === 'loading') {
 } else {
   SharePlateUI.init();
 }
+
+// Expose on window: top-level `const` does not create a window property,
+// so feature checks like `window.SharePlateUI` would otherwise always be false.
+window.SharePlateUI = SharePlateUI;
