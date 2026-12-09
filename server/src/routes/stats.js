@@ -2,8 +2,115 @@ import { Router } from 'express';
 import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
 import { User } from '../models/User.js';
+import { Badge } from '../models/Badge.js';
 
 const router = Router();
+
+export function computeBadgesForMetrics({ rescues, meals, avgPickupMins }) {
+  const badges = [];
+  if (rescues >= 1) badges.push({ key: 'first_rescue', label: 'First Rescue' });
+  if (meals >= 10) badges.push({ key: 'ten_meals_saved', label: '10 Meals Saved' });
+  if (avgPickupMins !== null && avgPickupMins <= 30) {
+    badges.push({ key: 'fast_responder', label: 'Fast Responder' });
+  }
+  if (rescues >= 3) badges.push({ key: 'reliable', label: 'Reliable' });
+  return badges;
+}
+
+router.get('/leaderboard', async (req, res, next) => {
+  try {
+    const period = req.query.period || 'all';
+    const since =
+      period === 'week'
+        ? new Date(Date.now() - 7 * 24 * 3600_000)
+        : period === 'month'
+          ? new Date(Date.now() - 30 * 24 * 3600_000)
+          : null;
+
+    const claimFilter = { status: 'picked_up' };
+    if (since) claimFilter.confirmedAt = { $gte: since };
+
+    const claims = await Claim.find(claimFilter)
+      .populate('claimantId', 'name orgName nickname showOnLeaderboard role')
+      .populate('donationId', 'donorId items areaName');
+
+    const donorIds = [...new Set(claims.map((c) => c.donationId?.donorId?.toString()).filter(Boolean))];
+    const donors = await User.find({ _id: { $in: donorIds } }).select('name orgName nickname showOnLeaderboard');
+    const donorMap = new Map(donors.map((d) => [d._id.toString(), d]));
+
+    const volunteerStats = new Map();
+    const donorStats = new Map();
+
+    for (const c of claims) {
+      const weight = c.confirmedBy === 'auto' ? 0.5 : 1;
+      const items = c.donationId?.items || [];
+      const rawMeals = c.lines.reduce((sum, l) => {
+        const it = items.find((i) => i._id.toString() === l.itemId.toString());
+        return sum + Math.round(l.qty * (it?.mealsPerUnit || 1));
+      }, 0);
+      const weightedMeals = Math.round(rawMeals * weight);
+
+      const pickupMins =
+        c.confirmedAt && c.claimedAt
+          ? (new Date(c.confirmedAt).getTime() - new Date(c.claimedAt).getTime()) / 60000
+          : null;
+
+      if (c.claimantId) {
+        const vid = c.claimantId._id.toString();
+        const prev = volunteerStats.get(vid) || {
+          user: c.claimantId,
+          meals: 0,
+          rescues: 0,
+          minsTotal: 0,
+          minsCount: 0
+        };
+        prev.meals += weightedMeals;
+        prev.rescues += 1;
+        if (pickupMins !== null) {
+          prev.minsTotal += pickupMins;
+          prev.minsCount += 1;
+        }
+        volunteerStats.set(vid, prev);
+      }
+
+      const did = c.donationId?.donorId?.toString();
+      if (did && donorMap.has(did)) {
+        const dUser = donorMap.get(did);
+        const prev = donorStats.get(did) || { user: dUser, meals: 0, rescues: 0 };
+        prev.meals += weightedMeals;
+        prev.rescues += 1;
+        donorStats.set(did, prev);
+      }
+    }
+
+    const formatList = (map) =>
+      [...map.values()]
+        .filter((entry) => entry.user.showOnLeaderboard !== false)
+        .map((entry) => {
+          const avgMins = entry.minsCount ? Math.round(entry.minsTotal / entry.minsCount) : null;
+          return {
+            id: entry.user._id,
+            displayName: entry.user.nickname || entry.user.orgName || entry.user.name,
+            meals: entry.meals,
+            rescues: entry.rescues,
+            badges: computeBadgesForMetrics({ rescues: entry.rescues, meals: entry.meals, avgPickupMins: avgMins })
+          };
+        })
+        .sort((a, b) => b.meals - a.meals)
+        .slice(0, 20);
+
+    const savedBadgesCount = await Badge.countDocuments();
+
+    res.json({
+      period,
+      volunteers: formatList(volunteerStats),
+      donors: formatList(donorStats),
+      savedBadgesCount
+    });
+  } catch (err) {
+    next(err);
+  }
+});
 
 router.get('/impact', async (_req, res, next) => {
   try {

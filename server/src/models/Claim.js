@@ -29,7 +29,14 @@ const claimSchema = new mongoose.Schema(
     collectedAt: { type: Date, default: null },
     confirmedAt: { type: Date, default: null },
     confirmedBy: { type: String, enum: ['donor', 'auto', null], default: null },
-    reportedFlag: { type: Boolean, default: false }
+    reportedFlag: { type: Boolean, default: false },
+    deliveredTo: {
+      name: { type: String, trim: true, default: '' },
+      location: {
+        type: { type: String, enum: ['Point'], default: 'Point' },
+        coordinates: { type: [Number], default: undefined }
+      }
+    }
   },
   { timestamps: true }
 );
