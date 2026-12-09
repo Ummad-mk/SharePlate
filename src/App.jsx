@@ -10,6 +10,10 @@ import DonorDashboardPage from './pages/donor/DonorDashboardPage';
 import DonorPostFoodPage from './pages/donor/DonorPostFoodPage';
 import DonorTrackPage from './pages/donor/DonorTrackPage';
 import DonorProfilePage from './pages/donor/DonorProfilePage';
+import ReceiverFeedPage from './pages/receiver/ReceiverFeedPage';
+import ReceiverMapPage from './pages/receiver/ReceiverMapPage';
+import ReceiverClaimsPage from './pages/receiver/ReceiverClaimsPage';
+import ReceiverProfilePage from './pages/receiver/ReceiverProfilePage';
 
 export default function App() {
   return (
@@ -51,6 +55,39 @@ export default function App() {
           element={
             <ProtectedRoute role="donor">
               <DonorProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/receiver/feed"
+          element={
+            <ProtectedRoute role="receiver">
+              <ReceiverFeedPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/receiver/map"
+          element={
+            <ProtectedRoute role="receiver">
+              <ReceiverMapPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/receiver/claims"
+          element={
+            <ProtectedRoute role="receiver">
+              <ReceiverClaimsPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/receiver/profile"
+          element={
+            <ProtectedRoute role="receiver">
+              <ReceiverProfilePage />
             </ProtectedRoute>
           }
         />
