@@ -159,8 +159,9 @@ export default function PublicLayout({ children }) {
               <ul className="footer-links">
                 <li><Link to="/how-it-works">How it works</Link></li>
                 <li><Link to="/impact">Impact Metrics</Link></li>
-                <li><Link to="/receiver/feed">Live Food Feed</Link></li>
-                <li><Link to="/receiver/map">Surplus Map</Link></li>
+                <li><Link to="/leaderboard">Leaderboard</Link></li>
+                <li><Link to="/flow-map">Food Flow Map</Link></li>
+                <li><Link to="/heatmap">Area Heatmap</Link></li>
               </ul>
             </div>
 
