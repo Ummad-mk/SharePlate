@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   INITIAL_CLAIMS,
   INITIAL_DONATIONS,
@@ -7,6 +7,7 @@ import {
   INITIAL_TASKS,
   STORAGE_KEYS
 } from '@/shared/data/seedData';
+import { useSocket } from './SocketContext.jsx';
 
 const DonationsContext = createContext(null);
 
@@ -28,6 +29,44 @@ export function DonationsProvider({ children }) {
   const [notifications, setNotifications] = useState(() => readOrSeed(STORAGE_KEYS.NOTIFICATIONS, INITIAL_NOTIFICATIONS));
   const [impact, setImpact] = useState(() => readOrSeed(STORAGE_KEYS.IMPACT, INITIAL_IMPACT));
   const [reports, setReports] = useState(() => readOrSeed(STORAGE_KEYS.REPORTS, []));
+  const socketCtx = useSocket();
+  const socket = socketCtx?.socket;
+
+  useEffect(() => {
+    if (!socket) return;
+
+    const onDonationNew = (donation) => {
+      setDonations((prev) => {
+        if (prev.some((d) => (d._id || d.id) === (donation._id || donation.id))) return prev;
+        return [donation, ...prev];
+      });
+    };
+
+    const onDonationUpdated = (donation) => {
+      const targetId = donation._id || donation.id;
+      setDonations((prev) => prev.map((d) => ((d._id || d.id) === targetId ? { ...d, ...donation } : d)));
+    };
+
+    const onDonationRemoved = ({ donationId }) => {
+      setDonations((prev) => prev.filter((d) => (d._id || d.id) !== donationId));
+    };
+
+    const onNotificationNew = (notif) => {
+      setNotifications((prev) => [{ unread: true, ...notif, id: notif._id || notif.id || `notif-${Date.now()}` }, ...prev]);
+    };
+
+    socket.on('donation:new', onDonationNew);
+    socket.on('donation:updated', onDonationUpdated);
+    socket.on('donation:removed', onDonationRemoved);
+    socket.on('notification:new', onNotificationNew);
+
+    return () => {
+      socket.off('donation:new', onDonationNew);
+      socket.off('donation:updated', onDonationUpdated);
+      socket.off('donation:removed', onDonationRemoved);
+      socket.off('notification:new', onNotificationNew);
+    };
+  }, [socket]);
 
   const persistDonations = useCallback((updater) => {
     setDonations((prev) => {
