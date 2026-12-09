@@ -1,0 +1,133 @@
+import { lazy, Suspense } from 'react';
+import { Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute, ToastContainer } from '@/shared/components';
+
+const HomePage = lazy(() => import('@/features/public/HomePage.jsx'));
+const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx'));
+const ImpactPage = lazy(() => import('@/features/public/ImpactPage.jsx'));
+const AboutPage = lazy(() => import('@/features/public/AboutPage.jsx'));
+const LoginPage = lazy(() => import('@/features/auth/LoginPage.jsx'));
+
+const DonorDashboardPage = lazy(() => import('@/features/donor/DonorDashboardPage.jsx'));
+const DonorPostFoodPage = lazy(() => import('@/features/donor/DonorPostFoodPage.jsx'));
+const DonorTrackPage = lazy(() => import('@/features/donor/DonorTrackPage.jsx'));
+const DonorProfilePage = lazy(() => import('@/features/donor/DonorProfilePage.jsx'));
+
+const ReceiverFeedPage = lazy(() => import('@/features/receiver/ReceiverFeedPage.jsx'));
+const ReceiverMapPage = lazy(() => import('@/features/receiver/ReceiverMapPage.jsx'));
+const ReceiverClaimsPage = lazy(() => import('@/features/receiver/ReceiverClaimsPage.jsx'));
+const ReceiverProfilePage = lazy(() => import('@/features/receiver/ReceiverProfilePage.jsx'));
+
+const VolunteerTasksPage = lazy(() => import('@/features/volunteer/VolunteerTasksPage.jsx'));
+const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPage.jsx'));
+
+function PageFallback() {
+  return (
+    <div style={{ padding: '4rem 1rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: 'var(--font-size-sm)' }}>
+      Loading SharePlate...
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <>
+      <ToastContainer />
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/how-it-works" element={<HowItWorksPage />} />
+          <Route path="/impact" element={<ImpactPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/login" element={<LoginPage />} />
+
+          <Route
+            path="/donor/dashboard"
+            element={
+              <ProtectedRoute role="donor">
+                <DonorDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/donor/post-food"
+            element={
+              <ProtectedRoute role="donor">
+                <DonorPostFoodPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/donor/track"
+            element={
+              <ProtectedRoute role="donor">
+                <DonorTrackPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/donor/profile"
+            element={
+              <ProtectedRoute role="donor">
+                <DonorProfilePage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/receiver/feed"
+            element={
+              <ProtectedRoute role="receiver">
+                <ReceiverFeedPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/receiver/map"
+            element={
+              <ProtectedRoute role="receiver">
+                <ReceiverMapPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/receiver/claims"
+            element={
+              <ProtectedRoute role="receiver">
+                <ReceiverClaimsPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/receiver/profile"
+            element={
+              <ProtectedRoute role="receiver">
+                <ReceiverProfilePage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/volunteer/tasks"
+            element={
+              <ProtectedRoute role="volunteer">
+                <VolunteerTasksPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminDashboardPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </Suspense>
+    </>
+  );
+}
