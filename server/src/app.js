@@ -9,6 +9,9 @@ import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import donationRoutes from './routes/donations.js';
 import claimRoutes from './routes/claims.js';
+import notificationRoutes from './routes/notifications.js';
+import statsRoutes from './routes/stats.js';
+import adminRoutes from './routes/admin.js';
 import uploadRoutes from './routes/upload.js';
 
 export function createApp() {
@@ -33,6 +36,9 @@ export function createApp() {
   app.use('/api/users', userRoutes);
   app.use('/api/donations', donationRoutes);
   app.use('/api/claims', claimRoutes);
+  app.use('/api/notifications', notificationRoutes);
+  app.use('/api/stats', statsRoutes);
+  app.use('/api/admin', adminRoutes);
   app.use('/api/upload', uploadRoutes);
 
   app.use(notFoundHandler);

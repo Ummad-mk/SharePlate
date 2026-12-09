@@ -1,0 +1,94 @@
+import { Router } from 'express';
+import { User } from '../models/User.js';
+import { Donation } from '../models/Donation.js';
+import { Claim } from '../models/Claim.js';
+import { Report } from '../models/Report.js';
+import { requireAuth } from '../middleware/auth.js';
+import { requireRole } from '../middleware/requireRole.js';
+import { AppError } from '../middleware/errorHandler.js';
+
+const router = Router();
+
+router.use(requireAuth, requireRole('admin'));
+
+router.get('/users', async (_req, res, next) => {
+  try {
+    const users = await User.find().select('-passwordHash').sort({ createdAt: -1 });
+    res.json({ users });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/users/:id/verify', async (req, res, next) => {
+  try {
+    const isVerified = req.body.isVerified !== undefined ? Boolean(req.body.isVerified) : true;
+    const user = await User.findByIdAndUpdate(
+      req.params.id,
+      { $set: { isVerified } },
+      { new: true }
+    ).select('-passwordHash');
+    if (!user) throw new AppError('User not found', 404, 'NOT_FOUND');
+    res.json({ user });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.delete('/donations/:id', async (req, res, next) => {
+  try {
+    const donation = await Donation.findByIdAndDelete(req.params.id);
+    if (!donation) throw new AppError('Donation not found', 404, 'NOT_FOUND');
+    await Claim.deleteMany({ donationId: donation._id });
+
+    const io = req.app.get('io');
+    if (io) io.to('browse').emit('donation:removed', { donationId: donation._id.toString() });
+
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/reports', async (_req, res, next) => {
+  try {
+    const reports = await Report.find()
+      .populate('reporterId', 'name email role')
+      .populate('claimId')
+      .sort({ createdAt: -1 });
+    res.json({ reports });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.patch('/reports/:id', async (req, res, next) => {
+  try {
+    const { status = 'resolved', adminNote = '' } = req.body;
+    const report = await Report.findByIdAndUpdate(
+      req.params.id,
+      { $set: { status, adminNote } },
+      { new: true }
+    );
+    if (!report) throw new AppError('Report not found', 404, 'NOT_FOUND');
+    res.json({ report });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/stats', async (_req, res, next) => {
+  try {
+    const [usersCount, pendingVerifications, donationsCount, openReports] = await Promise.all([
+      User.countDocuments(),
+      User.countDocuments({ role: 'volunteer', isVerified: false }),
+      Donation.countDocuments(),
+      Report.countDocuments({ status: 'open' })
+    ]);
+    res.json({ usersCount, pendingVerifications, donationsCount, openReports });
+  } catch (err) {
+    next(err);
+  }
+});
+
+export default router;
