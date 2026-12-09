@@ -1,5 +1,11 @@
 import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider, DonationsProvider, ThemeProvider, ToastProvider } from '@/shared/context';
+import {
+  AuthProvider,
+  DonationsProvider,
+  SocketProvider,
+  ThemeProvider,
+  ToastProvider
+} from '@/shared/context';
 
 export function AppProviders({ children }) {
   return (
@@ -7,7 +13,9 @@ export function AppProviders({ children }) {
       <ThemeProvider>
         <ToastProvider>
           <AuthProvider>
-            <DonationsProvider>{children}</DonationsProvider>
+            <SocketProvider>
+              <DonationsProvider>{children}</DonationsProvider>
+            </SocketProvider>
           </AuthProvider>
         </ToastProvider>
       </ThemeProvider>

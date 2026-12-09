@@ -1,0 +1,104 @@
+import { z } from 'zod';
+
+const geoPoint = z.object({
+  type: z.literal('Point').default('Point'),
+  coordinates: z.tuple([z.number().min(-180).max(180), z.number().min(-90).max(90)])
+});
+
+export const signupSchema = z.object({
+  name: z.string().trim().min(2).max(80),
+  email: z.string().trim().email(),
+  password: z.string().min(6).max(128),
+  role: z.enum(['donor', 'volunteer']).default('donor'),
+  phone: z.string().trim().max(30).optional().default(''),
+  orgName: z.string().trim().max(120).optional().default(''),
+  baseLocation: geoPoint.optional(),
+  radiusKm: z.number().min(1).max(50).optional().default(5)
+});
+
+export const loginSchema = z.object({
+  email: z.string().trim().email(),
+  password: z.string().min(1)
+});
+
+export const updateProfileSchema = z.object({
+  name: z.string().trim().min(2).max(80).optional(),
+  phone: z.string().trim().max(30).optional(),
+  orgName: z.string().trim().max(120).optional(),
+  baseLocation: geoPoint.optional(),
+  radiusKm: z.number().min(1).max(50).optional(),
+  nickname: z.string().trim().max(40).optional(),
+  showOnLeaderboard: z.boolean().optional(),
+  preferences: z
+    .object({
+      foodTypes: z.array(z.string()).optional(),
+      minQty: z.number().min(0).optional(),
+      quietHours: z
+        .object({
+          start: z.string().optional(),
+          end: z.string().optional()
+        })
+        .optional(),
+      emailAlerts: z.boolean().optional()
+    })
+    .optional()
+});
+
+const itemSchema = z.object({
+  name: z.string().trim().min(2).max(120),
+  foodType: z.enum(['cooked', 'bakery', 'packaged', 'fruit_veg', 'drinks', 'other']),
+  unit: z.enum(['meals', 'plates', 'kg', 'packs', 'pieces']).default('meals'),
+  mealsPerUnit: z.number().min(0.1).max(100).optional().default(1),
+  totalQty: z.number().int().min(1),
+  bestBefore: z.string().datetime({ offset: true }).or(z.string().min(4)),
+  photoUrl: z.string().optional().default(''),
+  note: z.string().trim().max(300).optional().default(''),
+  safetyChecks: z.object({
+    cooked: z.literal(true),
+    covered: z.literal(true),
+    storedProperly: z.literal(true),
+    noLeftoversFromPlates: z.literal(true)
+  })
+});
+
+export const createDonationSchema = z.object({
+  address: z.string().trim().min(4).max(240),
+  areaName: z.string().trim().min(2).max(120),
+  location: geoPoint,
+  pickupWindowStart: z.string().min(4),
+  pickupWindowEnd: z.string().min(4),
+  allowPartial: z.boolean().optional().default(true),
+  minPortion: z.number().int().min(1).optional().default(1),
+  isWeddingSurplus: z.boolean().optional().default(false),
+  items: z.array(itemSchema).min(1).max(10)
+});
+
+export const createClaimSchema = z.object({
+  lines: z
+    .array(
+      z.object({
+        itemId: z.string().min(8),
+        qty: z.number().int().min(1)
+      })
+    )
+    .min(1)
+});
+
+export const confirmClaimSchema = z.object({
+  code: z.string().trim().regex(/^\d{4}$/, 'Code must be 4 digits')
+});
+
+export const messageSchema = z.object({
+  text: z.string().trim().min(1).max(500),
+  quickReplyKey: z.string().trim().max(40).optional().default('')
+});
+
+export const ratingSchema = z.object({
+  stars: z.number().int().min(1).max(5),
+  comment: z.string().trim().max(500).optional().default('')
+});
+
+export const reportSchema = z.object({
+  reason: z.string().trim().min(3).max(500),
+  messageId: z.string().optional().nullable()
+});

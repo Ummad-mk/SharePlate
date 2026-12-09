@@ -1,12 +1,51 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
 import path from 'node:path';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      registerType: 'autoUpdate',
+      includeAssets: ['assets/shareplate_logo.ico', 'assets/shareplate_logo.svg', 'assets/shareplate_logo.png'],
+      manifest: {
+        name: 'SharePlate - Surplus Food Sharing',
+        short_name: 'SharePlate',
+        description: 'Connect surplus hospitality and household food in Lahore with verified shelters and volunteers.',
+        theme_color: '#1F5C4A',
+        background_color: '#FFF8EE',
+        display: 'standalone',
+        start_url: '/',
+        icons: [
+          {
+            src: '/assets/shareplate_logo.png',
+            sizes: '192x192',
+            type: 'image/png'
+          },
+          {
+            src: '/assets/shareplate_logo.png',
+            sizes: '512x512',
+            type: 'image/png'
+          }
+        ]
+      }
+    })
+  ],
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src')
+    }
+  },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router-dom'],
+          maps: ['leaflet', 'leaflet.markercluster'],
+          realtime: ['axios', 'socket.io-client']
+        }
+      }
     }
   }
 });

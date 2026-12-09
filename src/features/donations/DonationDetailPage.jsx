@@ -1,0 +1,217 @@
+import { useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, ShieldCheck } from 'lucide-react';
+import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { useAuth, useDonations, useToast } from '@/shared/context';
+import { useCountdown } from '@/shared/hooks/useCountdown.js';
+import { claimsApi } from '@/shared/api';
+import ClaimBoxModal from './components/ClaimBoxModal.jsx';
+
+export default function DonationDetailPage() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { donations, claims, claimDonation } = useDonations();
+  const { currentUser } = useAuth();
+  const { toast } = useToast();
+  const [claimOpen, setClaimOpen] = useState(false);
+
+  const donation = useMemo(
+    () => donations.find((d) => (d._id || d.id) === id),
+    [donations, id]
+  );
+
+  // Normalize single-item legacy donations into items[] shape for uniform rendering
+  const items = useMemo(() => {
+    if (!donation) return [];
+    if (Array.isArray(donation.items) && donation.items.length > 0) return donation.items;
+    const qtyNum = parseInt(donation.quantity, 10) || donation.servingsEstimate || 25;
+    return [
+      {
+        id: `${donation.id}-item-0`,
+        name: donation.title,
+        foodType: donation.category || 'Cooked Meals',
+        unit: 'servings',
+        totalQty: qtyNum,
+        remainingQty: donation.status === 'available' ? qtyNum : 0,
+        bestBefore: donation.safeUntil,
+        photoUrl: donation.photo
+      }
+    ];
+  }, [donation]);
+
+  const soonest = items[0]?.bestBefore || donation?.safeUntil;
+  const countdown = useCountdown(soonest);
+
+  const hasActiveClaim = useMemo(() => {
+    if (!donation) return false;
+    return claims.some((c) => c.donationId === (donation._id || donation.id));
+  }, [claims, donation]);
+
+  const canSeeExactAddress =
+    hasActiveClaim || currentUser?.role === 'admin' || currentUser?.role === 'donor';
+
+  if (!donation) {
+    return (
+      <PublicLayout>
+        <div className="container" style={{ paddingBlock: 'var(--space-3xl)', textAlign: 'center' }}>
+          <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>Donation Not Found</h1>
+          <p style={{ color: 'var(--color-text-secondary)', marginBlock: 'var(--space-sm)' }}>
+            This surplus listing may have expired or been removed.
+          </p>
+          <Link to="/receiver/feed" className="btn btn-primary btn-md">
+            Back to Live Feed
+          </Link>
+        </div>
+      </PublicLayout>
+    );
+  }
+
+  const lat = donation.location?.coordinates?.[1] ?? donation.lat ?? 31.5204;
+  const lng = donation.location?.coordinates?.[0] ?? donation.lng ?? 74.3587;
+  const areaLabel = donation.areaName || donation.city || 'Lahore';
+
+  const handleConfirmClaim = async (lines) => {
+    if (!currentUser) {
+      toast('Please log in to claim surplus food.', 'warning');
+      navigate('/login');
+      return;
+    }
+
+    try {
+      if (localStorage.getItem('shareplate_jwt_v1') && donation._id) {
+        const res = await claimsApi.create(donation._id, lines);
+        toast(`Claimed. Verification OTP: ${res.claim.pickupCode}`, 'success', 4500);
+      } else {
+        const res = claimDonation(
+          donation._id || donation.id,
+          currentUser.organization || currentUser.orgName || currentUser.name
+        );
+        if (res) {
+          toast(`Claimed. Verification OTP: ${res.otpCode}`, 'success', 4500);
+        }
+      }
+      setClaimOpen(false);
+      navigate('/receiver/claims');
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to complete claim.', 'danger');
+    }
+  };
+
+  return (
+    <PublicLayout>
+      <div className="container" style={{ maxWidth: '900px', paddingBlock: 'var(--space-xl)' }}>
+        <div style={{ marginBottom: 'var(--space-md)' }}>
+          <Link to="/receiver/feed" className="btn btn-outline btn-sm">
+            <ArrowLeft size={14} strokeWidth={1.6} />
+            <span>Back to Surplus Feed</span>
+          </Link>
+        </div>
+
+        <div className="card" style={{ padding: 'var(--space-xl)' }}>
+          <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }}>
+            <div>
+              <span className="badge badge-safe">{donation.status || 'available'}</span>
+              <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: '6px' }}>
+                {donation.title || `${items[0]?.name} (${areaLabel})`}
+              </h1>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+                <MapPin size={14} strokeWidth={1.6} />
+                <span>
+                  {canSeeExactAddress
+                    ? donation.address || areaLabel
+                    : `${areaLabel} (Exact address unlocks after claiming)`}
+                </span>
+                {!canSeeExactAddress && <Lock size={12} strokeWidth={1.6} />}
+              </div>
+            </div>
+
+            <div className={`countdown-chip${countdown.isUrgent ? ' expiring-soon' : ''}`}>
+              <Clock size={13} strokeWidth={1.75} />
+              <span>{countdown.text}</span>
+            </div>
+          </div>
+
+          {/* Items with Progress Bars */}
+          <h2 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-sm)' }}>
+            Surplus Items ({items.length})
+          </h2>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', marginBottom: 'var(--space-xl)' }}>
+            {items.map((it) => {
+              const id = it._id || it.id;
+              const total = it.totalQty || 1;
+              const rem = it.remainingQty ?? total;
+              const pct = Math.max(0, Math.min(100, Math.round((rem / total) * 100)));
+              return (
+                <div
+                  key={id}
+                  style={{
+                    padding: 'var(--space-md)',
+                    border: '1px solid var(--color-border)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--color-bg-alt)'
+                  }}
+                >
+                  <div className="flex-between" style={{ marginBottom: '6px' }}>
+                    <strong style={{ fontSize: 'var(--font-size-sm)' }}>{it.name}</strong>
+                    <span className="tabular-nums" style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, color: 'var(--color-primary)' }}>
+                      {rem} / {total} {it.unit || 'servings'} left
+                    </span>
+                  </div>
+                  <div style={{ height: '8px', background: 'var(--color-border)', borderRadius: '999px', overflow: 'hidden' }}>
+                    <div
+                      style={{
+                        width: `${pct}%`,
+                        height: '100%',
+                        background: pct > 25 ? 'var(--color-primary)' : 'var(--color-terracotta)',
+                        transition: 'width 240ms ease'
+                      }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Actions */}
+          <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
+              <ShieldCheck size={15} strokeWidth={1.6} style={{ color: 'var(--color-success)' }} />
+              <span>SharePlate connects donors and shelters; recipients verify food on handover.</span>
+            </div>
+
+            <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
+              {canSeeExactAddress && (
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-md"
+                >
+                  <ExternalLink size={15} strokeWidth={1.6} />
+                  <span>Open in Google Maps</span>
+                </a>
+              )}
+              <button
+                type="button"
+                className="btn btn-primary btn-md"
+                onClick={() => setClaimOpen(true)}
+                disabled={items.every((i) => (i.remainingQty ?? 0) <= 0)}
+              >
+                Claim Items
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {claimOpen && (
+        <ClaimBoxModal
+          donation={donation}
+          items={items}
+          onClose={() => setClaimOpen(false)}
+          onConfirm={handleConfirmClaim}
+        />
+      )}
+    </PublicLayout>
+  );
+}

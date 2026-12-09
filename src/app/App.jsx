@@ -7,6 +7,7 @@ const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx')
 const ImpactPage = lazy(() => import('@/features/public/ImpactPage.jsx'));
 const AboutPage = lazy(() => import('@/features/public/AboutPage.jsx'));
 const LoginPage = lazy(() => import('@/features/auth/LoginPage.jsx'));
+const SignupPage = lazy(() => import('@/features/auth/SignupPage.jsx'));
 
 const DonorDashboardPage = lazy(() => import('@/features/donor/DonorDashboardPage.jsx'));
 const DonorPostFoodPage = lazy(() => import('@/features/donor/DonorPostFoodPage.jsx'));
@@ -20,6 +21,9 @@ const ReceiverProfilePage = lazy(() => import('@/features/receiver/ReceiverProfi
 
 const VolunteerTasksPage = lazy(() => import('@/features/volunteer/VolunteerTasksPage.jsx'));
 const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPage.jsx'));
+const DonationDetailPage = lazy(() => import('@/features/donations/DonationDetailPage.jsx'));
+const MessagesPage = lazy(() => import('@/features/messages/MessagesPage.jsx'));
+const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage.jsx'));
 
 function PageFallback() {
   return (
@@ -40,6 +44,24 @@ export default function App() {
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route path="/donations/:id" element={<DonationDetailPage />} />
+          <Route
+            path="/messages"
+            element={
+              <ProtectedRoute>
+                <MessagesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute>
+                <NotificationsPage />
+              </ProtectedRoute>
+            }
+          />
 
           <Route
             path="/donor/dashboard"

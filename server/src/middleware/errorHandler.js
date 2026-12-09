@@ -1,0 +1,45 @@
+export class AppError extends Error {
+  constructor(message, statusCode = 400, code = 'BAD_REQUEST') {
+    super(message);
+    this.statusCode = statusCode;
+    this.code = code;
+  }
+}
+
+export function notFoundHandler(_req, res) {
+  res.status(404).json({ message: 'Route not found', code: 'NOT_FOUND' });
+}
+
+export function errorHandler(err, _req, res, _next) {
+  if (err?.name === 'ZodError') {
+    const first = err.errors?.[0];
+    return res.status(400).json({
+      message: first ? `${first.path.join('.') || 'input'}: ${first.message}` : 'Validation error',
+      code: 'VALIDATION_ERROR',
+      issues: err.errors
+    });
+  }
+
+  if (err?.code === 11000) {
+    return res.status(409).json({
+      message: 'A record with that unique value already exists',
+      code: 'DUPLICATE_KEY'
+    });
+  }
+
+  if (err?.name === 'CastError') {
+    return res.status(400).json({ message: 'Invalid resource identifier', code: 'INVALID_ID' });
+  }
+
+  const status = err?.statusCode || 500;
+  const code = err?.code || (status === 500 ? 'INTERNAL_ERROR' : 'ERROR');
+  const message = status === 500 && process.env.NODE_ENV === 'production'
+    ? 'Internal server error'
+    : err?.message || 'Internal server error';
+
+  if (status === 500) {
+    console.error('[error]', err);
+  }
+
+  res.status(status).json({ message, code });
+}

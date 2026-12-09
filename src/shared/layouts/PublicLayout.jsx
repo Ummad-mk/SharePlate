@@ -91,6 +91,11 @@ export default function PublicLayout({ children }) {
             <Link to={portalPath} className="btn btn-outline btn-sm">
               {currentUser ? 'My Portal' : 'Log in'}
             </Link>
+            {!currentUser && (
+              <Link to="/signup" className="btn btn-outline btn-sm">
+                Sign up
+              </Link>
+            )}
             <Link to="/donor/post-food" className="btn btn-primary btn-sm">
               Donate Food
             </Link>

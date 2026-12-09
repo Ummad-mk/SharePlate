@@ -5,19 +5,27 @@ import {
   BarChart3,
   Bell,
   Bike,
+  Check,
   Download,
   Handshake,
   Plus,
   RefreshCw,
   Settings,
   ShieldCheck,
+  Users,
   Utensils,
   Zap
 } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { useToast } from '@/shared/context/ToastContext.jsx';
+import { useDonations, useToast } from '@/shared/context';
+import { adminApi } from '@/shared/api';
 import { formatCountdown } from '@/shared/utils/format.js';
+
+const DEMO_USERS_LIST = [
+  { _id: 'u-1', name: 'Fatima Begum', orgName: 'Edhi Foundation Shelter Home', email: 'care@edhilahore.org', role: 'volunteer', isVerified: true },
+  { _id: 'u-2', name: 'Omar Farooq', orgName: 'New Hope Community Kitchen', email: 'pending@shareplate.pk', role: 'volunteer', isVerified: false },
+  { _id: 'u-3', name: 'Chef Usman Tariq', orgName: 'Nishat Banquet & Royal Hall', email: 'usman@nishatbanquets.pk', role: 'donor', isVerified: true }
+];
 
 function CountdownCell({ safeUntil }) {
   const [countdown, setCountdown] = useState(() => formatCountdown(safeUntil));
@@ -41,9 +49,45 @@ function CountdownCell({ safeUntil }) {
 }
 
 export default function AdminDashboardPage() {
-  const { donations, claims, tasks, impact, addDonation, addNotification, resetDemoData } =
+  const { donations, claims, tasks, impact, reports, addDonation, addNotification, resetDemoData } =
     useDonations();
   const { toast } = useToast();
+  const [activeTab, setActiveTab] = useState('listings');
+  const [users, setUsers] = useState(DEMO_USERS_LIST);
+  const [adminReports, setAdminReports] = useState(() =>
+    reports.length > 0
+      ? reports
+      : [
+          {
+            _id: 'rep-1',
+            reason: 'Delay at pickup gate (>25 min wait)',
+            status: 'open',
+            createdAt: new Date().toISOString()
+          }
+        ]
+  );
+
+  useEffect(() => {
+    if (!localStorage.getItem('shareplate_jwt_v1')) return;
+    adminApi.listUsers().then((d) => d?.users && setUsers(d.users)).catch(() => {});
+    adminApi.listReports().then((d) => d?.reports && setAdminReports(d.reports)).catch(() => {});
+  }, []);
+
+  const handleToggleVerify = async (userId, nextVal) => {
+    setUsers((prev) => prev.map((u) => (u._id === userId ? { ...u, isVerified: nextVal } : u)));
+    if (localStorage.getItem('shareplate_jwt_v1')) {
+      adminApi.verifyUser(userId, nextVal).catch(() => {});
+    }
+    toast(nextVal ? 'NGO / Volunteer verified.' : 'Verification revoked.', 'success', 2500);
+  };
+
+  const handleResolveReport = async (reportId) => {
+    setAdminReports((prev) => prev.map((r) => ((r._id || r.id) === reportId ? { ...r, status: 'resolved' } : r)));
+    if (localStorage.getItem('shareplate_jwt_v1')) {
+      adminApi.resolveReport(reportId, 'resolved', 'Reviewed by SharePlate Ops').catch(() => {});
+    }
+    toast('Dispute report marked as resolved.', 'success', 2500);
+  };
 
   const handleBroadcastAlert = () => {
     addNotification({
@@ -221,7 +265,118 @@ export default function AdminDashboardPage() {
               </div>
             </div>
 
+            {/* Moderation Tabs */}
+            <div className="filter-pills" style={{ marginBottom: 'var(--space-md)' }}>
+              <button
+                type="button"
+                className={`filter-pill${activeTab === 'listings' ? ' active' : ''}`}
+                onClick={() => setActiveTab('listings')}
+              >
+                Listings &amp; Audits ({donations.length})
+              </button>
+              <button
+                type="button"
+                className={`filter-pill${activeTab === 'users' ? ' active' : ''}`}
+                onClick={() => setActiveTab('users')}
+              >
+                Verify NGOs &amp; Users ({users.length})
+              </button>
+              <button
+                type="button"
+                className={`filter-pill${activeTab === 'reports' ? ' active' : ''}`}
+                onClick={() => setActiveTab('reports')}
+              >
+                Reports &amp; Disputes ({adminReports.length})
+              </button>
+            </div>
+
+            {activeTab === 'users' && (
+              <div className="table-responsive" style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-lg)', marginBottom: 'var(--space-2xl)' }}>
+                <table className="admin-data-table">
+                  <thead>
+                    <tr>
+                      <th>Name / Organization</th>
+                      <th>Role</th>
+                      <th>Email</th>
+                      <th>Verification</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {users.map((u) => (
+                      <tr key={u._id}>
+                        <td>
+                          <strong>{u.orgName || u.name}</strong>
+                          <div style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>{u.name}</div>
+                        </td>
+                        <td style={{ textTransform: 'capitalize' }}>{u.role}</td>
+                        <td>{u.email}</td>
+                        <td>
+                          <span className={`badge ${u.isVerified ? 'badge-safe' : 'badge-saffron'}`}>
+                            {u.isVerified ? 'Verified' : 'Pending Review'}
+                          </span>
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            className={`btn btn-sm ${u.isVerified ? 'btn-outline' : 'btn-green'}`}
+                            onClick={() => handleToggleVerify(u._id, !u.isVerified)}
+                          >
+                            <Check size={13} strokeWidth={1.75} />
+                            <span>{u.isVerified ? 'Revoke' : 'Verify NGO'}</span>
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
+            {activeTab === 'reports' && (
+              <div className="table-responsive" style={{ border: '1px solid var(--color-border)', borderRadius: 'var(--radius-lg)', marginBottom: 'var(--space-2xl)' }}>
+                <table className="admin-data-table">
+                  <thead>
+                    <tr>
+                      <th>Report ID</th>
+                      <th>Reason</th>
+                      <th>Status</th>
+                      <th>Resolution</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {adminReports.map((r) => {
+                      const rid = r._id || r.id;
+                      const resolved = r.status === 'resolved';
+                      return (
+                        <tr key={rid}>
+                          <td className="tabular-nums">{rid}</td>
+                          <td>{r.reason}</td>
+                          <td>
+                            <span className={`badge ${resolved ? 'badge-safe' : 'badge-urgent'}`}>
+                              {r.status}
+                            </span>
+                          </td>
+                          <td>
+                            <button
+                              type="button"
+                              className="btn btn-outline btn-sm"
+                              disabled={resolved}
+                              onClick={() => handleResolveReport(rid)}
+                            >
+                              {resolved ? 'Resolved' : 'Mark Resolved'}
+                            </button>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+
             {/* Live Platform Audit Feed */}
+            {activeTab === 'listings' && (
             <div id="audit-feed" style={{ marginBottom: 'var(--space-2xl)' }}>
               <div className="flex-between" style={{ marginBottom: 'var(--space-sm)' }}>
                 <div>
@@ -311,6 +466,7 @@ export default function AdminDashboardPage() {
                 </table>
               </div>
             </div>
+            )}
 
             {/* System Controls & Developer Tools */}
             <div

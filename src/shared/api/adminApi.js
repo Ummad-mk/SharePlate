@@ -1,0 +1,54 @@
+import { apiClient } from './client.js';
+
+export const messagesApi = {
+  async list(claimId) {
+    const { data } = await apiClient.get(`/claims/${claimId}/messages`);
+    return data;
+  },
+  async send(claimId, text, quickReplyKey = '') {
+    const { data } = await apiClient.post(`/claims/${claimId}/messages`, { text, quickReplyKey });
+    return data;
+  }
+};
+
+export const notificationsApi = {
+  async list() {
+    const { data } = await apiClient.get('/notifications');
+    return data;
+  },
+  async markRead() {
+    const { data } = await apiClient.patch('/notifications/read');
+    return data;
+  }
+};
+
+export const adminApi = {
+  async listUsers() {
+    const { data } = await apiClient.get('/admin/users');
+    return data;
+  },
+  async verifyUser(userId, isVerified = true) {
+    const { data } = await apiClient.patch(`/admin/users/${userId}/verify`, { isVerified });
+    return data;
+  },
+  async deleteDonation(donationId) {
+    const { data } = await apiClient.delete(`/admin/donations/${donationId}`);
+    return data;
+  },
+  async listReports() {
+    const { data } = await apiClient.get('/admin/reports');
+    return data;
+  },
+  async resolveReport(reportId, status = 'resolved', adminNote = '') {
+    const { data } = await apiClient.patch(`/admin/reports/${reportId}`, { status, adminNote });
+    return data;
+  },
+  async stats() {
+    const { data } = await apiClient.get('/admin/stats');
+    return data;
+  },
+  async impact() {
+    const { data } = await apiClient.get('/stats/impact');
+    return data;
+  }
+};
