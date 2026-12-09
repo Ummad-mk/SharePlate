@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Bike, Handshake, Map, MapPin, Package, Search, Smartphone, Utensils } from 'lucide-react';
 import PublicLayout from '../components/PublicLayout.jsx';
 import MapView from '../components/MapView.jsx';
 import { useDonations } from '../context/DonationsContext.jsx';
@@ -49,8 +50,14 @@ function LiveStripCard({ item }) {
         <div className="card-body">
           <h4 className="card-title" style={{ fontSize: '14px', minHeight: '38px' }}>{item.title}</h4>
           <div className="card-meta" style={{ marginTop: '4px' }}>
-            <span>🍲 {item.quantity}</span>
-            <span>📍 {item.distance}</span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Package size={13} strokeWidth={1.6} />
+              {item.quantity}
+            </span>
+            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <MapPin size={13} strokeWidth={1.6} />
+              {item.distance}
+            </span>
           </div>
           <div style={{ marginTop: '10px' }}>
             <div
@@ -145,7 +152,7 @@ export default function HomePage() {
         <div className="container">
           <div className="hero-content fade-in">
             <div className="hero-badge">
-              <span>✨ Zero Food Waste Movement</span>
+              <span>Zero Food Waste Network</span>
             </div>
 
             <h1 id="hero-heading" className="hero-title">
@@ -153,22 +160,24 @@ export default function HomePage() {
             </h1>
 
             <p className="hero-subtitle">
-              Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real-time. Fast, dignified, and safe.
+              Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.
             </p>
 
             <div className="hero-actions">
               <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-                🍲 Donate Food
+                <Utensils size={18} strokeWidth={1.6} />
+                <span>Donate Food</span>
               </Link>
               <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
-                🔍 Find Food
+                <Search size={18} strokeWidth={1.6} />
+                <span>Find Food</span>
               </Link>
             </div>
 
             <div className="hero-live-counter">
               <span className="pulsing-dot" aria-hidden="true" />
               <span>
-                <strong>{(impact.mealsSaved || 14850).toLocaleString()}</strong> warm meals shared so far
+                <strong className="tabular-nums">{(impact.mealsSaved || 14850).toLocaleString()}</strong> warm meals shared so far
               </span>
             </div>
           </div>
@@ -193,7 +202,7 @@ export default function HomePage() {
           <div className="scroller-track" role="region" aria-label="Available Surplus Food">
             {availableDonations.length === 0 ? (
               <div style={{ padding: 'var(--space-md)', color: 'var(--color-text-secondary)' }}>
-                No surplus food currently posted. Check back in a few minutes!
+                No surplus food currently posted. Check back in a few minutes.
               </div>
             ) : (
               availableDonations.map((item) => <LiveStripCard key={item.id} item={item} />)
@@ -215,7 +224,9 @@ export default function HomePage() {
 
           <div className="how-it-works-grid">
             <div className="step-card">
-              <div className="step-icon-box" aria-hidden="true">📱</div>
+              <div className="step-icon-box" aria-hidden="true">
+                <Smartphone size={26} strokeWidth={1.6} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>1. Post Surplus</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Donors snap a photo, enter quantity, and set safe consumption time. Wedding mode enables scheduled large-batch pickups.
@@ -223,7 +234,9 @@ export default function HomePage() {
             </div>
 
             <div className="step-card">
-              <div className="step-icon-box" aria-hidden="true">🤝</div>
+              <div className="step-icon-box" aria-hidden="true">
+                <Handshake size={26} strokeWidth={1.6} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>2. Instant Match</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Nearby verified orphanages, shelters, and hunger relief NGOs get notified instantly and claim the exact food quantity they need.
@@ -231,7 +244,9 @@ export default function HomePage() {
             </div>
 
             <div className="step-card">
-              <div className="step-icon-box" aria-hidden="true">🚴</div>
+              <div className="step-icon-box" aria-hidden="true">
+                <Bike size={26} strokeWidth={1.6} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>3. Volunteer Rescue</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Local volunteers accept the pickup route, verify the 4-digit handover OTP, and deliver meals safely in thermal bags.
@@ -337,7 +352,8 @@ export default function HomePage() {
             <MapView isMini zoom={12} height="340px" showControls={false} />
             <div style={{ marginTop: 'var(--space-md)', textAlign: 'center' }}>
               <Link to="/receiver/map" className="btn btn-green btn-md">
-                🗺️ Open Full Interactive Map
+                <Map size={16} strokeWidth={1.6} />
+                <span>Open Full Interactive Map</span>
               </Link>
             </div>
           </div>
