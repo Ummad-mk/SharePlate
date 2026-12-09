@@ -246,7 +246,6 @@
 
 .countdown-chip.expiring-soon {
   background: var(--color-terracotta);
-  animation: pulseGlow 2s infinite;
 }
 
 /* --------------------------------------------------------------------------
