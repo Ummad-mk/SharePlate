@@ -1,0 +1,159 @@
+import PublicLayout from '../components/PublicLayout.jsx';
+
+export default function HowItWorksPage() {
+  return (
+    <PublicLayout>
+      <section className="section-wrapper" style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
+        <div className="container text-center" style={{ textAlign: 'center', maxWidth: '760px', marginInline: 'auto' }}>
+          <span className="section-tag">Zero Waste Architecture</span>
+          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBlock: 'var(--space-xs)' }}>
+            How SharePlate Rescues Food
+          </h1>
+          <p style={{ fontSize: 'var(--font-size-md)', color: 'var(--color-text-secondary)' }}>
+            Our hyper-local digital pipeline ensures surplus meals go from commercial kitchens and homes directly to hungry bellies in under 60 minutes.
+          </p>
+        </div>
+      </section>
+
+      <section className="section-wrapper">
+        <div className="container">
+          <div className="grid-cols-3">
+            <div className="card" style={{ padding: 'var(--space-xl)' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>🍲</div>
+              <h3 style={{ marginBottom: 'var(--space-xs)' }}>1. Donors Post Instantly</h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                When banquets or restaurants have leftover untouched food, staff take 30 seconds to snap a photo, enter approximate portions, and log the time prepared.
+              </p>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <li>✓ Thermal safety verification</li>
+                <li>✓ Wedding pre-schedule toggle</li>
+                <li>✓ Automatic nearest hub broadcast</li>
+              </ul>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-xl)' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>📱</div>
+              <h3 style={{ marginBottom: 'var(--space-xs)' }}>2. Receivers Claim</h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                Registered shelters, orphanages, and community food pantries receive real-time push alerts. They review portion size and claim what matches their capacity.
+              </p>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <li>✓ Secure 4-digit verification code</li>
+                <li>✓ Fair distribution algorithm</li>
+                <li>✓ Zero cost to verified beneficiaries</li>
+              </ul>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-xl)' }}>
+              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>🛵</div>
+              <h3 style={{ marginBottom: 'var(--space-xs)' }}>3. Volunteers Deliver</h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
+                Vetted local volunteers accept rescue tasks nearby, pick up food in temperature-controlled transport bags, and complete contactless handover.
+              </p>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <li>✓ Live GPS navigation</li>
+                <li>✓ Digital signature &amp; photo proof</li>
+                <li>✓ Community karma &amp; badges</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrapper" style={{ background: 'var(--color-bg-alt)', borderBlock: '1px solid var(--color-border)' }}>
+        <div className="container">
+          <div className="section-header">
+            <span className="section-tag">Quality First</span>
+            <h2 className="section-title">Strict Food Safety Standards</h2>
+            <p className="section-subtitle">Food dignity means serving meals you would gladly feed your own family.</p>
+          </div>
+
+          <div className="grid-cols-2" style={{ alignItems: 'center' }}>
+            <div>
+              <div style={{ marginBottom: 'var(--space-md)' }}>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>🌡️ The Two-Hour Rule</h3>
+                <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
+                  Cooked food must be kept above 60°C (hot hold) or cooled below 5°C. Hot food must be consumed or refrigerated within 2 hours of leaving thermal control.
+                </p>
+              </div>
+
+              <div style={{ marginBottom: 'var(--space-md)' }}>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>📦 Hygiene Packaging Checklist</h3>
+                <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
+                  All surplus must be placed in clean, food-grade airtight containers or sealed foil catering trays. Unsealed or partially eaten plate waste is strictly prohibited.
+                </p>
+              </div>
+
+              <div>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>🛡️ Good Samaritan Protection</h3>
+                <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
+                  Donors acting in good faith who comply with hygienic standard procedures are legally shielded under national surplus food donation guidelines.
+                </p>
+              </div>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-xl)', background: 'var(--color-surface)' }}>
+              <h3 style={{ marginBottom: 'var(--space-sm)', fontSize: 'var(--font-size-md)' }}>Safety Verification Protocol</h3>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', fontSize: 'var(--font-size-sm)' }}>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
+                  <div><strong>Smell, Visual &amp; Texture Check:</strong> Confirmed fresh before listing.</div>
+                </div>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
+                  <div><strong>Allergen Labeling:</strong> Nuts, dairy, gluten, and non-veg labeled distinctly.</div>
+                </div>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
+                  <div><strong>Volunteer Sanitization:</strong> Thermal delivery kits cleaned after every drop.</div>
+                </div>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
+                  <div><strong>Receiver Confirmation:</strong> Temperature check recorded on handover.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrapper">
+        <div className="container" style={{ maxWidth: '800px' }}>
+          <div className="section-header">
+            <span className="section-tag">Common Inquiries</span>
+            <h2 className="section-title">Frequently Asked Questions</h2>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+            <div className="card" style={{ padding: 'var(--space-lg)' }}>
+              <h3 style={{ fontSize: 'var(--font-size-base)', color: 'var(--color-primary)', marginBottom: '4px' }}>
+                Is there any charge for NGOs or shelters?
+              </h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
+                No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-lg)' }}>
+              <h3 style={{ fontSize: 'var(--font-size-base)', color: 'var(--color-primary)', marginBottom: '4px' }}>
+                How does wedding mode work?
+              </h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
+                Wedding and event hosts can pre-schedule a surplus window days ahead. Our dispatcher reserves dedicated volunteer teams to arrive at 11:30 PM with clean insulated barrels.
+              </p>
+            </div>
+
+            <div className="card" style={{ padding: 'var(--space-lg)' }}>
+              <h3 style={{ fontSize: 'var(--font-size-base)', color: 'var(--color-primary)', marginBottom: '4px' }}>
+                Can individual households donate single meals?
+              </h3>
+              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
+                Yes! Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </PublicLayout>
+  );
+}
