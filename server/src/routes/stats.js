@@ -154,6 +154,60 @@ router.get('/flow', async (req, res, next) => {
   }
 });
 
+router.get('/heatmap', async (req, res, next) => {
+  try {
+    const period = req.query.period || 'month';
+    const measure = req.query.measure || 'giving';
+    const since =
+      period === 'week'
+        ? new Date(Date.now() - 7 * 24 * 3600_000)
+        : period === 'month'
+          ? new Date(Date.now() - 30 * 24 * 3600_000)
+          : null;
+
+    const donationFilter = {};
+    if (since) donationFilter.createdAt = { $gte: since };
+    const donations = await Donation.find(donationFilter).select('areaName publicLocation totalMealsEstimate');
+
+    const areas = new Map();
+    for (const d of donations) {
+      const coords = d.publicLocation?.coordinates;
+      if (!coords) continue;
+      const key = d.areaName || 'Lahore';
+      const entry = areas.get(key) || { areaName: key, lat: coords[1], lng: coords[0], giving: 0, receiving: 0 };
+      entry.giving += d.totalMealsEstimate || 25;
+      areas.set(key, entry);
+    }
+
+    const claimFilter = { status: 'picked_up' };
+    if (since) claimFilter.confirmedAt = { $gte: since };
+    const claims = await Claim.find(claimFilter).populate('donationId', 'areaName publicLocation');
+    for (const c of claims) {
+      const key = c.donationId?.areaName;
+      const coords = c.donationId?.publicLocation?.coordinates;
+      if (!key || !coords) continue;
+      const entry = areas.get(key) || { areaName: key, lat: coords[1], lng: coords[0], giving: 0, receiving: 0 };
+      entry.receiving += c.lines.reduce((s, l) => s + l.qty, 0);
+      areas.set(key, entry);
+    }
+
+    const points = [...areas.values()].map((a) => ({
+      ...a,
+      gap: Math.max(0, a.giving - a.receiving),
+      intensity:
+        measure === 'receiving'
+          ? a.receiving
+          : measure === 'gap'
+            ? Math.max(0, a.giving - a.receiving)
+            : a.giving
+    }));
+
+    res.json({ period, measure, points });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/impact', async (_req, res, next) => {
   try {
     const [confirmedClaims, activeDonations, volunteersCount, donorsCount] = await Promise.all([
