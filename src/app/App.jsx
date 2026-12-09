@@ -24,6 +24,9 @@ const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPag
 const DonationDetailPage = lazy(() => import('@/features/donations/DonationDetailPage.jsx'));
 const MessagesPage = lazy(() => import('@/features/messages/MessagesPage.jsx'));
 const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage.jsx'));
+const LeaderboardPage = lazy(() => import('@/features/extensions/LeaderboardPage.jsx'));
+const FoodFlowMapPage = lazy(() => import('@/features/extensions/FoodFlowMapPage.jsx'));
+const HeatmapPage = lazy(() => import('@/features/extensions/HeatmapPage.jsx'));
 
 function PageFallback() {
   return (
@@ -43,6 +46,9 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
+          <Route path="/flow-map" element={<FoodFlowMapPage />} />
+          <Route path="/heatmap" element={<HeatmapPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route path="/donations/:id" element={<DonationDetailPage />} />
