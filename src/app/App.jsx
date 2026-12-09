@@ -21,6 +21,7 @@ const ReceiverProfilePage = lazy(() => import('@/features/receiver/ReceiverProfi
 
 const VolunteerTasksPage = lazy(() => import('@/features/volunteer/VolunteerTasksPage.jsx'));
 const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPage.jsx'));
+const DonationDetailPage = lazy(() => import('@/features/donations/DonationDetailPage.jsx'));
 
 function PageFallback() {
   return (
@@ -42,6 +43,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="/donations/:id" element={<DonationDetailPage />} />
 
           <Route
             path="/donor/dashboard"
