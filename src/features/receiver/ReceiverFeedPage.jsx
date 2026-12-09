@@ -26,6 +26,8 @@ export default function ReceiverFeedPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortMode, setSortMode] = useState('nearest');
+  const [maxDistanceKm, setMaxDistanceKm] = useState(0);
+  const [urgentOnly, setUrgentOnly] = useState(false);
 
   const [selectedDonation, setSelectedDonation] = useState(null);
   const [beneficiaryCount, setBeneficiaryCount] = useState(45);
@@ -37,6 +39,14 @@ export default function ReceiverFeedPage() {
     const q = searchQuery.toLowerCase().trim();
     const list = donations.filter((d) => {
       if (activeCategory !== 'all' && d.category !== activeCategory) return false;
+      if (maxDistanceKm > 0) {
+        const dist = parseFloat(d.distance || 5);
+        if (dist > maxDistanceKm) return false;
+      }
+      if (urgentOnly) {
+        const ms = new Date(d.safeUntil).getTime() - Date.now();
+        if (ms <= 0 || ms > 2 * 60 * 60 * 1000) return false;
+      }
       if (q) {
         const str = `${d.title} ${d.donor?.name || ''} ${d.address} ${d.category}`.toLowerCase();
         if (!str.includes(q)) return false;
@@ -60,7 +70,7 @@ export default function ReceiverFeedPage() {
       );
     }
     return list;
-  }, [donations, activeCategory, searchQuery, sortMode]);
+  }, [donations, activeCategory, searchQuery, sortMode, maxDistanceKm, urgentOnly]);
 
   useEffect(() => {
     if (!highlightId || !gridRef.current) return;
@@ -135,10 +145,30 @@ export default function ReceiverFeedPage() {
             ))}
           </div>
 
-          <div style={{ minWidth: '160px', marginLeft: 'auto' }}>
+          <div style={{ display: 'flex', gap: 'var(--space-xs)', marginLeft: 'auto', flexWrap: 'wrap', alignItems: 'center' }}>
             <select
               className="form-control"
-              style={{ padding: '0.4rem 0.8rem', fontSize: '12px' }}
+              style={{ padding: '0.4rem 0.8rem', fontSize: '12px', width: 'auto' }}
+              value={maxDistanceKm}
+              onChange={(e) => setMaxDistanceKm(Number(e.target.value))}
+            >
+              <option value={0}>Any distance</option>
+              <option value={1}>Within 1 km</option>
+              <option value={5}>Within 5 km</option>
+              <option value={10}>Within 10 km</option>
+            </select>
+
+            <button
+              type="button"
+              className={`filter-pill${urgentOnly ? ' active' : ''}`}
+              onClick={() => setUrgentOnly((v) => !v)}
+            >
+              Urgent (&lt;2h)
+            </button>
+
+            <select
+              className="form-control"
+              style={{ padding: '0.4rem 0.8rem', fontSize: '12px', width: 'auto' }}
               value={sortMode}
               onChange={(e) => setSortMode(e.target.value)}
             >

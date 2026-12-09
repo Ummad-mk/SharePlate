@@ -93,6 +93,9 @@ export default function FoodCard({
           )}
         </span>
         <div className="flex-center" style={{ gap: 'var(--space-xs)' }}>
+          <Link to={`/donations/${donation._id || donation.id}`} className="btn btn-outline btn-sm">
+            Details
+          </Link>
           {showClaimBtn && isAvailable && (
             <button
               type="button"

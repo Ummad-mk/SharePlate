@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Navigation } from 'lucide-react';
 import L from 'leaflet';
-import { DEMO_GEO_DATABASE } from '@/shared/data/seedData.js';
-import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { useToast } from '@/shared/context/ToastContext.jsx';
+import 'leaflet.markercluster';
+import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+import { useDonations, useToast } from '@/shared/context';
+import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 
 const DEFAULT_CENTER = [31.5204, 74.3587];
 
@@ -56,7 +57,8 @@ export default function MapView({
         '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>'
     }).addTo(map);
 
-    const layer = L.layerGroup().addTo(map);
+    const layer = typeof L.markerClusterGroup === 'function' ? L.markerClusterGroup() : L.layerGroup();
+    layer.addTo(map);
     mapRef.current = map;
     markersLayerRef.current = layer;
 
@@ -78,16 +80,17 @@ export default function MapView({
     if (!layer) return;
     layer.clearLayers();
 
-    const foodPin = createPin('#D97706', 'M');
-    const bakeryPin = createPin('#D95D39', 'B');
-    const claimPin = createPin('#1F5C4A', 'C');
+    const availablePin = createPin('#2E9E5B', 'A');
+    const urgentPin = createPin('#F59E0B', '!');
+    const claimedPin = createPin('#1F5C4A', 'C');
 
     donations.forEach((item) => {
       if (!item.lat || !item.lng) return;
 
-      let icon = foodPin;
-      if (item.type === 'bakery') icon = bakeryPin;
-      if (item.status === 'claimed' || item.status === 'assigned') icon = claimPin;
+      const msLeft = new Date(item.safeUntil).getTime() - Date.now();
+      const isUrgent = item.status === 'available' && msLeft > 0 && msLeft <= 60 * 60 * 1000;
+      let icon = isUrgent ? urgentPin : availablePin;
+      if (item.status === 'claimed' || item.status === 'assigned') icon = claimedPin;
 
       const wrapper = document.createElement('div');
       wrapper.style.cssText = 'font-family:var(--font-body); max-width:220px; font-size:13px; line-height:1.4;';
@@ -165,15 +168,15 @@ export default function MapView({
     );
   };
 
-  const handleAreaSearch = (e) => {
+  const handleAreaSearch = async (e) => {
     e.preventDefault();
-    const query = areaQuery.trim().toLowerCase();
+    const query = areaQuery.trim();
     if (!query || !mapRef.current) return;
 
-    const match = Object.keys(DEMO_GEO_DATABASE).find((key) => query.includes(key));
-    if (match) {
-      mapRef.current.setView(DEMO_GEO_DATABASE[match], 14);
-      toast(`Centered on ${query.toUpperCase()}`, 'info');
+    const result = await geocodeLahoreArea(query);
+    if (result) {
+      mapRef.current.setView([result.lat, result.lng], 14);
+      toast(`Centered on ${query}`, 'info');
     } else {
       mapRef.current.setView(DEFAULT_CENTER, 13);
       toast(`Showing surplus food around ${query}`, 'info');
