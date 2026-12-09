@@ -110,20 +110,20 @@ export default function HowItWorksPage() {
               <h3 style={{ marginBottom: 'var(--space-sm)', fontSize: 'var(--font-size-md)' }}>Safety Verification Protocol</h3>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)', fontSize: 'var(--font-size-sm)' }}>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
-                  <div><strong>Smell, Visual &amp; Texture Check:</strong> Confirmed fresh before listing.</div>
+                  <Check size={16} strokeWidth={1.8} style={{ color: 'var(--color-success)', marginTop: '3px', flexShrink: 0 }} />
+                  <div><strong style={{ fontWeight: 600 }}>Smell, Visual &amp; Texture Check:</strong> Confirmed fresh before listing.</div>
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
-                  <div><strong>Allergen Labeling:</strong> Nuts, dairy, gluten, and non-veg labeled distinctly.</div>
+                  <Check size={16} strokeWidth={1.8} style={{ color: 'var(--color-success)', marginTop: '3px', flexShrink: 0 }} />
+                  <div><strong style={{ fontWeight: 600 }}>Allergen Labeling:</strong> Nuts, dairy, gluten, and non-veg labeled distinctly.</div>
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
-                  <div><strong>Volunteer Sanitization:</strong> Thermal delivery kits cleaned after every drop.</div>
+                  <Check size={16} strokeWidth={1.8} style={{ color: 'var(--color-success)', marginTop: '3px', flexShrink: 0 }} />
+                  <div><strong style={{ fontWeight: 600 }}>Volunteer Sanitization:</strong> Thermal delivery kits cleaned after every drop.</div>
                 </div>
                 <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <span style={{ color: 'var(--color-success)', fontWeight: 700 }}>✓</span>
-                  <div><strong>Receiver Confirmation:</strong> Temperature check recorded on handover.</div>
+                  <Check size={16} strokeWidth={1.8} style={{ color: 'var(--color-success)', marginTop: '3px', flexShrink: 0 }} />
+                  <div><strong style={{ fontWeight: 600 }}>Receiver Confirmation:</strong> Temperature check recorded on handover.</div>
                 </div>
               </div>
             </div>

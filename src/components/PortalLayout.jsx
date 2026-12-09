@@ -137,7 +137,7 @@ export default function PortalLayout({ portal = 'donor', children }) {
                     }}
                   />
                   <div className="user-info-text hide-mobile" style={{ display: 'none', textAlign: 'left', lineHeight: 1.2 }}>
-                    <div style={{ fontSize: '12px', fontWeight: 700 }}>{currentUser.name}</div>
+                    <div style={{ fontSize: '12px', fontWeight: 600 }}>{currentUser.name}</div>
                     <span className={`role-badge role-badge-${currentUser.role}`}>{currentUser.role}</span>
                   </div>
                   <button

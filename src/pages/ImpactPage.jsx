@@ -91,7 +91,7 @@ function CategoryDoughnutChart() {
             );
           })}
         </g>
-        <text x="100" y="96" textAnchor="middle" fontSize="18" fontWeight="800" fill="var(--color-text-main)">
+        <text x="100" y="96" textAnchor="middle" fontSize="18" fontWeight="600" style={{ fontVariantNumeric: 'tabular-nums' }} fill="var(--color-text-main)">
           100%
         </text>
         <text x="100" y="114" textAnchor="middle" fontSize="11" fill="var(--color-text-muted)">
@@ -241,7 +241,7 @@ export default function ImpactPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: 'var(--font-size-xl)', fontWeight: 800, color: 'var(--color-primary)' }}>
+                  <div className="tabular-nums" style={{ fontSize: 'var(--font-size-xl)', fontWeight: 600, color: 'var(--color-primary)' }}>
                     {annualCo2.toLocaleString()} kg
                   </div>
                   <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
@@ -249,7 +249,7 @@ export default function ImpactPage() {
                   </div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 'var(--font-size-xl)', fontWeight: 800, color: 'var(--color-saffron)' }}>
+                  <div className="tabular-nums" style={{ fontSize: 'var(--font-size-xl)', fontWeight: 600, color: 'var(--color-saffron-dark)' }}>
                     {annualMeals.toLocaleString()}
                   </div>
                   <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>

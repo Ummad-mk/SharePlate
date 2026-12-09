@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Bike, Handshake, Moon, ShieldCheck, Sun, Utensils } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -7,31 +8,31 @@ import { useToast } from '../context/ToastContext.jsx';
 const QUICK_ROLES = [
   {
     role: 'donor',
-    emoji: '🍲',
+    Icon: Utensils,
     title: 'Donor Portal',
     subtitle: 'Post & track meals',
-    borderColor: 'rgba(245,158,11,0.5)'
+    borderColor: 'var(--color-border)'
   },
   {
     role: 'receiver',
-    emoji: '🤝',
+    Icon: Handshake,
     title: 'Receiver Portal',
     subtitle: 'Browse feed & claims',
-    borderColor: 'rgba(3,105,161,0.5)'
+    borderColor: 'var(--color-border)'
   },
   {
     role: 'volunteer',
-    emoji: '🚴',
+    Icon: Bike,
     title: 'Volunteer Hero',
     subtitle: 'Rescue tasks & route',
-    borderColor: 'rgba(21,128,61,0.5)'
+    borderColor: 'var(--color-border)'
   },
   {
     role: 'admin',
-    emoji: '📊',
+    Icon: ShieldCheck,
     title: 'Admin Console',
     subtitle: 'Platform moderation',
-    borderColor: 'rgba(126,34,206,0.5)'
+    borderColor: 'var(--color-border)'
   }
 ];
 
@@ -83,8 +84,7 @@ export default function LoginPage() {
               aria-label="Toggle Dark Mode"
               onClick={toggleTheme}
             >
-              <span style={{ display: theme === 'dark' ? 'none' : 'inline-block' }}>🌙</span>
-              <span style={{ display: theme === 'dark' ? 'inline-block' : 'none' }}>☀️</span>
+              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
             </button>
             <Link to="/" className="btn btn-outline btn-sm">&larr; Back Home</Link>
           </div>
@@ -99,11 +99,11 @@ export default function LoginPage() {
                 src="/assets/shareplate_logo.svg"
                 alt="SharePlate Logo"
                 className="brand-logo-img"
-                style={{ width: '68px', height: '68px', margin: '0 auto var(--space-sm)', boxShadow: '0 6px 18px rgba(31,92,74,0.22)' }}
+                style={{ width: '64px', height: '64px', margin: '0 auto var(--space-sm)' }}
               />
               <span className="section-tag">Role-Based Access</span>
               <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: 'var(--space-xs)', marginBottom: 'var(--space-2xs)' }}>
-                Welcome to SharePlate
+                Sign in to SharePlate
               </h1>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Choose your community role below to explore the customized workflow.

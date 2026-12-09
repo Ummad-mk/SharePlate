@@ -100,7 +100,7 @@ export default function MapView({
       const footer = document.createElement('div');
       footer.style.cssText = 'display:flex; justify-content:space-between; align-items:center; margin-top:6px;';
       const qtySpan = document.createElement('span');
-      qtySpan.style.cssText = 'font-weight:700; color:#F59E0B;';
+      qtySpan.style.cssText = 'font-weight:600; color:#D97706;';
       qtySpan.textContent = item.quantity;
       footer.appendChild(qtySpan);
 
