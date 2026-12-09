@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Check, MapPin, ShieldCheck, Users, Utensils } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
 
@@ -14,7 +15,7 @@ export default function ReceiverProfilePage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    toast('Shelter profile and capacity preferences updated!', 'success');
+    toast('Shelter profile and capacity preferences updated.', 'success');
   };
 
   return (
@@ -46,15 +47,16 @@ export default function ReceiverProfilePage() {
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div className="flex-between" style={{ flexWrap: 'wrap', gap: '4px' }}>
               <h2 style={{ fontSize: 'var(--font-size-xl)' }}>{shelterName}</h2>
-              <span className="badge badge-safe">✓ Verified Non-Profit NGO</span>
+              <span className="badge badge-safe"><Check size={12} strokeWidth={1.8} /> Verified Non-Profit NGO</span>
             </div>
-            <div style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-              📍 Allama Iqbal Town Center, Lahore • Reg #EDHI-LHR-1987-04
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+              <MapPin size={14} strokeWidth={1.6} />
+              <span>Allama Iqbal Town Center, Lahore • Reg #EDHI-LHR-1987-04</span>
             </div>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'var(--space-sm)' }}>
-              <span className="badge badge-primary">👥 {capacity} Residents Capacity</span>
-              <span className="badge badge-saffron">🍲 3,450 Meals Received</span>
-              <span className="badge badge-safe">🛡️ PFA Inspected Pantry</span>
+              <span className="badge badge-primary tabular-nums"><Users size={12} strokeWidth={1.75} /> {capacity} Residents Capacity</span>
+              <span className="badge badge-saffron tabular-nums"><Utensils size={12} strokeWidth={1.75} /> 3,450 Meals Received</span>
+              <span className="badge badge-safe"><ShieldCheck size={12} strokeWidth={1.75} /> PFA Inspected Pantry</span>
             </div>
           </div>
         </div>

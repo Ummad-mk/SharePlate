@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import { useDonations } from '../../context/DonationsContext.jsx';
@@ -119,7 +120,7 @@ export default function VolunteerTasksPage() {
     if (activeTask?.taskId) {
       updateTaskStatus(activeTask.taskId, 'in_transit');
     }
-    toast('Food marked as Picked Up! Delivery in progress.', 'success', 3000);
+    toast('Food marked as Picked Up. Delivery in progress.', 'success', 3000);
   };
 
   const handleAcceptMission = (taskId) => {
@@ -127,7 +128,7 @@ export default function VolunteerTasksPage() {
     acceptTask(taskId, volName);
     setMissionCompleted(false);
     setPickedUp(false);
-    toast('Mission Accepted! Opening navigation route...', 'success', 3000);
+    toast('Mission accepted. Opening navigation route...', 'success', 3000);
   };
 
   const handleVerifyOtp = (e) => {
@@ -142,9 +143,9 @@ export default function VolunteerTasksPage() {
       if (activeTask?.taskId) {
         updateTaskStatus(activeTask.taskId, 'delivered');
       }
-      toast('Mission Success! Meals handed over to Edhi Foundation Shelter Home.', 'success', 4000);
+      toast('Mission completed. Meals handed over to Edhi Foundation Shelter Home.', 'success', 4000);
     } else {
-      toast('Invalid code. Please check with shelter supervisor (Demo: 4928)', 'danger', 3000);
+      toast('Invalid code. Check with shelter supervisor (Demo: 4928)', 'danger', 3000);
     }
   };
 
@@ -162,16 +163,27 @@ export default function VolunteerTasksPage() {
               <span className="role-badge role-badge-volunteer">Volunteer Hero</span>
               <span
                 style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '6px',
                   fontSize: '12px',
                   color: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)',
-                  fontWeight: 600
+                  fontWeight: 500
                 }}
               >
-                {isOnline ? '● Online & GPS Active' : '○ Offline'}
+                <span
+                  style={{
+                    width: '6px',
+                    height: '6px',
+                    borderRadius: '50%',
+                    background: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)'
+                  }}
+                />
+                {isOnline ? 'Online & GPS Active' : 'Offline'}
               </span>
             </div>
             <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>
-              Welcome, {currentUser?.name || 'Hamza Malik'}
+              {currentUser?.name || 'Hamza Malik'}
             </h1>
             <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
               Swift Wheels Lahore Volunteer • 42 hunger relief missions completed this month.
@@ -184,13 +196,22 @@ export default function VolunteerTasksPage() {
               style={{ borderColor: 'var(--color-primary)', color: 'var(--color-primary)' }}
               onClick={() => {
                 setIsOnline((prev) => !prev);
-                toast(isOnline ? 'Dispatch status set to Offline' : 'Online for live dispatches!', 'info', 2500);
+                toast(isOnline ? 'Dispatch status set to Offline' : 'Online for live dispatches.', 'info', 2500);
               }}
             >
-              {isOnline ? '🟢 Active for Dispatches' : '⚪ Go Online'}
+              <span
+                style={{
+                  width: '7px',
+                  height: '7px',
+                  borderRadius: '50%',
+                  background: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)'
+                }}
+              />
+              <span>{isOnline ? 'Active for Dispatches' : 'Go Online'}</span>
             </button>
             <button type="button" className="btn btn-primary btn-sm" onClick={jumpToMap}>
-              📍 Jump to Route Map
+              <Navigation size={14} strokeWidth={1.6} />
+              <span>Jump to Route Map</span>
             </button>
           </div>
         </div>
@@ -198,7 +219,7 @@ export default function VolunteerTasksPage() {
         {/* Volunteer KPI Grid */}
         <div className="kpi-grid">
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-green">🚴</div>
+            <div className="kpi-icon-wrap kpi-icon-green"><Bike size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">{missionCompleted ? '0 Active' : '1 Active'}</div>
               <div className="kpi-label">Current Assigned Mission</div>
@@ -206,7 +227,7 @@ export default function VolunteerTasksPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-saffron">🍲</div>
+            <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">{missionCompleted ? '1,345' : '1,280'}</div>
               <div className="kpi-label">Meals Safely Delivered</div>
@@ -214,7 +235,7 @@ export default function VolunteerTasksPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-blue">⚡</div>
+            <div className="kpi-icon-wrap kpi-icon-blue"><Zap size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">22 min</div>
               <div className="kpi-label">Avg. Rescue Transit Time</div>
@@ -222,7 +243,7 @@ export default function VolunteerTasksPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-terracotta">🏆</div>
+            <div className="kpi-icon-wrap kpi-icon-terracotta"><Award size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">Level 4</div>
               <div className="kpi-label">Verified Rescue Hero Badge</div>
@@ -235,7 +256,10 @@ export default function VolunteerTasksPage() {
           {/* Left Column: Active Mission & OTP Verification */}
           <div>
             <div className="flex-between" style={{ marginBottom: 'var(--space-sm)' }}>
-              <h2 style={{ fontSize: 'var(--font-size-lg)' }}>📍 Active Rescue Mission</h2>
+              <h2 style={{ fontSize: 'var(--font-size-lg)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <MapPin size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
+                Active Rescue Mission
+              </h2>
               <span
                 className="section-tag"
                 style={{
@@ -249,8 +273,10 @@ export default function VolunteerTasksPage() {
 
             {missionCompleted ? (
               <div className="card" style={{ textAlign: 'center', padding: 'var(--space-2xl)', borderStyle: 'dashed' }}>
-                <span style={{ fontSize: '42px' }}>🎉</span>
-                <h3 style={{ marginTop: 'var(--space-xs)' }}>Mission Completed!</h3>
+                <div style={{ color: 'var(--color-success)', display: 'flex', justifyContent: 'center' }}>
+                  <CheckCircle2 size={36} strokeWidth={1.6} />
+                </div>
+                <h3 style={{ marginTop: 'var(--space-xs)' }}>Mission Completed</h3>
                 <p
                   style={{
                     fontSize: 'var(--font-size-sm)',
@@ -338,7 +364,8 @@ export default function VolunteerTasksPage() {
                       disabled={pickedUp}
                       onClick={handleMarkPickedUp}
                     >
-                      {pickedUp ? '✅ Picked Up (In Transit)' : '📦 Mark Picked Up'}
+                      <Package size={14} strokeWidth={1.6} />
+                      <span>{pickedUp ? 'Picked Up (In Transit)' : 'Mark Picked Up'}</span>
                     </button>
                     <button
                       type="button"
@@ -346,7 +373,8 @@ export default function VolunteerTasksPage() {
                       style={{ flex: 1 }}
                       onClick={() => setOtpModalOpen(true)}
                     >
-                      ✅ Deliver &amp; Verify OTP
+                      <CheckCircle2 size={14} strokeWidth={1.6} />
+                      <span>Deliver &amp; Verify OTP</span>
                     </button>
                   </div>
                 </div>
@@ -369,7 +397,7 @@ export default function VolunteerTasksPage() {
           {/* Right Column: Available Rescue Dispatches in Local Radius */}
           <div>
             <div className="flex-between" style={{ marginBottom: 'var(--space-sm)' }}>
-              <h2 style={{ fontSize: 'var(--font-size-lg)' }}>🚨 Available Rescue Dispatches</h2>
+              <h2 style={{ fontSize: 'var(--font-size-lg)' }}>Available Rescue Dispatches</h2>
               <span style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>Within 5 km radius</span>
             </div>
 
@@ -378,18 +406,20 @@ export default function VolunteerTasksPage() {
                 <div key={t.taskId} className="volunteer-mission-card">
                   <div className="flex-between" style={{ marginBottom: 'var(--space-xs)' }}>
                     <strong style={{ fontSize: '14px' }}>{t.title}</strong>
-                    <span className="mission-badge-urgent">⏰ Safe for 2-3h</span>
+                    <span className="mission-badge-urgent" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                      <Clock size={12} strokeWidth={1.75} /> Safe for 2-3h
+                    </span>
                   </div>
 
                   <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-sm)' }}>
                     <div>
-                      📍 <strong>From:</strong> {t.pickup}
+                      <strong>From:</strong> {t.pickup}
                     </div>
                     <div>
-                      🎯 <strong>To:</strong> {t.dropoff}
+                      <strong>To:</strong> {t.dropoff}
                     </div>
-                    <div style={{ marginTop: '4px', fontWeight: 600, color: 'var(--color-primary)' }}>
-                      🚗 {t.distance || '3.2 km'}
+                    <div className="tabular-nums" style={{ marginTop: '4px', fontWeight: 500, color: 'var(--color-primary)' }}>
+                      {t.distance || '3.2 km'}
                     </div>
                   </div>
 
@@ -433,7 +463,9 @@ export default function VolunteerTasksPage() {
             }}
           >
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-md)' }}>
-              <span style={{ fontSize: '36px', display: 'block', marginBottom: 'var(--space-xs)' }}>🤝</span>
+              <div style={{ color: 'var(--color-primary)', display: 'flex', justifyContent: 'center', marginBottom: 'var(--space-xs)' }}>
+                <Handshake size={32} strokeWidth={1.6} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-xl)', marginBottom: '4px' }}>Verify Dropoff OTP</h3>
               <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
                 Ask the shelter supervisor for their 4-digit verification code to confirm food handover and record the meals.
