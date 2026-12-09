@@ -112,6 +112,48 @@ router.get('/leaderboard', async (req, res, next) => {
   }
 });
 
+router.get('/flow', async (req, res, next) => {
+  try {
+    const period = req.query.period || 'month';
+    const since =
+      period === 'week'
+        ? new Date(Date.now() - 7 * 24 * 3600_000)
+        : period === 'month'
+          ? new Date(Date.now() - 30 * 24 * 3600_000)
+          : null;
+
+    const filter = { status: 'picked_up' };
+    if (since) filter.confirmedAt = { $gte: since };
+
+    const claims = await Claim.find(filter)
+      .populate('donationId', 'areaName publicLocation items')
+      .populate('claimantId', 'orgName name baseLocation');
+
+    const flows = claims
+      .filter((c) => c.donationId?.publicLocation?.coordinates)
+      .map((c) => {
+        const fromCoords = c.donationId.publicLocation.coordinates; // [lng, lat]
+        const toCoords =
+          c.deliveredTo?.location?.coordinates ||
+          c.claimantId?.baseLocation?.coordinates ||
+          [74.298, 31.505];
+        const meals = c.lines.reduce((s, l) => s + l.qty, 0);
+        return {
+          id: c._id,
+          fromArea: c.donationId.areaName,
+          from: [fromCoords[1], fromCoords[0]],
+          toName: c.deliveredTo?.name || c.claimantId?.orgName || c.claimantId?.name || 'Shelter',
+          to: [toCoords[1], toCoords[0]],
+          meals
+        };
+      });
+
+    res.json({ period, flows });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.get('/impact', async (_req, res, next) => {
   try {
     const [confirmedClaims, activeDonations, volunteersCount, donorsCount] = await Promise.all([
