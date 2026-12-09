@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Moon, Sun } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -85,8 +86,7 @@ export default function PublicLayout({ children }) {
 
           <div className="nav-actions">
             <button type="button" className="btn-icon theme-toggle-btn" aria-label="Toggle Dark Mode" onClick={handleThemeToggle}>
-              <span className="theme-icon-moon" style={{ display: theme === 'dark' ? 'none' : 'inline-block' }}>🌙</span>
-              <span className="theme-icon-sun" style={{ display: theme === 'dark' ? 'inline-block' : 'none' }}>☀️</span>
+              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
             </button>
             <Link to={portalPath} className="btn btn-outline btn-sm">
               {currentUser ? 'My Portal' : 'Log in'}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Navigation } from 'lucide-react';
 import L from 'leaflet';
 import { DEMO_GEO_DATABASE } from '../data/seedData.js';
 import { useDonations } from '../context/DonationsContext.jsx';
@@ -7,17 +8,17 @@ import { useToast } from '../context/ToastContext.jsx';
 
 const DEFAULT_CENTER = [31.5204, 74.3587];
 
-function createPin(color, emoji) {
+function createPin(color, label) {
   return L.divIcon({
     className: 'custom-map-pin',
     html: `
-      <div style="background-color:${color}; width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); border:2px solid white; font-size:16px;">
-        ${emoji}
+      <div style="background-color:${color}; color:#FFFFFF; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(39,35,30,0.25); border:2px solid #FFFFFF; font-family:var(--font-body); font-size:12px; font-weight:600;">
+        ${label}
       </div>
     `,
-    iconSize: [36, 36],
-    iconAnchor: [18, 36],
-    popupAnchor: [0, -34]
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
+    popupAnchor: [0, -30]
   });
 }
 
@@ -39,7 +40,7 @@ export default function MapView({
 
   const [areaQuery, setAreaQuery] = useState('');
   const [locating, setLocating] = useState(false);
-  const [locLabel, setLocLabel] = useState('📍 Use My Location');
+  const [locLabel, setLocLabel] = useState('Use My Location');
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -77,9 +78,9 @@ export default function MapView({
     if (!layer) return;
     layer.clearLayers();
 
-    const foodPin = createPin('#F59E0B', '🍲');
-    const bakeryPin = createPin('#D95D39', '🥖');
-    const claimPin = createPin('#1F5C4A', '📦');
+    const foodPin = createPin('#D97706', 'M');
+    const bakeryPin = createPin('#D95D39', 'B');
+    const claimPin = createPin('#1F5C4A', 'C');
 
     donations.forEach((item) => {
       if (!item.lat || !item.lng) return;
@@ -92,8 +93,8 @@ export default function MapView({
       wrapper.style.cssText = 'font-family:var(--font-body); max-width:220px; font-size:13px; line-height:1.4;';
       wrapper.innerHTML = `
         <img src="${item.photo}" alt="${item.title}" style="width:100%; height:90px; object-fit:cover; border-radius:8px; margin-bottom:6px;">
-        <div style="font-weight:700; color:#1F5C4A; margin-bottom:2px;">${item.title}</div>
-        <div style="color:#5C5549; font-size:11px; margin-bottom:4px;">📍 ${item.address}</div>
+        <div style="font-weight:600; color:#1F5C4A; margin-bottom:2px;">${item.title}</div>
+        <div style="color:#5C5549; font-size:11px; margin-bottom:4px;">${item.address}</div>
       `;
 
       const footer = document.createElement('div');
@@ -134,7 +135,7 @@ export default function MapView({
       (position) => {
         const { latitude, longitude } = position.coords;
         setLocating(false);
-        setLocLabel('📍 Near You');
+        setLocLabel('Near You');
         const map = mapRef.current;
         if (!map) return;
 
@@ -144,21 +145,21 @@ export default function MapView({
         } else {
           const userIcon = L.divIcon({
             className: 'user-location-pin',
-            html: '<div style="background:#0284C7; width:22px; height:22px; border-radius:50%; border:3px solid white; box-shadow:0 0 12px rgba(2,132,199,0.7);"></div>',
-            iconSize: [22, 22],
-            iconAnchor: [11, 11]
+            html: '<div style="background:#0369A1; width:18px; height:18px; border-radius:50%; border:3px solid white; box-shadow:0 2px 6px rgba(0,0,0,0.28);"></div>',
+            iconSize: [18, 18],
+            iconAnchor: [9, 9]
           });
           userMarkerRef.current = L.marker([latitude, longitude], { icon: userIcon })
             .bindPopup('<b>You are here</b>')
             .addTo(map);
         }
         userMarkerRef.current.openPopup();
-        toast('Location detected! Showing surplus food near you.', 'success');
+        toast('Location detected. Showing surplus food near you.', 'success');
       },
       () => {
         setLocating(false);
-        setLocLabel('📍 Use My Location');
-        toast('Location permission denied. Please enter your neighborhood below.', 'warning');
+        setLocLabel('Use My Location');
+        toast('Location permission denied. Enter your neighborhood below.', 'warning');
       },
       { timeout: 7000 }
     );
@@ -190,13 +191,14 @@ export default function MapView({
             onClick={handleUseLocation}
             disabled={locating}
           >
-            {locLabel}
+            <Navigation size={14} strokeWidth={1.6} />
+            <span>{locLabel}</span>
           </button>
           <form onSubmit={handleAreaSearch} style={{ display: 'flex', gap: 'var(--space-xs)', flex: 1, minWidth: '220px' }}>
             <input
               type="text"
               className="form-control"
-              placeholder="Search neighborhood (e.g. Gulberg, DHA, Model Town)..."
+              placeholder="Search neighborhood (Gulberg, DHA, Model Town)"
               value={areaQuery}
               onChange={(e) => setAreaQuery(e.target.value)}
             />

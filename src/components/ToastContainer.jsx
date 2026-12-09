@@ -1,10 +1,18 @@
+import { AlertCircle, AlertTriangle, Bell, CheckCircle2, X } from 'lucide-react';
 import { useToast } from '../context/ToastContext.jsx';
 
 const ICONS = {
-  success: '✅',
-  warning: '⚠️',
-  danger: '❌',
-  info: '🔔'
+  success: CheckCircle2,
+  warning: AlertTriangle,
+  danger: AlertCircle,
+  info: Bell
+};
+
+const ICON_COLORS = {
+  success: 'var(--color-success)',
+  warning: 'var(--color-saffron-dark)',
+  danger: 'var(--color-danger)',
+  info: 'var(--color-primary)'
 };
 
 export default function ToastContainer() {
@@ -14,20 +22,24 @@ export default function ToastContainer() {
 
   return (
     <div className="toast-container" aria-live="polite">
-      {toasts.map((t) => (
-        <div key={t.id} className={`toast toast-${t.type}`}>
-          <span>{ICONS[t.type] || ICONS.info}</span>
-          <div style={{ flex: 1 }}>{t.message}</div>
-          <button
-            type="button"
-            onClick={() => dismissToast(t.id)}
-            style={{ color: 'var(--color-text-muted)', fontSize: '16px', lineHeight: 1 }}
-            aria-label="Close"
-          >
-            &times;
-          </button>
-        </div>
-      ))}
+      {toasts.map((t) => {
+        const Icon = ICONS[t.type] || ICONS.info;
+        const color = ICON_COLORS[t.type] || ICON_COLORS.info;
+        return (
+          <div key={t.id} className={`toast toast-${t.type}`}>
+            <Icon size={18} strokeWidth={1.75} style={{ color, flexShrink: 0 }} />
+            <div style={{ flex: 1 }}>{t.message}</div>
+            <button
+              type="button"
+              onClick={() => dismissToast(t.id)}
+              style={{ color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center' }}
+              aria-label="Close"
+            >
+              <X size={16} strokeWidth={1.75} />
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }

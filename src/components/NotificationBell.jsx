@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { Bell } from 'lucide-react';
 import { useDonations } from '../context/DonationsContext.jsx';
 
 export default function NotificationBell() {
@@ -36,9 +37,9 @@ export default function NotificationBell() {
         aria-expanded={open}
         onClick={handleToggle}
       >
-        🔔
+        <Bell size={18} strokeWidth={1.6} />
         {unreadCount > 0 && (
-          <span className="notification-badge">{unreadCount}</span>
+          <span className="notification-badge tabular-nums">{unreadCount}</span>
         )}
       </button>
 
