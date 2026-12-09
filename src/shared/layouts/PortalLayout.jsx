@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Bell,
   Bike,
   Building2,
   Home,
   LayoutDashboard,
   MapPin,
+  MessageSquare,
   Moon,
   Package,
   PlusCircle,
@@ -25,17 +27,23 @@ const PORTAL_MENUS = {
     { to: '/donor/dashboard', label: 'Dashboard', mobileLabel: 'Donor Dashboard', Icon: LayoutDashboard },
     { to: '/donor/post-food', label: 'Post Food', mobileLabel: 'Post Surplus Food', Icon: PlusCircle },
     { to: '/donor/track', label: 'Track Delivery', mobileLabel: 'Track Deliveries', Icon: Truck },
-    { to: '/donor/profile', label: 'Donor Profile', mobileLabel: 'Kitchen Profile', Icon: User }
+    { to: '/messages', label: 'Messages', mobileLabel: 'Messages', Icon: MessageSquare },
+    { to: '/notifications', label: 'Alerts', mobileLabel: 'Notifications', Icon: Bell },
+    { to: '/donor/profile', label: 'Profile', mobileLabel: 'Kitchen Profile', Icon: User }
   ],
   receiver: [
     { to: '/receiver/feed', label: 'Live Feed', mobileLabel: 'Live Food Feed', Icon: Utensils },
     { to: '/receiver/claims', label: 'My Claims', mobileLabel: 'My Claims', Icon: Package },
     { to: '/receiver/map', label: 'Map View', mobileLabel: 'Map View', Icon: MapPin },
-    { to: '/receiver/profile', label: 'NGO Profile', mobileLabel: 'NGO Profile', Icon: Building2 }
+    { to: '/messages', label: 'Messages', mobileLabel: 'Messages', Icon: MessageSquare },
+    { to: '/notifications', label: 'Alerts', mobileLabel: 'Notifications', Icon: Bell },
+    { to: '/receiver/profile', label: 'Profile', mobileLabel: 'NGO Profile', Icon: Building2 }
   ],
   volunteer: [
     { to: '/volunteer/tasks', label: 'Rescue Tasks', mobileLabel: 'Rescue Tasks', Icon: Bike },
-    { to: '/receiver/map', label: 'Live Map', mobileLabel: 'Live Map', Icon: MapPin }
+    { to: '/receiver/map', label: 'Live Map', mobileLabel: 'Live Map', Icon: MapPin },
+    { to: '/messages', label: 'Messages', mobileLabel: 'Messages', Icon: MessageSquare },
+    { to: '/notifications', label: 'Alerts', mobileLabel: 'Notifications', Icon: Bell }
   ],
   admin: [
     { to: '/admin/dashboard', label: 'Overview & Moderation', mobileLabel: 'Admin Console', Icon: ShieldCheck },
