@@ -7,6 +7,7 @@ const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx')
 const ImpactPage = lazy(() => import('@/features/public/ImpactPage.jsx'));
 const AboutPage = lazy(() => import('@/features/public/AboutPage.jsx'));
 const LoginPage = lazy(() => import('@/features/auth/LoginPage.jsx'));
+const SignupPage = lazy(() => import('@/features/auth/SignupPage.jsx'));
 
 const DonorDashboardPage = lazy(() => import('@/features/donor/DonorDashboardPage.jsx'));
 const DonorPostFoodPage = lazy(() => import('@/features/donor/DonorPostFoodPage.jsx'));
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
 
           <Route
             path="/donor/dashboard"
