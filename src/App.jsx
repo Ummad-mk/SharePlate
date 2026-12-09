@@ -15,6 +15,7 @@ import ReceiverMapPage from './pages/receiver/ReceiverMapPage';
 import ReceiverClaimsPage from './pages/receiver/ReceiverClaimsPage';
 import ReceiverProfilePage from './pages/receiver/ReceiverProfilePage';
 import VolunteerTasksPage from './pages/volunteer/VolunteerTasksPage';
+import AdminDashboardPage from './pages/admin/AdminDashboardPage';
 
 export default function App() {
   return (
@@ -98,6 +99,15 @@ export default function App() {
           element={
             <ProtectedRoute role="volunteer">
               <VolunteerTasksPage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/admin/dashboard"
+          element={
+            <ProtectedRoute role="admin">
+              <AdminDashboardPage />
             </ProtectedRoute>
           }
         />
