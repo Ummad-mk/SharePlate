@@ -14,6 +14,7 @@ import ReceiverFeedPage from './pages/receiver/ReceiverFeedPage';
 import ReceiverMapPage from './pages/receiver/ReceiverMapPage';
 import ReceiverClaimsPage from './pages/receiver/ReceiverClaimsPage';
 import ReceiverProfilePage from './pages/receiver/ReceiverProfilePage';
+import VolunteerTasksPage from './pages/volunteer/VolunteerTasksPage';
 
 export default function App() {
   return (
@@ -88,6 +89,15 @@ export default function App() {
           element={
             <ProtectedRoute role="receiver">
               <ReceiverProfilePage />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/volunteer/tasks"
+          element={
+            <ProtectedRoute role="volunteer">
+              <VolunteerTasksPage />
             </ProtectedRoute>
           }
         />
