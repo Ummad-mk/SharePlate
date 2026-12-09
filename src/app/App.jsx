@@ -23,6 +23,7 @@ const VolunteerTasksPage = lazy(() => import('@/features/volunteer/VolunteerTask
 const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPage.jsx'));
 const DonationDetailPage = lazy(() => import('@/features/donations/DonationDetailPage.jsx'));
 const MessagesPage = lazy(() => import('@/features/messages/MessagesPage.jsx'));
+const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage.jsx'));
 
 function PageFallback() {
   return (
@@ -50,6 +51,14 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <MessagesPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/notifications"
+            element={
+              <ProtectedRoute>
+                <NotificationsPage />
               </ProtectedRoute>
             }
           />

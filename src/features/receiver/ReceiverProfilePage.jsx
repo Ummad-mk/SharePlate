@@ -1,21 +1,37 @@
 import { useState } from 'react';
-import { Check, MapPin, ShieldCheck, Users, Utensils } from 'lucide-react';
+import { Check, MapPin, Navigation, ShieldCheck, Users, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import { useToast } from '@/shared/context/ToastContext.jsx';
+import { useAuth, useToast } from '@/shared/context';
+import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 
 export default function ReceiverProfilePage() {
+  const { updateProfile } = useAuth();
   const { toast } = useToast();
+  const { coords, locate, loading: locating } = useGeolocation();
   const [shelterName, setShelterName] = useState('Edhi Foundation Shelter Home Lahore');
   const [shelterLead, setShelterLead] = useState('Fatima Begum & Care Team');
   const [capacity, setCapacity] = useState(120);
   const [dietaryPref, setDietaryPref] = useState('all');
+  const [radiusKm, setRadiusKm] = useState(8);
+  const [quietStart, setQuietStart] = useState('23:00');
+  const [quietEnd, setQuietEnd] = useState('06:00');
   const [address, setAddress] = useState(
     'Gate 1 Relief Intake Desk, Edhi Home, Main Boulevard, Allama Iqbal Town, Lahore'
   );
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast('Shelter profile and capacity preferences updated.', 'success');
+    await updateProfile({
+      name: shelterLead,
+      orgName: shelterName,
+      radiusKm: Number(radiusKm),
+      baseLocation: { type: 'Point', coordinates: [coords.lng, coords.lat] },
+      preferences: {
+        foodTypes: dietaryPref === 'all' ? [] : [dietaryPref],
+        quietHours: { start: quietStart, end: quietEnd }
+      }
+    });
+    toast('Shelter profile and alert preferences updated.', 'success');
   };
 
   return (
@@ -126,10 +142,42 @@ export default function ReceiverProfilePage() {
               </div>
             </div>
 
+            <div className="grid-cols-2">
+              <div className="form-group">
+                <label className="form-label" htmlFor="shelter-radius">Alert Radius (km)</label>
+                <select
+                  id="shelter-radius"
+                  className="form-control"
+                  value={radiusKm}
+                  onChange={(e) => setRadiusKm(Number(e.target.value))}
+                >
+                  <option value={3}>3 km</option>
+                  <option value={5}>5 km</option>
+                  <option value={8}>8 km</option>
+                  <option value={15}>15 km</option>
+                </select>
+              </div>
+
+              <div className="form-group">
+                <label className="form-label">Quiet Hours (No Alerts)</label>
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <input type="time" className="form-control" value={quietStart} onChange={(e) => setQuietStart(e.target.value)} />
+                  <span>to</span>
+                  <input type="time" className="form-control" value={quietEnd} onChange={(e) => setQuietEnd(e.target.value)} />
+                </div>
+              </div>
+            </div>
+
             <div className="form-group">
-              <label className="form-label" htmlFor="shelter-address">
-                Delivery Gate &amp; Instructions
-              </label>
+              <div className="flex-between" style={{ marginBottom: '6px' }}>
+                <label className="form-label" htmlFor="shelter-address" style={{ margin: 0 }}>
+                  Delivery Gate &amp; Base Coordinates
+                </label>
+                <button type="button" className="btn btn-outline btn-sm" onClick={locate} disabled={locating}>
+                  <Navigation size={13} strokeWidth={1.6} />
+                  <span>{locating ? 'Locating...' : 'Update GPS Base'}</span>
+                </button>
+              </div>
               <input
                 type="text"
                 id="shelter-address"
