@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CalendarClock, Package, Star, Utensils } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import BottomTabBar from '../../components/BottomTabBar.jsx';
 import FoodCard from '../../components/FoodCard.jsx';
@@ -19,11 +20,12 @@ export default function DonorDashboardPage() {
           <div className="dashboard-title-group">
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', marginBottom: '4px' }}>
               <span className="role-badge role-badge-donor">Donor Kitchen</span>
-              <span style={{ fontSize: '12px', color: 'var(--color-success)', fontWeight: 600 }}>
-                ● Verified PFA Certified
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-success)', fontWeight: 500 }}>
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-success)' }} />
+                Verified PFA Certified
               </span>
             </div>
-            <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>Welcome, {orgName}</h1>
+            <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>{orgName}</h1>
             <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
               Your surplus food feeds 150+ shelter residents across Lahore every week.
             </p>
@@ -37,7 +39,7 @@ export default function DonorDashboardPage() {
 
         <div className="kpi-grid">
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-saffron">🍲</div>
+            <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">850</div>
               <div className="kpi-label">Meals Shared to Date</div>
@@ -45,7 +47,7 @@ export default function DonorDashboardPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-green">📦</div>
+            <div className="kpi-icon-wrap kpi-icon-green"><Package size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">{activeCount} Active</div>
               <div className="kpi-label">Current Live Listings</div>
@@ -53,7 +55,7 @@ export default function DonorDashboardPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-terracotta">⭐</div>
+            <div className="kpi-icon-wrap kpi-icon-terracotta"><Star size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">4.95 / 5.0</div>
               <div className="kpi-label">Food Quality &amp; Hygiene Rating</div>
@@ -61,11 +63,11 @@ export default function DonorDashboardPage() {
           </div>
 
           <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-blue">💍</div>
+            <div className="kpi-icon-wrap kpi-icon-blue"><CalendarClock size={22} strokeWidth={1.6} /></div>
             <div>
               <div className="kpi-value">Wedding Mode</div>
               <div className="kpi-label">
-                <Link to="/donor/post-food?mode=wedding" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>
+                <Link to="/donor/post-food?mode=wedding" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
                   Pre-schedule event &rarr;
                 </Link>
               </div>

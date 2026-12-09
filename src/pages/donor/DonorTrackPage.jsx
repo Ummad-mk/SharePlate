@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { AlertTriangle, CheckCircle2, Phone, Star } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import BottomTabBar from '../../components/BottomTabBar.jsx';
 import { useDonations } from '../../context/DonationsContext.jsx';
@@ -73,7 +74,8 @@ export default function DonorTrackPage() {
         <div className="flex-between" style={{ marginBottom: 'var(--space-md)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
           <Link to="/donor/dashboard" className="btn btn-outline btn-sm">&larr; Back to Dashboard</Link>
           <button type="button" className="btn btn-terracotta btn-sm" onClick={() => setReportOpen(true)}>
-            ⚠️ Report Issue
+            <AlertTriangle size={14} strokeWidth={1.6} />
+            <span>Report Issue</span>
           </button>
         </div>
 
@@ -124,41 +126,46 @@ export default function DonorTrackPage() {
             }}
           >
             <div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 500 }}>
                 Receiver NGO
               </div>
-              <div style={{ fontWeight: 700, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
                 {donation?.claimedBy || 'Edhi Foundation Shelter Home'}
               </div>
               <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
                 120 shelter residents • Allama Iqbal Town Center, Lahore
               </div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, marginTop: '4px' }}>
-                OTP Handover Code: <strong>{donation?.claimOtp || '8821'}</strong>
+              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, marginTop: '4px' }}>
+                OTP Handover Code: <strong className="tabular-nums">{donation?.claimOtp || '8821'}</strong>
               </div>
             </div>
 
             <div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 700, textTransform: 'uppercase' }}>
+              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 500 }}>
                 Assigned Food Hero
               </div>
-              <div style={{ fontWeight: 700, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
+              <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
                 {donation?.assignedVolunteer || 'Hamza Malik'} (Honda CD-70 LE-2023-8819)
               </div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
-                ⭐ 4.98 (184 deliveries) • 0.8 km away in Gulberg
+              <div
+                className="tabular-nums"
+                style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}
+              >
+                <Star size={12} strokeWidth={1.75} style={{ color: 'var(--color-saffron-dark)' }} />
+                <span>4.98 (184 deliveries) • 0.8 km away in Gulberg</span>
               </div>
               <div style={{ marginTop: '6px' }}>
-                <a href="tel:+923008472911" className="btn btn-outline btn-sm" style={{ padding: '2px 8px', fontSize: '11px' }}>
-                  📞 Call Volunteer
+                <a href="tel:+923008472911" className="btn btn-outline btn-sm" style={{ padding: '2px 10px', fontSize: '11px' }}>
+                  <Phone size={12} strokeWidth={1.6} />
+                  <span>Call Volunteer</span>
                 </a>
               </div>
             </div>
           </div>
 
           <div style={{ marginTop: 'var(--space-lg)', paddingTop: 'var(--space-md)', borderTop: '1px dashed var(--color-border)' }}>
-            <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 700, color: 'var(--color-text-muted)', marginBottom: 'var(--space-xs)' }}>
-              ⚡ Demo Simulation Controls (Advance delivery stages):
+            <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 500, color: 'var(--color-text-muted)', marginBottom: 'var(--space-xs)' }}>
+              Demo Simulation Controls (Advance delivery stages)
             </div>
             <div className="flex-center" style={{ gap: 'var(--space-xs)', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
               {STEPS.map((s) => (
@@ -185,8 +192,9 @@ export default function DonorTrackPage() {
                 textAlign: 'center'
               }}
             >
-              <h3 style={{ fontSize: 'var(--font-size-md)', marginBottom: '4px' }}>
-                🎉 Food Successfully Delivered &amp; Consumed!
+              <h3 style={{ fontSize: 'var(--font-size-md)', marginBottom: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                <CheckCircle2 size={18} strokeWidth={1.75} style={{ color: 'var(--color-success)' }} />
+                Food Delivered &amp; Consumed
               </h3>
               <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-sm)' }}>
                 Rate the volunteer rescue experience to award community badges:
@@ -200,7 +208,7 @@ export default function DonorTrackPage() {
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
-                  onClick={() => toast('Thank you! 5-star rating recorded for volunteer Hamza Malik.', 'success', 3500)}
+                  onClick={() => toast('5-star rating recorded for volunteer Hamza Malik.', 'success', 3500)}
                 >
                   Submit 5-Star Rating
                 </button>

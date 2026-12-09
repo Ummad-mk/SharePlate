@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Camera } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import BottomTabBar from '../../components/BottomTabBar.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -112,7 +113,7 @@ export default function DonorPostFoodPage() {
       }
     });
 
-    toast('Food donation posted successfully! It is now live.', 'success', 3000);
+    toast('Food donation posted. It is now live on the feed.', 'success', 3000);
     setTimeout(() => navigate('/donor/dashboard'), 900);
   };
 
@@ -133,7 +134,7 @@ export default function DonorPostFoodPage() {
           <form onSubmit={handleSubmit} noValidate>
             <div className="switch-wrapper">
               <div>
-                <div className="switch-label-title">💍 Wedding / Large Event Mode</div>
+                <div className="switch-label-title">Wedding / Large Event Mode</div>
                 <div className="switch-label-desc">
                   Toggle for 50+ bulk portions with pre-arranged late-night volunteer dispatch
                 </div>
@@ -175,11 +176,11 @@ export default function DonorPostFoodPage() {
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                 >
-                  <option value="Cooked Meals">🍲 Cooked Meals (Buffet / Banquet)</option>
-                  <option value="Bakery & Bread">🥖 Bakery, Bread &amp; Pastries</option>
-                  <option value="Raw Produce">🥗 Fresh Raw Produce / Fruits</option>
-                  <option value="Packaged Snacks">🥪 Packaged Sandwiches / Snacks</option>
-                  <option value="Dairy">🥛 Dairy &amp; Milk Products</option>
+                  <option value="Cooked Meals">Cooked Meals (Buffet / Banquet)</option>
+                  <option value="Bakery & Bread">Bakery, Bread &amp; Pastries</option>
+                  <option value="Raw Produce">Fresh Raw Produce / Fruits</option>
+                  <option value="Packaged Snacks">Packaged Sandwiches / Snacks</option>
+                  <option value="Dairy">Dairy &amp; Milk Products</option>
                 </select>
               </div>
 
@@ -210,7 +211,9 @@ export default function DonorPostFoodPage() {
                   style={{ display: 'none' }}
                   onChange={handlePhotoChange}
                 />
-                <div style={{ fontSize: '2rem', marginBottom: '4px' }}>📸</div>
+                <div style={{ color: 'var(--color-text-muted)', marginBottom: '6px', display: 'flex', justifyContent: 'center' }}>
+                  <Camera size={28} strokeWidth={1.6} />
+                </div>
                 <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', color: 'var(--color-primary)' }}>
                   Click or tap to snap / upload photo
                 </div>
@@ -325,7 +328,7 @@ export default function DonorPostFoodPage() {
             </div>
 
             <button type="submit" className="btn btn-primary btn-block btn-lg" style={{ marginTop: 'var(--space-sm)' }}>
-              🚀 Publish Surplus Listing to Live Feed
+              Publish Surplus Listing to Live Feed
             </button>
           </form>
         </div>

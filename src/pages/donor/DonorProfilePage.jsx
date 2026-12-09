@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Award, Download, FileText, Star, Utensils } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import BottomTabBar from '../../components/BottomTabBar.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -16,13 +17,13 @@ export default function DonorProfilePage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    toast('Kitchen profile details updated successfully!', 'success');
+    toast('Kitchen profile details updated.', 'success');
   };
 
   const handleDownloadCert = () => {
     toast('Generating audited Certificate of Social Impact PDF...', 'info');
     setTimeout(() => {
-      toast('Certificate downloaded successfully! (Demo simulation)', 'success');
+      toast('Certificate downloaded (Demo simulation).', 'success');
     }, 1500);
   };
 
@@ -51,9 +52,9 @@ export default function DonorProfilePage() {
               {headChef} • Gulberg III, Lahore
             </p>
             <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'var(--space-sm)' }}>
-              <span className="badge badge-saffron">🏆 Gold Donor</span>
-              <span className="badge badge-primary">🍲 850+ Meals Saved</span>
-              <span className="badge badge-safe">⭐ 4.95 PFA Hygiene Rating</span>
+              <span className="badge badge-saffron"><Award size={12} strokeWidth={1.75} /> Gold Donor</span>
+              <span className="badge badge-primary tabular-nums"><Utensils size={12} strokeWidth={1.75} /> 850+ Meals Saved</span>
+              <span className="badge badge-safe tabular-nums"><Star size={12} strokeWidth={1.75} /> 4.95 PFA Hygiene Rating</span>
             </div>
           </div>
         </div>
@@ -129,15 +130,17 @@ export default function DonorProfilePage() {
         <div className="card" style={{ padding: 'var(--space-lg)', background: 'var(--color-bg-alt)', border: '1px dashed var(--color-border)' }}>
           <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
             <div>
-              <h4 style={{ fontSize: 'var(--font-size-base)' }}>
-                📄 Annual Food Donation Impact Certificate (FY 2025-26)
+              <h4 style={{ fontSize: 'var(--font-size-base)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <FileText size={16} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
+                Annual Food Donation Impact Certificate (FY 2025-26)
               </h4>
               <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', margin: 0 }}>
                 Audited statement of 850 meals (1,105 kg CO2e offset) for corporate ESG reporting and tax deduction.
               </p>
             </div>
             <button type="button" onClick={handleDownloadCert} className="btn btn-outline btn-sm">
-              ⬇️ Download PDF Certificate
+              <Download size={14} strokeWidth={1.6} />
+              <span>Download PDF Certificate</span>
             </button>
           </div>
         </div>
