@@ -8,6 +8,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import authRoutes from './routes/auth.js';
 import userRoutes from './routes/users.js';
 import donationRoutes from './routes/donations.js';
+import claimRoutes from './routes/claims.js';
 import uploadRoutes from './routes/upload.js';
 
 export function createApp() {
@@ -31,6 +32,7 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/users', userRoutes);
   app.use('/api/donations', donationRoutes);
+  app.use('/api/claims', claimRoutes);
   app.use('/api/upload', uploadRoutes);
 
   app.use(notFoundHandler);
