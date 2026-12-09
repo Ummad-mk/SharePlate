@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Check, MapPin, ShieldCheck, Users, Utensils } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 export default function ReceiverProfilePage() {
   const { toast } = useToast();

@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Package, Star, Utensils } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import BottomTabBar from '../../components/BottomTabBar.jsx';
-import FoodCard from '../../components/FoodCard.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import FoodCard from '@/shared/components/FoodCard.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();

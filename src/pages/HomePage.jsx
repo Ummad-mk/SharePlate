@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bike, Handshake, Map, MapPin, Package, Search, Smartphone, Utensils } from 'lucide-react';
-import PublicLayout from '../components/PublicLayout.jsx';
-import MapView from '../components/MapView.jsx';
-import { useDonations } from '../context/DonationsContext.jsx';
-import { formatCountdown } from '../utils/format.js';
+import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import MapView from '@/shared/components/MapView.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { formatCountdown } from '@/shared/utils/format.js';
 
 const TESTIMONIALS = [
   {

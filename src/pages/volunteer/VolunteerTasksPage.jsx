@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const SAMPLE_DISPATCHES = [
   {

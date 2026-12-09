@@ -15,10 +15,10 @@ import {
   User,
   Utensils
 } from 'lucide-react';
-import { useTheme } from '../context/ThemeContext.jsx';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
-import NotificationBell from './NotificationBell.jsx';
+import { useTheme } from '@/shared/context/ThemeContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
+import NotificationBell from '@/shared/components/NotificationBell.jsx';
 
 const PORTAL_MENUS = {
   donor: [

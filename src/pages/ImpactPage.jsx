@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-react';
-import PublicLayout from '../components/PublicLayout.jsx';
-import { useDonations } from '../context/DonationsContext.jsx';
+import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
 
 const MONTHLY_DATA = [
   { month: 'May', value: 1200 },

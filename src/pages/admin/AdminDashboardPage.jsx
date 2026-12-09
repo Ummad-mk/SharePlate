@@ -14,10 +14,10 @@ import {
   Utensils,
   Zap
 } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
-import { formatCountdown } from '../../utils/format.js';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
+import { formatCountdown } from '@/shared/utils/format.js';
 
 function CountdownCell({ safeUntil }) {
   const [countdown, setCountdown] = useState(() => formatCountdown(safeUntil));

@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, CheckCircle2, Phone, Star } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import BottomTabBar from '../../components/BottomTabBar.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
-import { formatCountdown } from '../../utils/format.js';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
+import { formatCountdown } from '@/shared/utils/format.js';
 
 const STEPS = [
   { key: 'available', label: 'Posted', num: 1 },

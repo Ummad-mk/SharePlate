@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell } from 'lucide-react';
-import { useDonations } from '../context/DonationsContext.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
 
 export default function NotificationBell() {
   const { notifications, markNotificationsRead } = useDonations();

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { STORAGE_KEYS } from '../data/seedData';
+import { STORAGE_KEYS } from '@/shared/data/seedData';
 
 const ThemeContext = createContext(null);
 

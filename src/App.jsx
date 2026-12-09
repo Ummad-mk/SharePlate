@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
-import ToastContainer from './components/ToastContainer';
-import ProtectedRoute from './components/ProtectedRoute';
+import ToastContainer from '@/shared/components/ToastContainer';
+import ProtectedRoute from '@/shared/components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import HowItWorksPage from './pages/HowItWorksPage';
 import ImpactPage from './pages/ImpactPage';

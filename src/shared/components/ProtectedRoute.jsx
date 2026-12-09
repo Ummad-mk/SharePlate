@@ -1,5 +1,5 @@
 import { Navigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
 
 export default function ProtectedRoute({ allowedRoles = [], children }) {
   const { currentUser, ROLES, ROLE_DASHBOARD_ROUTES } = useAuth();

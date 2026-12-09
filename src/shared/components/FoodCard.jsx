@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Building2, Clock, MapPin, Package, Star } from 'lucide-react';
-import { formatCountdown, getStatusBadge } from '../utils/format.js';
+import { formatCountdown, getStatusBadge } from '@/shared/utils/format.js';
 
 export default function FoodCard({
   donation,

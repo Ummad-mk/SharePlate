@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Map, Search, Utensils } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import FoodCard from '../../components/FoodCard.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import FoodCard from '@/shared/components/FoodCard.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Food' },

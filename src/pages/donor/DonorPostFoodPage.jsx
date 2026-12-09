@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Camera } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import BottomTabBar from '../../components/BottomTabBar.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const DEFAULT_PHOTO =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';

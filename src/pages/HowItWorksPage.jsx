@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
-import PublicLayout from '../components/PublicLayout.jsx';
+import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 
 export default function HowItWorksPage() {
   return (

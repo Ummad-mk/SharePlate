@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Globe, HeartHandshake, Zap } from 'lucide-react';
-import PublicLayout from '../components/PublicLayout.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 export default function AboutPage() {
   const { toast } = useToast();

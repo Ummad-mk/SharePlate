@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Check, MapPin, Package, Truck } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import { useDonations } from '../../context/DonationsContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 export default function ReceiverClaimsPage() {
   const { claims, donations, updateClaim } = useDonations();

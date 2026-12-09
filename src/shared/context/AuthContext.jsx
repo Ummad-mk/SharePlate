@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useState } from 'react';
-import { DEFAULT_USERS, ROLE_DASHBOARD_ROUTES, ROLES, STORAGE_KEYS } from '../data/seedData';
+import { DEFAULT_USERS, ROLE_DASHBOARD_ROUTES, ROLES, STORAGE_KEYS } from '@/shared/data/seedData';
 
 const AuthContext = createContext(null);
 

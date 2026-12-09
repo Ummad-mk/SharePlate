@@ -6,7 +6,7 @@ import {
   INITIAL_NOTIFICATIONS,
   INITIAL_TASKS,
   STORAGE_KEYS
-} from '../data/seedData';
+} from '@/shared/data/seedData';
 
 const DonationsContext = createContext(null);
 

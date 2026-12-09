@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Navigation } from 'lucide-react';
 import L from 'leaflet';
-import { DEMO_GEO_DATABASE } from '../data/seedData.js';
-import { useDonations } from '../context/DonationsContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { DEMO_GEO_DATABASE } from '@/shared/data/seedData.js';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const DEFAULT_CENTER = [31.5204, 74.3587];
 

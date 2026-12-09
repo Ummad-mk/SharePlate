@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Award, Download, FileText, Star, Utensils } from 'lucide-react';
-import PortalLayout from '../../components/PortalLayout.jsx';
-import BottomTabBar from '../../components/BottomTabBar.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
-import { useToast } from '../../context/ToastContext.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 export default function DonorProfilePage() {
   const { currentUser } = useAuth();

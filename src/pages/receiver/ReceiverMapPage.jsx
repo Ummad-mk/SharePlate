@@ -1,5 +1,5 @@
-import PortalLayout from '../../components/PortalLayout.jsx';
-import MapView from '../../components/MapView.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import MapView from '@/shared/components/MapView.jsx';
 
 export default function ReceiverMapPage() {
   return (

@@ -1,5 +1,5 @@
 import { AlertCircle, AlertTriangle, Bell, CheckCircle2, X } from 'lucide-react';
-import { useToast } from '../context/ToastContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const ICONS = {
   success: CheckCircle2,

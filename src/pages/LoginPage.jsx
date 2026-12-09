@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bike, Handshake, Moon, ShieldCheck, Sun, Utensils } from 'lucide-react';
-import { useAuth } from '../context/AuthContext.jsx';
-import { useTheme } from '../context/ThemeContext.jsx';
-import { useToast } from '../context/ToastContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useTheme } from '@/shared/context/ThemeContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 
 const QUICK_ROLES = [
   {
