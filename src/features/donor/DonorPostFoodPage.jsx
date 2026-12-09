@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Camera } from 'lucide-react';
+import { Camera, Copy, MapPin, Navigation, Plus, Trash2 } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
-import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { useToast } from '@/shared/context/ToastContext.jsx';
+import { useAuth, useDonations, useToast } from '@/shared/context';
+import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
+import { compressImageFile } from '@/shared/utils/imageCompress.js';
+import { geocodeLahoreArea, reverseGeocodeLahore } from '@/shared/utils/geocode.js';
+import { donationsApi } from '@/shared/api';
 
 const DEFAULT_PHOTO =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
@@ -31,12 +33,17 @@ export default function DonorPostFoodPage() {
   const [searchParams] = useSearchParams();
   const fileInputRef = useRef(null);
 
+  const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const [isWedding, setIsWedding] = useState(searchParams.get('mode') === 'wedding');
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Cooked Meals');
   const [quantity, setQuantity] = useState('');
+  const [allowPartial, setAllowPartial] = useState(true);
+  const [minPortion, setMinPortion] = useState(5);
+  const [extraItems, setExtraItems] = useState([]);
   const [safeUntil, setSafeUntil] = useState(() => toLocalInputIso(4));
   const [activeHourPreset, setActiveHourPreset] = useState(4);
+  const [areaName, setAreaName] = useState('Gulberg III');
   const [address, setAddress] = useState('Nishat Banquet & Royal Hall, MM Alam Road, Gulberg III, Lahore');
   const [notes, setNotes] = useState('');
   const [safetyCert, setSafetyCert] = useState(false);
@@ -49,9 +56,21 @@ export default function DonorPostFoodPage() {
     }
   }, [searchParams]);
 
-  const handlePhotoChange = (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handlePhotoChange = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+    const file = await compressImageFile(rawFile);
+
+    if (localStorage.getItem('shareplate_jwt_v1')) {
+      try {
+        const { url } = await donationsApi.uploadImage(file);
+        setPhotoPreview(url);
+        return;
+      } catch {
+        // fallback to local preview
+      }
+    }
+
     const reader = new FileReader();
     reader.onload = (ev) => {
       if (typeof ev.target?.result === 'string') {
@@ -59,6 +78,53 @@ export default function DonorPostFoodPage() {
       }
     };
     reader.readAsDataURL(file);
+  };
+
+  const handleUseGps = async () => {
+    const pos = await locate();
+    if (!pos) {
+      toast('GPS permission denied. Enter area name below.', 'warning');
+      return;
+    }
+    const geo = await reverseGeocodeLahore(pos.lat, pos.lng);
+    setAddress(geo.address);
+    setAreaName(geo.areaName);
+    toast('Pin updated from GPS.', 'success', 2000);
+  };
+
+  const handleFindArea = async () => {
+    const res = await geocodeLahoreArea(areaName);
+    if (res) {
+      setCoords({ lat: res.lat, lng: res.lng });
+      toast(`Map pin centered on ${areaName}`, 'info', 2000);
+    } else {
+      toast('Neighborhood not found. Try Gulberg, DHA, or Model Town.', 'warning');
+    }
+  };
+
+  const handleAddExtraItem = () => {
+    if (extraItems.length >= 9) {
+      toast('Maximum 10 items per donation.', 'warning');
+      return;
+    }
+    setExtraItems((prev) => [
+      ...prev,
+      { id: `extra-${Date.now()}`, name: '', qty: 20, unit: 'servings' }
+    ]);
+  };
+
+  const handleDuplicateLast = () => {
+    if (extraItems.length >= 9) return;
+    const last = extraItems[extraItems.length - 1];
+    setExtraItems((prev) => [
+      ...prev,
+      {
+        id: `extra-${Date.now()}`,
+        name: last ? last.name : title,
+        qty: last ? last.qty : parseInt(quantity, 10) || 20,
+        unit: last ? last.unit : 'servings'
+      }
+    ]);
   };
 
   const handleQuickHours = (hours) => {
@@ -91,6 +157,32 @@ export default function DonorPostFoodPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
+    const primaryQty = parseInt(quantity, 10) || 25;
+    const items = [
+      {
+        id: `item-${Date.now()}-0`,
+        name: title.trim(),
+        foodType: CATEGORY_TYPE_MAP[category] || 'cooked',
+        unit: 'servings',
+        totalQty: primaryQty,
+        remainingQty: primaryQty,
+        bestBefore: new Date(safeUntil).toISOString(),
+        photoUrl: photoPreview || DEFAULT_PHOTO
+      },
+      ...extraItems
+        .filter((it) => it.name.trim())
+        .map((it, idx) => ({
+          id: `item-${Date.now()}-${idx + 1}`,
+          name: it.name.trim(),
+          foodType: CATEGORY_TYPE_MAP[category] || 'cooked',
+          unit: it.unit || 'servings',
+          totalQty: Number(it.qty) || 10,
+          remainingQty: Number(it.qty) || 10,
+          bestBefore: new Date(safeUntil).toISOString(),
+          photoUrl: photoPreview || DEFAULT_PHOTO
+        }))
+    ];
+
     addDonation({
       title: title.trim(),
       quantity: quantity.trim(),
@@ -98,12 +190,16 @@ export default function DonorPostFoodPage() {
       type: CATEGORY_TYPE_MAP[category] || 'cooked',
       photo: photoPreview || DEFAULT_PHOTO,
       address: address.trim(),
+      areaName: areaName.trim() || 'Lahore',
+      allowPartial,
+      minPortion: Number(minPortion) || 1,
+      items,
       safeUntil: new Date(safeUntil).toISOString(),
       isWeddingSurplus: isWedding,
       foodSafetyVerified: true,
       notes: notes.trim(),
-      lat: 31.5204 + (Math.random() - 0.5) * 0.05,
-      lng: 74.3587 + (Math.random() - 0.5) * 0.05,
+      lat: coords.lat,
+      lng: coords.lng,
       distance: `${(0.5 + Math.random() * 3.5).toFixed(1)} km`,
       donor: {
         name: currentUser?.organization || currentUser?.name || 'Community Donor',
@@ -201,6 +297,93 @@ export default function DonorPostFoodPage() {
               </div>
             </div>
 
+            {/* Multi-Item & Partial Claims Section */}
+            <div
+              style={{
+                background: 'var(--color-bg-alt)',
+                padding: 'var(--space-md)',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--color-border)',
+                marginBottom: 'var(--space-md)'
+              }}
+            >
+              <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-xs)', marginBottom: 'var(--space-xs)' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: 'var(--font-size-xs)', fontWeight: 500 }}>
+                  <input
+                    type="checkbox"
+                    checked={allowPartial}
+                    onChange={(e) => setAllowPartial(e.target.checked)}
+                  />
+                  Allow partial claims by multiple NGOs
+                </label>
+                {allowPartial && (
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: 'var(--font-size-xs)' }}>
+                    Min portion:
+                    <input
+                      type="number"
+                      min={1}
+                      className="form-control tabular-nums"
+                      style={{ width: '72px', padding: '2px 8px', fontSize: '12px' }}
+                      value={minPortion}
+                      onChange={(e) => setMinPortion(Number(e.target.value) || 1)}
+                    />
+                  </label>
+                )}
+              </div>
+
+              {extraItems.length > 0 && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBlock: 'var(--space-xs)' }}>
+                  {extraItems.map((it, idx) => (
+                    <div key={it.id} style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
+                      <input
+                        type="text"
+                        className="form-control"
+                        style={{ flex: 2, minWidth: '160px' }}
+                        placeholder={`Additional item ${idx + 2} (e.g. Naan Packs)`}
+                        value={it.name}
+                        onChange={(e) =>
+                          setExtraItems((prev) =>
+                            prev.map((row) => (row.id === it.id ? { ...row, name: e.target.value } : row))
+                          )
+                        }
+                      />
+                      <input
+                        type="number"
+                        min={1}
+                        className="form-control tabular-nums"
+                        style={{ width: '84px' }}
+                        value={it.qty}
+                        onChange={(e) =>
+                          setExtraItems((prev) =>
+                            prev.map((row) => (row.id === it.id ? { ...row, qty: Number(e.target.value) || 1 } : row))
+                          )
+                        }
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        aria-label="Remove item"
+                        onClick={() => setExtraItems((prev) => prev.filter((row) => row.id !== it.id))}
+                      >
+                        <Trash2 size={14} strokeWidth={1.6} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div style={{ display: 'flex', gap: 'var(--space-xs)', marginTop: 'var(--space-xs)', flexWrap: 'wrap' }}>
+                <button type="button" className="btn btn-outline btn-sm" onClick={handleAddExtraItem}>
+                  <Plus size={14} strokeWidth={1.6} />
+                  <span>Add Item (up to 10)</span>
+                </button>
+                <button type="button" className="btn btn-outline btn-sm" onClick={handleDuplicateLast}>
+                  <Copy size={14} strokeWidth={1.6} />
+                  <span>Duplicate Item</span>
+                </button>
+              </div>
+            </div>
+
             <div className="form-group">
               <label className="form-label">Food Photo / Inspection Picture</label>
               <div className="dropzone-box" onClick={() => fileInputRef.current?.click()}>
@@ -274,8 +457,34 @@ export default function DonorPostFoodPage() {
             </div>
 
             <div className="form-group">
+              <label className="form-label" htmlFor="food-area">
+                Public Area Name &amp; GPS Pin
+              </label>
+              <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap', marginBottom: 'var(--space-xs)' }}>
+                <input
+                  type="text"
+                  id="food-area"
+                  className="form-control"
+                  style={{ flex: 1 }}
+                  placeholder="Area name (e.g. Gulberg III)"
+                  value={areaName}
+                  onChange={(e) => setAreaName(e.target.value)}
+                />
+                <button type="button" className="btn btn-outline btn-sm" onClick={handleFindArea}>
+                  <MapPin size={14} strokeWidth={1.6} />
+                  <span>Pin Area</span>
+                </button>
+                <button type="button" className="btn btn-outline btn-sm" onClick={handleUseGps} disabled={locating}>
+                  <Navigation size={14} strokeWidth={1.6} />
+                  <span>{locating ? 'Locating...' : 'Use My Location'}</span>
+                </button>
+              </div>
+              <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: 'var(--space-sm)' }}>
+                Exact pin: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)} (Public map only shows ~300 m area)
+              </div>
+
               <label className="form-label" htmlFor="food-address">
-                Pickup Address &amp; Landmark <span className="required">*</span>
+                Private Pickup Address &amp; Landmark <span className="required">*</span>
               </label>
               <input
                 type="text"
