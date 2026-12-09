@@ -122,31 +122,33 @@ export default function LoginPage() {
               <div
                 style={{
                   fontSize: 'var(--font-size-xs)',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
+                  fontWeight: 500,
                   color: 'var(--color-text-muted)',
                   marginBottom: 'var(--space-sm)',
                   textAlign: 'center'
                 }}
               >
-                ⚡ Instant 1-Click Role Exploration
+                One-click role switching
               </div>
               <div className="grid-cols-2" style={{ gap: 'var(--space-xs)' }}>
-                {QUICK_ROLES.map((item) => (
-                  <button
-                    key={item.role}
-                    type="button"
-                    className="btn btn-outline quick-login-btn"
-                    onClick={() => handleLogin(item.role)}
-                    style={{ borderColor: item.borderColor, justifyContent: 'flex-start', textAlign: 'left' }}
-                  >
-                    <span style={{ fontSize: '18px' }}>{item.emoji}</span>
-                    <div>
-                      <strong style={{ display: 'block', fontSize: '13px' }}>{item.title}</strong>
-                      <span style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>{item.subtitle}</span>
-                    </div>
-                  </button>
-                ))}
+                {QUICK_ROLES.map((item) => {
+                  const Icon = item.Icon;
+                  return (
+                    <button
+                      key={item.role}
+                      type="button"
+                      className="btn btn-outline quick-login-btn"
+                      onClick={() => handleLogin(item.role)}
+                      style={{ borderColor: item.borderColor, justifyContent: 'flex-start', textAlign: 'left' }}
+                    >
+                      <Icon size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
+                      <div>
+                        <strong style={{ display: 'block', fontSize: '13px', fontWeight: 600 }}>{item.title}</strong>
+                        <span style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}>{item.subtitle}</span>
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 

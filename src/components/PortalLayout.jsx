@@ -1,5 +1,20 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Bike,
+  Building2,
+  Home,
+  LayoutDashboard,
+  MapPin,
+  Moon,
+  Package,
+  PlusCircle,
+  ShieldCheck,
+  Sun,
+  Truck,
+  User,
+  Utensils
+} from 'lucide-react';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useAuth } from '../context/AuthContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
@@ -7,26 +22,26 @@ import NotificationBell from './NotificationBell.jsx';
 
 const PORTAL_MENUS = {
   donor: [
-    { to: '/donor/dashboard', label: 'Dashboard', mobileLabel: '📊 Donor Dashboard' },
-    { to: '/donor/post-food', label: 'Post Food', mobileLabel: '🍲 Post Surplus Food' },
-    { to: '/donor/track', label: 'Track Delivery', mobileLabel: '🚚 Track Deliveries' },
-    { to: '/donor/profile', label: 'Donor Profile', mobileLabel: '👤 Kitchen Profile' }
+    { to: '/donor/dashboard', label: 'Dashboard', mobileLabel: 'Donor Dashboard', Icon: LayoutDashboard },
+    { to: '/donor/post-food', label: 'Post Food', mobileLabel: 'Post Surplus Food', Icon: PlusCircle },
+    { to: '/donor/track', label: 'Track Delivery', mobileLabel: 'Track Deliveries', Icon: Truck },
+    { to: '/donor/profile', label: 'Donor Profile', mobileLabel: 'Kitchen Profile', Icon: User }
   ],
   receiver: [
-    { to: '/receiver/feed', label: 'Live Feed', mobileLabel: '🍲 Live Food Feed' },
-    { to: '/receiver/claims', label: 'My Claims', mobileLabel: '📦 My Claims' },
-    { to: '/receiver/map', label: 'Map View', mobileLabel: '🗺️ Map View' },
-    { to: '/receiver/profile', label: 'NGO Profile', mobileLabel: '🏢 NGO Profile' }
+    { to: '/receiver/feed', label: 'Live Feed', mobileLabel: 'Live Food Feed', Icon: Utensils },
+    { to: '/receiver/claims', label: 'My Claims', mobileLabel: 'My Claims', Icon: Package },
+    { to: '/receiver/map', label: 'Map View', mobileLabel: 'Map View', Icon: MapPin },
+    { to: '/receiver/profile', label: 'NGO Profile', mobileLabel: 'NGO Profile', Icon: Building2 }
   ],
   volunteer: [
-    { to: '/volunteer/tasks', label: 'Rescue Tasks', mobileLabel: '🚴 Rescue Tasks' },
-    { to: '/receiver/map', label: 'Live Map', mobileLabel: '🗺️ Live Map' }
+    { to: '/volunteer/tasks', label: 'Rescue Tasks', mobileLabel: 'Rescue Tasks', Icon: Bike },
+    { to: '/receiver/map', label: 'Live Map', mobileLabel: 'Live Map', Icon: MapPin }
   ],
   admin: [
-    { to: '/admin/dashboard', label: 'Overview & Moderation', mobileLabel: '⚡ Admin Console' },
-    { to: '/donor/dashboard', label: 'Donor Portal', mobileLabel: '🍲 Donor Portal' },
-    { to: '/receiver/feed', label: 'Receiver Feed', mobileLabel: '🤝 Receiver Feed' },
-    { to: '/volunteer/tasks', label: 'Volunteer Tasks', mobileLabel: '🚴 Volunteer Tasks' }
+    { to: '/admin/dashboard', label: 'Overview & Moderation', mobileLabel: 'Admin Console', Icon: ShieldCheck },
+    { to: '/donor/dashboard', label: 'Donor Portal', mobileLabel: 'Donor Portal', Icon: Utensils },
+    { to: '/receiver/feed', label: 'Receiver Feed', mobileLabel: 'Receiver Feed', Icon: Package },
+    { to: '/volunteer/tasks', label: 'Volunteer Tasks', mobileLabel: 'Volunteer Tasks', Icon: Bike }
   ]
 };
 
@@ -102,8 +117,7 @@ export default function PortalLayout({ portal = 'donor', children }) {
             <NotificationBell />
 
             <button type="button" className="btn-icon theme-toggle-btn" aria-label="Toggle Dark Mode" onClick={handleThemeToggle}>
-              <span className="theme-icon-moon" style={{ display: theme === 'dark' ? 'none' : 'inline-block' }}>🌙</span>
-              <span className="theme-icon-sun" style={{ display: theme === 'dark' ? 'inline-block' : 'none' }}>☀️</span>
+              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
             </button>
 
             {currentUser && (
@@ -160,21 +174,41 @@ export default function PortalLayout({ portal = 'donor', children }) {
         onClick={() => setDrawerOpen(false)}
       />
       <div className={`mobile-nav-drawer${drawerOpen ? ' open' : ''}`} role="navigation" aria-label="Mobile Navigation">
-        {navItems.map((item) => (
-          <NavLink
-            key={item.to}
-            to={item.to}
-            className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-          >
-            {item.mobileLabel}
-          </NavLink>
-        ))}
+        {navItems.map((item) => {
+          const Icon = item.Icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
+            >
+              <Icon size={16} strokeWidth={1.6} />
+              <span>{item.mobileLabel}</span>
+            </NavLink>
+          );
+        })}
         <hr style={{ border: 'none', borderTop: '1px solid var(--color-border)', marginBlock: 'var(--space-2xs)' }} />
-        <Link to="/donor/dashboard" className="nav-link">🍲 Donor Portal</Link>
-        <Link to="/receiver/feed" className="nav-link">🤝 Receiver Feed</Link>
-        <Link to="/volunteer/tasks" className="nav-link">🚴 Volunteer Portal</Link>
-        <Link to="/admin/dashboard" className="nav-link">⚡ Admin Console</Link>
-        <Link to="/" className="nav-link">🏠 Public Home</Link>
+        <Link to="/donor/dashboard" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Utensils size={16} strokeWidth={1.6} />
+          <span>Donor Portal</span>
+        </Link>
+        <Link to="/receiver/feed" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Package size={16} strokeWidth={1.6} />
+          <span>Receiver Feed</span>
+        </Link>
+        <Link to="/volunteer/tasks" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Bike size={16} strokeWidth={1.6} />
+          <span>Volunteer Portal</span>
+        </Link>
+        <Link to="/admin/dashboard" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <ShieldCheck size={16} strokeWidth={1.6} />
+          <span>Admin Console</span>
+        </Link>
+        <Link to="/" className="nav-link" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <Home size={16} strokeWidth={1.6} />
+          <span>Public Home</span>
+        </Link>
       </div>
 
       <main className="dashboard-main">{children}</main>

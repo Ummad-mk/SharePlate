@@ -1,5 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  AlertTriangle,
+  BarChart3,
+  Bell,
+  Bike,
+  Download,
+  Handshake,
+  Plus,
+  RefreshCw,
+  Settings,
+  ShieldCheck,
+  Utensils,
+  Zap
+} from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import { useDonations } from '../../context/DonationsContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -33,11 +47,11 @@ export default function AdminDashboardPage() {
 
   const handleBroadcastAlert = () => {
     addNotification({
-      title: '🚨 Urgent Surplus Alert',
+      title: 'Urgent Surplus Alert',
       message: 'Banquet Hall surplus posted: 150 hot meals need immediate rescue dispatch.',
       time: 'Just now'
     });
-    toast('Broadcast alert dispatched to all nearby shelters & volunteers!', 'success', 3500);
+    toast('Broadcast alert dispatched to all nearby shelters and volunteers.', 'success', 3500);
   };
 
   const handleResetDemo = () => {
@@ -77,7 +91,7 @@ export default function AdminDashboardPage() {
       photo:
         'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80'
     });
-    toast(`Created new surplus listing: "${sample.title}"!`, 'success', 3000);
+    toast(`Created new surplus listing: "${sample.title}"`, 'success', 3000);
   };
 
   const handleExportAudit = () => {
@@ -116,19 +130,24 @@ export default function AdminDashboardPage() {
             Platform Controls
           </div>
           <Link to="/admin/dashboard" className="sidebar-link active">
-            <span>📊</span> Overview &amp; Health
+            <BarChart3 size={16} strokeWidth={1.6} />
+            <span>Overview &amp; Health</span>
           </Link>
           <a href="#audit-feed" className="sidebar-link">
-            <span>🛡️</span> Food Safety &amp; PFA
+            <ShieldCheck size={16} strokeWidth={1.6} />
+            <span>Food Safety &amp; PFA</span>
           </a>
           <Link to="/volunteer/tasks" className="sidebar-link">
-            <span>🚴</span> Dispatches Monitor
+            <Bike size={16} strokeWidth={1.6} />
+            <span>Dispatches Monitor</span>
           </Link>
           <Link to="/receiver/feed" className="sidebar-link">
-            <span>🤝</span> Live Receiver Feed
+            <Handshake size={16} strokeWidth={1.6} />
+            <span>Live Receiver Feed</span>
           </Link>
           <a href="#system-tools" className="sidebar-link">
-            <span>⚙️</span> Demo Controls
+            <Settings size={16} strokeWidth={1.6} />
+            <span>Demo Controls</span>
           </a>
         </aside>
 
@@ -140,8 +159,9 @@ export default function AdminDashboardPage() {
               <div className="dashboard-title-group">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', marginBottom: '4px' }}>
                   <span className="role-badge role-badge-admin">Super Admin</span>
-                  <span style={{ fontSize: '12px', color: 'var(--color-success)', fontWeight: 600 }}>
-                    ● Engine Operational
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-success)', fontWeight: 500 }}>
+                    <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-success)' }} />
+                    Engine Operational
                   </span>
                 </div>
                 <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>Platform Operations Console</h1>
@@ -156,10 +176,12 @@ export default function AdminDashboardPage() {
                   style={{ borderColor: 'var(--color-terracotta)', color: 'var(--color-terracotta)' }}
                   onClick={handleBroadcastAlert}
                 >
-                  🚨 Broadcast High-Surplus Alert
+                  <Bell size={14} strokeWidth={1.6} />
+                  <span>Broadcast High-Surplus Alert</span>
                 </button>
                 <button type="button" className="btn btn-primary btn-sm" onClick={handleResetDemo}>
-                  🔄 Reset Demo State
+                  <RefreshCw size={14} strokeWidth={1.6} />
+                  <span>Reset Demo State</span>
                 </button>
               </div>
             </div>
@@ -167,7 +189,7 @@ export default function AdminDashboardPage() {
             {/* Platform KPI Cards */}
             <div className="kpi-grid">
               <div className="kpi-card">
-                <div className="kpi-icon-wrap kpi-icon-green">🍲</div>
+                <div className="kpi-icon-wrap kpi-icon-green"><Utensils size={22} strokeWidth={1.6} /></div>
                 <div>
                   <div className="kpi-value">{(impact?.mealsSaved || 4850).toLocaleString()}+</div>
                   <div className="kpi-label">Cumulative Meals Rescued</div>
@@ -175,7 +197,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="kpi-card">
-                <div className="kpi-icon-wrap kpi-icon-saffron">⚡</div>
+                <div className="kpi-icon-wrap kpi-icon-saffron"><Zap size={22} strokeWidth={1.6} /></div>
                 <div>
                   <div className="kpi-value">{donations.length} Total</div>
                   <div className="kpi-label">Live Postings on Feed</div>
@@ -183,7 +205,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="kpi-card">
-                <div className="kpi-icon-wrap kpi-icon-blue">🚴</div>
+                <div className="kpi-icon-wrap kpi-icon-blue"><Bike size={22} strokeWidth={1.6} /></div>
                 <div>
                   <div className="kpi-value">12 Volunteers</div>
                   <div className="kpi-label">Swift Wheels Ready</div>
@@ -191,7 +213,7 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="kpi-card">
-                <div className="kpi-icon-wrap kpi-icon-terracotta">🛡️</div>
+                <div className="kpi-icon-wrap kpi-icon-terracotta"><ShieldCheck size={22} strokeWidth={1.6} /></div>
                 <div>
                   <div className="kpi-value">99.8%</div>
                   <div className="kpi-label">Food Safety Score</div>
@@ -204,7 +226,7 @@ export default function AdminDashboardPage() {
               <div className="flex-between" style={{ marginBottom: 'var(--space-sm)' }}>
                 <div>
                   <h2 style={{ fontSize: 'var(--font-size-lg)' }}>
-                    🛡️ Live Platform Listings &amp; Safety Audits
+                    Live Platform Listings &amp; Safety Audits
                   </h2>
                   <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
                     Real-time listings synchronized across donor kitchens and recipient shelters.
@@ -215,7 +237,8 @@ export default function AdminDashboardPage() {
                   className="btn btn-outline btn-sm"
                   onClick={() => toast('Audit table is synchronized live.', 'info', 2000)}
                 >
-                  🔄 Sync Live
+                  <RefreshCw size={14} strokeWidth={1.6} />
+                  <span>Sync Live</span>
                 </button>
               </div>
 
@@ -296,7 +319,7 @@ export default function AdminDashboardPage() {
               style={{ marginBottom: 'var(--space-xl)', padding: 'var(--space-lg)' }}
             >
               <h3 style={{ fontSize: 'var(--font-size-base)', marginBottom: 'var(--space-xs)' }}>
-                ⚙️ Platform Simulator &amp; Test Controls
+                Platform Simulator &amp; Test Controls
               </h3>
               <p
                 style={{
@@ -310,13 +333,16 @@ export default function AdminDashboardPage() {
 
               <div style={{ display: 'flex', gap: 'var(--space-sm)', flexWrap: 'wrap' }}>
                 <button type="button" className="btn btn-outline btn-sm" onClick={handleSeedDonation}>
-                  ➕ Generate Sample Surplus Listing
+                  <Plus size={14} strokeWidth={1.6} />
+                  <span>Generate Sample Surplus Listing</span>
                 </button>
                 <button type="button" className="btn btn-outline btn-sm" onClick={handleExportAudit}>
-                  📥 Export Audit Log (JSON)
+                  <Download size={14} strokeWidth={1.6} />
+                  <span>Export Audit Log (JSON)</span>
                 </button>
                 <button type="button" className="btn btn-terracotta btn-sm" onClick={handleHardReset}>
-                  ⚠️ Clean Wipe &amp; Restore Initial State
+                  <AlertTriangle size={14} strokeWidth={1.6} />
+                  <span>Clean Wipe &amp; Restore Initial State</span>
                 </button>
               </div>
             </div>

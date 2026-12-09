@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { Map, Search, Utensils } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import FoodCard from '../../components/FoodCard.jsx';
 import { useDonations } from '../../context/DonationsContext.jsx';
@@ -8,11 +9,11 @@ import { useToast } from '../../context/ToastContext.jsx';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Food' },
-  { id: 'Cooked Meals', label: '🍲 Cooked Meals' },
-  { id: 'Bakery & Bread', label: '🥖 Bakery' },
-  { id: 'Raw Produce', label: '🥗 Fresh Produce' },
-  { id: 'Packaged Snacks', label: '🥪 Packaged' },
-  { id: 'Dairy', label: '🥛 Dairy' }
+  { id: 'Cooked Meals', label: 'Cooked Meals' },
+  { id: 'Bakery & Bread', label: 'Bakery' },
+  { id: 'Raw Produce', label: 'Fresh Produce' },
+  { id: 'Packaged Snacks', label: 'Packaged' },
+  { id: 'Dairy', label: 'Dairy' }
 ];
 
 export default function ReceiverFeedPage() {
@@ -78,7 +79,7 @@ export default function ReceiverFeedPage() {
     setSelectedDonation(null);
     setSpecialNotes('');
     if (claim) {
-      toast(`Food reserved successfully! Verification OTP: ${claim.otpCode}`, 'success', 4500);
+      toast(`Food reserved. Verification OTP: ${claim.otpCode}`, 'success', 4500);
     }
   };
 
@@ -100,7 +101,8 @@ export default function ReceiverFeedPage() {
           </div>
           <div>
             <Link to="/receiver/map" className="btn btn-outline btn-sm">
-              🗺️ View on Map
+              <Map size={15} strokeWidth={1.6} />
+              <span>View on Map</span>
             </Link>
           </div>
         </div>
@@ -108,11 +110,13 @@ export default function ReceiverFeedPage() {
         {/* Search & Filters Toolbar */}
         <div className="filter-toolbar">
           <div className="filter-search-box">
-            <span className="filter-search-icon">🔍</span>
+            <span className="filter-search-icon" style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <Search size={15} strokeWidth={1.6} />
+            </span>
             <input
               type="text"
               className="form-control"
-              placeholder="Search dish, banquet hall, or area..."
+              placeholder="Search dish, banquet hall, or area"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
@@ -158,10 +162,12 @@ export default function ReceiverFeedPage() {
                 border: '1px solid var(--color-border)'
               }}
             >
-              <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>🍲</div>
+              <div style={{ color: 'var(--color-text-muted)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
+                <Utensils size={32} strokeWidth={1.5} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-lg)' }}>No surplus matching this filter</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
-                Check back shortly! New banquet and restaurant donations are posted throughout the day.
+                Check back shortly. New banquet and restaurant donations are posted throughout the day.
               </p>
             </div>
           ) : (

@@ -31,11 +31,23 @@ export default function ReceiverMapPage() {
             style={{ flexWrap: 'wrap', gap: 'var(--space-xs)', fontSize: 'var(--font-size-xs)' }}
           >
             <div style={{ display: 'flex', gap: 'var(--space-md)', alignItems: 'center', flexWrap: 'wrap' }}>
-              <span style={{ fontWeight: 700, color: 'var(--color-text-main)' }}>Map Legend:</span>
-              <span>🍲 Gold: Cooked Banquet Meals</span>
-              <span>🥖 Terracotta: Fresh Bakery Surplus</span>
-              <span>📦 Green: Claimed / Volunteer Dispatched</span>
-              <span>🔵 Blue dot: Your Position</span>
+              <span style={{ fontWeight: 600, color: 'var(--color-text-main)' }}>Map Legend:</span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#D97706' }} />
+                Gold (M): Cooked Banquet Meals
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#D95D39' }} />
+                Terracotta (B): Fresh Bakery Surplus
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#1F5C4A' }} />
+                Green (C): Claimed / Dispatched
+              </span>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#0369A1' }} />
+                Blue dot: Your Position
+              </span>
             </div>
             <div style={{ color: 'var(--color-text-muted)' }}>
               ©{' '}

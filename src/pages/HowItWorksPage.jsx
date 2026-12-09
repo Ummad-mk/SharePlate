@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
 import PublicLayout from '../components/PublicLayout.jsx';
 
 export default function HowItWorksPage() {
@@ -19,41 +21,47 @@ export default function HowItWorksPage() {
         <div className="container">
           <div className="grid-cols-3">
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>🍲</div>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-md)' }}>
+                <Utensils size={28} strokeWidth={1.6} />
+              </div>
               <h3 style={{ marginBottom: 'var(--space-xs)' }}>1. Donors Post Instantly</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
                 When banquets or restaurants have leftover untouched food, staff take 30 seconds to snap a photo, enter approximate portions, and log the time prepared.
               </p>
-              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <li>✓ Thermal safety verification</li>
-                <li>✓ Wedding pre-schedule toggle</li>
-                <li>✓ Automatic nearest hub broadcast</li>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Thermal safety verification</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Wedding pre-schedule toggle</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Automatic nearest hub broadcast</li>
               </ul>
             </div>
 
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>📱</div>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-md)' }}>
+                <Smartphone size={28} strokeWidth={1.6} />
+              </div>
               <h3 style={{ marginBottom: 'var(--space-xs)' }}>2. Receivers Claim</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
                 Registered shelters, orphanages, and community food pantries receive real-time push alerts. They review portion size and claim what matches their capacity.
               </p>
-              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <li>✓ Secure 4-digit verification code</li>
-                <li>✓ Fair distribution algorithm</li>
-                <li>✓ Zero cost to verified beneficiaries</li>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Secure 4-digit verification code</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Fair distribution algorithm</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Zero cost to verified beneficiaries</li>
               </ul>
             </div>
 
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: 'var(--space-md)' }}>🛵</div>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-md)' }}>
+                <Bike size={28} strokeWidth={1.6} />
+              </div>
               <h3 style={{ marginBottom: 'var(--space-xs)' }}>3. Volunteers Deliver</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', lineHeight: 1.6 }}>
                 Vetted local volunteers accept rescue tasks nearby, pick up food in temperature-controlled transport bags, and complete contactless handover.
               </p>
-              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 600, display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                <li>✓ Live GPS navigation</li>
-                <li>✓ Digital signature &amp; photo proof</li>
-                <li>✓ Community karma &amp; badges</li>
+              <ul style={{ marginTop: 'var(--space-md)', fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Live GPS navigation</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Digital signature &amp; photo proof</li>
+                <li style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><Check size={14} strokeWidth={1.8} /> Community karma &amp; badges</li>
               </ul>
             </div>
           </div>
@@ -71,21 +79,27 @@ export default function HowItWorksPage() {
           <div className="grid-cols-2" style={{ alignItems: 'center' }}>
             <div>
               <div style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>🌡️ The Two-Hour Rule</h3>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Thermometer size={18} strokeWidth={1.6} /> The Two-Hour Rule
+                </h3>
                 <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                   Cooked food must be kept above 60°C (hot hold) or cooled below 5°C. Hot food must be consumed or refrigerated within 2 hours of leaving thermal control.
                 </p>
               </div>
 
               <div style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>📦 Hygiene Packaging Checklist</h3>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <Package size={18} strokeWidth={1.6} /> Hygiene Packaging Checklist
+                </h3>
                 <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                   All surplus must be placed in clean, food-grade airtight containers or sealed foil catering trays. Unsealed or partially eaten plate waste is strictly prohibited.
                 </p>
               </div>
 
               <div>
-                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)' }}>🛡️ Good Samaritan Protection</h3>
+                <h3 style={{ fontSize: 'var(--font-size-lg)', color: 'var(--color-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <ShieldCheck size={18} strokeWidth={1.6} /> Good Samaritan Protection
+                </h3>
                 <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                   Donors acting in good faith who comply with hygienic standard procedures are legally shielded under national surplus food donation guidelines.
                 </p>
@@ -148,7 +162,7 @@ export default function HowItWorksPage() {
                 Can individual households donate single meals?
               </h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Yes! Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.
+                Yes. Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.
               </p>
             </div>
           </div>

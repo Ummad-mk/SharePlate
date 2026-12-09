@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-react';
 import PublicLayout from '../components/PublicLayout.jsx';
 import { useDonations } from '../context/DonationsContext.jsx';
 
@@ -134,7 +135,7 @@ export default function ImpactPage() {
         <div className="container">
           <div className="kpi-grid">
             <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-saffron">🍲</div>
+              <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
               <div>
                 <div className="kpi-value">{(impact.mealsSaved || 0).toLocaleString()}</div>
                 <div className="kpi-label">Meals Shared &amp; Eaten</div>
@@ -142,7 +143,7 @@ export default function ImpactPage() {
             </div>
 
             <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-green">⚖️</div>
+              <div className="kpi-icon-wrap kpi-icon-green"><Scale size={22} strokeWidth={1.6} /></div>
               <div>
                 <div className="kpi-value">{(impact.kgDiverted || 0).toLocaleString()} kg</div>
                 <div className="kpi-label">Food Diverted from Landfill</div>
@@ -150,7 +151,7 @@ export default function ImpactPage() {
             </div>
 
             <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-terracotta">🌱</div>
+              <div className="kpi-icon-wrap kpi-icon-terracotta"><Leaf size={22} strokeWidth={1.6} /></div>
               <div>
                 <div className="kpi-value">{(impact.co2SavedKg || impact.kgDiverted * 2.5).toLocaleString()} kg</div>
                 <div className="kpi-label">CO2e Emissions Prevented</div>
@@ -158,7 +159,7 @@ export default function ImpactPage() {
             </div>
 
             <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-blue">🤝</div>
+              <div className="kpi-icon-wrap kpi-icon-blue"><Handshake size={22} strokeWidth={1.6} /></div>
               <div>
                 <div className="kpi-value">{impact.partnerNGOs || 0} NGOs</div>
                 <div className="kpi-label">Active Partner Shelters</div>
@@ -169,15 +170,21 @@ export default function ImpactPage() {
           <div className="grid-cols-2" style={{ marginTop: 'var(--space-xl)' }}>
             <div className="card" style={{ padding: 'var(--space-lg)' }}>
               <div className="flex-between" style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-md)' }}>📈 Monthly Meals Rescued (2026)</h3>
-                <span className="badge badge-safe">+34% MoM</span>
+                <h3 style={{ fontSize: 'var(--font-size-md)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <TrendingUp size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
+                  Monthly Meals Rescued (2026)
+                </h3>
+                <span className="badge badge-safe tabular-nums">+34% MoM</span>
               </div>
               <MonthlyLineChart />
             </div>
 
             <div className="card" style={{ padding: 'var(--space-lg)' }}>
               <div className="flex-between" style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-md)' }}>🥗 Surplus Breakdown by Type</h3>
+                <h3 style={{ fontSize: 'var(--font-size-md)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <PieChart size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
+                  Surplus Breakdown by Type
+                </h3>
                 <span className="badge badge-primary">By Weight</span>
               </div>
               <CategoryDoughnutChart />
@@ -189,7 +196,7 @@ export default function ImpactPage() {
             style={{
               marginTop: 'var(--space-2xl)',
               padding: 'var(--space-xl)',
-              background: 'linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg-alt) 100%)'
+              background: 'var(--color-surface)'
             }}
           >
             <div className="section-header" style={{ marginBottom: 'var(--space-md)' }}>

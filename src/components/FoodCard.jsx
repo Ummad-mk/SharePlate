@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Building2, Clock, MapPin, Package, Star } from 'lucide-react';
 import { formatCountdown, getStatusBadge } from '../utils/format.js';
 
 export default function FoodCard({
@@ -36,7 +37,7 @@ export default function FoodCard({
             className="badge badge-saffron"
             style={{ position: 'absolute', top: '8px', right: '8px', zIndex: 2 }}
           >
-            💍 Wedding Surplus
+            Wedding Surplus
           </span>
         )}
         <img src={donation.photo} alt={donation.title} loading="lazy" />
@@ -45,9 +46,18 @@ export default function FoodCard({
       <div className="card-body">
         <h3 className="card-title">{donation.title}</h3>
         <div className="card-meta">
-          <span>📦 {donation.quantity}</span>
-          <span>📍 {donation.distance || 'Near you'}</span>
-          <span>🏢 {donation.donor ? donation.donor.name : 'Donor'}</span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Package size={14} strokeWidth={1.6} />
+            {donation.quantity}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <MapPin size={14} strokeWidth={1.6} />
+            {donation.distance || 'Near you'}
+          </span>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Building2 size={14} strokeWidth={1.6} />
+            {donation.donor ? donation.donor.name : 'Donor'}
+          </span>
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 'var(--space-xs)' }}>
           <div
@@ -55,14 +65,32 @@ export default function FoodCard({
               !countdown.isExpired && countdown.isUrgent ? ' expiring-soon' : ''
             }`}
           >
-            {countdown.text}
+            <Clock size={12} strokeWidth={1.75} />
+            <span>{countdown.text}</span>
           </div>
         </div>
       </div>
 
       <div className="card-footer">
-        <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', fontWeight: 500 }}>
-          {donation.donor ? `⭐ ${donation.donor.rating}` : 'Verified'}
+        <span
+          className="tabular-nums"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '4px',
+            fontSize: 'var(--font-size-xs)',
+            color: 'var(--color-text-secondary)',
+            fontWeight: 500
+          }}
+        >
+          {donation.donor ? (
+            <>
+              <Star size={13} strokeWidth={1.75} style={{ color: 'var(--color-saffron-dark)' }} />
+              {donation.donor.rating}
+            </>
+          ) : (
+            'Verified'
+          )}
         </span>
         <div className="flex-center" style={{ gap: 'var(--space-xs)' }}>
           {showClaimBtn && isAvailable && (

@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Check, MapPin, Package, Truck } from 'lucide-react';
 import PortalLayout from '../../components/PortalLayout.jsx';
 import { useDonations } from '../../context/DonationsContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -22,7 +23,7 @@ export default function ReceiverClaimsPage() {
       status: 'Received',
       receivedAt: new Date().toISOString()
     });
-    toast('Meal reception confirmed! Thank you for nourishing your community.', 'success', 4000);
+    toast('Meal reception confirmed. Thank you for nourishing your community.', 'success', 4000);
   };
 
   return (
@@ -49,7 +50,9 @@ export default function ReceiverClaimsPage() {
         <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
           {enrichedClaims.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: 'var(--space-2xl)' }}>
-              <div style={{ fontSize: '2.5rem', marginBottom: '8px' }}>📦</div>
+              <div style={{ color: 'var(--color-text-muted)', marginBottom: '8px', display: 'flex', justifyContent: 'center' }}>
+                <Package size={32} strokeWidth={1.5} />
+              </div>
               <h3 style={{ fontSize: 'var(--font-size-lg)' }}>No active food claims right now</h3>
               <p
                 style={{
@@ -82,8 +85,10 @@ export default function ReceiverClaimsPage() {
                     <div>
                       <span className="badge badge-primary">Claim {claim.claimId}</span>
                       <h3 style={{ fontSize: 'var(--font-size-lg)', marginTop: '4px' }}>{claim.title}</h3>
-                      <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
-                        Donor: <strong>{claim.donor}</strong> • 📍 {claim.address}
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
+                        <span>Donor: <strong>{claim.donor}</strong> •</span>
+                        <MapPin size={12} strokeWidth={1.6} />
+                        <span>{claim.address}</span>
                       </div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
@@ -91,10 +96,11 @@ export default function ReceiverClaimsPage() {
                         Verification OTP
                       </span>
                       <div
+                        className="tabular-nums"
                         style={{
                           fontFamily: 'var(--font-heading)',
                           fontSize: '1.6rem',
-                          fontWeight: 800,
+                          fontWeight: 600,
                           color: 'var(--color-primary)',
                           letterSpacing: '2px'
                         }}
@@ -120,7 +126,8 @@ export default function ReceiverClaimsPage() {
                         to={`/donor/track?id=${claim.donationId}`}
                         className="btn btn-outline btn-sm"
                       >
-                        🚚 Track Dispatch
+                        <Truck size={14} strokeWidth={1.6} />
+                        <span>Track Dispatch</span>
                       </Link>
                       <button
                         type="button"
@@ -128,7 +135,8 @@ export default function ReceiverClaimsPage() {
                         disabled={received}
                         onClick={() => handleConfirmHandover(claim.claimId)}
                       >
-                        {received ? 'Received & Nourished!' : '✓ Confirm Handover'}
+                        <Check size={14} strokeWidth={1.8} />
+                        <span>{received ? 'Received' : 'Confirm Handover'}</span>
                       </button>
                     </div>
                   </div>

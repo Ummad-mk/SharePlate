@@ -65,8 +65,12 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-main);
   line-height: 1.25;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.015em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
 h1 { font-size: var(--font-size-display); }
@@ -110,13 +114,11 @@ p { margin-bottom: var(--space-xs); }
   display: inline-flex;
   align-items: center;
   gap: var(--space-xs);
-  padding: 0.35rem 0.85rem;
+  padding: 0.25rem 0.75rem;
   background: var(--color-primary-surface);
   color: var(--color-primary);
   font-size: var(--font-size-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 500;
   border-radius: var(--radius-full);
   margin-bottom: var(--space-sm);
 }

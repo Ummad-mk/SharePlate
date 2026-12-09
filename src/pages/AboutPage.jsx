@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Globe, HeartHandshake, Zap } from 'lucide-react';
 import PublicLayout from '../components/PublicLayout.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 
@@ -8,7 +9,7 @@ export default function AboutPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    toast('Thank you for reaching out! A coordinator will contact you within 24 hours.', 'success', 4000);
+    toast('Thank you for reaching out. A coordinator will contact you within 24 hours.', 'success', 4000);
     setForm({ name: '', email: '', message: '' });
   };
 
@@ -30,7 +31,9 @@ export default function AboutPage() {
         <div className="container">
           <div className="grid-cols-3">
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.2rem', marginBottom: 'var(--space-xs)' }}>🕊️</div>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
+                <HeartHandshake size={28} strokeWidth={1.6} />
+              </div>
               <h3 style={{ marginBottom: 'var(--space-xs)' }}>Radical Dignity</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Surplus food is not charity scrap; it is delicious, pristine cuisine cooked with joy. Every receiver receives meals presented with utmost respect.
@@ -38,15 +41,19 @@ export default function AboutPage() {
             </div>
 
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.2rem', marginBottom: 'var(--space-xs)' }}>⚡</div>
-              <h3 style={{ marginBottom: 'var(--space-xs)' }}>Hyper-Speed Logistics</h3>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
+                <Zap size={28} strokeWidth={1.6} />
+              </div>
+              <h3 style={{ marginBottom: 'var(--space-xs)' }}>Fast Local Logistics</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Traditional charities take 24–48 hours to mobilize. Our micro-dispatch algorithm pairs surplus meals with local volunteers within minutes.
               </p>
             </div>
 
             <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ fontSize: '2.2rem', marginBottom: 'var(--space-xs)' }}>🌍</div>
+              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
+                <Globe size={28} strokeWidth={1.6} />
+              </div>
               <h3 style={{ marginBottom: 'var(--space-xs)' }}>Zero Organic Waste</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 When food rots in open landfills, it generates lethal methane gas. Preventing food loss is the #1 climate solution identified by Project Drawdown.
