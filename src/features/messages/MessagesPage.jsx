@@ -3,6 +3,7 @@ import { Lock, MessageSquare, Send } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useSocket, useToast } from '@/shared/context';
 import { messagesApi } from '@/shared/api';
+import { Button, ChatBubble, Chip, FilterBar, Input, PageHeader, StatusPill } from '@/shared/components/ui';
 
 const QUICK_REPLIES = [
   { key: 'on_way', label: 'On my way' },
@@ -179,76 +180,67 @@ export default function MessagesPage() {
 
           {/* Chat Pane */}
           <div className="card" style={{ padding: 'var(--space-md)', minHeight: '420px', display: 'flex', flexDirection: 'column' }}>
-            <div className="flex-between" style={{ paddingBottom: 'var(--space-sm)', borderBottom: '1px solid var(--color-border)', marginBottom: 'var(--space-sm)' }}>
-              <strong style={{ fontSize: 'var(--font-size-sm)' }}>
+            <div className="flex-between" style={{ paddingBottom: 'var(--space-sm)', borderBottom: '1px solid var(--border-subtle)', marginBottom: 'var(--space-sm)' }}>
+              <strong style={{ fontSize: 'var(--size-sm)' }}>
                 {selectedClaim ? selectedClaim.title || `Claim ${selectedClaim.claimId}` : 'Select a thread'}
               </strong>
               {isReadOnly && (
-                <span className="badge badge-safe" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                  <Lock size={11} strokeWidth={1.75} /> Read-only after pickup
-                </span>
+                <StatusPill
+                  status="delivered"
+                  showDot={false}
+                  label={
+                    <span className="sp-inline-gap-xs">
+                      <Lock size={11} strokeWidth={1.75} /> Read-only after pickup
+                    </span>
+                  }
+                />
               )}
             </div>
 
-            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 'var(--space-xs)', overflowY: 'auto', marginBottom: 'var(--space-md)', maxHeight: '260px' }}>
+            <div className="sp-stack-sm" style={{ flex: 1, overflowY: 'auto', marginBottom: 'var(--space-md)', maxHeight: '260px' }}>
               {activeMessages.length === 0 ? (
-                <div style={{ color: 'var(--color-text-muted)', fontSize: 'var(--font-size-xs)', textAlign: 'center', marginTop: '2rem' }}>
+                <div className="sp-muted-xs text-center" style={{ marginTop: '2rem' }}>
                   No messages yet. Send a quick reply below.
                 </div>
               ) : (
                 activeMessages.map((m) => (
-                  <div
+                  <ChatBubble
                     key={m.id}
-                    style={{
-                      alignSelf: m.isSelf ? 'flex-end' : 'flex-start',
-                      maxWidth: '80%',
-                      padding: 'var(--space-xs) var(--space-sm)',
-                      borderRadius: 'var(--radius-md)',
-                      background: m.isSelf ? 'var(--color-primary)' : 'var(--color-bg-alt)',
-                      color: m.isSelf ? '#FFFFFF' : 'var(--color-text-main)',
-                      fontSize: 'var(--font-size-sm)'
-                    }}
-                  >
-                    <div style={{ fontSize: '10px', opacity: 0.8, marginBottom: '2px' }}>{m.senderName}</div>
-                    <div>{m.text}</div>
-                  </div>
+                    message={m.text}
+                    senderName={m.senderName}
+                    isOwn={m.isSelf}
+                  />
                 ))
               )}
             </div>
 
             {!isReadOnly && selectedClaim && (
               <>
-                <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginBottom: 'var(--space-xs)' }}>
+                <FilterBar className="sp-mb-xs">
                   {QUICK_REPLIES.map((qr) => (
-                    <button
-                      key={qr.key}
-                      type="button"
-                      className="filter-pill"
-                      onClick={() => sendMessage(qr.label, qr.key)}
-                    >
+                    <Chip key={qr.key} onClick={() => sendMessage(qr.label, qr.key)}>
                       {qr.label}
-                    </button>
+                    </Chip>
                   ))}
-                </div>
+                </FilterBar>
                 <form
                   onSubmit={(e) => {
                     e.preventDefault();
                     sendMessage(inputText);
                   }}
-                  style={{ display: 'flex', gap: 'var(--space-xs)' }}
+                  className="sp-inline-gap"
                 >
-                  <input
+                  <Input
                     type="text"
-                    className="form-control"
                     maxLength={500}
                     placeholder="Type a message (max 500 chars)"
                     value={inputText}
                     onChange={(e) => setInputText(e.target.value)}
                   />
-                  <button type="submit" className="btn btn-primary btn-sm">
+                  <Button type="submit" variant="primary" size="sm">
                     <Send size={14} strokeWidth={1.6} />
                     <span>Send</span>
-                  </button>
+                  </Button>
                 </form>
               </>
             )}
