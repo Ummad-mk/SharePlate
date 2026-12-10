@@ -61,12 +61,34 @@ ul, ol {
 }
 
 /* Typography Defaults */
+::selection {
+  background: var(--color-primary-surface);
+  color: var(--color-primary-dark);
+}
+
+input, textarea, select {
+  caret-color: var(--color-primary);
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+html {
+  scrollbar-color: var(--color-border) var(--color-bg);
+  scrollbar-width: thin;
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-text-main);
   line-height: 1.25;
   font-weight: 600;
   letter-spacing: -0.015em;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 .tabular-nums {
