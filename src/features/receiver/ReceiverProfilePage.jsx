@@ -3,6 +3,7 @@ import { Check, MapPin, Navigation, ShieldCheck, Users, Utensils } from 'lucide-
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
+import { Avatar, StatusPill } from '@/shared/components/ui';
 
 export default function ReceiverProfilePage() {
   const { updateProfile } = useAuth();
@@ -49,30 +50,24 @@ export default function ReceiverProfilePage() {
             flexWrap: 'wrap'
           }}
         >
-          <img
+          <Avatar
             src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=260&q=80"
-            alt="NGO Lead"
-            style={{
-              width: '100px',
-              height: '100px',
-              borderRadius: '50%',
-              objectFit: 'cover',
-              border: '3px solid var(--color-primary)'
-            }}
+            name={shelterLead}
+            size="xl"
           />
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div className="flex-between" style={{ flexWrap: 'wrap', gap: '4px' }}>
-              <h2 style={{ fontSize: 'var(--font-size-xl)' }}>{shelterName}</h2>
-              <span className="badge badge-safe"><Check size={12} strokeWidth={1.8} /> Verified Non-Profit NGO</span>
+              <h1 style={{ fontSize: 'var(--font-size-xl)', margin: 0 }}>{shelterName}</h1>
+              <StatusPill status="available" label={<span className="sp-inline-gap-xs"><Check size={12} /> Verified non-profit NGO</span>} showDot={false} />
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginTop: '4px' }}>
+            <div className="sp-inline-gap-xs sp-muted-sm" style={{ marginTop: '4px' }}>
               <MapPin size={14} strokeWidth={1.6} />
-              <span>Allama Iqbal Town Center, Lahore • Reg #EDHI-LHR-1987-04</span>
+              <span>Allama Iqbal Town Center, Lahore &middot; Reg #EDHI-LHR-1987-04</span>
             </div>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'var(--space-sm)' }}>
-              <span className="badge badge-primary tabular-nums"><Users size={12} strokeWidth={1.75} /> {capacity} Residents Capacity</span>
-              <span className="badge badge-saffron tabular-nums"><Utensils size={12} strokeWidth={1.75} /> 3,450 Meals Received</span>
-              <span className="badge badge-safe"><ShieldCheck size={12} strokeWidth={1.75} /> PFA Inspected Pantry</span>
+            <div className="sp-inline-wrap sp-mt-md">
+              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Users size={12} /> {capacity} residents capacity</span>} />
+              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 3,450 meals received</span>} />
+              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><ShieldCheck size={12} /> PFA inspected pantry</span>} />
             </div>
           </div>
         </div>
