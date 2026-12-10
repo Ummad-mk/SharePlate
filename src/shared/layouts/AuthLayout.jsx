@@ -1,11 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Moon, Sun } from 'lucide-react';
+import { Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
+import { StatusPill } from '@/shared/components/ui';
 
 export default function AuthLayout({
   backTo = '/',
   backLabel = 'Back home',
   maxWidth = '540px',
+  asideTitle = 'Fresh surplus, delivered with dignity.',
+  asideSubtitle = 'Join Lahore kitchens, verified NGOs, and volunteer riders moving warm meals from events and bakeries to neighborhood shelters.',
   children,
 }) {
   const { theme, toggleTheme } = useTheme();
@@ -47,11 +50,79 @@ export default function AuthLayout({
         </div>
       </header>
 
-      <main className="sp-auth-main">
-        <div className="sp-auth-container" style={{ maxWidth }}>
-          {children}
-        </div>
-      </main>
+      <div className="sp-auth-split">
+        <aside className="sp-auth-aside" aria-label="SharePlate Network Overview">
+          <div>
+            <StatusPill status="claimed" label="Lahore food rescue network" showDot={false} />
+            <h2 className="sp-auth-aside-title">{asideTitle}</h2>
+            <p className="sp-auth-aside-sub">{asideSubtitle}</p>
+
+            <div className="sp-auth-highlights">
+              <div className="sp-auth-highlight">
+                <span className="sp-auth-highlight-icon" aria-hidden="true">
+                  <Clock size={18} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
+                    45-minute average rescue
+                  </strong>
+                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                    Real-time matching from kitchen post to shelter handover.
+                  </div>
+                </div>
+              </div>
+
+              <div className="sp-auth-highlight">
+                <span className="sp-auth-highlight-icon" aria-hidden="true">
+                  <ShieldCheck size={18} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
+                    PFA food safety aligned
+                  </strong>
+                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                    4-digit OTP verification and thermal window tracking on every batch.
+                  </div>
+                </div>
+              </div>
+
+              <div className="sp-auth-highlight">
+                <span className="sp-auth-highlight-icon" aria-hidden="true">
+                  <Users size={18} strokeWidth={1.7} />
+                </span>
+                <div>
+                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
+                    74+ verified partner shelters
+                  </strong>
+                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                    Serving Gulberg, Model Town, DHA, Johar Town, and Allama Iqbal Town.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <blockquote className="sp-auth-quote" style={{ margin: 0 }}>
+            &ldquo;With SharePlate&rsquo;s wedding mode, volunteers arrive before midnight and
+            deliver untouched banquet trays to 120 children nearby.&rdquo;
+            <footer
+              style={{
+                marginTop: 'var(--space-2)',
+                fontSize: 'var(--size-xs)',
+                color: 'var(--section-dark-muted)',
+              }}
+            >
+              &mdash; Mian Tariq Rahman, Nishat Banquet Complex
+            </footer>
+          </blockquote>
+        </aside>
+
+        <main className="sp-auth-form-pane">
+          <div className="sp-auth-container" style={{ maxWidth }}>
+            {children}
+          </div>
+        </main>
+      </div>
     </div>
   );
 }
