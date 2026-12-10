@@ -141,7 +141,7 @@ export default function PublicLayout({ children }) {
 
       <main>{children}</main>
 
-      <footer className="footer">
+      <footer className="site-footer">
         <div className="container">
           <div className="footer-grid">
             <div className="footer-brand">
@@ -154,8 +154,8 @@ export default function PublicLayout({ children }) {
               </p>
             </div>
 
-            <div>
-              <h4 className="footer-heading">Platform</h4>
+            <div className="footer-col">
+              <h4>Platform</h4>
               <ul className="footer-links">
                 <li><Link to="/how-it-works">How it works</Link></li>
                 <li><Link to="/impact">Impact Metrics</Link></li>
@@ -165,8 +165,8 @@ export default function PublicLayout({ children }) {
               </ul>
             </div>
 
-            <div>
-              <h4 className="footer-heading">Portals</h4>
+            <div className="footer-col">
+              <h4>Portals</h4>
               <ul className="footer-links">
                 <li><Link to="/donor/dashboard">Donor Kitchen</Link></li>
                 <li><Link to="/receiver/feed">Receiver NGO</Link></li>
@@ -175,8 +175,8 @@ export default function PublicLayout({ children }) {
               </ul>
             </div>
 
-            <div>
-              <h4 className="footer-heading">Organization</h4>
+            <div className="footer-col">
+              <h4>Organization</h4>
               <ul className="footer-links">
                 <li><Link to="/about">About Us</Link></li>
                 <li><Link to="/login">Sign In / Switch Role</Link></li>
@@ -186,7 +186,7 @@ export default function PublicLayout({ children }) {
           </div>
 
           <div className="footer-bottom">
-            <span>&copy; 2026 SharePlate Lahore. Built with compassion &amp; zero-waste logistics.</span>
+            <span>&copy; 2026 SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.</span>
             <span>PFA Food Safety Aligned</span>
           </div>
         </div>
