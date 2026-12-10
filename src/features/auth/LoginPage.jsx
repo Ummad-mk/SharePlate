@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Bike, Handshake, Moon, ShieldCheck, Sun, Utensils } from 'lucide-react';
+import { Bike, Handshake, ShieldCheck, Utensils } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 
 const QUICK_ROLES = [
   {
@@ -34,7 +34,6 @@ const QUICK_ROLES = [
 
 export default function LoginPage() {
   const { loginAs } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -65,34 +64,11 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-      <header className="navbar" role="banner">
-        <div className="container nav-container">
-          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
-            <img src="/assets/shareplate_logo.svg" alt="SharePlate Logo" className="brand-logo-img" width="36" height="36" />
-            <span className="logo-text">Share<span>Plate</span></span>
-          </Link>
-
-          <div className="nav-actions">
-            <button
-              type="button"
-              className="btn-icon theme-toggle-btn"
-              aria-label="Toggle Dark Mode"
-              onClick={toggleTheme}
-            >
-              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
-            </button>
-            <Link to="/" className="btn btn-outline btn-sm">&larr; Back Home</Link>
-          </div>
-        </div>
-      </header>
-
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-xl) var(--space-md)' }}>
-        <div className="container" style={{ maxWidth: '520px' }}>
+    <AuthLayout backTo="/" backLabel="← Back home" maxWidth="520px">
           <div className="form-card fade-in">
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
               <img
-                src="/assets/shareplate_logo.svg"
+                src="/assets/shareplate_mark.svg"
                 alt="SharePlate Logo"
                 className="brand-logo-img"
                 style={{ width: '56px', height: '56px', margin: '0 auto var(--space-sm)' }}
@@ -196,8 +172,6 @@ export default function LoginPage() {
               </button>
             </form>
           </div>
-        </div>
-      </main>
-    </div>
+    </AuthLayout>
   );
 }

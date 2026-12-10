@@ -2,5 +2,6 @@
 @import './tokens/semantic.css';
 @import './tokens/components.css';
 @import '../shared/components/ui/ui.css';
+@import '../shared/layouts/layouts.css';
 @import './style.css';
 @import './motion.css';

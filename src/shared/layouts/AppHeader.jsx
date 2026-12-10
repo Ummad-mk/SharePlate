@@ -1,0 +1,212 @@
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { LogOut, Moon, Sun } from 'lucide-react';
+import { useTheme } from '@/shared/context/ThemeContext.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
+import NotificationBell from '@/shared/components/NotificationBell.jsx';
+import { Avatar, RoleBadge } from '@/shared/components/ui';
+
+export default function AppHeader({
+  mode = 'public',
+  navLinks = [],
+  drawerFooter = null,
+  hideOnScroll = false,
+}) {
+  const { theme, toggleTheme } = useTheme();
+  const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
+  const { toast } = useToast();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const [navHidden, setNavHidden] = useState(false);
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    document.body.classList.toggle('drawer-open', drawerOpen);
+    return () => document.body.classList.remove('drawer-open');
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape' && drawerOpen) setDrawerOpen(false);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [drawerOpen]);
+
+  useEffect(() => {
+    if (!hideOnScroll) return undefined;
+    let lastScrollY = window.pageYOffset || document.documentElement.scrollTop;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const currentScrollY = window.pageYOffset || document.documentElement.scrollTop;
+        if (drawerOpen || currentScrollY <= 40) {
+          setNavHidden(false);
+        } else if (Math.abs(currentScrollY - lastScrollY) > 10) {
+          setNavHidden(currentScrollY > lastScrollY && currentScrollY > 100);
+          lastScrollY = currentScrollY;
+        }
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [drawerOpen, hideOnScroll]);
+
+  const handleThemeToggle = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    toggleTheme();
+    toast(`Switched to ${next} theme`, 'info', 2000);
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate('/login');
+  };
+
+  const portalPath = currentUser
+    ? ROLE_DASHBOARD_ROUTES[currentUser.role] || '/login'
+    : '/login';
+
+  return (
+    <>
+      <header
+        className={`navbar${navHidden ? ' nav-hidden' : ''}`}
+        role="banner"
+      >
+        <div className="container nav-container">
+          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
+            <img
+              src="/assets/shareplate_mark.svg"
+              alt="SharePlate"
+              className="brand-logo-img"
+              width="36"
+              height="36"
+            />
+            <span className="logo-text">
+              Share<span>Plate</span>
+            </span>
+          </Link>
+
+          <nav
+            className="nav-menu"
+            aria-label={mode === 'portal' ? 'Portal Navigation' : 'Main Navigation'}
+          >
+            {navLinks.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+
+          <div className="nav-actions">
+            {currentUser ? <NotificationBell /> : null}
+
+            <button
+              type="button"
+              className="btn-icon theme-toggle-btn"
+              aria-label="Toggle dark mode"
+              onClick={handleThemeToggle}
+            >
+              {theme === 'dark' ? (
+                <Sun size={18} strokeWidth={1.6} />
+              ) : (
+                <Moon size={18} strokeWidth={1.6} />
+              )}
+            </button>
+
+            {mode === 'public' ? (
+              <>
+                <Link to={portalPath} className="btn btn-outline btn-sm">
+                  {currentUser ? 'My portal' : 'Log in'}
+                </Link>
+                {!currentUser ? (
+                  <Link to="/signup" className="btn btn-outline btn-sm">
+                    Sign up
+                  </Link>
+                ) : null}
+                <Link to="/donor/post-food" className="btn btn-primary btn-sm">
+                  Donate food
+                </Link>
+              </>
+            ) : currentUser ? (
+              <div id="user-nav-profile" className="sp-user-chip">
+                <Avatar src={currentUser.avatar} name={currentUser.name} size="sm" />
+                <div className="user-info-text">
+                  <div className="sp-user-name">{currentUser.name}</div>
+                  <RoleBadge role={currentUser.role} />
+                </div>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="btn btn-outline btn-sm logout-nav-btn"
+                  title="Log out"
+                  aria-label="Log out"
+                >
+                  <LogOut size={14} strokeWidth={1.7} />
+                  <span className="logout-label">Log out</span>
+                </button>
+              </div>
+            ) : null}
+
+            <button
+              type="button"
+              className={`hamburger-btn${drawerOpen ? ' is-active' : ''}`}
+              aria-label="Toggle navigation menu"
+              aria-expanded={drawerOpen}
+              onClick={() => setDrawerOpen((v) => !v)}
+            >
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+              <span className="hamburger-line" />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div
+        className={`mobile-nav-backdrop${drawerOpen ? ' open' : ''}`}
+        aria-hidden="true"
+        onClick={() => setDrawerOpen(false)}
+      />
+      <div
+        className={`mobile-nav-drawer${drawerOpen ? ' open' : ''}`}
+        role="navigation"
+        aria-label="Mobile Navigation"
+      >
+        {navLinks.map((item) => {
+          const Icon = item.Icon;
+          return (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              className={({ isActive }) =>
+                `nav-link sp-drawer-link${isActive ? ' active' : ''}`
+              }
+            >
+              {Icon ? <Icon size={16} strokeWidth={1.6} /> : null}
+              <span>{item.mobileLabel || item.label}</span>
+            </NavLink>
+          );
+        })}
+        {drawerFooter ? (
+          <>
+            <hr className="sp-drawer-divider" />
+            {drawerFooter}
+          </>
+        ) : null}
+      </div>
+    </>
+  );
+}

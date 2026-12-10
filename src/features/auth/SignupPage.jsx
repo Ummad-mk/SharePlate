@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building2, MapPin, Moon, Navigation, Sun, UserPlus, Utensils } from 'lucide-react';
-import { useAuth, useTheme, useToast } from '@/shared/context';
+import { Building2, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
+import { useAuth, useToast } from '@/shared/context';
+import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 
 export default function SignupPage() {
   const { signupWithApi, loginAs } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const navigate = useNavigate();
@@ -79,25 +79,7 @@ export default function SignupPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-      <header className="navbar" role="banner">
-        <div className="container nav-container">
-          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
-            <img src="/assets/shareplate_logo.svg" alt="SharePlate Logo" className="brand-logo-img" width="36" height="36" />
-            <span className="logo-text">Share<span>Plate</span></span>
-          </Link>
-
-          <div className="nav-actions">
-            <button type="button" className="btn-icon theme-toggle-btn" aria-label="Toggle Dark Mode" onClick={toggleTheme}>
-              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
-            </button>
-            <Link to="/login" className="btn btn-outline btn-sm">Log in</Link>
-          </div>
-        </div>
-      </header>
-
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-xl) var(--space-md)' }}>
-        <div className="container" style={{ maxWidth: '580px' }}>
+    <AuthLayout backTo="/login" backLabel="Log in" maxWidth="580px">
           <div className="form-card fade-in">
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
               <span className="section-tag">Create Account</span>
@@ -261,8 +243,6 @@ export default function SignupPage() {
               </p>
             </form>
           </div>
-        </div>
-      </main>
-    </div>
+    </AuthLayout>
   );
 }
