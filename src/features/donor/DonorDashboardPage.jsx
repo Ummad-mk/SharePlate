@@ -1,95 +1,110 @@
 import { Link } from 'react-router-dom';
 import { CalendarClock, Package, Star, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
 import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { EmptyState, PageHeader, RoleBadge, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
   const { donations } = useDonations();
 
-  const activeCount = donations.filter((d) => d.status === 'available').length;
   const orgName = currentUser?.organization || 'Nishat Banquets';
+  const ownDonations = donations.filter(
+    (d) =>
+      !currentUser?.id ||
+      d.donor?.id === currentUser.id ||
+      d.donor?.name === orgName ||
+      d.donorId === currentUser.id
+  );
+  const displayDonations = ownDonations.length > 0 ? ownDonations : donations;
+  const showingSample = ownDonations.length === 0 && donations.length > 0;
+  const activeCount = displayDonations.filter((d) => d.status === 'available').length;
 
   return (
     <PortalLayout portal="donor">
-      <div className="container" style={{ paddingTop: 'var(--space-lg)' }}>
-        <div className="dashboard-header-flex" style={{ marginBottom: 'var(--space-lg)' }}>
-          <div className="dashboard-title-group">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', marginBottom: '4px' }}>
-              <span className="role-badge role-badge-donor">Donor Kitchen</span>
-              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: 'var(--color-success)', fontWeight: 500 }}>
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: 'var(--color-success)' }} />
-                Verified PFA Certified
-              </span>
-            </div>
-            <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>{orgName}</h1>
-            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-              Your surplus food feeds 150+ shelter residents across Lahore every week.
-            </p>
-          </div>
-          <div>
+      <div className="container sp-page-pad">
+        <PageHeader
+          eyebrow={
+            <span className="sp-inline-gap">
+              <RoleBadge role="donor" />
+              <StatusPill status="available" label="Verified PFA certified" />
+            </span>
+          }
+          title={orgName}
+          subtitle="Your surplus food feeds shelter residents across Lahore every week."
+          actions={
             <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-              + Post Food Surplus
+              + Post food surplus
+            </Link>
+          }
+        />
+
+        <StatGrid>
+          <Stat
+            icon={<Utensils size={20} strokeWidth={1.6} />}
+            tone="haldi"
+            value="850"
+            label="Meals shared to date"
+            demo
+          />
+          <Stat
+            icon={<Package size={20} strokeWidth={1.6} />}
+            tone="green"
+            value={`${activeCount} active`}
+            label="Current live listings"
+            demo={showingSample}
+          />
+          <Stat
+            icon={<Star size={20} strokeWidth={1.6} />}
+            tone="brick"
+            value="4.95 / 5.0"
+            label="Food quality and hygiene rating"
+            demo
+          />
+          <Stat
+            icon={<CalendarClock size={20} strokeWidth={1.6} />}
+            tone="indigo"
+            value="Wedding mode"
+            label={
+              <Link to="/donor/post-food?mode=wedding">
+                Pre-schedule event &rarr;
+              </Link>
+            }
+          />
+        </StatGrid>
+
+        <section className="sp-mt-xl">
+          <div className="flex-between sp-mb-md" style={{ flexWrap: 'wrap', gap: 'var(--space-xs)' }}>
+            <h2 className="sp-section-title" style={{ fontSize: 'var(--size-xl)' }}>
+              Recent and active surplus listings
+            </h2>
+            <Link to="/donor/track" className="btn btn-outline btn-sm">
+              View all dispatches &rarr;
             </Link>
           </div>
-        </div>
 
-        <div className="kpi-grid">
-          <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
-            <div>
-              <div className="kpi-value">850</div>
-              <div className="kpi-label">Meals Shared to Date</div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-green"><Package size={22} strokeWidth={1.6} /></div>
-            <div>
-              <div className="kpi-value">{activeCount} Active</div>
-              <div className="kpi-label">Current Live Listings</div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-terracotta"><Star size={22} strokeWidth={1.6} /></div>
-            <div>
-              <div className="kpi-value">4.95 / 5.0</div>
-              <div className="kpi-label">Food Quality &amp; Hygiene Rating</div>
-            </div>
-          </div>
-
-          <div className="kpi-card">
-            <div className="kpi-icon-wrap kpi-icon-blue"><CalendarClock size={22} strokeWidth={1.6} /></div>
-            <div>
-              <div className="kpi-value">Wedding Mode</div>
-              <div className="kpi-label">
-                <Link to="/donor/post-food?mode=wedding" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>
-                  Pre-schedule event &rarr;
+          {displayDonations.length === 0 ? (
+            <EmptyState
+              icon={<Package size={24} />}
+              title="No surplus listings yet"
+              description="Post your first meal batch in under 30 seconds to notify nearby verified shelters."
+              action={
+                <Link to="/donor/post-food" className="btn btn-primary btn-md">
+                  Post surplus food
                 </Link>
-              </div>
+              }
+            />
+          ) : (
+            <div className="grid-cols-2" style={{ gap: 'var(--space-md)' }}>
+              {displayDonations.slice(0, 4).map((item) => (
+                <FoodCard key={item.id} donation={item} showTrackBtn trackUrl="/donor/track" />
+              ))}
             </div>
-          </div>
-        </div>
-
-        <div style={{ marginTop: 'var(--space-xl)' }}>
-          <div className="flex-between" style={{ marginBottom: 'var(--space-md)', flexWrap: 'wrap', gap: 'var(--space-xs)' }}>
-            <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Recent &amp; Active Surplus Listings</h2>
-            <Link to="/donor/track" className="btn btn-outline btn-sm">View All Dispatches &rarr;</Link>
-          </div>
-
-          <div className="grid-cols-2" style={{ gap: 'var(--space-md)' }}>
-            {donations.slice(0, 4).map((item) => (
-              <FoodCard key={item.id} donation={item} showTrackBtn trackUrl="/donor/track" />
-            ))}
-          </div>
-        </div>
+          )}
+        </section>
       </div>
-
-      <BottomTabBar portal="donor" />
     </PortalLayout>
   );
 }

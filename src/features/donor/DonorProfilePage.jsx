@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Award, Download, FileText, Star, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { Avatar, StatusPill } from '@/shared/components/ui';
 
 export default function DonorProfilePage() {
   const { currentUser } = useAuth();
@@ -41,20 +41,20 @@ export default function DonorProfilePage() {
             flexWrap: 'wrap'
           }}
         >
-          <img
+          <Avatar
             src={currentUser?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=200&q=80'}
-            alt={headChef}
-            style={{ width: '88px', height: '88px', borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--color-saffron)' }}
+            name={headChef}
+            size="xl"
           />
           <div style={{ flex: 1, minWidth: '220px' }}>
             <h1 style={{ fontSize: 'var(--font-size-xl)', marginBottom: '2px' }}>{orgName}</h1>
-            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', margin: 0 }}>
-              {headChef} • Gulberg III, Lahore
+            <p className="sp-muted-sm">
+              {headChef} &middot; Gulberg III, Lahore
             </p>
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', marginTop: 'var(--space-sm)' }}>
-              <span className="badge badge-saffron"><Award size={12} strokeWidth={1.75} /> Gold Donor</span>
-              <span className="badge badge-primary tabular-nums"><Utensils size={12} strokeWidth={1.75} /> 850+ Meals Saved</span>
-              <span className="badge badge-safe tabular-nums"><Star size={12} strokeWidth={1.75} /> 4.95 PFA Hygiene Rating</span>
+            <div className="sp-inline-wrap sp-mt-md">
+              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Award size={12} /> Gold donor</span>} />
+              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 850+ meals saved</span>} />
+              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><Star size={12} /> 4.95 PFA rating</span>} />
             </div>
           </div>
         </div>
@@ -145,8 +145,6 @@ export default function DonorProfilePage() {
           </div>
         </div>
       </div>
-
-      <BottomTabBar portal="donor" />
     </PortalLayout>
   );
 }

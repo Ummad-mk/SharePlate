@@ -1,0 +1,23 @@
+/* ==========================================================================
+   SharePlate Component Tokens
+   ========================================================================== */
+
+:root {
+  --btn-height-sm: 36px;
+  --btn-height-md: 44px;
+  --btn-height-lg: 50px;
+  --btn-radius: var(--radius-full);
+
+  --card-padding: var(--space-6);
+  --card-radius: var(--radius-16);
+  --card-rail-width: 4px;
+
+  --input-height: 44px;
+  --input-radius: var(--radius-12);
+  --input-border: var(--border-subtle);
+
+  --map-pin-available: var(--status-available);
+  --map-pin-urgent: var(--status-urgent);
+  --map-pin-claimed: var(--status-in-transit);
+  --map-pin-delivered: var(--status-delivered);
+}

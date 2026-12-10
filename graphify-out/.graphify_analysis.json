@@ -1,0 +1,336 @@
+{
+  "communities": {
+    "0": [
+      "ref_lucide_react",
+      "ref_react",
+      "ref_react_router_dom",
+      "src_features_auth_loginpage",
+      "src_features_auth_loginpage_loginpage",
+      "src_features_auth_loginpage_quick_roles",
+      "src_features_public_aboutpage",
+      "src_features_public_aboutpage_aboutpage",
+      "src_features_public_homepage",
+      "src_features_public_homepage_homepage",
+      "src_features_public_homepage_livestripcard",
+      "src_features_public_homepage_testimonials",
+      "src_features_public_howitworkspage",
+      "src_features_public_howitworkspage_howitworkspage",
+      "src_features_receiver_receiverclaimspage",
+      "src_features_receiver_receiverclaimspage_receiverclaimspage",
+      "src_features_receiver_receiverprofilepage",
+      "src_features_receiver_receiverprofilepage_receiverprofilepage",
+      "src_shared_components_notificationbell",
+      "src_shared_components_notificationbell_notificationbell",
+      "src_shared_context_themecontext",
+      "src_shared_context_themecontext_themecontext",
+      "src_shared_context_themecontext_usetheme",
+      "src_shared_context_toastcontext",
+      "src_shared_context_toastcontext_toastcontext",
+      "src_shared_context_toastcontext_usetoast",
+      "src_shared_layouts_index",
+      "src_shared_layouts_portallayout",
+      "src_shared_layouts_portallayout_portal_menus",
+      "src_shared_layouts_publiclayout",
+      "src_shared_layouts_publiclayout_publiclayout"
+    ],
+    "1": [
+      "src_app_app",
+      "src_app_app_aboutpage",
+      "src_app_app_admindashboardpage",
+      "src_app_app_app",
+      "src_app_app_donordashboardpage",
+      "src_app_app_donorpostfoodpage",
+      "src_app_app_donorprofilepage",
+      "src_app_app_donortrackpage",
+      "src_app_app_homepage",
+      "src_app_app_howitworkspage",
+      "src_app_app_impactpage",
+      "src_app_app_loginpage",
+      "src_app_app_pagefallback",
+      "src_app_app_receiverclaimspage",
+      "src_app_app_receiverfeedpage",
+      "src_app_app_receivermappage",
+      "src_app_app_receiverprofilepage",
+      "src_app_app_volunteertaskspage",
+      "src_shared_components_index",
+      "src_shared_components_protectedroute",
+      "src_shared_components_protectedroute_protectedroute",
+      "src_shared_components_toastcontainer",
+      "src_shared_components_toastcontainer_icon_colors",
+      "src_shared_components_toastcontainer_icons",
+      "src_shared_components_toastcontainer_toastcontainer"
+    ],
+    "2": [
+      "src_app_providers",
+      "src_app_providers_appproviders",
+      "src_main",
+      "src_shared_context_authcontext",
+      "src_shared_context_authcontext_authcontext",
+      "src_shared_context_authcontext_authprovider",
+      "src_shared_context_authcontext_readstoreduser",
+      "src_shared_context_donationscontext",
+      "src_shared_context_donationscontext_donationscontext",
+      "src_shared_context_donationscontext_donationsprovider",
+      "src_shared_context_donationscontext_readorseed",
+      "src_shared_context_index",
+      "src_shared_context_themecontext_themeprovider",
+      "src_shared_context_toastcontext_toastprovider",
+      "src_shared_data_seeddata",
+      "src_shared_data_seeddata_default_users",
+      "src_shared_data_seeddata_initial_claims",
+      "src_shared_data_seeddata_initial_donations",
+      "src_shared_data_seeddata_initial_impact",
+      "src_shared_data_seeddata_initial_notifications",
+      "src_shared_data_seeddata_initial_tasks",
+      "src_shared_data_seeddata_role_dashboard_routes",
+      "src_shared_data_seeddata_roles",
+      "src_shared_data_seeddata_storage_keys",
+      "src_styles_style"
+    ],
+    "3": [
+      "package",
+      "package_dependencies",
+      "package_dependencies_leaflet",
+      "package_dependencies_lucide_react",
+      "package_dependencies_react",
+      "package_dependencies_react_dom",
+      "package_dependencies_react_router_dom",
+      "package_devdependencies",
+      "package_devdependencies_vite",
+      "package_devdependencies_vitejs_plugin_react",
+      "package_name",
+      "package_private",
+      "package_scripts",
+      "package_scripts_build",
+      "package_scripts_dev",
+      "package_scripts_preview",
+      "package_type",
+      "package_version",
+      "ref_leaflet",
+      "ref_node_path",
+      "ref_react_dom",
+      "ref_vite",
+      "ref_vitejs_plugin_react",
+      "vite_config"
+    ],
+    "4": [
+      "src_features_donor_donordashboardpage",
+      "src_features_donor_donordashboardpage_donordashboardpage",
+      "src_features_donor_donorpostfoodpage",
+      "src_features_donor_donorpostfoodpage_category_type_map",
+      "src_features_donor_donorpostfoodpage_donorpostfoodpage",
+      "src_features_donor_donorpostfoodpage_tolocalinputiso",
+      "src_features_donor_donorprofilepage",
+      "src_features_donor_donorprofilepage_donorprofilepage",
+      "src_features_donor_donortrackpage",
+      "src_features_donor_donortrackpage_donortrackpage",
+      "src_features_donor_donortrackpage_status_labels",
+      "src_features_donor_donortrackpage_steps",
+      "src_features_receiver_receiverfeedpage_receiverfeedpage",
+      "src_features_volunteer_volunteertaskspage",
+      "src_features_volunteer_volunteertaskspage_sample_dispatches",
+      "src_features_volunteer_volunteertaskspage_volunteertaskspage",
+      "src_shared_components_bottomtabbar",
+      "src_shared_components_bottomtabbar_bottomtabbar",
+      "src_shared_components_bottomtabbar_donor_tabs",
+      "src_shared_components_bottomtabbar_receiver_tabs",
+      "src_shared_context_authcontext_useauth",
+      "src_shared_context_donationscontext_usedonations",
+      "src_shared_layouts_portallayout_portallayout"
+    ],
+    "5": [
+      "src_features_admin_admindashboardpage",
+      "src_features_admin_admindashboardpage_admindashboardpage",
+      "src_features_admin_admindashboardpage_countdowncell",
+      "src_features_receiver_receiverfeedpage",
+      "src_features_receiver_receiverfeedpage_categories",
+      "src_shared_components_foodcard",
+      "src_shared_components_foodcard_foodcard",
+      "src_shared_utils_format",
+      "src_shared_utils_format_formatcountdown",
+      "src_shared_utils_format_getstatusbadge"
+    ],
+    "6": [
+      "src_features_public_components_impactcharts",
+      "src_features_public_components_impactcharts_category_data",
+      "src_features_public_components_impactcharts_categorydoughnutchart",
+      "src_features_public_components_impactcharts_monthly_data",
+      "src_features_public_components_impactcharts_monthlylinechart",
+      "src_features_public_impactpage",
+      "src_features_public_impactpage_impactpage"
+    ],
+    "7": [
+      "src_features_receiver_receivermappage",
+      "src_features_receiver_receivermappage_receivermappage",
+      "src_shared_components_mapview",
+      "src_shared_components_mapview_createpin",
+      "src_shared_components_mapview_default_center",
+      "src_shared_components_mapview_mapview",
+      "src_shared_data_seeddata_demo_geo_database"
+    ],
+    "8": [
+      "jsconfig",
+      "jsconfig_compileroptions",
+      "jsconfig_compileroptions_baseurl",
+      "jsconfig_compileroptions_paths",
+      "jsconfig_include"
+    ],
+    "9": [
+      "index_html_entry",
+      "shareplate_brand_logo"
+    ]
+  },
+  "cohesion": {
+    "0": 0.17419354838709677,
+    "1": 0.14666666666666667,
+    "2": 0.16,
+    "3": 0.10144927536231885,
+    "4": 0.22134387351778656,
+    "5": 0.37777777777777777,
+    "6": 0.47619047619047616,
+    "7": 0.42857142857142855,
+    "8": 0.4,
+    "9": 1.0
+  },
+  "gods": [
+    {
+      "id": "src_shared_context_toastcontext_usetoast",
+      "label": "useToast()",
+      "degree": 30
+    },
+    {
+      "id": "src_shared_layouts_portallayout_portallayout",
+      "label": "PortalLayout()",
+      "degree": 25
+    },
+    {
+      "id": "ref_react",
+      "label": "react",
+      "degree": 24
+    },
+    {
+      "id": "src_shared_context_donationscontext_usedonations",
+      "label": "useDonations()",
+      "degree": 24
+    },
+    {
+      "id": "ref_lucide_react",
+      "label": "lucide-react",
+      "degree": 22
+    },
+    {
+      "id": "ref_react_router_dom",
+      "label": "react-router-dom",
+      "degree": 20
+    },
+    {
+      "id": "src_app_app_app",
+      "label": "App()",
+      "degree": 20
+    },
+    {
+      "id": "src_shared_context_authcontext_useauth",
+      "label": "useAuth()",
+      "degree": 20
+    },
+    {
+      "id": "src_shared_layouts_publiclayout_publiclayout",
+      "label": "PublicLayout()",
+      "degree": 12
+    },
+    {
+      "id": "src_shared_components_bottomtabbar_bottomtabbar",
+      "label": "BottomTabBar()",
+      "degree": 9
+    }
+  ],
+  "surprises": [
+    {
+      "source": "index.html (Vite App Entry)",
+      "target": "SharePlate Brand Logo",
+      "source_files": [
+        "index.html",
+        "public/assets/shareplate_logo.svg"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "references",
+      "why": "crosses file types (doc ↔ image); connects across different repos/directories"
+    },
+    {
+      "source": "AdminDashboardPage()",
+      "target": "useDonations()",
+      "source_files": [
+        "src/features/admin/AdminDashboardPage.jsx",
+        "src/shared/context/DonationsContext.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "AdminDashboardPage()",
+      "target": "useToast()",
+      "source_files": [
+        "src/features/admin/AdminDashboardPage.jsx",
+        "src/shared/context/ToastContext.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "AdminDashboardPage()",
+      "target": "PortalLayout()",
+      "source_files": [
+        "src/features/admin/AdminDashboardPage.jsx",
+        "src/shared/layouts/PortalLayout.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    },
+    {
+      "source": "LoginPage()",
+      "target": "useAuth()",
+      "source_files": [
+        "src/features/auth/LoginPage.jsx",
+        "src/shared/context/AuthContext.jsx"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `react` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`?",
+      "why": "High betweenness centrality (0.132) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `index.html (Vite App Entry)`, `SharePlate Brand Logo` to the rest of the system?",
+      "why": "2 weakly-connected nodes found - possible documentation gaps or missing edges."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 1` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.14666666666666667 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `react-router-dom` connect `Community 0` to `Community 1`, `Community 2`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`?",
+      "why": "High betweenness centrality (0.092) - this node is a cross-community bridge."
+    },
+    {
+      "type": "low_cohesion",
+      "question": "Should `Community 3` be split into smaller, more focused modules?",
+      "why": "Cohesion score 0.10144927536231885 - nodes in this community are weakly interconnected."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `lucide-react` connect `Community 0` to `Community 1`, `Community 3`, `Community 4`, `Community 5`, `Community 6`, `Community 7`?",
+      "why": "High betweenness centrality (0.081) - this node is a cross-community bridge."
+    }
+  ]
+}

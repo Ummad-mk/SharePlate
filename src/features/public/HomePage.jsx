@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bike, Handshake, Map, MapPin, Package, Search, Smartphone, Utensils } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Bike, Clock, Handshake, Map, MapPin, Package, Search, Smartphone, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
+import { CountdownChip, StatusPill } from '@/shared/components/ui';
 
 const TESTIMONIALS = [
   {
@@ -44,33 +45,27 @@ function LiveStripCard({ item }) {
     <div className="scroller-card">
       <div className="card" style={{ height: '100%' }}>
         <div className="card-img-wrap" style={{ height: '160px' }}>
-          <span className="badge badge-safe badge-overlay">Fresh &amp; Safe</span>
+          <StatusPill status="available" label="Fresh & safe" className="badge-overlay" />
           <img src={item.photo} alt={item.title} loading="lazy" />
         </div>
         <div className="card-body">
-          <h4 className="card-title" style={{ fontSize: '14px', minHeight: '38px' }}>{item.title}</h4>
-          <div className="card-meta" style={{ marginTop: '4px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+          <h4 className="card-title">{item.title}</h4>
+          <div className="card-meta">
+            <span className="sp-inline-gap-xs">
               <Package size={13} strokeWidth={1.6} />
               {item.quantity}
             </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span className="sp-inline-gap-xs">
               <MapPin size={13} strokeWidth={1.6} />
               {item.distance}
             </span>
           </div>
-          <div style={{ marginTop: '10px' }}>
-            <div
-              className={`countdown-chip${countdown.isExpired ? ' badge-urgent' : ''}${
-                !countdown.isExpired && countdown.isUrgent ? ' expiring-soon' : ''
-              }`}
-            >
-              {countdown.text}
-            </div>
+          <div style={{ marginTop: 'auto', paddingTop: 'var(--space-xs)' }}>
+            <CountdownChip text={countdown.text} urgent={countdown.isExpired || countdown.isUrgent} />
           </div>
         </div>
         <div className="card-footer">
-          <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+          <span className="sp-muted-xs">
             {item.donor ? item.donor.name.split(' ')[0] : 'Partner'}
           </span>
           <Link to="/login" className="btn btn-primary btn-sm">
@@ -150,36 +145,77 @@ export default function HomePage() {
       {/* 1. Hero Section */}
       <section className="hero-section" aria-labelledby="hero-heading">
         <div className="container">
-          <div className="hero-content fade-in">
-            <div className="hero-badge">
-              <span>Zero Food Waste Network</span>
+          <div className="hero-grid">
+            <div className="hero-content fade-in">
+              <h1 id="hero-heading" className="hero-title">
+                Good food deserves a plate, not a bin.
+              </h1>
+
+              <p className="hero-subtitle">
+                Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.
+              </p>
+
+              <div className="hero-actions">
+                <Link to="/donor/post-food" className="btn btn-primary btn-lg">
+                  <Utensils size={18} strokeWidth={1.6} />
+                  <span>Donate food</span>
+                </Link>
+                <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
+                  <Search size={18} strokeWidth={1.6} />
+                  <span>Find food</span>
+                </Link>
+              </div>
+
+              <div className="hero-live-counter">
+                <Utensils size={15} strokeWidth={1.75} style={{ color: 'var(--color-saffron-light)' }} aria-hidden="true" />
+                <span>
+                  <strong className="tabular-nums">{(impact.mealsSaved || 14850).toLocaleString()}</strong> warm meals shared across Lahore
+                </span>
+              </div>
             </div>
 
-            <h1 id="hero-heading" className="hero-title">
-              Good food deserves a plate, not a bin.
-            </h1>
+            <aside className="hero-ledger" aria-label="Active Surplus Dispatch">
+              <div className="hero-ledger-header">
+                <h2 className="hero-ledger-title">Active Dispatch</h2>
+                <span className="hero-ledger-meta tabular-nums">
+                  {availableDonations.length} active {availableDonations.length === 1 ? 'batch' : 'batches'}
+                </span>
+              </div>
 
-            <p className="hero-subtitle">
-              Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.
-            </p>
+              {availableDonations.length === 0 ? (
+                <p style={{ fontSize: 'var(--font-size-sm)', color: '#C2D0C8', paddingBlock: 'var(--space-md)' }}>
+                  All listed surplus has been claimed. Post a new batch anytime.
+                </p>
+              ) : (
+                <div className="hero-ledger-list">
+                  {availableDonations.slice(0, 3).map((item) => {
+                    const cd = formatCountdown(item.safeUntil);
+                    return (
+                      <div key={item.id} className="hero-ledger-row">
+                        <div style={{ minWidth: 0 }}>
+                          <div className="hero-ledger-item-title">{item.title}</div>
+                          <div className="hero-ledger-item-sub">
+                            {item.quantity} &middot; {item.distance || 'Lahore'}
+                          </div>
+                        </div>
+                        <StatusPill
+                          status={cd.isExpired || cd.isUrgent ? 'urgent' : 'available'}
+                          label={cd.text}
+                          showDot={false}
+                        />
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
 
-            <div className="hero-actions">
-              <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-                <Utensils size={18} strokeWidth={1.6} />
-                <span>Donate Food</span>
-              </Link>
-              <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
-                <Search size={18} strokeWidth={1.6} />
-                <span>Find Food</span>
-              </Link>
-            </div>
-
-            <div className="hero-live-counter">
-              <span className="pulsing-dot" aria-hidden="true" />
-              <span>
-                <strong className="tabular-nums">{(impact.mealsSaved || 14850).toLocaleString()}</strong> warm meals shared so far
-              </span>
-            </div>
+              <div className="hero-ledger-footer">
+                <span>45 min average rescue</span>
+                <Link to="/receiver/feed" style={{ color: 'var(--color-saffron-light)', fontWeight: 600 }}>
+                  Open Live Feed &rarr;
+                </Link>
+              </div>
+            </aside>
           </div>
         </div>
       </section>
@@ -189,7 +225,6 @@ export default function HomePage() {
         <div className="container">
           <div className="strip-header">
             <div>
-              <span className="section-tag">Live Feed</span>
               <h2 id="strip-heading" style={{ fontSize: 'var(--font-size-xl)' }}>
                 Surplus Available Right Now
               </h2>
@@ -215,7 +250,6 @@ export default function HomePage() {
       <section className="section-wrapper" aria-labelledby="how-heading">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Simple &amp; Transparent</span>
             <h2 id="how-heading" className="section-title">How SharePlate Works</h2>
             <p className="section-subtitle">
               Food rescues take under 45 minutes on average, preventing edible meals from reaching landfills.
@@ -225,9 +259,9 @@ export default function HomePage() {
           <div className="how-it-works-grid">
             <div className="step-card">
               <div className="step-icon-box" aria-hidden="true">
-                <Smartphone size={26} strokeWidth={1.6} />
+                <Smartphone size={24} strokeWidth={1.6} />
               </div>
-              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>1. Post Surplus</h3>
+              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>Post Surplus</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Donors snap a photo, enter quantity, and set safe consumption time. Wedding mode enables scheduled large-batch pickups.
               </p>
@@ -235,9 +269,9 @@ export default function HomePage() {
 
             <div className="step-card">
               <div className="step-icon-box" aria-hidden="true">
-                <Handshake size={26} strokeWidth={1.6} />
+                <Handshake size={24} strokeWidth={1.6} />
               </div>
-              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>2. Instant Match</h3>
+              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>Instant Match</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Nearby verified orphanages, shelters, and hunger relief NGOs get notified instantly and claim the exact food quantity they need.
               </p>
@@ -245,9 +279,9 @@ export default function HomePage() {
 
             <div className="step-card">
               <div className="step-icon-box" aria-hidden="true">
-                <Bike size={26} strokeWidth={1.6} />
+                <Bike size={24} strokeWidth={1.6} />
               </div>
-              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>3. Volunteer Rescue</h3>
+              <h3 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-xs)' }}>Volunteer Rescue</h3>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
                 Local volunteers accept the pickup route, verify the 4-digit handover OTP, and deliver meals safely in thermal bags.
               </p>
@@ -263,26 +297,26 @@ export default function HomePage() {
             <h2 id="impact-heading" className="section-title" style={{ color: '#FFFFFF' }}>
               Measurable Community Impact
             </h2>
-            <p className="section-subtitle" style={{ color: 'rgba(255,255,255,0.85)' }}>
+            <p className="section-subtitle" style={{ color: '#D2DFD8' }}>
               Every rescue across Lahore saves nutritious meals and prevents harmful landfill methane emissions.
             </p>
           </div>
 
           <div className="impact-grid">
             <div className="impact-stat">
-              <div className="impact-number">{counts.mealsSaved.toLocaleString()}</div>
+              <div className="impact-number tabular-nums">{counts.mealsSaved.toLocaleString()}</div>
               <div className="impact-label">Warm Meals Shared</div>
             </div>
             <div className="impact-stat">
-              <div className="impact-number">{counts.kgDiverted.toLocaleString()} kg</div>
+              <div className="impact-number tabular-nums">{counts.kgDiverted.toLocaleString()} kg</div>
               <div className="impact-label">Surplus Food Diverted</div>
             </div>
             <div className="impact-stat">
-              <div className="impact-number">{counts.activeDonors.toLocaleString()}</div>
+              <div className="impact-number tabular-nums">{counts.activeDonors.toLocaleString()}</div>
               <div className="impact-label">Active Donor Kitchens</div>
             </div>
             <div className="impact-stat">
-              <div className="impact-number">{counts.partnerNGOs.toLocaleString()}</div>
+              <div className="impact-number tabular-nums">{counts.partnerNGOs.toLocaleString()}</div>
               <div className="impact-label">Verified Partner NGOs</div>
             </div>
           </div>
@@ -293,7 +327,6 @@ export default function HomePage() {
       <section className="section-wrapper" style={{ background: 'var(--color-bg-alt)' }} aria-labelledby="stories-heading">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Human Impact</span>
             <h2 id="stories-heading" className="section-title">Stories of Hope</h2>
             <p className="section-subtitle">Real moments of dignity, kindness, and nourishment across our network.</p>
           </div>
@@ -305,7 +338,7 @@ export default function HomePage() {
               aria-label="Previous Testimonial"
               onClick={() => setSlideIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
             >
-              &#8592;
+              <ArrowLeft size={18} strokeWidth={1.75} />
             </button>
             <button
               type="button"
@@ -313,7 +346,7 @@ export default function HomePage() {
               aria-label="Next Testimonial"
               onClick={() => setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
             >
-              &#8594;
+              <ArrowRight size={18} strokeWidth={1.75} />
             </button>
 
             <div
@@ -341,7 +374,6 @@ export default function HomePage() {
       <section className="section-wrapper" aria-labelledby="map-preview-heading">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">Hyper-local Network</span>
             <h2 id="map-preview-heading" className="section-title">Active Food Pins Near You</h2>
             <p className="section-subtitle">
               Real-time rescue locations in your vicinity. Click any pin to see food details and time remaining.
@@ -361,17 +393,17 @@ export default function HomePage() {
       </section>
 
       {/* 7. CTA Banner */}
-      <section className="section-wrapper" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
-        <div className="container text-center" style={{ textAlign: 'center', maxWidth: '720px', marginInline: 'auto' }}>
-          <h2 style={{ fontSize: 'var(--font-size-2xl)', marginBottom: 'var(--space-xs)' }}>
-            Ready to Rescue Your First Meal?
+      <section className="section-wrapper sp-surface-band-top">
+        <div className="container sp-narrow-center">
+          <h2 className="sp-section-title">
+            Ready to rescue your first meal?
           </h2>
-          <p style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--space-lg)' }}>
-            Join hundreds of restaurants, wedding halls, shelters, and volunteer riders across Lahore.
+          <p className="sp-muted-sm sp-mb-lg">
+            Join restaurants, wedding halls, shelters, and volunteer riders across Lahore.
           </p>
-          <div style={{ display: 'flex', gap: 'var(--space-sm)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/login" className="btn btn-primary btn-lg">Get Started Now</Link>
-            <Link to="/impact" className="btn btn-outline btn-lg">Explore Live Impact</Link>
+          <div className="sp-center-actions">
+            <Link to="/login" className="btn btn-primary btn-lg">Get started</Link>
+            <Link to="/impact" className="btn btn-outline btn-lg">Explore live impact</Link>
           </div>
         </div>
       </section>

@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
+import { createMapPin, getMapPinColors } from '@/shared/components/map';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { Button, PageHeader, RoleBadge, StatusPill } from '@/shared/components/ui';
 
 const SAMPLE_DISPATCHES = [
   {
@@ -73,20 +75,13 @@ export default function VolunteerTasksPage() {
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
-    const pickupIcon = L.divIcon({
-      className: 'custom-map-marker',
-      html: `<div style="background:#f59e0b;color:#16201B;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid #fff;">1</div>`,
-      iconSize: [28, 28]
-    });
+    const colors = getMapPinColors();
+    const pickupIcon = createMapPin(colors.claimed, '1', { size: 'sm', darkText: true });
     L.marker([31.4755, 74.342], { icon: pickupIcon })
       .addTo(map)
       .bindPopup('<b>Pickup</b><br>Arfa Tower Tech Cafeteria');
 
-    const dropoffIcon = L.divIcon({
-      className: 'custom-map-marker',
-      html: `<div style="background:#1f5c4a;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid #fff;">2</div>`,
-      iconSize: [28, 28]
-    });
+    const dropoffIcon = createMapPin(colors.delivered, '2', { size: 'sm' });
     L.marker([31.505, 74.298], { icon: dropoffIcon })
       .addTo(map)
       .bindPopup('<b>Dropoff</b><br>Edhi Foundation Shelter Home');
@@ -99,7 +94,7 @@ export default function VolunteerTasksPage() {
         [31.505, 74.298]
       ],
       {
-        color: '#1f5c4a',
+        color: colors.delivered,
         weight: 4,
         dashArray: '6, 8',
         opacity: 0.85
@@ -155,66 +150,38 @@ export default function VolunteerTasksPage() {
 
   return (
     <PortalLayout portal="volunteer">
-      <div className="container" style={{ paddingTop: 'var(--space-lg)' }}>
-        {/* Greeting & Online Status */}
-        <div className="dashboard-header-flex" style={{ marginBottom: 'var(--space-lg)' }}>
-          <div className="dashboard-title-group">
-            <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', marginBottom: '4px' }}>
-              <span className="role-badge role-badge-volunteer">Volunteer Hero</span>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '6px',
-                  fontSize: '12px',
-                  color: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)',
-                  fontWeight: 500
+      <div className="container sp-page-pad">
+        <PageHeader
+          eyebrow={
+            <span className="sp-inline-gap">
+              <RoleBadge role="volunteer" />
+              <StatusPill
+                status={isOnline ? 'available' : 'expired'}
+                label={isOnline ? 'Online & GPS active' : 'Offline'}
+              />
+            </span>
+          }
+          title={currentUser?.name || 'Hamza Malik'}
+          subtitle="Swift Wheels Lahore volunteer · 42 hunger relief missions completed this month."
+          actions={
+            <div className="sp-inline-wrap">
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  setIsOnline((prev) => !prev);
+                  toast(isOnline ? 'Dispatch status set to Offline' : 'Online for live dispatches.', 'info', 2500);
                 }}
               >
-                <span
-                  style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    background: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)'
-                  }}
-                />
-                {isOnline ? 'Online & GPS Active' : 'Offline'}
-              </span>
+                {isOnline ? 'Active for dispatches' : 'Go online'}
+              </Button>
+              <Button variant="primary" size="sm" onClick={jumpToMap}>
+                <Navigation size={14} strokeWidth={1.6} />
+                <span>Jump to route map</span>
+              </Button>
             </div>
-            <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>
-              {currentUser?.name || 'Hamza Malik'}
-            </h1>
-            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-              Swift Wheels Lahore Volunteer • 42 hunger relief missions completed this month.
-            </p>
-          </div>
-          <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              style={{ borderColor: 'var(--color-primary)', color: 'var(--color-primary)' }}
-              onClick={() => {
-                setIsOnline((prev) => !prev);
-                toast(isOnline ? 'Dispatch status set to Offline' : 'Online for live dispatches.', 'info', 2500);
-              }}
-            >
-              <span
-                style={{
-                  width: '7px',
-                  height: '7px',
-                  borderRadius: '50%',
-                  background: isOnline ? 'var(--color-success)' : 'var(--color-text-muted)'
-                }}
-              />
-              <span>{isOnline ? 'Active for Dispatches' : 'Go Online'}</span>
-            </button>
-            <button type="button" className="btn btn-primary btn-sm" onClick={jumpToMap}>
-              <Navigation size={14} strokeWidth={1.6} />
-              <span>Jump to Route Map</span>
-            </button>
-          </div>
-        </div>
+          }
+        />
 
         {/* Volunteer KPI Grid */}
         <div className="kpi-grid">

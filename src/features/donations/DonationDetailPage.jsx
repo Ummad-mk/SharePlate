@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, ShieldCheck } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useCountdown } from '@/shared/hooks/useCountdown.js';
 import { claimsApi } from '@/shared/api';
@@ -97,8 +98,11 @@ export default function DonationDetailPage() {
     }
   };
 
+  const Layout = currentUser ? PortalLayout : PublicLayout;
+  const layoutProps = currentUser ? { portal: currentUser.role } : {};
+
   return (
-    <PublicLayout>
+    <Layout {...layoutProps}>
       <div className="container" style={{ maxWidth: '900px', paddingBlock: 'var(--space-xl)' }}>
         <div style={{ marginBottom: 'var(--space-md)' }}>
           <Link to="/receiver/feed" className="btn btn-outline btn-sm">
@@ -212,6 +216,6 @@ export default function DonationDetailPage() {
           onConfirm={handleConfirmClaim}
         />
       )}
-    </PublicLayout>
+    </Layout>
   );
 }

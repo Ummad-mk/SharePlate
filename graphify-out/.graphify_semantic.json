@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {
+      "id": "index_html_entry",
+      "label": "index.html (Vite App Entry)",
+      "file_type": "document",
+      "source_file": "index.html",
+      "source_location": "sec-entry",
+      "_origin": "semantic"
+    },
+    {
+      "id": "shareplate_brand_logo",
+      "label": "SharePlate Brand Logo",
+      "file_type": "image",
+      "source_file": "public/assets/shareplate_logo.svg",
+      "source_location": "asset",
+      "_origin": "semantic"
+    }
+  ],
+  "edges": [
+    {
+      "source": "index_html_entry",
+      "target": "shareplate_brand_logo",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "index.html",
+      "_origin": "semantic"
+    }
+  ],
+  "hyperedges": [],
+  "input_tokens": 0,
+  "output_tokens": 0
+}

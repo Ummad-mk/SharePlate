@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Camera, Copy, MapPin, Navigation, Plus, Sparkles, Trash2 } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import { PageHeader, Stepper } from '@/shared/components/ui';
 import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { compressImageFile } from '@/shared/utils/imageCompress.js';
@@ -241,18 +241,29 @@ export default function DonorPostFoodPage() {
     setTimeout(() => navigate('/donor/dashboard'), 900);
   };
 
+  const currentStep = safetyCert ? 2 : title.trim().length >= 5 && quantity.trim() ? 1 : 0;
+
   return (
     <PortalLayout portal="donor">
-      <div className="container" style={{ maxWidth: '760px', paddingTop: 'var(--space-lg)' }}>
-        <div style={{ marginBottom: 'var(--space-md)' }}>
-          <Link to="/donor/dashboard" className="btn btn-outline btn-sm" style={{ marginBottom: 'var(--space-xs)' }}>
-            &larr; Back to Dashboard
-          </Link>
-          <h1 style={{ fontSize: 'var(--font-size-2xl)' }}>Post Surplus Food</h1>
-          <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-            Takes under 60 seconds. Local shelters and delivery volunteers will be alerted immediately.
-          </p>
-        </div>
+      <div className="container sp-page-pad" style={{ maxWidth: '760px' }}>
+        <PageHeader
+          eyebrow={
+            <Link to="/donor/dashboard" className="btn btn-outline btn-sm">
+              &larr; Back to dashboard
+            </Link>
+          }
+          title="Post surplus food"
+          subtitle="Takes under 60 seconds. Local shelters and delivery volunteers will be alerted immediately."
+        />
+
+        <Stepper
+          steps={[
+            { id: 'details', label: 'Food details' },
+            { id: 'pickup', label: 'Pickup & safety' },
+            { id: 'confirm', label: 'Confirm' },
+          ]}
+          currentStep={currentStep}
+        />
 
         <div className="form-card fade-in">
           <form onSubmit={handleSubmit} noValidate>
@@ -578,8 +589,6 @@ export default function DonorPostFoodPage() {
           </form>
         </div>
       </div>
-
-      <BottomTabBar portal="donor" />
     </PortalLayout>
   );
 }

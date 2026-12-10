@@ -1,0 +1,98 @@
+/* ==========================================================================
+   SharePlate Primitive Tokens (Raw values only — never used directly in UI)
+   ========================================================================== */
+
+:root {
+  /* Warm Paper & Ink Neutrals (Sand) */
+  --sand-0: #FFFFFF;
+  --sand-50: #FBF6EC;
+  --sand-100: #F3EADA;
+  --sand-200: #E3D6BF;
+  --sand-300: #D1BFA2;
+  --sand-500: #6D6558;
+  --sand-700: #534C41;
+  --sand-900: #1E1A16;
+
+  /* Nocturnal Forest Neutrals (Dark mode & dark sections) */
+  --forest-950: #141A17;
+  --forest-900: #16201B;
+  --forest-850: #1C2420;
+  --forest-800: #23322B;
+  --forest-700: #2D4037;
+  --forest-300: #C2D0C8;
+  --forest-200: #D2DFD8;
+  --forest-100: #ECEAE4;
+
+  /* Shalimar Green (Primary) */
+  --green-50: #E3F0EA;
+  --green-500: #2F7D4F;
+  --green-600: #1D5A45;
+  --green-700: #154536;
+  --green-400: #52B788;
+
+  /* Haldi / Saffron (Accent CTA) */
+  --haldi-50: #FEF3C7;
+  --haldi-200: #FDE68A;
+  --haldi-500: #E8A317;
+  --haldi-600: #B87C0B;
+
+  /* Brick / Terracotta (Urgency) */
+  --brick-50: #F8E4DC;
+  --brick-600: #C2502E;
+  --brick-700: #9E3B1E;
+
+  /* Indigo Dye (Info / Dispatch) */
+  --indigo-50: #E6ECF5;
+  --indigo-600: #2F4B7C;
+  --indigo-400: #6B8FD1;
+
+  /* Semantic Status Raw */
+  --danger-50: #FEE2E2;
+  --danger-600: #B91C1C;
+  --danger-400: #F87171;
+
+  /* Typography Families */
+  --font-serif: 'Fraunces', Georgia, serif;
+  --font-sans: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Type Scale */
+  --size-12: 0.75rem;
+  --size-14: 0.875rem;
+  --size-16: 1rem;
+  --size-18: 1.125rem;
+  --size-20: 1.25rem;
+  --size-24: 1.5rem;
+  --size-30: 1.875rem;
+  --size-36: 2.25rem;
+  --size-48: 3rem;
+
+  /* Spacing Scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-18: 4.5rem;
+
+  /* Radii */
+  --radius-4: 4px;
+  --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 2px rgba(30, 26, 22, 0.04);
+  --shadow-2: 0 2px 8px rgba(30, 26, 22, 0.06);
+  --shadow-3: 0 8px 20px rgba(30, 26, 22, 0.08);
+  --shadow-4: 0 16px 32px rgba(30, 26, 22, 0.12);
+
+  /* Motion */
+  --dur-100: 100ms;
+  --dur-200: 200ms;
+  --dur-300: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

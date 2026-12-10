@@ -1,44 +1,39 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Bike, Handshake, Moon, ShieldCheck, Sun, Utensils } from 'lucide-react';
+import { Bike, Handshake, ShieldCheck, Utensils } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 
 const QUICK_ROLES = [
   {
     role: 'donor',
     Icon: Utensils,
     title: 'Donor Portal',
-    subtitle: 'Post & track meals',
-    borderColor: 'var(--color-border)'
+    subtitle: 'Post & track meals'
   },
   {
     role: 'receiver',
     Icon: Handshake,
     title: 'Receiver Portal',
-    subtitle: 'Browse feed & claims',
-    borderColor: 'var(--color-border)'
+    subtitle: 'Browse feed & claims'
   },
   {
     role: 'volunteer',
     Icon: Bike,
     title: 'Volunteer Hero',
-    subtitle: 'Rescue tasks & route',
-    borderColor: 'var(--color-border)'
+    subtitle: 'Rescue tasks & route'
   },
   {
     role: 'admin',
     Icon: ShieldCheck,
     title: 'Admin Console',
-    subtitle: 'Platform moderation',
-    borderColor: 'var(--color-border)'
+    subtitle: 'Platform moderation'
   }
 ];
 
 export default function LoginPage() {
   const { loginAs } = useAuth();
-  const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -69,40 +64,16 @@ export default function LoginPage() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', background: 'var(--color-bg)' }}>
-      <header className="navbar" role="banner">
-        <div className="container nav-container">
-          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
-            <img src="/assets/shareplate_logo.svg" alt="SharePlate Logo" className="brand-logo-img" width="36" height="36" />
-            <span className="logo-text">Share<span>Plate</span></span>
-          </Link>
-
-          <div className="nav-actions">
-            <button
-              type="button"
-              className="btn-icon theme-toggle-btn"
-              aria-label="Toggle Dark Mode"
-              onClick={toggleTheme}
-            >
-              {theme === 'dark' ? <Sun size={18} strokeWidth={1.6} /> : <Moon size={18} strokeWidth={1.6} />}
-            </button>
-            <Link to="/" className="btn btn-outline btn-sm">&larr; Back Home</Link>
-          </div>
-        </div>
-      </header>
-
-      <main style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-xl) var(--space-md)' }}>
-        <div className="container" style={{ maxWidth: '520px' }}>
+    <AuthLayout backTo="/" backLabel="← Back home" maxWidth="520px">
           <div className="form-card fade-in">
             <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
               <img
-                src="/assets/shareplate_logo.svg"
+                src="/assets/shareplate_mark.svg"
                 alt="SharePlate Logo"
                 className="brand-logo-img"
-                style={{ width: '64px', height: '64px', margin: '0 auto var(--space-sm)' }}
+                style={{ width: '56px', height: '56px', margin: '0 auto var(--space-sm)' }}
               />
-              <span className="section-tag">Role-Based Access</span>
-              <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: 'var(--space-xs)', marginBottom: 'var(--space-2xs)' }}>
+              <h1 style={{ fontSize: 'var(--font-size-2xl)', marginBottom: 'var(--space-2xs)' }}>
                 Sign in to SharePlate
               </h1>
               <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
@@ -110,24 +81,8 @@ export default function LoginPage() {
               </p>
             </div>
 
-            <div
-              style={{
-                marginBottom: 'var(--space-xl)',
-                background: 'var(--color-bg-alt)',
-                padding: 'var(--space-md)',
-                borderRadius: 'var(--radius-lg)',
-                border: '1px solid var(--color-border)'
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 'var(--font-size-xs)',
-                  fontWeight: 500,
-                  color: 'var(--color-text-muted)',
-                  marginBottom: 'var(--space-sm)',
-                  textAlign: 'center'
-                }}
-              >
+            <div className="role-switcher-panel">
+              <div className="role-switcher-label">
                 One-click role switching
               </div>
               <div className="grid-cols-2" style={{ gap: 'var(--space-xs)' }}>
@@ -139,7 +94,6 @@ export default function LoginPage() {
                       type="button"
                       className="btn btn-outline quick-login-btn"
                       onClick={() => handleLogin(item.role)}
-                      style={{ borderColor: item.borderColor, justifyContent: 'flex-start', textAlign: 'left' }}
                     >
                       <Icon size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)', flexShrink: 0 }} />
                       <div>
@@ -218,8 +172,6 @@ export default function LoginPage() {
               </button>
             </form>
           </div>
-        </div>
-      </main>
-    </div>
+    </AuthLayout>
   );
 }

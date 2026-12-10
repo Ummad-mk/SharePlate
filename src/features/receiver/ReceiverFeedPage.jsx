@@ -6,6 +6,7 @@ import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { Chip, FilterBar, PageHeader, RoleBadge } from '@/shared/components/ui';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Food' },
@@ -95,27 +96,18 @@ export default function ReceiverFeedPage() {
 
   return (
     <PortalLayout portal="receiver">
-      <div className="container" style={{ paddingTop: 'var(--space-lg)' }}>
-        <div
-          className="flex-between"
-          style={{ marginBottom: 'var(--space-md)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}
-        >
-          <div>
-            <span className="role-badge role-badge-receiver">Verified NGO Receiver</span>
-            <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: '2px' }}>
-              Live Surplus Food Feed
-            </h1>
-            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-              Food ready for immediate reservation. Free of cost for verified shelters.
-            </p>
-          </div>
-          <div>
+      <div className="container sp-page-pad">
+        <PageHeader
+          eyebrow={<RoleBadge role="receiver" />}
+          title="Live surplus food feed"
+          subtitle="Food ready for immediate reservation. Free of cost for verified shelters."
+          actions={
             <Link to="/receiver/map" className="btn btn-outline btn-sm">
               <Map size={15} strokeWidth={1.6} />
-              <span>View on Map</span>
+              <span>View on map</span>
             </Link>
-          </div>
-        </div>
+          }
+        />
 
         {/* Search & Filters Toolbar */}
         <div className="filter-toolbar">
@@ -132,18 +124,18 @@ export default function ReceiverFeedPage() {
             />
           </div>
 
-          <div className="filter-pills">
+          <FilterBar>
             {CATEGORIES.map((cat) => (
-              <button
+              <Chip
                 key={cat.id}
-                type="button"
-                className={`filter-pill${activeCategory === cat.id ? ' active' : ''}`}
+                active={activeCategory === cat.id}
+                count={cat.id === 'all' ? donations.length : undefined}
                 onClick={() => setActiveCategory(cat.id)}
               >
-                {cat.id === 'all' ? `All Food (${donations.length})` : cat.label}
-              </button>
+                {cat.label}
+              </Chip>
             ))}
-          </div>
+          </FilterBar>
 
           <div style={{ display: 'flex', gap: 'var(--space-xs)', marginLeft: 'auto', flexWrap: 'wrap', alignItems: 'center' }}>
             <select
