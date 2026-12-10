@@ -1,8 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import 'leaflet/dist/leaflet.css';
-import './styles/style.css';
-import './styles/motion.css';
+import './styles/index.css';
 import { AppProviders } from '@/app/providers.jsx';
 import App from '@/app/App.jsx';
 

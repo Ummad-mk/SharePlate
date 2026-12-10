@@ -130,22 +130,14 @@ export default function PortalLayout({ portal = 'donor', children }) {
 
             {currentUser && (
               <div id="user-nav-profile">
-                <div className="flex-center user-nav-wrapper" style={{ gap: 'var(--space-2xs)' }}>
+                <div className="flex-center user-nav-wrapper" style={{ gap: 'var(--space-xs)' }}>
                   <img
                     src={currentUser.avatar}
                     alt={currentUser.name}
                     className="user-nav-avatar"
-                    style={{
-                      width: '32px',
-                      height: '32px',
-                      borderRadius: '50%',
-                      objectFit: 'cover',
-                      border: '1.5px solid var(--color-saffron)',
-                      flexShrink: 0
-                    }}
                   />
-                  <div className="user-info-text hide-mobile" style={{ display: 'none', textAlign: 'left', lineHeight: 1.2 }}>
-                    <div style={{ fontSize: '12px', fontWeight: 600 }}>{currentUser.name}</div>
+                  <div className="user-info-text">
+                    <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-main)' }}>{currentUser.name}</div>
                     <span className={`role-badge role-badge-${currentUser.role}`}>{currentUser.role}</span>
                   </div>
                   <button

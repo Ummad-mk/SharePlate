@@ -61,7 +61,7 @@ export default function FoodCard({
         </div>
         <div style={{ marginTop: 'auto', paddingTop: 'var(--space-xs)' }}>
           <div
-            className={`countdown-chip${countdown.isExpired ? ' badge-urgent' : ''}${
+            className={`countdown-chip tabular-nums${countdown.isExpired ? ' badge-urgent' : ''}${
               !countdown.isExpired && countdown.isUrgent ? ' expiring-soon' : ''
             }`}
           >
