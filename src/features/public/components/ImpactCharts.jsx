@@ -4,14 +4,14 @@ const MONTHLY_DATA = [
   { month: 'Jul', value: 2400 },
   { month: 'Aug', value: 3100 },
   { month: 'Sep', value: 4200 },
-  { month: 'Oct', value: 5800 }
+  { month: 'Oct', value: 5800 },
 ];
 
 const CATEGORY_DATA = [
-  { label: 'Cooked Banquet Meals', pct: 48, color: '#1F5C4A' },
-  { label: 'Bakery & Bread', pct: 22, color: '#F59E0B' },
-  { label: 'Fresh Farm Produce', pct: 18, color: '#D95D39' },
-  { label: 'Packaged Goods', pct: 12, color: '#0284C7' }
+  { label: 'Cooked banquet meals', pct: 48, color: 'var(--action-primary-bg)' },
+  { label: 'Bakery and bread', pct: 22, color: 'var(--haldi-500)' },
+  { label: 'Fresh farm produce', pct: 18, color: 'var(--brick-600)' },
+  { label: 'Packaged goods', pct: 12, color: 'var(--indigo-600)' },
 ];
 
 export function MonthlyLineChart() {
@@ -31,24 +31,24 @@ export function MonthlyLineChart() {
   const areaPath = `${linePath} L ${points[points.length - 1].x} ${height - padY} L ${points[0].x} ${height - padY} Z`;
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} style={{ width: '100%', height: '260px', overflow: 'visible' }}>
+    <svg viewBox={`0 0 ${width} ${height}`} className="sp-chart-svg" role="img" aria-label="Monthly meals rescued chart">
       {[0, 2000, 4000, 6000].map((tick) => {
         const y = height - padY - (tick / maxVal) * (height - padY * 2);
         return (
           <g key={tick}>
-            <line x1={padX} y1={y} x2={width - padX} y2={y} stroke="var(--color-border)" strokeDasharray="3 3" />
-            <text x={padX - 8} y={y + 4} textAnchor="end" fontSize="11" fill="var(--color-text-muted)">
+            <line x1={padX} y1={y} x2={width - padX} y2={y} stroke="var(--border-subtle)" strokeDasharray="3 3" />
+            <text x={padX - 8} y={y + 4} textAnchor="end" fontSize="11" fill="var(--text-muted)">
               {tick}
             </text>
           </g>
         );
       })}
-      <path d={areaPath} fill="rgba(31, 92, 74, 0.12)" />
-      <path d={linePath} fill="none" stroke="#1F5C4A" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={areaPath} fill="var(--green-50)" opacity="0.7" />
+      <path d={linePath} fill="none" stroke="var(--action-primary-bg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {points.map((p) => (
         <g key={p.month}>
-          <circle cx={p.x} cy={p.y} r="5" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2" />
-          <text x={p.x} y={height - 6} textAnchor="middle" fontSize="11" fill="var(--color-text-secondary)">
+          <circle cx={p.x} cy={p.y} r="5" fill="var(--haldi-500)" stroke="var(--bg-surface)" strokeWidth="2" />
+          <text x={p.x} y={height - 6} textAnchor="middle" fontSize="11" fill="var(--text-default)">
             {p.month}
           </text>
         </g>
@@ -63,8 +63,8 @@ export function CategoryDoughnutChart() {
   let cumulative = 0;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-md)' }}>
-      <svg viewBox="0 0 200 200" style={{ width: '190px', height: '190px' }}>
+    <div className="sp-doughnut-wrap">
+      <svg viewBox="0 0 200 200" className="sp-doughnut-svg" role="img" aria-label="Surplus breakdown by type">
         <g transform="rotate(-90 100 100)">
           {CATEGORY_DATA.map((item) => {
             const dash = (item.pct / 100) * circumference;
@@ -91,27 +91,19 @@ export function CategoryDoughnutChart() {
           textAnchor="middle"
           fontSize="18"
           fontWeight="600"
-          style={{ fontVariantNumeric: 'tabular-nums' }}
-          fill="var(--color-text-main)"
+          className="tabular-nums"
+          fill="var(--text-strong)"
         >
           100%
         </text>
-        <text x="100" y="114" textAnchor="middle" fontSize="11" fill="var(--color-text-muted)">
-          By Weight
+        <text x="100" y="114" textAnchor="middle" fontSize="11" fill="var(--text-muted)">
+          By weight
         </text>
       </svg>
-      <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '10px 16px', fontSize: '12px' }}>
+      <div className="sp-doughnut-legend">
         {CATEGORY_DATA.map((item) => (
-          <div key={item.label} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span
-              style={{
-                width: '10px',
-                height: '10px',
-                borderRadius: '50%',
-                background: item.color,
-                display: 'inline-block'
-              }}
-            />
+          <div key={item.label} className="sp-doughnut-legend-item">
+            <span className="sp-doughnut-dot" style={{ background: item.color }} aria-hidden="true" />
             <span>
               {item.label} ({item.pct}%)
             </span>

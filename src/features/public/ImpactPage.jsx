@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { Card, SectionHeader, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
 import { CategoryDoughnutChart, MonthlyLineChart } from './components/ImpactCharts.jsx';
 
 export default function ImpactPage() {
@@ -14,104 +15,83 @@ export default function ImpactPage() {
 
   return (
     <PublicLayout>
-      <section className="section-wrapper" style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
-        <div className="container" style={{ textAlign: 'center', maxWidth: '760px', marginInline: 'auto' }}>
-          <span className="section-tag">Audited Environmental &amp; Social Impact</span>
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBlock: 'var(--space-xs)' }}>
-            Numbers That Feed Families
-          </h1>
-          <p style={{ fontSize: 'var(--font-size-md)', color: 'var(--color-text-secondary)' }}>
-            Every plate shared creates measurable ripple effects. Transparent data updated in real-time across our network.
-          </p>
+      <section className="section-wrapper sp-surface-band">
+        <div className="container sp-narrow-center">
+          <SectionHeader
+            eyebrow="Audited environmental and social impact"
+            title="Numbers that feed families"
+            subtitle="Every plate shared creates measurable ripple effects. Transparent data updated in real time across our network."
+            align="center"
+          />
         </div>
       </section>
 
       <section className="section-wrapper">
         <div className="container">
-          <div className="kpi-grid">
-            <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
-              <div>
-                <div className="kpi-value">{(impact.mealsSaved || 0).toLocaleString()}</div>
-                <div className="kpi-label">Meals Shared &amp; Eaten</div>
-              </div>
-            </div>
+          <StatGrid>
+            <Stat
+              icon={<Utensils size={20} strokeWidth={1.6} />}
+              tone="haldi"
+              value={(impact.mealsSaved || 0).toLocaleString()}
+              label="Meals shared and eaten"
+            />
+            <Stat
+              icon={<Scale size={20} strokeWidth={1.6} />}
+              tone="green"
+              value={`${(impact.kgDiverted || 0).toLocaleString()} kg`}
+              label="Food diverted from landfill"
+            />
+            <Stat
+              icon={<Leaf size={20} strokeWidth={1.6} />}
+              tone="brick"
+              value={`${(impact.co2SavedKg || (impact.kgDiverted || 0) * 2.5).toLocaleString()} kg`}
+              label="CO2e emissions prevented"
+            />
+            <Stat
+              icon={<Handshake size={20} strokeWidth={1.6} />}
+              tone="indigo"
+              value={`${impact.partnerNGOs || 0} NGOs`}
+              label="Active partner shelters"
+            />
+          </StatGrid>
 
-            <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-green"><Scale size={22} strokeWidth={1.6} /></div>
-              <div>
-                <div className="kpi-value">{(impact.kgDiverted || 0).toLocaleString()} kg</div>
-                <div className="kpi-label">Food Diverted from Landfill</div>
-              </div>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-terracotta"><Leaf size={22} strokeWidth={1.6} /></div>
-              <div>
-                <div className="kpi-value">{(impact.co2SavedKg || impact.kgDiverted * 2.5).toLocaleString()} kg</div>
-                <div className="kpi-label">CO2e Emissions Prevented</div>
-              </div>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-icon-wrap kpi-icon-blue"><Handshake size={22} strokeWidth={1.6} /></div>
-              <div>
-                <div className="kpi-value">{impact.partnerNGOs || 0} NGOs</div>
-                <div className="kpi-label">Active Partner Shelters</div>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid-cols-2" style={{ marginTop: 'var(--space-xl)' }}>
-            <div className="card" style={{ padding: 'var(--space-lg)' }}>
-              <div className="flex-between" style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-md)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <TrendingUp size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
-                  Monthly Meals Rescued (2026)
+          <div className="grid-cols-2 sp-mt-xl">
+            <Card padding="lg">
+              <div className="flex-between sp-mb-md">
+                <h3 className="sp-chart-heading">
+                  <TrendingUp size={18} strokeWidth={1.6} aria-hidden="true" />
+                  <span>Monthly meals rescued (2026)</span>
                 </h3>
-                <span className="badge badge-safe tabular-nums">+34% MoM</span>
+                <StatusPill status="available" label="+34% MoM" showDot={false} />
               </div>
               <MonthlyLineChart />
-            </div>
+            </Card>
 
-            <div className="card" style={{ padding: 'var(--space-lg)' }}>
-              <div className="flex-between" style={{ marginBottom: 'var(--space-md)' }}>
-                <h3 style={{ fontSize: 'var(--font-size-md)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <PieChart size={18} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
-                  Surplus Breakdown by Type
+            <Card padding="lg">
+              <div className="flex-between sp-mb-md">
+                <h3 className="sp-chart-heading">
+                  <PieChart size={18} strokeWidth={1.6} aria-hidden="true" />
+                  <span>Surplus breakdown by type</span>
                 </h3>
-                <span className="badge badge-primary">By Weight</span>
+                <StatusPill status="delivered" label="By weight" showDot={false} />
               </div>
               <CategoryDoughnutChart />
-            </div>
+            </Card>
           </div>
 
-          <div
-            className="card"
-            style={{
-              marginTop: 'var(--space-2xl)',
-              padding: 'var(--space-xl)',
-              background: 'var(--color-surface)'
-            }}
-          >
-            <div className="section-header" style={{ marginBottom: 'var(--space-md)' }}>
-              <span className="section-tag">Calculate Your Potential</span>
-              <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Are You A Food Business?</h2>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                See how much landfill waste and greenhouse gas emissions your kitchen could eliminate this year.
-              </p>
-            </div>
+          <Card padding="lg" className="sp-mt-2xl">
+            <SectionHeader
+              eyebrow="Calculate your potential"
+              title="Are you a food business?"
+              subtitle="See how much landfill waste and greenhouse gas emissions your kitchen could eliminate this year."
+              align="center"
+            />
 
-            <div style={{ maxWidth: '540px', marginInline: 'auto', display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
+            <div className="sp-calc-box">
               <div>
-                <label
-                  htmlFor="portion-calc-slider"
-                  style={{ fontSize: 'var(--font-size-sm)', fontWeight: 600, display: 'flex', justifyContent: 'space-between' }}
-                >
+                <label htmlFor="portion-calc-slider" className="sp-calc-label">
                   <span>Estimated unserved portions per week:</span>
-                  <span style={{ color: 'var(--color-primary)', fontSize: 'var(--font-size-md)', fontWeight: 700 }}>
-                    {portionsPerWeek} meals
-                  </span>
+                  <span className="sp-calc-val">{portionsPerWeek} meals</span>
                 </label>
                 <input
                   type="range"
@@ -121,45 +101,32 @@ export default function ImpactPage() {
                   step="10"
                   value={portionsPerWeek}
                   onChange={(e) => setPortionsPerWeek(parseInt(e.target.value, 10))}
-                  style={{ width: '100%', marginTop: '8px', accentColor: 'var(--color-primary)' }}
+                  className="sp-calc-slider"
                 />
               </div>
 
-              <div
-                className="grid-cols-2"
-                style={{
-                  background: 'var(--color-surface)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-lg)',
-                  padding: 'var(--space-md)',
-                  textAlign: 'center'
-                }}
-              >
+              <div className="grid-cols-2 sp-calc-results">
                 <div>
-                  <div className="tabular-nums" style={{ fontSize: 'var(--font-size-xl)', fontWeight: 600, color: 'var(--color-primary)' }}>
+                  <div className="tabular-nums sp-calc-metric sp-calc-metric--green">
                     {annualCo2.toLocaleString()} kg
                   </div>
-                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-                    Annual CO2 Saved
-                  </div>
+                  <div className="sp-calc-caption">Annual CO2 saved</div>
                 </div>
                 <div>
-                  <div className="tabular-nums" style={{ fontSize: 'var(--font-size-xl)', fontWeight: 600, color: 'var(--color-saffron-dark)' }}>
+                  <div className="tabular-nums sp-calc-metric sp-calc-metric--haldi">
                     {annualMeals.toLocaleString()}
                   </div>
-                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)' }}>
-                    Hungry Bellies Nourished
-                  </div>
+                  <div className="sp-calc-caption">Meals nourished</div>
                 </div>
               </div>
 
-              <div style={{ textAlign: 'center' }}>
+              <div className="text-center">
                 <Link to="/login?role=donor" className="btn btn-primary btn-md">
-                  Register Kitchen For Tax &amp; ESG Benefits
+                  Register kitchen for ESG tracking
                 </Link>
               </div>
             </div>
-          </div>
+          </Card>
         </div>
       </section>
     </PublicLayout>

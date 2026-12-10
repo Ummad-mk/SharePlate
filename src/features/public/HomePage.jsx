@@ -5,6 +5,7 @@ import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
+import { CountdownChip, StatusPill } from '@/shared/components/ui';
 
 const TESTIMONIALS = [
   {
@@ -44,34 +45,27 @@ function LiveStripCard({ item }) {
     <div className="scroller-card">
       <div className="card" style={{ height: '100%' }}>
         <div className="card-img-wrap" style={{ height: '160px' }}>
-          <span className="badge badge-safe badge-overlay">Fresh &amp; Safe</span>
+          <StatusPill status="available" label="Fresh & safe" className="badge-overlay" />
           <img src={item.photo} alt={item.title} loading="lazy" />
         </div>
         <div className="card-body">
           <h4 className="card-title">{item.title}</h4>
-          <div className="card-meta" style={{ marginTop: '4px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+          <div className="card-meta">
+            <span className="sp-inline-gap-xs">
               <Package size={13} strokeWidth={1.6} />
               {item.quantity}
             </span>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <span className="sp-inline-gap-xs">
               <MapPin size={13} strokeWidth={1.6} />
               {item.distance}
             </span>
           </div>
           <div style={{ marginTop: 'auto', paddingTop: 'var(--space-xs)' }}>
-            <div
-              className={`countdown-chip tabular-nums${countdown.isExpired ? ' badge-urgent' : ''}${
-                !countdown.isExpired && countdown.isUrgent ? ' expiring-soon' : ''
-              }`}
-            >
-              <Clock size={12} strokeWidth={1.75} />
-              <span>{countdown.text}</span>
-            </div>
+            <CountdownChip text={countdown.text} urgent={countdown.isExpired || countdown.isUrgent} />
           </div>
         </div>
         <div className="card-footer">
-          <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+          <span className="sp-muted-xs">
             {item.donor ? item.donor.name.split(' ')[0] : 'Partner'}
           </span>
           <Link to="/login" className="btn btn-primary btn-sm">
@@ -164,11 +158,11 @@ export default function HomePage() {
               <div className="hero-actions">
                 <Link to="/donor/post-food" className="btn btn-primary btn-lg">
                   <Utensils size={18} strokeWidth={1.6} />
-                  <span>Donate Food</span>
+                  <span>Donate food</span>
                 </Link>
                 <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
                   <Search size={18} strokeWidth={1.6} />
-                  <span>Find Food</span>
+                  <span>Find food</span>
                 </Link>
               </div>
 
@@ -204,11 +198,11 @@ export default function HomePage() {
                             {item.quantity} &middot; {item.distance || 'Lahore'}
                           </div>
                         </div>
-                        <span
-                          className={`badge tabular-nums ${cd.isExpired || cd.isUrgent ? 'badge-urgent' : 'badge-safe'}`}
-                        >
-                          {cd.text}
-                        </span>
+                        <StatusPill
+                          status={cd.isExpired || cd.isUrgent ? 'urgent' : 'available'}
+                          label={cd.text}
+                          showDot={false}
+                        />
                       </div>
                     );
                   })}
@@ -399,17 +393,17 @@ export default function HomePage() {
       </section>
 
       {/* 7. CTA Banner */}
-      <section className="section-wrapper" style={{ background: 'var(--color-surface)', borderTop: '1px solid var(--color-border)' }}>
-        <div className="container text-center" style={{ textAlign: 'center', maxWidth: '720px', marginInline: 'auto' }}>
-          <h2 style={{ fontSize: 'var(--font-size-2xl)', marginBottom: 'var(--space-xs)' }}>
-            Ready to Rescue Your First Meal?
+      <section className="section-wrapper sp-surface-band-top">
+        <div className="container sp-narrow-center">
+          <h2 className="sp-section-title">
+            Ready to rescue your first meal?
           </h2>
-          <p style={{ color: 'var(--color-text-secondary)', marginBottom: 'var(--space-lg)' }}>
-            Join hundreds of restaurants, wedding halls, shelters, and volunteer riders across Lahore.
+          <p className="sp-muted-sm sp-mb-lg">
+            Join restaurants, wedding halls, shelters, and volunteer riders across Lahore.
           </p>
-          <div style={{ display: 'flex', gap: 'var(--space-sm)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/login" className="btn btn-primary btn-lg">Get Started Now</Link>
-            <Link to="/impact" className="btn btn-outline btn-lg">Explore Live Impact</Link>
+          <div className="sp-center-actions">
+            <Link to="/login" className="btn btn-primary btn-lg">Get started</Link>
+            <Link to="/impact" className="btn btn-outline btn-lg">Explore live impact</Link>
           </div>
         </div>
       </section>

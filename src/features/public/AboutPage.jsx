@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Globe, HeartHandshake, Zap } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { Button, Card, Field, Input, SectionHeader, Textarea } from '@/shared/components/ui';
 
 export default function AboutPage() {
   const { toast } = useToast();
@@ -15,116 +16,95 @@ export default function AboutPage() {
 
   return (
     <PublicLayout>
-      <section className="section-wrapper" style={{ background: 'var(--color-surface)', borderBottom: '1px solid var(--color-border)' }}>
-        <div className="container text-center" style={{ textAlign: 'center', maxWidth: '760px', marginInline: 'auto' }}>
-          <span className="section-tag">Our Vision</span>
-          <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', marginBlock: 'var(--space-xs)' }}>
-            Dignity In Every Morsel
-          </h1>
-          <p style={{ fontSize: 'var(--font-size-md)', color: 'var(--color-text-secondary)' }}>
-            We believe hunger is not a food scarcity problem; it is a logistics and compassion problem. SharePlate bridges that gap with code, community, and heart.
-          </p>
+      <section className="section-wrapper sp-surface-band">
+        <div className="container sp-narrow-center">
+          <SectionHeader
+            eyebrow="Our vision"
+            title="Dignity in every morsel"
+            subtitle="We believe hunger is not a food scarcity problem; it is a logistics and compassion problem. SharePlate bridges that gap with code, community, and care."
+            align="center"
+          />
         </div>
       </section>
 
       <section className="section-wrapper">
         <div className="container">
           <div className="grid-cols-3">
-            <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
-                <HeartHandshake size={28} strokeWidth={1.6} />
-              </div>
-              <h3 style={{ marginBottom: 'var(--space-xs)' }}>Radical Dignity</h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                Surplus food is not charity scrap; it is delicious, pristine cuisine cooked with joy. Every receiver receives meals presented with utmost respect.
+            <Card padding="lg">
+              <div className="sp-primary-icon"><HeartHandshake size={28} strokeWidth={1.6} aria-hidden="true" /></div>
+              <h3 className="sp-card-h3">Radical dignity</h3>
+              <p className="sp-muted-sm">
+                Surplus food is freshly prepared cuisine. Every receiver receives meals presented with respect and verified safe handling.
               </p>
-            </div>
+            </Card>
 
-            <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
-                <Zap size={28} strokeWidth={1.6} />
-              </div>
-              <h3 style={{ marginBottom: 'var(--space-xs)' }}>Fast Local Logistics</h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                Traditional charities take 24–48 hours to mobilize. Our micro-dispatch algorithm pairs surplus meals with local volunteers within minutes.
+            <Card padding="lg">
+              <div className="sp-primary-icon"><Zap size={28} strokeWidth={1.6} aria-hidden="true" /></div>
+              <h3 className="sp-card-h3">Fast local logistics</h3>
+              <p className="sp-muted-sm">
+                Traditional charities can take 24–48 hours to mobilize. Our micro-dispatch pairs surplus meals with local volunteers within minutes.
               </p>
-            </div>
+            </Card>
 
-            <div className="card" style={{ padding: 'var(--space-xl)' }}>
-              <div style={{ color: 'var(--color-primary)', marginBottom: 'var(--space-sm)' }}>
-                <Globe size={28} strokeWidth={1.6} />
-              </div>
-              <h3 style={{ marginBottom: 'var(--space-xs)' }}>Zero Organic Waste</h3>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                When food rots in open landfills, it generates lethal methane gas. Preventing food loss is the #1 climate solution identified by Project Drawdown.
+            <Card padding="lg">
+              <div className="sp-primary-icon"><Globe size={28} strokeWidth={1.6} aria-hidden="true" /></div>
+              <h3 className="sp-card-h3">Zero organic waste</h3>
+              <p className="sp-muted-sm">
+                When food rots in open landfills, it generates methane gas. Preventing food loss is one of the highest-impact climate solutions.
               </p>
-            </div>
+            </Card>
           </div>
         </div>
       </section>
 
       <section className="section-wrapper">
-        <div className="container" style={{ maxWidth: '640px' }}>
-          <div className="form-card">
-            <div className="section-header" style={{ marginBottom: 'var(--space-md)' }}>
-              <span className="section-tag">Get In Touch</span>
-              <h2 style={{ fontSize: 'var(--font-size-xl)' }}>Partner With Us</h2>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                Whether you are a corporate campus, wedding planner, or municipal agency, we’d love to collaborate.
-              </p>
-            </div>
+        <div className="container sp-narrow-form">
+          <Card padding="lg">
+            <SectionHeader
+              eyebrow="Get in touch"
+              title="Partner with us"
+              subtitle="Whether you are a corporate campus, wedding planner, or municipal agency, we would love to collaborate."
+            />
 
             <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-name">
-                  Your Full Name <span className="required">*</span>
-                </label>
-                <input
+              <Field label="Your full name" htmlFor="contact-name" required>
+                <Input
                   type="text"
                   id="contact-name"
-                  className="form-control"
                   placeholder="e.g. Bilal Ahmed"
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   required
                 />
-              </div>
+              </Field>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-email">
-                  Email Address <span className="required">*</span>
-                </label>
-                <input
+              <Field label="Email address" htmlFor="contact-email" required>
+                <Input
                   type="email"
                   id="contact-email"
-                  className="form-control"
                   placeholder="bilal@example.pk"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
                   required
                 />
-              </div>
+              </Field>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-message">
-                  Message or Partnership Inquiry <span className="required">*</span>
-                </label>
-                <textarea
+              <Field label="Message or partnership inquiry" htmlFor="contact-message" required>
+                <Textarea
                   id="contact-message"
-                  className="form-control"
                   rows="4"
                   placeholder="Tell us about your organization or how you want to help..."
                   value={form.message}
                   onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
                   required
                 />
-              </div>
+              </Field>
 
-              <button type="submit" className="btn btn-primary btn-block">
-                Send Message
-              </button>
+              <Button type="submit" variant="primary" fullWidth>
+                Send message
+              </Button>
             </form>
-          </div>
+          </Card>
         </div>
       </section>
     </PublicLayout>
