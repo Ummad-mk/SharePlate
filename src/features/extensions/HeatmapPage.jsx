@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { apiClient } from '@/shared/api';
+import { getMapPinColors, MapLegend } from '@/shared/components/map';
+import { PageHeader, Select } from '@/shared/components/ui';
 
 const DEMO_HEAT_POINTS = [
   { areaName: 'Gulberg III', lat: 31.5135, lng: 74.3512, giving: 420, receiving: 380, gap: 40 },
@@ -34,8 +36,13 @@ export default function HeatmapPage() {
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
+    const colors = getMapPinColors();
     const color =
-      measure === 'receiving' ? '#1F5C4A' : measure === 'gap' ? '#D95D39' : '#F59E0B';
+      measure === 'receiving'
+        ? colors.delivered
+        : measure === 'gap'
+          ? colors.urgent
+          : colors.claimed;
 
     points.forEach((p) => {
       const val = p[measure] ?? p.intensity ?? 50;
@@ -54,47 +61,47 @@ export default function HeatmapPage() {
     return () => map.remove();
   }, [points, measure]);
 
+  const colors = getMapPinColors();
+
   return (
     <PublicLayout>
       <div className="container" style={{ paddingBlock: 'var(--space-xl)' }}>
-        <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)', marginBottom: 'var(--space-md)' }}>
-          <div>
-            <span className="section-tag">Neighborhood Analytics</span>
-            <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: '4px' }}>
-              Lahore Surplus &amp; Need Heatmap
-            </h1>
-            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-              Aggregated to neighborhood areas only to protect donor and household privacy.
-            </p>
-          </div>
+        <PageHeader
+          eyebrow="Neighborhood analytics"
+          title="Lahore surplus and need heatmap"
+          subtitle="Aggregated to neighborhood areas only to protect donor and household privacy."
+          actions={
+            <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
+              <Select
+                aria-label="Measure"
+                value={measure}
+                onChange={(e) => setMeasure(e.target.value)}
+              >
+                <option value="giving">Measure: Surplus posted</option>
+                <option value="receiving">Measure: Meals received</option>
+                <option value="gap">Measure: Unclaimed gap</option>
+              </Select>
+              <Select
+                aria-label="Period"
+                value={period}
+                onChange={(e) => setPeriod(e.target.value)}
+              >
+                <option value="week">Past week</option>
+                <option value="month">Past month</option>
+                <option value="all">All time</option>
+              </Select>
+            </div>
+          }
+        />
 
-          <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
-            <select
-              className="form-control"
-              style={{ width: 'auto', fontSize: '12px' }}
-              value={measure}
-              onChange={(e) => setMeasure(e.target.value)}
-            >
-              <option value="giving">Measure: Surplus Posted</option>
-              <option value="receiving">Measure: Meals Received</option>
-              <option value="gap">Measure: Unclaimed Gap</option>
-            </select>
-            <select
-              className="form-control"
-              style={{ width: 'auto', fontSize: '12px' }}
-              value={period}
-              onChange={(e) => setPeriod(e.target.value)}
-            >
-              <option value="week">Past Week</option>
-              <option value="month">Past Month</option>
-              <option value="all">All Time</option>
-            </select>
-          </div>
-        </div>
+        <div ref={mapRef} className="sp-map-frame" />
 
-        <div
-          ref={mapRef}
-          style={{ height: '520px', borderRadius: 'var(--radius-lg)', overflow: 'hidden', border: '1px solid var(--color-border)' }}
+        <MapLegend
+          items={[
+            { label: 'Surplus posted', color: colors.claimed },
+            { label: 'Meals received', color: colors.delivered },
+            { label: 'Unclaimed gap', color: colors.urgent },
+          ]}
         />
       </div>
     </PublicLayout>

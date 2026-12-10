@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
+import { createMapPin, getMapPinColors } from '@/shared/components/map';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
@@ -73,20 +74,13 @@ export default function VolunteerTasksPage() {
       attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
-    const pickupIcon = L.divIcon({
-      className: 'custom-map-marker',
-      html: `<div style="background:#f59e0b;color:#16201B;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid #fff;">1</div>`,
-      iconSize: [28, 28]
-    });
+    const colors = getMapPinColors();
+    const pickupIcon = createMapPin(colors.claimed, '1', { size: 'sm', darkText: true });
     L.marker([31.4755, 74.342], { icon: pickupIcon })
       .addTo(map)
       .bindPopup('<b>Pickup</b><br>Arfa Tower Tech Cafeteria');
 
-    const dropoffIcon = L.divIcon({
-      className: 'custom-map-marker',
-      html: `<div style="background:#1f5c4a;color:#fff;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,0.3);border:2px solid #fff;">2</div>`,
-      iconSize: [28, 28]
-    });
+    const dropoffIcon = createMapPin(colors.delivered, '2', { size: 'sm' });
     L.marker([31.505, 74.298], { icon: dropoffIcon })
       .addTo(map)
       .bindPopup('<b>Dropoff</b><br>Edhi Foundation Shelter Home');
@@ -99,7 +93,7 @@ export default function VolunteerTasksPage() {
         [31.505, 74.298]
       ],
       {
-        color: '#1f5c4a',
+        color: colors.delivered,
         weight: 4,
         dashArray: '6, 8',
         opacity: 0.85
