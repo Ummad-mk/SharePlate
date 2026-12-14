@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Globe, LogOut, Moon, Settings, Sun } from 'lucide-react';
+import { Globe, LogOut, Moon, Settings, Sun, Utensils } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
-import { HeritageButton, KashiFrieze } from '@/shared/components/heritage';
 
 export default function AppHeader({
   mode = 'public',
@@ -106,36 +105,50 @@ export default function AppHeader({
   return (
     <>
       <header
-        className={`navbar${navHidden ? ' nav-hidden' : ''}`}
+        className={`navbar sp-heritage-navbar${navHidden ? ' nav-hidden' : ''}`}
         role="banner"
       >
-        <KashiFrieze size="sm" />
-        <div className="container nav-container">
-          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
-            <img
-              src="/assets/shareplate_mark.svg"
-              alt="SharePlate"
-              className="brand-logo-img"
-              width="36"
-              height="36"
-            />
-            <span className="logo-text">
-              Share<span>Plate</span>
+        <div className="sp-nav-kashi-strip" aria-hidden="true" />
+        <div className="container nav-container sp-nav-container">
+          <Link to="/" className="brand-logo sp-nav-brand" aria-label="SharePlate Home">
+            <span className="sp-nav-logo-ring" aria-hidden="true">
+              <img
+                src="/assets/shareplate_mark.svg"
+                alt="SharePlate"
+                className="brand-logo-img"
+                width="32"
+                height="32"
+              />
+            </span>
+            <span className="sp-nav-brand-copy">
+              <span className="logo-text sp-nav-wordmark">
+                Share<span>Plate</span>
+              </span>
+              <span className="sp-nav-tagline">
+                Lahore Food Rescue &bull; PFA Aligned
+              </span>
             </span>
           </Link>
 
           <nav
-            className="nav-menu"
+            className="nav-menu sp-nav-menu"
             aria-label={mode === 'portal' ? 'Portal Navigation' : 'Main Navigation'}
           >
-            {navLinks.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-              >
-                {item.label}
-              </NavLink>
+            {navLinks.map((item, idx) => (
+              <span key={item.to} className="sp-nav-item-wrap">
+                {idx > 0 ? <span className="sp-nav-sep" aria-hidden="true" /> : null}
+                <NavLink
+                  to={item.to}
+                  className={({ isActive }) => `nav-link sp-nav-link${isActive ? ' active' : ''}`}
+                >
+                  {({ isActive }) => (
+                    <>
+                      <span>{item.label}</span>
+                      {isActive ? <span className="sp-nav-active-pip" aria-hidden="true">&#10048;</span> : null}
+                    </>
+                  )}
+                </NavLink>
+              </span>
             ))}
           </nav>
 
@@ -145,13 +158,13 @@ export default function AppHeader({
             <div className="sp-settings-wrap" ref={settingsRef}>
               <button
                 type="button"
-                className={`btn btn-outline btn-sm sp-settings-trigger${settingsOpen ? ' is-open' : ''}`}
+                className={`sp-nav-settings${settingsOpen ? ' is-open' : ''}`}
                 aria-label={t('settings')}
                 aria-expanded={settingsOpen}
                 aria-haspopup="true"
                 onClick={() => setSettingsOpen((v) => !v)}
               >
-                <Settings size={15} strokeWidth={1.7} />
+                <Settings size={15} strokeWidth={1.7} className="sp-nav-settings-icon" />
                 <span className="sp-settings-label">{t('settings')}</span>
               </button>
 
@@ -216,17 +229,20 @@ export default function AppHeader({
 
             {mode === 'public' ? (
               <>
-                <Link to={portalPath} className="btn btn-outline btn-sm">
+                <Link to={portalPath} className="sp-nav-login">
                   {currentUser ? t('myPortal') : t('login')}
                 </Link>
                 {!currentUser ? (
-                  <Link to="/signup" className="btn btn-outline btn-sm">
-                    {t('signup')}
+                  <Link to="/signup" className="sp-nav-signup">
+                    <span className="sp-nav-signup-inner" aria-hidden="true" />
+                    <span className="sp-nav-signup-label">{t('signup')}</span>
                   </Link>
                 ) : null}
-                <HeritageButton to="/donor/post-food" variant="primary" size="sm">
-                  {t('donateFood')}
-                </HeritageButton>
+                <Link to="/donor/post-food" className="sp-nav-donate">
+                  <span className="sp-nav-donate-inner" aria-hidden="true" />
+                  <Utensils size={14} strokeWidth={1.85} className="sp-nav-donate-icon" aria-hidden="true" />
+                  <span className="sp-nav-donate-label">{t('donateFood')}</span>
+                </Link>
               </>
             ) : currentUser ? (
               <div id="user-nav-profile" className="sp-user-chip">
