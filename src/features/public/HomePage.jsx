@@ -234,7 +234,7 @@ function LiveStripCard({ item }) {
 
 export default function HomePage() {
   const { donations, impact } = useDonations();
-  const { t } = useLanguage();
+  const { lang, t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
   const [slideIdx, setSlideIdx] = useState(0);
@@ -397,7 +397,7 @@ export default function HomePage() {
                         <div className="sp-dispatch-title">{item.title}</div>
                         <div className="sp-dispatch-sub">
                           {area}
-                          {urduArea ? ` • ${urduArea}` : ''}
+                          {lang === 'ur' && urduArea ? ` • ${urduArea}` : ''}
                           <br />
                           {item.quantity} &middot; {cd.text}
                         </div>
@@ -592,8 +592,12 @@ export default function HomePage() {
                       </span>
                       <span className="sp-role-bilingual-pill">
                         <span>{item.badge}</span>
-                        <span aria-hidden="true">&bull;</span>
-                        <span lang="ur">{item.urduBadge}</span>
+                        {lang === 'ur' && item.urduBadge ? (
+                          <>
+                            <span aria-hidden="true">&bull;</span>
+                            <span lang="ur">{item.urduBadge}</span>
+                          </>
+                        ) : null}
                       </span>
                     </div>
 

@@ -46,7 +46,7 @@ export const DEFAULT_USERS = {
   },
   admin: {
     name: 'Zainab Siddiqui',
-    organization: 'SharePlate Lahore Operations',
+    organization: 'SharePlate Operations',
     email: 'zainab.siddiqui@shareplate.pk',
     role: 'admin',
     avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',

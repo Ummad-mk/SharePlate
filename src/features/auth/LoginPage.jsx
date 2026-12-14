@@ -183,7 +183,7 @@ export default function LoginPage() {
           className="sp-muted-xs"
           style={{ textAlign: 'center', marginTop: 'var(--space-5, 1.25rem)' }}
         >
-          New to SharePlate Lahore?{' '}
+          New to SharePlate?{' '}
           <Link to="/signup" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
             Create an account
           </Link>

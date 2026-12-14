@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 
 const URDU_AREAS = {
   'gulberg iii': 'گلبرگ',
@@ -13,6 +14,7 @@ const URDU_AREAS = {
 };
 
 export function BilingualStamp({ area = 'Lahore', urdu, className = '' }) {
+  const { lang } = useLanguage();
   const key = String(area || 'Lahore').trim().toLowerCase();
   const urText = urdu || URDU_AREAS[key] || 'لاہور';
 
@@ -20,10 +22,14 @@ export function BilingualStamp({ area = 'Lahore', urdu, className = '' }) {
     <span className={`sp-bilingual-stamp ${className}`.trim()}>
       <span className="sp-bilingual-stamp__dot" aria-hidden="true" />
       <span>{area}</span>
-      <span aria-hidden="true">◆</span>
-      <span className="ur-text" lang="ur" style={{ lineHeight: 1.5, fontSize: '0.8rem' }}>
-        {urText}
-      </span>
+      {lang === 'ur' ? (
+        <>
+          <span aria-hidden="true">◆</span>
+          <span className="ur-text" lang="ur" style={{ lineHeight: 1.5, fontSize: '0.8rem' }}>
+            {urText}
+          </span>
+        </>
+      ) : null}
     </span>
   );
 }

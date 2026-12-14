@@ -120,7 +120,7 @@ export default function PublicLayout({ children }) {
 
           <div className="footer-bottom sp-footer-bottom">
             <span>
-              &copy; 2026 SharePlate Lahore. SharePlate connects donors and shelters; recipients
+              &copy; 2026 SharePlate. SharePlate connects donors and shelters; recipients
               verify food on handover.
             </span>
             <MuhrSeal variant="brass" size={16} label="PFA Food Safety Aligned" />

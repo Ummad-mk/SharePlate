@@ -1,11 +1,13 @@
 import React from 'react';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 
 export function KhatamLoader({
   fullScreen = false,
-  label = 'SharePlate Lahore',
-  urduLabel = 'شیر پلیٹ لاہور',
+  label = 'SharePlate',
+  urduLabel = 'شیر پلیٹ',
   className = '',
 }) {
+  const { lang } = useLanguage();
   return (
     <div
       className={`sp-khatam-loader ${
@@ -47,9 +49,11 @@ export function KhatamLoader({
         </svg>
       </div>
       <div className="sp-khatam-loader__title">{label}</div>
-      <div className="sp-khatam-loader__urdu ur-text" lang="ur">
-        {urduLabel}
-      </div>
+      {lang === 'ur' ? (
+        <div className="sp-khatam-loader__urdu ur-text" lang="ur">
+          {urduLabel}
+        </div>
+      ) : null}
     </div>
   );
 }

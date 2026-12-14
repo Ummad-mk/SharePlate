@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, MapPin, Package, Utensils } from 'lucide-react';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { HeritageButton } from './HeritageButton.jsx';
 import { MehrabImageFrame } from './MehrabImageFrame.jsx';
@@ -36,6 +37,7 @@ export function HeritageDonationCard({
   onClaim,
   className = '',
 }) {
+  const { lang } = useLanguage();
   const [countdown, setCountdown] = useState(() => formatCountdown(item.safeUntil));
 
   useEffect(() => {
@@ -75,7 +77,7 @@ export function HeritageDonationCard({
         <div className="sp-hd-area-pill">
           <span className="sp-hd-area-dot" aria-hidden="true" />
           <span>{area}</span>
-          {urduArea ? (
+          {lang === 'ur' && urduArea ? (
             <>
               <span className="sp-hd-area-sep" aria-hidden="true">&bull;</span>
               <span className="sp-hd-area-ur" lang="ur">{urduArea}</span>

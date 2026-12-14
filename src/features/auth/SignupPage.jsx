@@ -96,7 +96,7 @@ export default function SignupPage() {
         <div style={{ textAlign: 'center', marginBottom: 'var(--space-5, 1.25rem)' }}>
           <StatusPill status="available" label="Create account" showDot={false} />
           <h1 className="sp-page-title sp-mt-md" style={{ fontSize: 'var(--size-2xl)' }}>
-            Join SharePlate Lahore
+            Join SharePlate
           </h1>
           <p className="sp-page-subtitle" style={{ marginInline: 'auto' }}>
             Register as a food donor or a volunteer / NGO shelter.

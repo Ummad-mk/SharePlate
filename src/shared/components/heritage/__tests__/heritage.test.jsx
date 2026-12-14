@@ -13,11 +13,10 @@ import {
 } from '../index.js';
 
 describe('Heritage UI Motifs', () => {
-  it('renders KhatamLoader with accessible status role and bilingual caption', () => {
+  it('renders KhatamLoader with accessible status role and SharePlate label', () => {
     render(<KhatamLoader fullScreen />);
     expect(screen.getByRole('status')).toBeInTheDocument();
-    expect(screen.getByText('SharePlate Lahore')).toBeInTheDocument();
-    expect(screen.getByText('شیر پلیٹ لاہور')).toBeInTheDocument();
+    expect(screen.getByText('SharePlate')).toBeInTheDocument();
   });
 
   it('renders MuhrSeal, BilingualStamp, and DispatchChit cleanly', () => {

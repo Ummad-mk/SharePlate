@@ -19,7 +19,7 @@ export function buildEsgCertificatePdf({
   }),
 }) {
   const lines = [
-    { font: 'F2', size: 20, x: 56, y: 740, text: 'SHAREPLATE LAHORE - ESG IMPACT CERTIFICATE' },
+    { font: 'F2', size: 20, x: 56, y: 740, text: 'SHAREPLATE - ESG IMPACT CERTIFICATE' },
     { font: 'F1', size: 11, x: 56, y: 716, text: 'Good food deserves a plate, not a bin. (PFA Food Safety Aligned)' },
     { font: 'F2', size: 13, x: 56, y: 670, text: `Certified Donor: ${orgName}` },
     { font: 'F1', size: 11, x: 56, y: 650, text: `Primary Operations Contact: ${contactName}` },
