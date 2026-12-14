@@ -23,11 +23,22 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
+import {
+  BilingualStamp,
+  DispatchChit,
+  HashiyaCard,
+  JaliDivider,
+  MehrabArchFrame,
+  MuhrSeal,
+} from '@/shared/components/heritage';
+
+const HERO_PHOTO =
+  'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1000&q=80';
 
 const TESTIMONIALS = [
   {
     quote:
-      '"At the end of every grand wedding, the heartbreak used to be throwing out 60 to 80 untouched buffet dishes. With SharePlate\'s wedding mode, volunteers arrive before midnight and feed 120 children nearby. It brings tears of joy to our couples."',
+      '"At the end of every grand wedding, the heartbreak used to be throwing out 60 to 80 untouched buffet dishes. With SharePlate\'s wedding mode, volunteers arrive before midnight and feed 120 children nearby."',
     name: 'Mian Tariq Rahman',
     role: 'General Manager, Nishat Banquet Complex, Gulberg Lahore',
     avatar:
@@ -35,7 +46,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      '"Our shelter houses 45 elders and 30 children. Daily food preparation expenses were overwhelming our monthly charity budget. SharePlate provides consistent nutritious, freshly cooked meals with total dignity. We are infinitely grateful."',
+      '"Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and PFA-aligned verification."',
     name: 'Fatima Begum',
     role: 'Administrator, Edhi Foundation Shelter Lahore',
     avatar:
@@ -43,7 +54,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      '"I deliver on my motorbike after my evening classes at UET Lahore. Doing 2 food rescues a night takes less than an hour, but seeing the smiles when warm boxes arrive makes it the best part of my entire day."',
+      '"I deliver on my motorbike after evening classes at UET Lahore. Doing two food rescues a night takes less than an hour and warms dozens of homes."',
     name: 'Hamza Malik',
     role: 'Volunteer Rescuer, UET Lahore (240+ Meals Delivered)',
     avatar:
@@ -61,28 +72,28 @@ const ECOSYSTEM_PILLARS = [
 const ROLE_PATHWAYS = [
   {
     Icon: Utensils,
-    badge: 'For Kitchens & Hosts',
+    badge: 'Kitchens & Hosts',
     title: 'Donate Surplus Food',
-    desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact receipts.',
-    points: ['30-second batch posting', 'Wedding Mode pre-scheduling', 'Automated nearest-shelter alerts'],
+    desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact PDFs.',
+    points: ['30-second batch posting', 'Wedding Mode scheduling', 'Smart shelter split matching'],
     to: '/donor/post-food',
     cta: 'Post surplus food',
   },
   {
     Icon: Handshake,
-    badge: 'For Shelters & NGOs',
+    badge: 'Shelters & NGOs',
     title: 'Claim Verified Meals',
-    desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portion counts.',
-    points: ['Zero cost to verified NGOs', '4-digit OTP handover security', 'Dietary & allergen transparency'],
+    desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portions.',
+    points: ['Zero cost to verified NGOs', '4-digit OTP handover chit', 'Temperature check proof'],
     to: '/receiver/feed',
     cta: 'Browse live feed',
   },
   {
     Icon: Bike,
-    badge: 'For Community Riders',
+    badge: 'Community Riders',
     title: 'Deliver Rescue Routes',
-    desc: 'Students and local volunteers accept nearby pickup-to-shelter missions and earn verified impact milestones.',
-    points: ['Turn-by-turn route preview', 'Short 2–5 km neighborhood hops', 'Verified rescue badges & stats'],
+    desc: 'Students and local volunteers accept nearby pickup-to-shelter missions with live GPS sharing.',
+    points: ['Night-shift dispatch view', 'Short 2–5 km Lahore hops', 'Verified rescue milestones'],
     to: '/volunteer/tasks',
     cta: 'View rescue tasks',
   },
@@ -100,12 +111,24 @@ function LiveStripCard({ item }) {
 
   return (
     <div className="scroller-card">
-      <Card padding="none" interactive style={{ height: '100%', display: 'flex', flexDirection: 'column' }}>
+      <Card
+        status={countdown.isExpired || countdown.isUrgent ? 'urgent' : 'available'}
+        padding="none"
+        interactive
+        style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
+      >
         <div className="card-img-wrap" style={{ height: '164px' }}>
-          <StatusPill status="available" label="Fresh & safe" className="badge-overlay" />
+          <StatusPill
+            status={countdown.isExpired || countdown.isUrgent ? 'urgent' : 'available'}
+            label={countdown.isUrgent ? 'Urgent' : 'Fresh & safe'}
+            className="badge-overlay"
+          />
           <img src={item.photo} alt={item.title} loading="lazy" />
         </div>
         <div className="card-body">
+          <div className="sp-mb-xs">
+            <BilingualStamp area={item.areaName || 'Lahore'} />
+          </div>
           <h4 className="card-title">{item.title}</h4>
           <div className="card-meta">
             <span className="sp-inline-gap-xs">
@@ -161,7 +184,7 @@ export default function HomePage() {
     if (!el) return;
 
     const animate = () => {
-      const duration = 1800;
+      const duration = 1600;
       const start = performance.now();
       const targets = {
         mealsSaved: impact.mealsSaved || 14850,
@@ -200,88 +223,94 @@ export default function HomePage() {
 
   return (
     <PublicLayout>
-      {/* 1. Hero Section */}
-      <section className="hero-section" aria-labelledby="hero-heading">
+      {/* 1. Architectural 3-Column Heritage Hero */}
+      <section className="sp-heritage-hero heritage-jali-bg sp-lantern-focal" aria-labelledby="hero-heading">
         <div className="container">
-          <div className="hero-grid">
-            <div className="hero-content fade-in">
-              <div className="sp-mb-md">
-                <StatusPill status="claimed" label={t('heroEyebrow')} showDot={false} />
-              </div>
-              <h1 id="hero-heading" className="hero-title">
-                {t('heroTitle')}
-              </h1>
+          <div className="sp-heritage-hero-grid">
+            {/* Left Column: Live Impact Counter + Mini Active Map */}
+            <div className="sp-stack-md">
+              <HashiyaCard>
+                <div className="sp-hero-kicker">Live impact counter</div>
+                <div className="sp-hero-impact-num">
+                  {(impact.mealsSaved || 14850).toLocaleString()}
+                </div>
+                <div className="sp-muted-sm sp-mb-sm">Meals rescued across Lahore</div>
+                <BilingualStamp area="Walled City" />
+              </HashiyaCard>
 
-              <p className="hero-subtitle">
-                {t('heroSubtitle')}
-              </p>
-
-              <div className="hero-actions">
-                <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-                  <Utensils size={18} strokeWidth={1.6} />
-                  <span>{t('donateFood')}</span>
-                </Link>
-                <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
-                  <Search size={18} strokeWidth={1.6} />
-                  <span>{t('findFood')}</span>
-                </Link>
-              </div>
-
-              <div className="hero-live-counter">
-                <Utensils size={15} strokeWidth={1.75} style={{ color: 'var(--color-saffron-light)' }} aria-hidden="true" />
-                <span>
-                  <strong className="tabular-nums">{(impact.mealsSaved || 14850).toLocaleString()}</strong> warm meals shared across Lahore
-                </span>
-              </div>
+              <Card padding="none" className="sp-lantern-focal">
+                <MapView isMini zoom={12} height="210px" showControls={false} />
+              </Card>
             </div>
 
-            <aside className="hero-ledger" aria-label="Active Surplus Dispatch">
-              <div className="hero-ledger-header">
-                <h2 className="hero-ledger-title">Active dispatch</h2>
-                <span className="hero-ledger-meta tabular-nums">
-                  {availableDonations.length} active {availableDonations.length === 1 ? 'batch' : 'batches'}
+            {/* Center Column: Cusped Shah Jahani Mehrab Arch Frame */}
+            <div>
+              <MehrabArchFrame src={HERO_PHOTO} alt="Warm surplus meals being shared in Lahore">
+                <h1 id="hero-heading" className="sp-hero-headline">
+                  {t('heroTitle')}
+                </h1>
+                <p style={{ fontSize: '0.82rem', color: 'var(--section-dark-fg)', margin: 0 }}>
+                  {t('heroEyebrow')}
+                </p>
+                <div className="sp-hero-actions">
+                  <Link to="/donor/post-food" className="btn btn-primary btn-sm">
+                    <Utensils size={14} strokeWidth={1.7} />
+                    <span>{t('donateFood')}</span>
+                  </Link>
+                  <Link to="/receiver/feed" className="btn btn-outline-white btn-sm">
+                    <Search size={14} strokeWidth={1.7} />
+                    <span>{t('findFood')}</span>
+                  </Link>
+                </div>
+              </MehrabArchFrame>
+            </div>
+
+            {/* Right Column: Recent Donor Dispatch Chits + Muhr Verification Seal */}
+            <div className="sp-stack-sm">
+              <div className="flex-between">
+                <span className="sp-hero-kicker" style={{ margin: 0 }}>
+                  {t('activeDispatch')}
+                </span>
+                <span className="sp-muted-xs tabular-nums">
+                  {availableDonations.length} active
                 </span>
               </div>
 
-              {availableDonations.length === 0 ? (
-                <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--section-dark-muted)', paddingBlock: 'var(--space-md)' }}>
-                  All listed surplus has been claimed. Post a new batch anytime.
-                </p>
-              ) : (
-                <div className="hero-ledger-list">
-                  {availableDonations.slice(0, 3).map((item) => {
-                    const cd = formatCountdown(item.safeUntil);
-                    return (
-                      <div key={item.id} className="hero-ledger-row">
-                        <div style={{ minWidth: 0 }}>
-                          <div className="hero-ledger-item-title">{item.title}</div>
-                          <div className="hero-ledger-item-sub">
-                            {item.quantity} &middot; {item.distance || 'Lahore'}
-                          </div>
-                        </div>
-                        <StatusPill
-                          status={cd.isExpired || cd.isUrgent ? 'urgent' : 'available'}
-                          label={cd.text}
-                          showDot={false}
-                        />
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
+              {(availableDonations.length > 0 ? availableDonations.slice(0, 2) : []).map((item) => {
+                const cd = formatCountdown(item.safeUntil);
+                return (
+                  <DispatchChit
+                    key={item.id}
+                    id={String(item.id).slice(-8).toUpperCase()}
+                    status={cd.isExpired || cd.isUrgent ? 'urgent' : 'available'}
+                    headerRight={<BilingualStamp area={item.areaName || 'Lahore'} />}
+                  >
+                    <div style={{ fontWeight: 600, fontSize: 'var(--size-sm)', marginBottom: '2px' }}>
+                      {item.title}
+                    </div>
+                    <div className="flex-between">
+                      <span className="sp-muted-xs">{item.quantity}</span>
+                      <CountdownChip text={cd.text} urgent={cd.isExpired || cd.isUrgent} />
+                    </div>
+                  </DispatchChit>
+                );
+              })}
 
-              <div className="hero-ledger-footer">
-                <span>45 min average rescue</span>
-                <Link to="/receiver/feed" style={{ color: 'var(--color-saffron-light)', fontWeight: 600 }}>
-                  Open live feed &rarr;
-                </Link>
-              </div>
-            </aside>
+              <HashiyaCard style={{ textAlign: 'center' }}>
+                <MuhrSeal variant="brass" size={20} label="PFA Approved · Verified Donors" />
+                <div className="sp-muted-xs sp-mt-md">
+                  45 min average rescue &middot;{' '}
+                  <Link to="/receiver/feed" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
+                    {t('openLiveFeed')} &rarr;
+                  </Link>
+                </div>
+              </HashiyaCard>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Partner Ecosystem Strip */}
+      {/* 2. Ecosystem Strip */}
       <section className="sp-trust-band" aria-label="Community rescue ecosystem">
         <div className="container">
           <div className="sp-trust-grid">
@@ -307,11 +336,9 @@ export default function HomePage() {
       <section className="live-strip-section" aria-labelledby="strip-heading">
         <div className="container">
           <div className="strip-header">
-            <div>
-              <h2 id="strip-heading" style={{ fontSize: 'var(--font-size-xl)' }}>
-                Surplus available right now
-              </h2>
-            </div>
+            <h2 id="strip-heading" style={{ fontSize: 'var(--font-size-xl)' }}>
+              Surplus available right now
+            </h2>
             <Link to="/receiver/feed" className="btn btn-outline btn-sm">
               View all feed &rarr;
             </Link>
@@ -329,8 +356,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      <div className="container">
+        <JaliDivider />
+      </div>
+
       {/* 4. How SharePlate Works */}
-      <section className="section-wrapper" aria-labelledby="how-heading">
+      <section className="section-wrapper" style={{ paddingTop: 0 }} aria-labelledby="how-heading">
         <div className="container">
           <SectionHeader
             eyebrow="Three-step pipeline"
@@ -340,35 +371,35 @@ export default function HomePage() {
           />
 
           <div className="how-it-works-grid">
-            <Card padding="lg" interactive>
+            <HashiyaCard>
               <div className="step-icon-box" aria-hidden="true">
-                <Smartphone size={24} strokeWidth={1.6} />
+                <Smartphone size={22} strokeWidth={1.6} />
               </div>
               <h3 className="sp-card-h3">1. Post surplus</h3>
               <p className="sp-muted-sm">
-                Donors snap a photo, enter quantity, and set a safe consumption window. Wedding mode enables scheduled large-batch pickups.
+                Donors snap a photo, enter quantity, and set a safe consumption window. Wedding mode schedules bulk pickups.
               </p>
-            </Card>
+            </HashiyaCard>
 
-            <Card padding="lg" interactive>
+            <HashiyaCard>
               <div className="step-icon-box" aria-hidden="true">
-                <Handshake size={24} strokeWidth={1.6} />
+                <Handshake size={22} strokeWidth={1.6} />
               </div>
               <h3 className="sp-card-h3">2. Instant match</h3>
               <p className="sp-muted-sm">
-                Nearby verified orphanages, shelters, and hunger relief NGOs get notified instantly and claim the exact quantity they need.
+                Nearby verified shelters receive alerts immediately and claim exact portion counts backed by MongoDB transactions.
               </p>
-            </Card>
+            </HashiyaCard>
 
-            <Card padding="lg" interactive>
+            <HashiyaCard>
               <div className="step-icon-box" aria-hidden="true">
-                <Bike size={24} strokeWidth={1.6} />
+                <Bike size={22} strokeWidth={1.6} />
               </div>
               <h3 className="sp-card-h3">3. Volunteer rescue</h3>
               <p className="sp-muted-sm">
-                Local volunteers accept the pickup route, verify the 4-digit handover OTP, and deliver meals safely in thermal bags.
+                Local riders accept the dispatch chit, stream live GPS coordinates, and verify handover via 4-digit OTP.
               </p>
-            </Card>
+            </HashiyaCard>
           </div>
         </div>
       </section>
@@ -387,7 +418,12 @@ export default function HomePage() {
             {ROLE_PATHWAYS.map((item) => {
               const Icon = item.Icon;
               return (
-                <Card key={item.title} padding="lg" interactive style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+                <Card
+                  key={item.title}
+                  padding="lg"
+                  interactive
+                  style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
+                >
                   <div className="flex-between">
                     <span className="sp-trust-icon" aria-hidden="true">
                       <Icon size={18} strokeWidth={1.7} />
@@ -417,13 +453,18 @@ export default function HomePage() {
       </section>
 
       {/* 6. Impact Counter Band */}
-      <section id="impact-section" ref={impactRef} className="impact-band" aria-labelledby="impact-heading">
+      <section
+        id="impact-section"
+        ref={impactRef}
+        className="impact-band heritage-jali-bg sp-lantern-focal"
+        aria-labelledby="impact-heading"
+      >
         <div className="container">
           <div className="section-header" style={{ marginBottom: 'var(--space-xl)' }}>
-            <h2 id="impact-heading" className="section-title" style={{ color: '#FFFFFF' }}>
+            <h2 id="impact-heading" className="section-title" style={{ color: '#F3EFE6' }}>
               Measurable community impact
             </h2>
-            <p className="section-subtitle" style={{ color: 'var(--section-dark-fg)' }}>
+            <p className="section-subtitle" style={{ color: 'var(--section-dark-muted)' }}>
               Every rescue across Lahore saves nutritious meals and prevents harmful landfill methane emissions.
             </p>
           </div>
@@ -449,7 +490,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 7. Food Safety & Dignity Assurance */}
+      {/* 7. Safety & Dignity Assurance */}
       <section className="section-wrapper" aria-labelledby="safety-heading">
         <div className="container">
           <div className="sp-safety-grid">
@@ -457,47 +498,49 @@ export default function HomePage() {
               <SectionHeader
                 eyebrow="Safety & dignity first"
                 title="Every handover is verified for freshness"
-                subtitle="SharePlate enforces thermal-window rules, sealed packaging checks, and 4-digit OTP confirmation so shelters receive food with confidence."
+                subtitle="Thermal-window rules, sealed packaging checks, temperature logging, and 4-digit OTP confirmation ensure shelters receive food with confidence."
               />
               <div className="sp-inline-wrap">
+                <MuhrSeal variant="firoza" label="PFA Safety Aligned" />
                 <Link to="/how-it-works" className="btn btn-green btn-md">
                   Read safety protocol
-                </Link>
-                <Link to="/leaderboard" className="btn btn-outline btn-md">
-                  View community leaderboard
                 </Link>
               </div>
             </div>
 
-            <div className="sp-assurance-card">
+            <HashiyaCard className="sp-stack-md">
               <div className="sp-safety-row">
                 <Thermometer size={18} strokeWidth={1.7} className="sp-safety-icon" />
                 <div>
                   <strong>Two-hour thermal window</strong>
-                  <div className="sp-muted-xs">Listings automatically highlight urgency and expire before food leaves safe holding ranges.</div>
+                  <div className="sp-muted-xs">Listings automatically highlight urgency and log arrival temperatures.</div>
                 </div>
               </div>
               <div className="sp-safety-row">
                 <ShieldCheck size={18} strokeWidth={1.7} className="sp-safety-icon" />
                 <div>
                   <strong>OTP-verified chain of custody</strong>
-                  <div className="sp-muted-xs">Donors, riders, and shelters confirm every pickup and drop-off with a 4-digit code.</div>
+                  <div className="sp-muted-xs">Donors, riders, and shelters confirm every handover with a 4-digit code.</div>
                 </div>
               </div>
               <div className="sp-safety-row">
                 <Clock size={18} strokeWidth={1.7} className="sp-safety-icon" />
                 <div>
                   <strong>Privacy-first neighborhood mapping</strong>
-                  <div className="sp-muted-xs">Public analytics aggregate by Lahore neighborhood only, protecting household and shelter privacy.</div>
+                  <div className="sp-muted-xs">Public analytics aggregate by Lahore neighborhood only.</div>
                 </div>
               </div>
-            </div>
+            </HashiyaCard>
           </div>
         </div>
       </section>
 
+      <div className="container">
+        <JaliDivider />
+      </div>
+
       {/* 8. Stories of Hope Carousel */}
-      <section className="section-wrapper sp-sunken-band" aria-labelledby="stories-heading">
+      <section className="section-wrapper" style={{ paddingTop: 0 }} aria-labelledby="stories-heading">
         <div className="container">
           <SectionHeader
             eyebrow="Community voices"
@@ -528,16 +571,16 @@ export default function HomePage() {
               className="testimonial-track"
               style={{ transform: `translateX(-${slideIdx * 100}%)` }}
             >
-              {TESTIMONIALS.map((t) => (
-                <div key={t.name} className="testimonial-slide">
-                  <p className="testimonial-quote">{t.quote}</p>
+              {TESTIMONIALS.map((tItem) => (
+                <div key={tItem.name} className="testimonial-slide">
+                  <p className="testimonial-quote">{tItem.quote}</p>
                   <div className="testimonial-author">
-                    <Avatar src={t.avatar} name={t.name} size="lg" />
+                    <Avatar src={tItem.avatar} name={tItem.name} size="lg" />
                     <div style={{ textAlign: 'left' }}>
                       <strong style={{ color: 'var(--text-strong)', fontSize: 'var(--size-base)' }}>
-                        {t.name}
+                        {tItem.name}
                       </strong>
-                      <div className="sp-muted-xs">{t.role}</div>
+                      <div className="sp-muted-xs">{tItem.role}</div>
                     </div>
                   </div>
                 </div>
@@ -546,9 +589,9 @@ export default function HomePage() {
           </div>
 
           <div className="sp-carousel-dots" role="tablist" aria-label="Testimonial slides">
-            {TESTIMONIALS.map((t, idx) => (
+            {TESTIMONIALS.map((tItem, idx) => (
               <button
-                key={t.name}
+                key={tItem.name}
                 type="button"
                 className="sp-carousel-dot"
                 aria-label={`Show testimonial ${idx + 1}`}
@@ -560,32 +603,31 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 9. Map Preview */}
-      <section className="section-wrapper" aria-labelledby="map-preview-heading">
+      {/* 9. Map Preview & CTA */}
+      <section className="section-wrapper sp-sunken-band" aria-labelledby="map-preview-heading">
         <div className="container">
           <SectionHeader
             eyebrow="Live Lahore coverage"
             title="Active food pins near you"
-            subtitle="Real-time rescue locations in your vicinity. Click any pin to see food details and time remaining."
+            subtitle="Real-time rescue locations across Gulberg, Model Town, DHA, and the Walled City."
             align="center"
           />
 
-          <div style={{ position: 'relative' }}>
+          <div className="sp-lantern-focal">
             <MapView isMini zoom={12} height="360px" showControls={false} />
-            <div className="sp-center-actions sp-mt-md">
-              <Link to="/receiver/map" className="btn btn-green btn-md">
-                <Map size={16} strokeWidth={1.6} />
-                <span>Open full interactive map</span>
-              </Link>
-              <Link to="/flow-map" className="btn btn-outline btn-md">
-                <span>View food flow corridors</span>
-              </Link>
-            </div>
+          </div>
+          <div className="sp-center-actions sp-mt-md">
+            <Link to="/receiver/map" className="btn btn-green btn-md">
+              <Map size={16} strokeWidth={1.6} />
+              <span>Open full interactive map</span>
+            </Link>
+            <Link to="/flow-map" className="btn btn-outline btn-md">
+              <span>View food flow corridors</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* 10. CTA Banner */}
       <section className="section-wrapper sp-surface-band-top">
         <div className="container sp-narrow-center">
           <h2 className="sp-section-title">Ready to rescue your first meal?</h2>

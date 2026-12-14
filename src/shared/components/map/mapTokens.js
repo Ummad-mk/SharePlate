@@ -1,10 +1,10 @@
 const FALLBACK_TOKENS = {
-  available: '#2B7A5B',
-  urgent: '#C2502E',
-  claimed: '#C4830B',
-  in_transit: '#2F4B7C',
-  delivered: '#1D5A45',
-  user: '#2F4B7C',
+  available: '#1B6B4D',
+  urgent: '#A84227',
+  claimed: '#A16807',
+  in_transit: '#0E6F73',
+  delivered: '#18468B',
+  user: '#18468B',
 };
 
 function readCssVar(name, fallback) {

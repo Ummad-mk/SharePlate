@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
+import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
 export default function PublicLayout({ children }) {
@@ -40,8 +41,9 @@ export default function PublicLayout({ children }) {
 
       <main>{children}</main>
 
-      <footer className="site-footer">
-        <div className="container">
+      <footer className="site-footer heritage-jali-bg">
+        <KashiFrieze />
+        <div className="container" style={{ paddingTop: 'var(--space-2xl)' }}>
           <div className="footer-grid">
             <div className="footer-brand">
               <Link
@@ -102,7 +104,7 @@ export default function PublicLayout({ children }) {
               &copy; 2026 SharePlate Lahore. SharePlate connects donors and shelters; recipients
               verify food on handover.
             </span>
-            <span>PFA Food Safety Aligned</span>
+            <MuhrSeal variant="brass" size={16} label="PFA Food Safety Aligned" />
           </div>
         </div>
       </footer>

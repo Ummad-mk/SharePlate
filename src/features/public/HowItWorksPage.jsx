@@ -1,6 +1,7 @@
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { Card, SectionHeader } from '@/shared/components/ui';
+import { JaliDivider, MuhrSeal } from '@/shared/components/heritage';
 
 export default function HowItWorksPage() {
   return (
@@ -61,6 +62,10 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
+      <div className="container">
+        <JaliDivider />
+      </div>
+
       <section className="section-wrapper sp-sunken-band">
         <div className="container">
           <SectionHeader
@@ -103,7 +108,10 @@ export default function HowItWorksPage() {
             </div>
 
             <Card padding="lg">
-              <h3 className="sp-card-h3">Safety verification protocol</h3>
+              <div className="flex-between sp-mb-sm">
+                <h3 className="sp-card-h3" style={{ margin: 0 }}>Safety verification protocol</h3>
+                <MuhrSeal variant="firoza" size={14} label="PFA Aligned" />
+              </div>
               <div className="sp-stack-sm">
                 <div className="sp-safety-row">
                   <Check size={16} strokeWidth={1.8} className="sp-safety-icon" />

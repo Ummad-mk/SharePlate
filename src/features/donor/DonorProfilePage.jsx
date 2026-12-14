@@ -6,6 +6,7 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { downloadEsgCertificatePdf } from '@/shared/utils/pdfCertificate.js';
 import { Avatar, StatusPill } from '@/shared/components/ui';
+import { HashiyaCard, MuhrSeal } from '@/shared/components/heritage';
 
 export default function DonorProfilePage() {
   const { currentUser, updateProfile } = useAuth();
@@ -147,9 +148,12 @@ export default function DonorProfilePage() {
           </form>
         </div>
 
-        <div className="card" style={{ padding: 'var(--space-lg)', background: 'var(--color-bg-alt)', border: '1px dashed var(--color-border)' }}>
+        <HashiyaCard>
           <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
             <div>
+              <div className="sp-mb-xs">
+                <MuhrSeal variant="brass" size={16} label="Verified ESG Statement" />
+              </div>
               <h4 style={{ fontSize: 'var(--font-size-base)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <FileText size={16} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
                 Annual Food Donation Impact Certificate (FY 2025-26)
@@ -158,12 +162,12 @@ export default function DonorProfilePage() {
                 Statement of {certMeals.toLocaleString()} meals ({certCo2.toLocaleString()} kg CO2e offset) for corporate ESG reporting and tax deduction.
               </p>
             </div>
-            <button type="button" onClick={handleDownloadCert} className="btn btn-outline btn-sm">
+            <button type="button" onClick={handleDownloadCert} className="btn btn-primary btn-sm">
               <Download size={14} strokeWidth={1.6} />
               <span>Download PDF Certificate</span>
             </button>
           </div>
-        </div>
+        </HashiyaCard>
       </div>
     </PortalLayout>
   );

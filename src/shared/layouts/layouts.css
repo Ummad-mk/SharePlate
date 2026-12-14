@@ -57,8 +57,9 @@
 }
 
 .sp-sidebar-link.active {
-  background: var(--green-50);
-  color: var(--green-700);
+  background: var(--lapis-50);
+  color: var(--action-primary-bg);
+  border-inline-start: 3px solid var(--action-primary-bg);
   font-weight: 600;
 }
 

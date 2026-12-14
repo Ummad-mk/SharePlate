@@ -21,6 +21,7 @@ import {
   StatGrid,
   StatusPill,
 } from '@/shared/components/ui';
+import { JharokhaEmptyState, MuhrSeal } from '@/shared/components/heritage';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
@@ -98,7 +99,7 @@ export default function DonorDashboardPage() {
           eyebrow={
             <span className="sp-inline-gap">
               <RoleBadge role="donor" />
-              <StatusPill status="available" label="Verified PFA certified" />
+              <MuhrSeal variant="firoza" size={14} label="Verified PFA Certified" />
             </span>
           }
           title={orgName}
@@ -191,9 +192,8 @@ export default function DonorDashboardPage() {
           </div>
 
           {schedules.length === 0 ? (
-            <EmptyState
-              compact
-              icon={<CalendarClock size={22} />}
+            <JharokhaEmptyState
+              icon={<CalendarClock size={24} />}
               title="No recurring schedules yet"
               description="Save a daily or weekend template so surplus batches publish automatically."
             />

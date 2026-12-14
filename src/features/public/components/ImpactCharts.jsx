@@ -9,9 +9,9 @@ const MONTHLY_DATA = [
 
 const CATEGORY_DATA = [
   { label: 'Cooked banquet meals', pct: 48, color: 'var(--action-primary-bg)' },
-  { label: 'Bakery and bread', pct: 22, color: 'var(--haldi-500)' },
-  { label: 'Fresh farm produce', pct: 18, color: 'var(--brick-600)' },
-  { label: 'Packaged goods', pct: 12, color: 'var(--indigo-600)' },
+  { label: 'Bakery and bread', pct: 22, color: 'var(--brand-brass)' },
+  { label: 'Fresh farm produce', pct: 18, color: 'var(--action-accent-bg)' },
+  { label: 'Packaged goods', pct: 12, color: 'var(--brand-firoza)' },
 ];
 
 export function MonthlyLineChart() {
@@ -43,11 +43,11 @@ export function MonthlyLineChart() {
           </g>
         );
       })}
-      <path d={areaPath} fill="var(--green-50)" opacity="0.7" />
+      <path d={areaPath} fill="var(--lapis-50)" opacity="0.7" />
       <path d={linePath} fill="none" stroke="var(--action-primary-bg)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       {points.map((p) => (
         <g key={p.month}>
-          <circle cx={p.x} cy={p.y} r="5" fill="var(--haldi-500)" stroke="var(--bg-surface)" strokeWidth="2" />
+          <circle cx={p.x} cy={p.y} r="5" fill="var(--brand-brass)" stroke="var(--bg-surface)" strokeWidth="2" />
           <text x={p.x} y={height - 6} textAnchor="middle" fontSize="11" fill="var(--text-default)">
             {p.month}
           </text>

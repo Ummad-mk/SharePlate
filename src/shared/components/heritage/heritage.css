@@ -1,0 +1,364 @@
+/* ==========================================================================
+   SharePlate Lahore — 12 Custom Architectural Heritage UI Motifs
+   Light Mode: Kashi & Vellum  |  Dark Mode: Androon Nocturne
+   ========================================================================== */
+
+/* 1. Kashi-Kari Glazed Mosaic Micro-Frieze */
+.sp-kashi-frieze {
+  width: 100%;
+  height: 8px;
+  flex-shrink: 0;
+  background-repeat: repeat-x;
+  background-size: 64px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Crect width='64' height='8' fill='%23F7F3EA'/%3E%3Crect width='16' height='8' fill='%2318468B'/%3E%3Crect x='16' width='16' height='8' fill='%230E6F73'/%3E%3Crect x='32' width='16' height='8' fill='%23A84227'/%3E%3Crect x='48' width='16' height='8' fill='%23B87D14'/%3E%3Cpolygon points='8,1 11,4 8,7 5,4' fill='%23F7F3EA'/%3E%3Cpolygon points='24,1 27,4 24,7 21,4' fill='%23F7F3EA'/%3E%3Cpolygon points='40,1 43,4 40,7 37,4' fill='%23F7F3EA'/%3E%3Cpolygon points='56,1 59,4 56,7 53,4' fill='%23F7F3EA'/%3E%3C/svg%3E");
+}
+
+.sp-kashi-frieze--sm {
+  height: 4px;
+  background-size: 32px 4px;
+}
+
+[data-theme="dark"] .sp-kashi-frieze {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='8' viewBox='0 0 64 8'%3E%3Crect width='64' height='8' fill='%230E1117'/%3E%3Crect width='16' height='8' fill='%23E8A838'/%3E%3Crect x='16' width='16' height='8' fill='%234CD49A'/%3E%3Crect x='32' width='16' height='8' fill='%237BA8F0'/%3E%3Crect x='48' width='16' height='8' fill='%23EE7A5A'/%3E%3Cpolygon points='8,1 11,4 8,7 5,4' fill='%230E1117'/%3E%3Cpolygon points='24,1 27,4 24,7 21,4' fill='%230E1117'/%3E%3Cpolygon points='40,1 43,4 40,7 37,4' fill='%230E1117'/%3E%3Cpolygon points='56,1 59,4 56,7 53,4' fill='%230E1117'/%3E%3C/svg%3E");
+}
+
+/* 2. Seamless Jali 8-Point Khatam Background Lattice (opacity <= 0.045) */
+.heritage-jali-bg {
+  position: relative;
+}
+
+.heritage-jali-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-size: 64px 64px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%2318468B' stroke-width='0.85'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M32 0L32 8M32 56L32 64M0 32L8 32M56 32L64 32'/%3E%3Cpath d='M0 0L10 10M64 0L54 10M0 64L10 54M64 64L54 54'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] .heritage-jali-bg::before {
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64' fill='none' stroke='%23E8A838' stroke-width='0.85'%3E%3Crect x='20' y='20' width='24' height='24'/%3E%3Crect x='20' y='20' width='24' height='24' transform='rotate(45 32 32)'/%3E%3Cpath d='M32 0L32 8M32 56L32 64M0 32L8 32M56 32L64 32'/%3E%3Cpath d='M0 0L10 10M64 0L54 10M0 64L10 54M64 64L54 54'/%3E%3C/svg%3E");
+}
+
+.heritage-jali-bg > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Jali Hairline Section Divider */
+.sp-jali-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--brand-brass);
+  margin-block: 2rem;
+}
+
+.sp-jali-divider__line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-strong) 18%,
+    var(--border-strong) 82%,
+    transparent
+  );
+}
+
+/* 4. Cusped Shah Jahani Mehrab Arch Frame */
+.sp-mehrab-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 400 / 460;
+  max-width: 440px;
+  margin-inline: auto;
+}
+
+.sp-mehrab-frame__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.sp-mehrab-frame__overlay {
+  position: absolute;
+  inset-inline: 10%;
+  bottom: 8%;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-card, 12px);
+  background: color-mix(in srgb, #0E1117 78%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(243, 239, 230, 0.2);
+  color: #F3EFE6;
+  text-align: center;
+}
+
+/* 5. Octagonal Muhr Verification Seal */
+.sp-muhr {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-badge, 6px);
+  border: 1px solid currentColor;
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.sp-muhr--lapis { color: var(--action-primary-bg); }
+.sp-muhr--firoza { color: var(--brand-firoza); }
+.sp-muhr--brass { color: var(--brass-fg); }
+.sp-muhr--jade { color: var(--status-available-fg); }
+
+/* 6. Hashiya Manuscript Corner Miter Card */
+.sp-hashiya-card {
+  position: relative;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card, 12px);
+  padding: var(--space-5, 1.25rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.sp-hashiya-corner {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  color: var(--action-primary-bg);
+  opacity: 0.7;
+}
+
+.sp-hashiya-corner--tl { top: 7px; inset-inline-start: 7px; }
+.sp-hashiya-corner--tr { top: 7px; inset-inline-end: 7px; transform: scaleX(-1); }
+.sp-hashiya-corner--bl { bottom: 7px; inset-inline-start: 7px; transform: scaleY(-1); }
+.sp-hashiya-corner--br { bottom: 7px; inset-inline-end: 7px; transform: scale(-1); }
+
+/* 7. Androon Brass Lantern Focal Glow (Dark Mode) */
+[data-theme="dark"] .sp-lantern-focal {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% 0%, rgba(232, 168, 56, 0.09), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 85% 100%, rgba(76, 212, 154, 0.05), transparent 70%);
+  box-shadow: inset 0 1px 0 rgba(243, 239, 230, 0.06), var(--shadow-md);
+}
+
+/* 8. Custom Heritage Loading Screen (KhatamLoader) */
+.sp-khatam-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.sp-khatam-loader--full {
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  color: var(--text-strong);
+}
+
+.sp-khatam-loader__emblem {
+  width: 64px;
+  height: 64px;
+}
+
+.sp-khatam-spin-cw {
+  transform-origin: 32px 32px;
+  animation: spKhatamCW 8s linear infinite;
+}
+
+.sp-khatam-spin-ccw {
+  transform-origin: 32px 32px;
+  animation: spKhatamCCW 12s linear infinite;
+}
+
+.sp-khatam-pulse {
+  transform-origin: 32px 32px;
+  animation: spKhatamPulse 2s ease-in-out infinite;
+}
+
+@keyframes spKhatamCW {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spKhatamCCW {
+  to { transform: rotate(-360deg); }
+}
+
+@keyframes spKhatamPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.sp-khatam-loader__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text-strong);
+  letter-spacing: -0.02em;
+}
+
+.sp-khatam-loader__urdu {
+  font-size: 1.05rem;
+  color: var(--brass-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-khatam-spin-cw,
+  .sp-khatam-spin-ccw,
+  .sp-khatam-pulse {
+    animation: none;
+  }
+}
+
+/* 9. DispatchChit (Lahore Bakery Receipt / Ledger Card) */
+.sp-chit {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 4px solid var(--status-available);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.sp-chit[data-status="urgent"] { border-inline-start-color: var(--status-urgent); }
+.sp-chit[data-status="claimed"] { border-inline-start-color: var(--status-claimed); }
+.sp-chit[data-status="in_transit"] { border-inline-start-color: var(--status-in-transit); }
+.sp-chit[data-status="delivered"] { border-inline-start-color: var(--status-delivered); }
+
+.sp-chit__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.sp-chit__id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.sp-chit__tear {
+  border: none;
+  border-top: 1px dashed var(--border-strong);
+  margin-block: 0.875rem;
+}
+
+/* 10. Jharokha Arched Empty State */
+.sp-jharokha-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card, 12px);
+  gap: 0.65rem;
+}
+
+.sp-jharokha-window {
+  width: 68px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-strong);
+  border-radius: 34px 34px 6px 6px;
+  color: var(--action-primary-bg);
+}
+
+/* 11. Bilingual Neighborhood Chapter Stamp */
+.sp-bilingual-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-badge, 6px);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--text-default);
+}
+
+.sp-bilingual-stamp__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action-primary-bg);
+}
+
+[data-theme="dark"] .sp-bilingual-stamp__dot {
+  background: var(--telemetry-jade);
+}
+
+/* 12. Heritage 3-Column Editorial Hero Grid */
+.sp-heritage-hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-heritage-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6, 1.5rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sp-heritage-hero-grid {
+    grid-template-columns: 0.9fr 1.2fr 0.9fr;
+    gap: var(--space-6, 1.5rem);
+  }
+}
+
+.sp-hero-impact-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 600;
+  color: var(--action-primary-bg);
+  line-height: 1.05;
+}
+
+.sp-hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-fg);
+  margin-bottom: 0.4rem;
+}
+
+.sp-hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #F3EFE6;
+  margin: 0 0 0.5rem;
+}
+
+.sp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
