@@ -7,6 +7,7 @@ import { useToast } from '@/shared/context/ToastContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
+import { KashiFrieze } from '@/shared/components/heritage';
 
 export default function AppHeader({
   mode = 'public',
@@ -83,6 +84,7 @@ export default function AppHeader({
         className={`navbar${navHidden ? ' nav-hidden' : ''}`}
         role="banner"
       >
+        <KashiFrieze size="sm" />
         <div className="container nav-container">
           <Link to="/" className="brand-logo" aria-label="SharePlate Home">
             <img

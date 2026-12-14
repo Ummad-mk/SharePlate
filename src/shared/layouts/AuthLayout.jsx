@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { StatusPill } from '@/shared/components/ui';
+import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
 
 export default function AuthLayout({
   backTo = '/',
@@ -16,6 +17,7 @@ export default function AuthLayout({
   return (
     <div className="sp-auth-shell">
       <header className="navbar" role="banner">
+        <KashiFrieze size="sm" />
         <div className="container nav-container">
           <Link to="/" className="brand-logo" aria-label="SharePlate Home">
             <img
@@ -51,9 +53,9 @@ export default function AuthLayout({
       </header>
 
       <div className="sp-auth-split">
-        <aside className="sp-auth-aside" aria-label="SharePlate Network Overview">
+        <aside className="sp-auth-aside heritage-jali-bg sp-lantern-focal" aria-label="SharePlate Network Overview">
           <div>
-            <StatusPill status="claimed" label="Lahore food rescue network" showDot={false} />
+            <MuhrSeal variant="brass" label="Lahore Food Rescue Network" />
             <h2 className="sp-auth-aside-title">{asideTitle}</h2>
             <p className="sp-auth-aside-sub">{asideSubtitle}</p>
 

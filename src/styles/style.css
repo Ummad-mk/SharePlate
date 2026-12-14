@@ -2111,7 +2111,7 @@ dialog.modal::backdrop {
 .site-footer {
   background: var(--section-dark-bg);
   color: var(--section-dark-fg);
-  padding-block: var(--space-3xl) var(--space-xl);
+  padding-block: 0 var(--space-xl);
   margin-top: auto;
   border-top: 1px solid var(--section-dark-border);
 }
