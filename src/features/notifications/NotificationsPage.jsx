@@ -4,7 +4,8 @@ import { Link } from 'react-router-dom';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useToast } from '@/shared/context';
 import { notificationsApi } from '@/shared/api';
-import { Button, Card, EmptyState, PageHeader, StatusPill } from '@/shared/components/ui';
+import { Button, Card, PageHeader, StatusPill } from '@/shared/components/ui';
+import { JharokhaEmptyState } from '@/shared/components/heritage';
 
 export default function NotificationsPage() {
   const { currentUser } = useAuth();
@@ -92,9 +93,8 @@ export default function NotificationsPage() {
 
         <Card padding="md">
           {notifications.length === 0 ? (
-            <EmptyState
-              compact
-              icon={<Bell size={24} strokeWidth={1.5} />}
+            <JharokhaEmptyState
+              icon={<Bell size={26} strokeWidth={1.5} />}
               title="No notifications yet"
               description="New surplus listings and dispatch updates will appear here."
             />

@@ -8,8 +8,6 @@ import { claimsApi, donationsApi } from '@/shared/api';
 import { compressImageFile } from '@/shared/utils/imageCompress.js';
 import {
   Button,
-  Card,
-  EmptyState,
   Field,
   Input,
   Modal,
@@ -19,6 +17,12 @@ import {
   StatusPill,
   Textarea,
 } from '@/shared/components/ui';
+import {
+  BilingualStamp,
+  DispatchChit,
+  JharokhaEmptyState,
+  MuhrSeal,
+} from '@/shared/components/heritage';
 
 export default function ReceiverClaimsPage() {
   const { claims, donations, updateClaim } = useDonations();
@@ -103,8 +107,8 @@ export default function ReceiverClaimsPage() {
 
         <div className="sp-stack-md">
           {enrichedClaims.length === 0 ? (
-            <EmptyState
-              icon={<Package size={24} />}
+            <JharokhaEmptyState
+              icon={<Package size={26} />}
               title="No active food claims right now"
               description="Browse the surplus feed to reserve hot cooked meals or bakery goods for your residents."
               action={
@@ -117,49 +121,17 @@ export default function ReceiverClaimsPage() {
             enrichedClaims.map((claim) => {
               const received = /received|collected|picked_up/i.test(claim.status || '');
               return (
-                <Card
+                <DispatchChit
                   key={claim.claimId}
+                  id={`CLM · ${String(claim.claimId).slice(-8).toUpperCase()}`}
                   status={received ? 'delivered' : 'claimed'}
-                  padding="lg"
-                >
-                  <div className="sp-stack-md">
-                    <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
-                      <div>
-                        <div className="sp-inline-gap sp-mb-xs">
-                          <StatusPill
-                            status={received ? 'delivered' : 'claimed'}
-                            label={claim.status}
-                          />
-                          <span className="sp-muted-xs">Claim {claim.claimId}</span>
-                          {typeof claim.handoverTempC === 'number' ? (
-                            <StatusPill
-                              status="available"
-                              showDot={false}
-                              label={
-                                <span className="sp-inline-gap-xs">
-                                  <Thermometer size={11} />
-                                  {claim.handoverTempC}°C verified
-                                </span>
-                              }
-                            />
-                          ) : null}
-                        </div>
-                        <h3 className="sp-card-h3">{claim.title}</h3>
-                        <div className="sp-inline-gap-xs sp-muted-xs">
-                          <span>Donor: <strong>{claim.donor}</strong> &middot;</span>
-                          <MapPin size={12} strokeWidth={1.6} />
-                          <span>{claim.address}</span>
-                        </div>
-                      </div>
-
-                      <OTPDisplay
-                        code={claim.otpCode || '4928'}
-                        label="Verification OTP"
-                        secondsRemaining={received ? undefined : 1200}
-                        totalSeconds={1800}
-                      />
+                  headerRight={
+                    <div className="sp-inline-gap">
+                      <BilingualStamp area={claim.address?.split(',')[0] || 'Lahore'} />
+                      {received ? <MuhrSeal variant="jade" label="Verified" size={14} /> : null}
                     </div>
-
+                  }
+                  footer={
                     <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
                       <div className="sp-muted-xs">
                         Claimed at{' '}
@@ -188,8 +160,44 @@ export default function ReceiverClaimsPage() {
                         </Button>
                       </div>
                     </div>
+                  }
+                >
+                  <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+                    <div>
+                      <div className="sp-inline-gap sp-mb-xs">
+                        <StatusPill
+                          status={received ? 'delivered' : 'claimed'}
+                          label={claim.status}
+                        />
+                        {typeof claim.handoverTempC === 'number' ? (
+                          <StatusPill
+                            status="available"
+                            showDot={false}
+                            label={
+                              <span className="sp-inline-gap-xs">
+                                <Thermometer size={11} />
+                                {claim.handoverTempC}°C verified
+                              </span>
+                            }
+                          />
+                        ) : null}
+                      </div>
+                      <h3 className="sp-card-h3">{claim.title}</h3>
+                      <div className="sp-inline-gap-xs sp-muted-xs">
+                        <span>Donor: <strong>{claim.donor}</strong> &middot;</span>
+                        <MapPin size={12} strokeWidth={1.6} />
+                        <span>{claim.address}</span>
+                      </div>
+                    </div>
+
+                    <OTPDisplay
+                      code={claim.otpCode || '4928'}
+                      label="Verification OTP"
+                      secondsRemaining={received ? undefined : 1200}
+                      totalSeconds={1800}
+                    />
                   </div>
-                </Card>
+                </DispatchChit>
               );
             })
           )}

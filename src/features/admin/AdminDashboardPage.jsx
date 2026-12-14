@@ -28,6 +28,7 @@ import {
   Table,
   Tabs,
 } from '@/shared/components/ui';
+import { MuhrSeal } from '@/shared/components/heritage';
 
 const DEMO_USERS_LIST = [
   {
@@ -315,7 +316,7 @@ export default function AdminDashboardPage() {
           eyebrow={
             <span className="sp-inline-gap">
               <RoleBadge role="admin" />
-              <StatusPill status="available" label="System operational" />
+              <MuhrSeal variant="jade" size={14} label="System Operational" />
             </span>
           }
           title="Platform operations console"

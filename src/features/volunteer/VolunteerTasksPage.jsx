@@ -7,6 +7,7 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { Button, PageHeader, RoleBadge, StatusPill } from '@/shared/components/ui';
+import { MuhrSeal } from '@/shared/components/heritage';
 
 const SAMPLE_DISPATCHES = [
   {
@@ -178,6 +179,7 @@ export default function VolunteerTasksPage() {
                 status={isOnline ? 'available' : 'expired'}
                 label={isOnline ? 'Online & GPS active' : 'Offline'}
               />
+              <MuhrSeal variant="firoza" size={14} label="Night-Shift Ready" />
             </span>
           }
           title={currentUser?.name || 'Hamza Malik'}
