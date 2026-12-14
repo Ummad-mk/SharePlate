@@ -7,3 +7,7 @@ export { KhatamLoader } from './KhatamLoader.jsx';
 export { DispatchChit } from './DispatchChit.jsx';
 export { JharokhaEmptyState } from './JharokhaEmptyState.jsx';
 export { BilingualStamp } from './BilingualStamp.jsx';
+export { MughalSpandrel } from './MughalSpandrel.jsx';
+export { LahoreMonumentWatermark } from './LahoreMonumentWatermark.jsx';
+export { HeritageBackdrop } from './HeritageBackdrop.jsx';
+export { KashiMedallionRing } from './KashiMedallionRing.jsx';

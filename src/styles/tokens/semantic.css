@@ -5,79 +5,80 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg-canvas: #F7F3EA;
-  --bg-surface: #FFFCF7;
+  /* Surfaces — Warm Sandstone & Parchment */
+  --bg-canvas: #FAF5EA;
+  --bg-surface: #FFFDF8;
   --bg-elevated: #FFFFFF;
-  --bg-sunken: #EFE8DA;
-  --bg-surface-hover: #F4EDE0;
-  --bg-inverse: #0E1117;
+  --bg-sunken: #F2EADB;
+  --bg-surface-hover: #F5EFE2;
+  --bg-inverse: #1C1512;
 
-  /* Ink */
-  --text-strong: #171C24;
-  --text-default: #383F4B;
-  --text-muted: #5C616B;
-  --text-inverse: #FFFCF7;
-  --text-on-accent: #FFFCF7;
+  /* Ink — Deep Terracotta-Bark & Warm Slate */
+  --text-strong: #2E1A12;
+  --text-display: #5B2819;
+  --text-default: #4B3E36;
+  --text-muted: #76665A;
+  --text-inverse: #FFFDF8;
+  --text-on-accent: #FFFDF8;
 
-  /* Borders */
-  --border-subtle: #DDD3C1;
-  --border-strong: #C2B59E;
-  --border-focus: #18468B;
+  /* Borders — Soft Heritage Sand */
+  --border-subtle: #E4D8C5;
+  --border-strong: #CBBAA0;
+  --border-focus: #B84A26;
 
-  /* Actions */
-  --action-primary-bg: #18468B;
-  --action-primary-fg: #FFFCF7;
-  --action-primary-hover: #12366D;
+  /* Actions — Warm Burnt Terracotta + Lapis Support */
+  --action-primary-bg: #B84A26;
+  --action-primary-fg: #FFFDF8;
+  --action-primary-hover: #9B3C1D;
 
-  --action-accent-bg: #A84227;
-  --action-accent-fg: #FFFCF7;
-  --action-accent-hover: #8A331C;
+  --action-accent-bg: #C4562C;
+  --action-accent-fg: #FFFDF8;
+  --action-accent-hover: #A64420;
 
   --action-danger-bg: #B42318;
-  --action-danger-fg: #FFFCF7;
+  --action-danger-fg: #FFFDF8;
   --action-danger-hover: #8E1B12;
 
   /* Heritage Accents */
-  --brand-firoza: #0E6F73;
-  --brand-brass: #B87D14;
-  --brass-fg: #8F5D06;
-  --lapis-50: #E7EEF8;
-  --terracotta-50: #F8EAE5;
-  --telemetry-jade: #1B6B4D;
-  --lapis-glow: #18468B;
-  --terracotta-glow: #A84227;
+  --brand-firoza: #1E6B7B;
+  --brand-brass: #C28A2E;
+  --brass-fg: #8C5C0E;
+  --lapis-50: #E8F0F7;
+  --terracotta-50: #FAECE5;
+  --telemetry-jade: #2A6F4E;
+  --lapis-glow: #2A5C8A;
+  --terracotta-glow: #C4562C;
 
   /* Unified Status Vocabulary */
-  --status-available: #1B6B4D;
-  --status-available-bg: #E5F2EC;
-  --status-available-fg: #13523B;
+  --status-available: #2A6F4E;
+  --status-available-bg: #E7F2EC;
+  --status-available-fg: #1E553B;
 
-  --status-urgent: #A84227;
-  --status-urgent-bg: #F8EAE5;
-  --status-urgent-fg: #87311A;
+  --status-urgent: #C4562C;
+  --status-urgent-bg: #FAECE5;
+  --status-urgent-fg: #933B1A;
 
-  --status-claimed: #A16807;
-  --status-claimed-bg: #FDF3DC;
-  --status-claimed-fg: #7C4F04;
+  --status-claimed: #B07718;
+  --status-claimed-bg: #FCF2DC;
+  --status-claimed-fg: #7E520A;
 
-  --status-in-transit: #0E6F73;
-  --status-in-transit-bg: #E3F2F2;
-  --status-in-transit-fg: #0B5659;
+  --status-in-transit: #2A5C8A;
+  --status-in-transit-bg: #E6EFF7;
+  --status-in-transit-fg: #1D4569;
 
-  --status-delivered: #18468B;
-  --status-delivered-bg: #E7EEF8;
-  --status-delivered-fg: #12366D;
+  --status-delivered: #2A6F4E;
+  --status-delivered-bg: #E7F2EC;
+  --status-delivered-fg: #1E553B;
 
-  --status-expired: #5C616B;
-  --status-expired-bg: #EAE4D7;
-  --status-expired-fg: #454A54;
+  --status-expired: #76665A;
+  --status-expired-bg: #EEE7DB;
+  --status-expired-fg: #54473E;
 
   /* Dark Section Theme (Impact Band, Auth Aside & Footer) */
-  --section-dark-bg: #0E1117;
-  --section-dark-border: #1E2531;
-  --section-dark-fg: #F3EFE6;
-  --section-dark-muted: #949BA8;
+  --section-dark-bg: #241914;
+  --section-dark-border: #38271F;
+  --section-dark-fg: #FBF6EC;
+  --section-dark-muted: #BFAEA0;
 
   /* Typography */
   --font-display: 'Instrument Serif', Georgia, serif;
@@ -200,6 +201,7 @@
   --bg-inverse: #F3EFE6;
 
   --text-strong: #F3EFE6;
+  --text-display: #F6EFE2;
   --text-default: #D4CFC4;
   --text-muted: #949BA8;
   --text-inverse: #12100C;

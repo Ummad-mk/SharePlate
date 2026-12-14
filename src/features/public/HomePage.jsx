@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Smartphone,
   Thermometer,
+  Truck,
   Utensils,
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
@@ -25,15 +26,24 @@ import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
 import {
   BilingualStamp,
-  DispatchChit,
   HashiyaCard,
+  HeritageBackdrop,
   JaliDivider,
-  MehrabArchFrame,
+  KashiMedallionRing,
   MuhrSeal,
 } from '@/shared/components/heritage';
 
-const HERO_PHOTO =
-  'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?auto=format&fit=crop&w=1000&q=80';
+const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.jpg';
+
+const URDU_AREAS = {
+  'Model Town': 'ماڈل ٹاؤن',
+  'Gulberg III': 'گلبرگ',
+  'Gulberg': 'گلبرگ',
+  'Walled City': 'اندرون لاہور',
+  'DHA': 'ڈی ایچ اے',
+  'Johar Town': 'جوہر ٹاؤن',
+  'Bahria Town': 'بحریہ ٹاؤن',
+};
 
 const TESTIMONIALS = [
   {
@@ -223,88 +233,132 @@ export default function HomePage() {
 
   return (
     <PublicLayout>
-      {/* 1. Architectural 3-Column Heritage Hero */}
-      <section className="sp-heritage-hero heritage-jali-bg sp-lantern-focal" aria-labelledby="hero-heading">
+      {/* 1. Warm Sandstone Editorial Heritage Split Hero */}
+      <section className="sp-editorial-hero sp-lantern-focal" aria-labelledby="hero-heading">
+        <HeritageBackdrop />
+
         <div className="container">
-          <div className="sp-heritage-hero-grid">
-            {/* Left Column: Live Impact Counter + Mini Active Map */}
-            <div className="sp-stack-md">
-              <HashiyaCard>
-                <div className="sp-hero-kicker">Live impact counter</div>
-                <div className="sp-hero-impact-num">
-                  {(impact.mealsSaved || 14850).toLocaleString()}
-                </div>
-                <div className="sp-muted-sm sp-mb-sm">Meals rescued across Lahore</div>
-                <BilingualStamp area="Walled City" />
-              </HashiyaCard>
-
-              <Card padding="none" className="sp-lantern-focal">
-                <MapView isMini zoom={12} height="210px" showControls={false} />
-              </Card>
-            </div>
-
-            {/* Center Column: Cusped Shah Jahani Mehrab Arch Frame */}
+          <div className="sp-editorial-hero-grid">
+            {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
-              <MehrabArchFrame src={HERO_PHOTO} alt="Warm surplus meals being shared in Lahore">
-                <h1 id="hero-heading" className="sp-hero-headline">
-                  {t('heroTitle')}
-                </h1>
-                <p style={{ fontSize: '0.82rem', color: 'var(--section-dark-fg)', margin: 0 }}>
-                  {t('heroEyebrow')}
-                </p>
-                <div className="sp-hero-actions">
-                  <Link to="/donor/post-food" className="btn btn-primary btn-sm">
-                    <Utensils size={14} strokeWidth={1.7} />
-                    <span>{t('donateFood')}</span>
-                  </Link>
-                  <Link to="/receiver/feed" className="btn btn-outline-white btn-sm">
-                    <Search size={14} strokeWidth={1.7} />
-                    <span>{t('findFood')}</span>
-                  </Link>
-                </div>
-              </MehrabArchFrame>
-            </div>
-
-            {/* Right Column: Recent Donor Dispatch Chits + Muhr Verification Seal */}
-            <div className="sp-stack-sm">
-              <div className="flex-between">
-                <span className="sp-hero-kicker" style={{ margin: 0 }}>
-                  {t('activeDispatch')}
-                </span>
-                <span className="sp-muted-xs tabular-nums">
-                  {availableDonations.length} active
-                </span>
+              <div className="sp-hero-eyebrow-pill">
+                <span className="sp-hero-eyebrow-dot" aria-hidden="true" />
+                <span>{t('heroEyebrow')}</span>
               </div>
 
-              {(availableDonations.length > 0 ? availableDonations.slice(0, 2) : []).map((item) => {
-                const cd = formatCountdown(item.safeUntil);
-                return (
-                  <DispatchChit
-                    key={item.id}
-                    id={String(item.id).slice(-8).toUpperCase()}
-                    status={cd.isExpired || cd.isUrgent ? 'urgent' : 'available'}
-                    headerRight={<BilingualStamp area={item.areaName || 'Lahore'} />}
-                  >
-                    <div style={{ fontWeight: 600, fontSize: 'var(--size-sm)', marginBottom: '2px' }}>
-                      {item.title}
-                    </div>
-                    <div className="flex-between">
-                      <span className="sp-muted-xs">{item.quantity}</span>
-                      <CountdownChip text={cd.text} urgent={cd.isExpired || cd.isUrgent} />
-                    </div>
-                  </DispatchChit>
-                );
-              })}
+              <h1 id="hero-heading" className="sp-editorial-h1">
+                {t('heroTitle')}
+              </h1>
 
-              <HashiyaCard style={{ textAlign: 'center' }}>
-                <MuhrSeal variant="brass" size={20} label="PFA Approved · Verified Donors" />
-                <div className="sp-muted-xs sp-mt-md">
-                  45 min average rescue &middot;{' '}
-                  <Link to="/receiver/feed" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
-                    {t('openLiveFeed')} &rarr;
-                  </Link>
+              <p className="sp-editorial-subtitle">
+                {t('heroSubtitle')}
+              </p>
+
+              <div className="sp-editorial-ctas">
+                <Link to="/donor/post-food" className="btn btn-primary btn-lg">
+                  <Utensils size={17} strokeWidth={1.8} />
+                  <span>{t('donateFood')}</span>
+                </Link>
+                <Link to="/receiver/feed" className="btn btn-outline btn-lg">
+                  <Search size={17} strokeWidth={1.8} />
+                  <span>{t('findFood')}</span>
+                </Link>
+              </div>
+
+              <div className="sp-impact-map-card">
+                <div>
+                  <div className="sp-impact-card-num tabular-nums">
+                    {(impact.mealsSaved || 14850).toLocaleString()}
+                  </div>
+                  <div className="sp-impact-card-label">Meals rescued across Lahore</div>
+                  <div className="sp-impact-card-meta">
+                    <Clock size={13} strokeWidth={1.8} aria-hidden="true" />
+                    <span>45 min average rescue time</span>
+                  </div>
+                  <hr className="sp-impact-card-rule" />
+                  <div className="sp-impact-card-seal">
+                    <ShieldCheck size={13} strokeWidth={1.8} aria-hidden="true" />
+                    <span>PFA Approved &middot; 74+ verified NGO shelters</span>
+                  </div>
                 </div>
-              </HashiyaCard>
+                <div className="sp-impact-card-map">
+                  <MapView isMini zoom={11} height="148px" showControls={false} />
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Layered Biryani Medallion + Active Dispatch + Map */}
+            <div className="sp-hero-visual-stage">
+              <div className="sp-plate-medallion" aria-hidden="true">
+                <KashiMedallionRing />
+                <img
+                  src={HERO_PLATE_IMAGE}
+                  alt="Authentic Pakistani chicken dum biryani served with naan and raita"
+                />
+              </div>
+
+              <div className="sp-dispatch-board">
+                <div className="sp-dispatch-board-head">
+                  <span>{t('activeDispatch')} &middot; {availableDonations.length} live now</span>
+                  <span>{availableDonations.length} active</span>
+                </div>
+
+                {(availableDonations.length > 0 ? availableDonations.slice(0, 2) : []).map((item, idx) => {
+                  const cd = formatCountdown(item.safeUntil);
+                  const area = item.areaName || 'Lahore';
+                  const urduArea = URDU_AREAS[area];
+                  const shortId = String(item.id || '').slice(-8).toUpperCase();
+                  return (
+                    <Link
+                      key={item.id}
+                      to={`/donations/${item._id || item.id}`}
+                      className="sp-dispatch-row"
+                    >
+                      <img
+                        src={item.photo}
+                        alt={item.title}
+                        className="sp-dispatch-thumb"
+                        loading="lazy"
+                      />
+                      <div className="sp-dispatch-info">
+                        <div className="sp-dispatch-title">{item.title}</div>
+                        <div className="sp-dispatch-sub">
+                          {area}
+                          {urduArea ? ` • ${urduArea}` : ''}
+                          <br />
+                          {item.quantity} &middot; {cd.text}
+                        </div>
+                        <span
+                          className={`sp-dispatch-chip ${
+                            idx === 0 ? 'sp-dispatch-chip--route' : 'sp-dispatch-chip--ready'
+                          }`}
+                        >
+                          Dispatch #{shortId} &middot; {idx === 0 ? 'On route' : 'Ready for pickup'}
+                        </span>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <div className="sp-stage-map-wrap">
+                <div className="sp-stage-map-pill">
+                  <span className="sp-stage-map-pill-dot" aria-hidden="true" />
+                  <span>Walled City</span>
+                </div>
+                <MapView isMini zoom={12} height="200px" showControls={false} />
+              </div>
+
+              <div className="sp-plate-badges">
+                <div className="sp-floating-trust-pill">
+                  <span className="sp-floating-trust-dot" aria-hidden="true" />
+                  <span>Verified Rider Assigned</span>
+                </div>
+                <div className="sp-floating-trust-pill">
+                  <Truck size={13} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Insulated Delivery</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
