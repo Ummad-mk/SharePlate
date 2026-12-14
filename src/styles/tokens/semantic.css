@@ -1,209 +1,226 @@
 /* ==========================================================================
-   SharePlate Semantic Tokens (Light + Dark theme overrides)
+   SharePlate Lahore Semantic Tokens
+   Light Mode: Kashi & Vellum (Wazir Khan Editorial)
+   Dark Mode:  Androon Nocturne (Night-Shift Lahore Telemetry)
    ========================================================================== */
 
 :root {
-  /* Surfaces & Text */
-  --bg-canvas: var(--sand-50);
-  --bg-surface: var(--sand-0);
-  --bg-sunken: var(--sand-100);
-  --bg-inverse: var(--forest-900);
+  /* Surfaces */
+  --bg-canvas: #F7F3EA;
+  --bg-surface: #FFFCF7;
+  --bg-elevated: #FFFFFF;
+  --bg-sunken: #EFE8DA;
+  --bg-surface-hover: #F4EDE0;
+  --bg-inverse: #0E1117;
 
-  --text-strong: var(--sand-900);
-  --text-default: var(--sand-700);
-  --text-muted: var(--sand-500);
-  --text-inverse: var(--sand-0);
-  --text-on-accent: var(--sand-900);
+  /* Ink */
+  --text-strong: #171C24;
+  --text-default: #383F4B;
+  --text-muted: #5C616B;
+  --text-inverse: #FFFCF7;
+  --text-on-accent: #FFFCF7;
 
-  --border-subtle: var(--sand-200);
-  --border-strong: var(--sand-300);
-  --border-focus: var(--green-600);
+  /* Borders */
+  --border-subtle: #DDD3C1;
+  --border-strong: #C2B59E;
+  --border-focus: #18468B;
 
   /* Actions */
-  --action-primary-bg: var(--green-600);
-  --action-primary-fg: var(--sand-0);
-  --action-primary-hover: var(--green-700);
+  --action-primary-bg: #18468B;
+  --action-primary-fg: #FFFCF7;
+  --action-primary-hover: #12366D;
 
-  --action-accent-bg: var(--haldi-500);
-  --action-accent-fg: var(--sand-900);
-  --action-accent-hover: var(--haldi-600);
+  --action-accent-bg: #A84227;
+  --action-accent-fg: #FFFCF7;
+  --action-accent-hover: #8A331C;
 
-  --action-danger-bg: var(--brick-600);
-  --action-danger-fg: var(--sand-0);
-  --action-danger-hover: var(--brick-700);
+  --action-danger-bg: #B42318;
+  --action-danger-fg: #FFFCF7;
+  --action-danger-hover: #8E1B12;
 
-  /* Unified Status Vocabulary (badges, rails, map pins, legends) */
-  --status-available: var(--green-500);
-  --status-available-bg: var(--green-50);
-  --status-available-fg: var(--green-700);
+  /* Heritage Accents */
+  --brand-firoza: #0E6F73;
+  --brand-brass: #B87D14;
+  --brass-fg: #8F5D06;
+  --lapis-50: #E7EEF8;
+  --terracotta-50: #F8EAE5;
+  --telemetry-jade: #1B6B4D;
+  --lapis-glow: #18468B;
+  --terracotta-glow: #A84227;
 
-  --status-urgent: var(--brick-600);
-  --status-urgent-bg: var(--brick-50);
-  --status-urgent-fg: var(--brick-700);
+  /* Unified Status Vocabulary */
+  --status-available: #1B6B4D;
+  --status-available-bg: #E5F2EC;
+  --status-available-fg: #13523B;
 
-  --status-claimed: var(--haldi-600);
-  --status-claimed-bg: var(--haldi-50);
-  --status-claimed-fg: var(--haldi-600);
+  --status-urgent: #A84227;
+  --status-urgent-bg: #F8EAE5;
+  --status-urgent-fg: #87311A;
 
-  --status-in-transit: var(--indigo-600);
-  --status-in-transit-bg: var(--indigo-50);
-  --status-in-transit-fg: var(--indigo-600);
+  --status-claimed: #A16807;
+  --status-claimed-bg: #FDF3DC;
+  --status-claimed-fg: #7C4F04;
 
-  --status-delivered: var(--green-600);
-  --status-delivered-bg: var(--green-50);
-  --status-delivered-fg: var(--green-700);
+  --status-in-transit: #0E6F73;
+  --status-in-transit-bg: #E3F2F2;
+  --status-in-transit-fg: #0B5659;
 
-  --status-expired: var(--sand-500);
-  --status-expired-bg: var(--sand-100);
-  --status-expired-fg: var(--sand-700);
+  --status-delivered: #18468B;
+  --status-delivered-bg: #E7EEF8;
+  --status-delivered-fg: #12366D;
 
-  /* Dark Section Theme (Impact Band & Footer) */
-  --section-dark-bg: var(--forest-900);
-  --section-dark-border: var(--forest-800);
-  --section-dark-fg: var(--forest-100);
-  --section-dark-muted: var(--forest-300);
+  --status-expired: #5C616B;
+  --status-expired-bg: #EAE4D7;
+  --status-expired-fg: #454A54;
 
-  /* Legacy Aliases (bridged for zero-regression migration) */
+  /* Dark Section Theme (Impact Band, Auth Aside & Footer) */
+  --section-dark-bg: #0E1117;
+  --section-dark-border: #1E2531;
+  --section-dark-fg: #F3EFE6;
+  --section-dark-muted: #949BA8;
+
+  /* Typography */
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-heading: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+
+  /* Softly Modern Architectural Radii */
+  --radius-btn: 8px;
+  --radius-btn-lg: 10px;
+  --radius-card: 12px;
+  --radius-input: 8px;
+  --radius-badge: 6px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation & Layout */
+  --shadow-xs: 0 1px 2px rgba(23, 28, 36, 0.05);
+  --shadow-sm: 0 2px 6px rgba(23, 28, 36, 0.06);
+  --shadow-md: 0 8px 20px rgba(23, 28, 36, 0.08);
+  --shadow-lg: 0 16px 32px rgba(23, 28, 36, 0.11);
+  --shadow-glow: none;
+
+  --transition-fast: 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-normal: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-bounce: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  --container-max-width: 1240px;
+  --navbar-height: 76px;
+  --bottom-nav-height: 64px;
+  --sidebar-width: 256px;
+  --z-dropdown: 50;
+  --z-sticky: 100;
+  --z-modal: 500;
+  --z-toast: 1000;
+
+  /* Legacy --color-* Aliases (Zero-Regression Bridge) */
   --color-bg: var(--bg-canvas);
   --color-bg-alt: var(--bg-sunken);
   --color-surface: var(--bg-surface);
-  --color-surface-hover: #F7F0E3;
+  --color-surface-hover: var(--bg-surface-hover);
   --color-border: var(--border-subtle);
   --color-border-focus: var(--border-focus);
 
   --color-primary: var(--action-primary-bg);
   --color-primary-dark: var(--action-primary-hover);
-  --color-primary-light: var(--green-500);
-  --color-primary-surface: var(--green-50);
+  --color-primary-light: var(--brand-firoza);
+  --color-primary-surface: var(--lapis-50);
 
-  --color-saffron: var(--haldi-500);
-  --color-saffron-dark: var(--haldi-600);
-  --color-saffron-light: var(--haldi-200);
-  --color-saffron-surface: var(--haldi-50);
+  --color-saffron: var(--brand-brass);
+  --color-saffron-dark: var(--brass-fg);
+  --color-saffron-light: #F3D99B;
+  --color-saffron-surface: var(--status-claimed-bg);
 
-  --color-terracotta: var(--brick-600);
-  --color-terracotta-dark: var(--brick-700);
-  --color-terracotta-surface: var(--brick-50);
+  --color-terracotta: var(--action-accent-bg);
+  --color-terracotta-dark: var(--action-accent-hover);
+  --color-terracotta-surface: var(--terracotta-50);
 
   --color-success: var(--status-available-fg);
   --color-success-bg: var(--status-available-bg);
-  --color-warning: var(--haldi-600);
-  --color-warning-bg: var(--haldi-50);
-  --color-danger: var(--danger-600);
-  --color-danger-bg: var(--danger-50);
-  --color-info: var(--indigo-600);
-  --color-info-bg: var(--indigo-50);
+  --color-warning: var(--status-claimed-fg);
+  --color-warning-bg: var(--status-claimed-bg);
+  --color-danger: #B42318;
+  --color-danger-bg: #FEECEB;
+  --color-info: var(--brand-firoza);
+  --color-info-bg: var(--status-in-transit-bg);
 
   --color-text-main: var(--text-strong);
   --color-text-secondary: var(--text-default);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
-
-  --font-heading: var(--font-serif);
-  --font-body: var(--font-sans);
-
-  --font-size-xs: var(--size-12);
-  --font-size-sm: var(--size-14);
-  --font-size-base: var(--size-16);
-  --font-size-md: var(--size-18);
-  --font-size-lg: var(--size-20);
-  --font-size-xl: var(--size-24);
-  --font-size-2xl: var(--size-30);
-  --font-size-3xl: var(--size-36);
-  --font-size-4xl: var(--size-48);
-  --font-size-display: clamp(2.125rem, 4.5vw, 3.5rem);
-
-  --space-2xs: var(--space-1);
-  --space-xs: var(--space-2);
-  --space-sm: var(--space-3);
-  --space-md: var(--space-4);
-  --space-lg: var(--space-6);
-  --space-xl: var(--space-8);
-  --space-2xl: var(--space-12);
-  --space-3xl: var(--space-18);
-
-  --radius-sm: var(--radius-8);
-  --radius-md: var(--radius-12);
-  --radius-lg: var(--radius-16);
-  --radius-xl: var(--radius-16);
-  --radius-full: var(--radius-full);
-
-  --shadow-xs: var(--shadow-1);
-  --shadow-sm: var(--shadow-2);
-  --shadow-md: var(--shadow-3);
-  --shadow-lg: var(--shadow-4);
-  --shadow-glow: none;
-
-  --transition-fast: var(--dur-100) var(--ease-out);
-  --transition-normal: var(--dur-200) var(--ease-out);
-  --transition-bounce: var(--dur-200) var(--ease-out);
 }
 
 [data-theme="dark"] {
-  --bg-canvas: var(--forest-950);
-  --bg-surface: var(--forest-850);
-  --bg-sunken: var(--forest-900);
-  --bg-inverse: var(--sand-50);
+  /* Dark Mode: Androon Nocturne (Night-Shift Lahore Telemetry) */
+  --bg-canvas: #0E1117;
+  --bg-surface: #161B24;
+  --bg-elevated: #1E2531;
+  --bg-sunken: #0A0D12;
+  --bg-surface-hover: #1E2531;
+  --bg-inverse: #F3EFE6;
 
-  --text-strong: var(--forest-100);
-  --text-default: var(--forest-200);
-  --text-muted: #9EB0A6;
-  --text-inverse: var(--forest-950);
-  --text-on-accent: var(--sand-900);
+  --text-strong: #F3EFE6;
+  --text-default: #D4CFC4;
+  --text-muted: #949BA8;
+  --text-inverse: #12100C;
+  --text-on-accent: #12100C;
 
-  --border-subtle: var(--forest-700);
-  --border-strong: #3E574B;
-  --border-focus: var(--green-400);
+  --border-subtle: #2A3342;
+  --border-strong: #3D495E;
+  --border-focus: #E8A838;
 
-  --action-primary-bg: var(--green-400);
-  --action-primary-fg: var(--forest-950);
-  --action-primary-hover: #6BD0A2;
+  --action-primary-bg: #E8A838;
+  --action-primary-fg: #12100C;
+  --action-primary-hover: #F2B952;
 
-  --status-available: #4ADE80;
-  --status-available-bg: #153526;
-  --status-available-fg: #86EFAC;
+  --action-accent-bg: #4CD49A;
+  --action-accent-fg: #09140E;
+  --action-accent-hover: #6EE7B7;
 
-  --status-urgent: #FB923C;
-  --status-urgent-bg: #3B2019;
-  --status-urgent-fg: #FDBA74;
+  --brand-firoza: #2DD4BF;
+  --brand-brass: #E8A838;
+  --brass-fg: #FCD37D;
+  --lapis-50: #16233B;
+  --terracotta-50: #331B16;
+  --telemetry-jade: #4CD49A;
+  --lapis-glow: #7BA8F0;
+  --terracotta-glow: #EE7A5A;
 
-  --status-claimed: #FBBF24;
-  --status-claimed-bg: #362A12;
-  --status-claimed-fg: #FDE68A;
+  --status-available: #4CD49A;
+  --status-available-bg: #122B22;
+  --status-available-fg: #6EE7B7;
 
-  --status-in-transit: #60A5FA;
-  --status-in-transit-bg: #17273D;
-  --status-in-transit-fg: #93C5FD;
+  --status-urgent: #EE7A5A;
+  --status-urgent-bg: #331B16;
+  --status-urgent-fg: #FDA48A;
 
-  --status-delivered: #4ADE80;
-  --status-delivered-bg: #153526;
-  --status-delivered-fg: #86EFAC;
+  --status-claimed: #E8A838;
+  --status-claimed-bg: #2E2311;
+  --status-claimed-fg: #FCD37D;
 
-  --status-expired: #9EB0A6;
-  --status-expired-bg: #1D2823;
-  --status-expired-fg: #C2D0C8;
+  --status-in-transit: #2DD4BF;
+  --status-in-transit-bg: #112A2E;
+  --status-in-transit-fg: #67E8DF;
 
-  --color-surface-hover: #24332C;
-  --color-primary: var(--green-400);
-  --color-primary-dark: #2D6A4F;
-  --color-primary-light: #6BD0A2;
-  --color-primary-surface: #1B382D;
-  --color-saffron: #FBBF24;
-  --color-saffron-dark: #F59E0B;
-  --color-saffron-surface: #362A12;
-  --color-terracotta: #FB923C;
-  --color-terracotta-surface: #3B2019;
-  --color-success: #86EFAC;
-  --color-success-bg: #153526;
-  --color-warning: #FDE68A;
-  --color-warning-bg: #362A12;
-  --color-danger: #FCA5A5;
-  --color-danger-bg: #3B1818;
-  --color-info: #93C5FD;
-  --color-info-bg: #17273D;
+  --status-delivered: #6096F5;
+  --status-delivered-bg: #16233B;
+  --status-delivered-fg: #93BBFD;
 
-  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-2: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-3: 0 8px 20px rgba(0, 0, 0, 0.45);
-  --shadow-4: 0 16px 32px rgba(0, 0, 0, 0.55);
+  --status-expired: #525C6E;
+  --status-expired-bg: #1C212B;
+  --status-expired-fg: #A6AEBB;
+
+  --color-danger: #F87171;
+  --color-danger-bg: #341619;
+
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.45);
+  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.7);
 }
