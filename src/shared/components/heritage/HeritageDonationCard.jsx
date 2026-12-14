@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, MapPin, Package, Utensils } from 'lucide-react';
 import { formatCountdown } from '@/shared/utils/format.js';
+import { HeritageButton } from './HeritageButton.jsx';
 import { MehrabImageFrame } from './MehrabImageFrame.jsx';
 
 const URDU_AREAS = {
@@ -118,19 +119,25 @@ export function HeritageDonationCard({
         </div>
 
         {onClaim ? (
-          <button
-            type="button"
-            className="btn btn-primary btn-sm sp-hd-claim-btn"
+          <HeritageButton
+            variant="primary"
+            size="sm"
+            icon={<Utensils size={13} strokeWidth={1.9} />}
+            className="sp-hd-claim-btn"
             onClick={() => onClaim(item)}
           >
-            <Utensils size={13} strokeWidth={1.9} aria-hidden="true" />
-            <span>Claim</span>
-          </button>
+            Claim
+          </HeritageButton>
         ) : (
-          <Link to={claimTo} className="btn btn-primary btn-sm sp-hd-claim-btn">
-            <Utensils size={13} strokeWidth={1.9} aria-hidden="true" />
-            <span>Claim</span>
-          </Link>
+          <HeritageButton
+            to={claimTo}
+            variant="primary"
+            size="sm"
+            icon={<Utensils size={13} strokeWidth={1.9} />}
+            className="sp-hd-claim-btn"
+          >
+            Claim
+          </HeritageButton>
         )}
       </div>
     </article>

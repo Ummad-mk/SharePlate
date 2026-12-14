@@ -7,7 +7,7 @@ import { useToast } from '@/shared/context/ToastContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
-import { KashiFrieze } from '@/shared/components/heritage';
+import { HeritageButton, KashiFrieze } from '@/shared/components/heritage';
 
 export default function AppHeader({
   mode = 'public',
@@ -224,9 +224,9 @@ export default function AppHeader({
                     {t('signup')}
                   </Link>
                 ) : null}
-                <Link to="/donor/post-food" className="btn btn-primary btn-sm">
+                <HeritageButton to="/donor/post-food" variant="primary" size="sm">
                   {t('donateFood')}
-                </Link>
+                </HeritageButton>
               </>
             ) : currentUser ? (
               <div id="user-nav-profile" className="sp-user-chip">

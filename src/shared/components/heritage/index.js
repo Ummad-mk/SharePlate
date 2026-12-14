@@ -20,5 +20,7 @@ export {
 } from './HeritageIcons.jsx';
 export { HeritageDonationCard } from './HeritageDonationCard.jsx';
 export { MehrabImageFrame } from './MehrabImageFrame.jsx';
+export { MiniArch, MiniArchSpandrel, buildMiniArchPath } from './MiniArch.jsx';
 export { ImpactCartouche } from './ImpactCartouche.jsx';
 export { PageCornerArches } from './PageCornerArches.jsx';
+export { HeritageButton } from './HeritageButton.jsx';

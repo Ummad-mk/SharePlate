@@ -10,6 +10,7 @@ import {
   Clock,
   FileText,
   Handshake,
+  HeartHandshake,
   Map,
   MapPin,
   Package,
@@ -17,6 +18,7 @@ import {
   Search,
   ShieldCheck,
   Thermometer,
+  User,
   Utensils,
   Wheat,
 } from 'lucide-react';
@@ -30,6 +32,7 @@ import {
   BakeryLoafIcon,
   HashiyaCard,
   HeritageBackdrop,
+  HeritageButton,
   HeritageDonationCard,
   ImpactCartouche,
   JaliDivider,
@@ -317,14 +320,22 @@ export default function HomePage() {
               </p>
 
               <div className="sp-editorial-ctas">
-                <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-                  <Utensils size={17} strokeWidth={1.8} />
-                  <span>{t('donateFood')}</span>
-                </Link>
-                <Link to="/receiver/feed" className="btn btn-outline btn-lg">
-                  <Search size={17} strokeWidth={1.8} />
-                  <span>{t('findFood')}</span>
-                </Link>
+                <HeritageButton
+                  to="/donor/post-food"
+                  variant="primary"
+                  size="lg"
+                  icon={<Utensils size={18} strokeWidth={1.8} />}
+                >
+                  {t('donateFood')}
+                </HeritageButton>
+                <HeritageButton
+                  to="/receiver/feed"
+                  variant="outline"
+                  size="lg"
+                  icon={<Search size={18} strokeWidth={1.8} />}
+                >
+                  {t('findFood')}
+                </HeritageButton>
               </div>
 
               <div className="sp-impact-map-card">
@@ -450,9 +461,9 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <Link to="/receiver/feed" className="btn btn-outline btn-sm sp-surplus-view-btn">
+            <HeritageButton to="/receiver/feed" variant="outline" size="sm">
               View All Feed &rarr;
-            </Link>
+            </HeritageButton>
           </div>
 
           <div className="sp-surplus-grid" role="region" aria-label="Available Surplus Food">
@@ -599,14 +610,14 @@ export default function HomePage() {
                     </ul>
 
                     <div className="sp-role-cta-wrap">
-                      <Link
+                      <HeritageButton
                         to={item.to}
-                        className={`btn btn-sm btn-block ${
-                          item.primary ? 'btn-primary' : 'btn-outline sp-role-cta-outline'
-                        }`}
+                        variant={item.primary ? 'primary' : 'outline'}
+                        size="md"
+                        fullWidth
                       >
                         {item.cta} &rarr;
-                      </Link>
+                      </HeritageButton>
                     </div>
                   </div>
                 </article>
@@ -685,10 +696,14 @@ export default function HomePage() {
                   <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
                   <span>PFA SAFETY ALIGNED</span>
                 </span>
-                <Link to="/how-it-works" className="btn btn-primary btn-md sp-safety-protocol-btn">
-                  <FileText size={16} strokeWidth={1.8} aria-hidden="true" />
-                  <span>Read safety protocol</span>
-                </Link>
+                <HeritageButton
+                  to="/how-it-works"
+                  variant="primary"
+                  size="md"
+                  icon={<FileText size={16} strokeWidth={1.8} />}
+                >
+                  Read safety protocol
+                </HeritageButton>
               </div>
             </div>
 
@@ -902,27 +917,71 @@ export default function HomePage() {
             <MapView isMini zoom={12} height="360px" showControls={false} />
           </div>
           <div className="sp-center-actions sp-mt-md">
-            <Link to="/receiver/map" className="btn btn-green btn-md">
-              <Map size={16} strokeWidth={1.6} />
-              <span>Open full interactive map</span>
-            </Link>
-            <Link to="/flow-map" className="btn btn-outline btn-md">
-              <span>View food flow corridors</span>
-            </Link>
+            <HeritageButton
+              to="/receiver/map"
+              variant="primary"
+              size="md"
+              icon={<Map size={16} strokeWidth={1.7} />}
+            >
+              Open full interactive map
+            </HeritageButton>
+            <HeritageButton to="/flow-map" variant="outline" size="md">
+              View food flow corridors
+            </HeritageButton>
           </div>
         </div>
       </section>
 
-      <section className="section-wrapper sp-surface-band-top">
-        <div className="container sp-narrow-center">
-          <h2 className="sp-section-title">Ready to rescue your first meal?</h2>
-          <p className="sp-muted-sm sp-mb-lg">
-            Join restaurants, wedding halls, shelters, and volunteer riders across Lahore.
+      {/* 10. Final CTA — Join the Lahore Food Rescue Movement */}
+      <section className="sp-final-cta-section" aria-labelledby="final-cta-heading">
+        <div className="container sp-final-cta-inner">
+          <div className="sp-final-divider" aria-hidden="true">
+            <span className="sp-final-divider-line" />
+            <span className="sp-final-divider-rosette">&#10048;</span>
+            <span className="sp-final-divider-line" />
+          </div>
+
+          <div className="sp-stories-eyebrow">
+            <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
+            <span className="sp-how-eyebrow-dot" aria-hidden="true" />
+            <span>Join the Lahore food rescue movement</span>
+            <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
+          </div>
+
+          <h2 id="final-cta-heading" className="sp-final-cta-title">
+            Ready to rescue your first meal?
+          </h2>
+          <p className="sp-final-cta-sub">
+            Join restaurants, wedding halls, bakeries, shelters, and volunteer riders across Lahore.
+            <br />
+            Let&apos;s share Lahore&apos;s hospitality with dignity.
           </p>
+
           <div className="sp-center-actions">
-            <Link to="/login" className="btn btn-primary btn-lg">Get started</Link>
-            <Link to="/signup" className="btn btn-green btn-lg">Create account</Link>
-            <Link to="/impact" className="btn btn-outline btn-lg">Explore live impact</Link>
+            <HeritageButton
+              to="/login"
+              variant="primary"
+              size="md"
+              icon={<Utensils size={16} strokeWidth={1.8} />}
+            >
+              Get started
+            </HeritageButton>
+            <HeritageButton
+              to="/signup"
+              variant="primary"
+              size="md"
+              icon={<User size={16} strokeWidth={1.8} />}
+            >
+              Create account
+            </HeritageButton>
+            <HeritageButton
+              to="/impact"
+              variant="outline"
+              size="md"
+              icon={<HeartHandshake size={16} strokeWidth={1.8} />}
+            >
+              Explore live impact
+            </HeritageButton>
           </div>
         </div>
       </section>

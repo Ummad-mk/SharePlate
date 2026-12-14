@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { KashiFrieze, MuhrSeal, PageCornerArches } from '@/shared/components/heritage';
@@ -47,9 +48,13 @@ export default function PublicLayout({ children }) {
         {children}
       </main>
 
-      <footer className="site-footer heritage-jali-bg">
+      <footer className="site-footer sp-heritage-footer">
         <KashiFrieze />
-        <div className="container" style={{ paddingTop: 'var(--space-2xl)' }}>
+        <div className="sp-footer-monuments" aria-hidden="true">
+          <img src="/assets/heritage/badshahi-mosque.png" alt="" className="sp-footer-mon sp-footer-mon--start" loading="lazy" />
+          <img src="/assets/heritage/lahore-fort.png" alt="" className="sp-footer-mon sp-footer-mon--end" loading="lazy" />
+        </div>
+        <div className="container sp-footer-inner">
           <div className="footer-grid">
             <div className="footer-brand">
               <Link
@@ -69,9 +74,13 @@ export default function PublicLayout({ children }) {
                 </span>
               </Link>
               <p>
-                Good food deserves a plate, not a bin. Connecting surplus hospitality and
-                household food across Lahore with verified NGOs and shelters in real time.
+                Good food deserves a plate, not a bin. Connecting surplus hospitality,
+                banquet, and household food across Lahore with verified NGOs and shelters in real-time.
               </p>
+              <div className="sp-footer-loc">
+                <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
+                <span>Lahore, Punjab &bull; PFA Food Safety Aligned</span>
+              </div>
             </div>
 
             <div className="footer-col">
@@ -101,11 +110,18 @@ export default function PublicLayout({ children }) {
                 <li><Link to="/about">About us</Link></li>
                 <li><Link to="/login">Sign in / Switch role</Link></li>
                 <li><Link to="/donor/post-food">Post surplus food</Link></li>
+                <li><Link to="/how-it-works">Safety protocols</Link></li>
               </ul>
             </div>
           </div>
 
-          <div className="footer-bottom">
+          <div className="sp-footer-divider" aria-hidden="true">
+            <span className="sp-footer-divider-line" />
+            <span className="sp-footer-divider-curl">&#10087; &#10048; &#10087;</span>
+            <span className="sp-footer-divider-line" />
+          </div>
+
+          <div className="footer-bottom sp-footer-bottom">
             <span>
               &copy; 2026 SharePlate Lahore. SharePlate connects donors and shelters; recipients
               verify food on handover.
