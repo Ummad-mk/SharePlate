@@ -2469,33 +2469,33 @@
 }
 
 /* ==========================================================================
-   24. Reusable Ornate Mughal Heritage Pill Buttons (HeritageButton)
+   24. Reusable Scalloped Mughal Cartouche Buttons (HeritageButton)
    ========================================================================== */
 .sp-hb {
   position: relative;
   display: inline-flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  border-radius: var(--radius-pill, 9999px);
+  border: none;
+  background: transparent;
+  padding: 0;
   font-family: var(--font-heading, var(--font-display));
   font-weight: 400;
-  letter-spacing: 0.005em;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  overflow: hidden;
+  filter: drop-shadow(0 4px 10px rgba(46, 26, 18, 0.14));
   transition: transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-fast) var(--ease-out),
-    filter var(--dur-fast) var(--ease-out),
-    background-color var(--dur-fast) var(--ease-out);
+    filter var(--dur-fast) var(--ease-out);
 }
 
 .sp-hb:hover:not(:disabled) {
   transform: translateY(-1px);
+  filter: drop-shadow(0 7px 16px rgba(46, 26, 18, 0.2)) brightness(1.03);
 }
 
 .sp-hb:active:not(:disabled) {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
 .sp-hb:disabled {
@@ -2505,98 +2505,135 @@
 
 .sp-hb:focus-visible {
   outline: 2px solid var(--border-focus);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .sp-hb--full {
   width: 100%;
 }
 
-/* Primary Terracotta & Brass Pill */
-.sp-hb--primary {
-  background: linear-gradient(180deg, #CC5B31 0%, #B4451E 100%);
+.sp-hb-cap {
+  height: 100%;
+  flex-shrink: 0;
+  display: block;
+}
+
+.sp-hb-cap--end {
+  transform: scaleX(-1);
+}
+
+.sp-hb-mid {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-width: 0;
+  margin-inline: -1px;
+}
+
+.sp-hb-mid-rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Primary Terracotta & Gold Cartouche */
+.sp-hb--primary .sp-hb-mid {
+  background-color: #B84720;
+  background-image:
+    radial-gradient(ellipse 65% 80% at 50% 45%, rgba(214, 102, 54, 0.28), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 0 L20 10 L10 20 L0 10 Z' stroke='%23F4D594' stroke-opacity='0.14' stroke-width='0.7'/%3E%3Ccircle cx='10' cy='10' r='1.5' fill='%23F4D594' fill-opacity='0.12'/%3E%3C/svg%3E");
   color: #FFFDF8;
-  border: 1.5px solid #D9B166;
-  box-shadow: 0 5px 14px rgba(168, 66, 39, 0.28), inset 0 1px 0 rgba(255, 232, 184, 0.35);
 }
 
-.sp-hb--primary:hover:not(:disabled) {
-  filter: brightness(1.05);
-  box-shadow: 0 8px 20px rgba(168, 66, 39, 0.34), inset 0 1px 0 rgba(255, 232, 184, 0.45);
+.sp-hb--primary .sp-hb-mid-rails {
+  border-top: 1.6px solid #DFB460;
+  border-bottom: 1.6px solid #DFB460;
+  box-shadow: inset 0 4px 0 -3px #F4D594, inset 0 -4px 0 -3px #F4D594;
 }
 
-.sp-hb--primary .sp-hb-inner-ring {
-  position: absolute;
-  inset: 3px;
-  border-radius: var(--radius-pill, 9999px);
-  border: 1px dashed rgba(242, 207, 136, 0.78);
-  pointer-events: none;
+.sp-hb--primary .sp-hb-sub {
+  color: rgba(255, 240, 212, 0.88);
 }
 
-.sp-hb--primary .sp-hb-icon {
-  color: #F7DAA0;
+/* Outline Cream & Terracotta Cartouche */
+.sp-hb--outline .sp-hb-mid {
+  background-color: #FFFDF8;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M12 1 L23 12 L12 23 L1 12 Z' stroke='%23C8A87A' stroke-opacity='0.14' stroke-width='0.7'/%3E%3C/svg%3E");
+  color: #2E1A12;
 }
 
-/* Outline Cream & Terracotta Pill */
-.sp-hb--outline {
-  background: var(--bg-surface);
-  color: var(--text-display, #2E1A12);
-  border: 1.5px solid #C4562C;
-  box-shadow: 0 3px 10px rgba(46, 26, 18, 0.06);
+.sp-hb--outline .sp-hb-mid-rails {
+  border-top: 1.6px solid #B89B74;
+  border-bottom: 1.6px solid #B89B74;
+  box-shadow: inset 0 4px 0 -3px rgba(201, 104, 67, 0.72), inset 0 -4px 0 -3px rgba(201, 104, 67, 0.72);
 }
 
-.sp-hb--outline:hover:not(:disabled) {
-  background: #FAF0E4;
-  box-shadow: 0 6px 16px rgba(46, 26, 18, 0.1);
+.sp-hb--outline .sp-hb-sub {
+  color: #8C5A3D;
 }
 
-.sp-hb--outline .sp-hb-inner-ring {
-  position: absolute;
-  inset: 3px;
-  border-radius: var(--radius-pill, 9999px);
-  border: 1px solid rgba(196, 143, 88, 0.58);
-  pointer-events: none;
-}
-
-.sp-hb--outline .sp-hb-icon {
-  color: #B84A26;
-}
-
-[data-theme="dark"] .sp-hb--outline {
-  background: var(--bg-surface);
+[data-theme="dark"] .sp-hb--outline .sp-hb-mid {
+  background-color: var(--bg-surface);
   color: var(--text-strong);
-  border-color: var(--brand-brass);
 }
 
-[data-theme="dark"] .sp-hb--outline:hover:not(:disabled) {
-  background: var(--bg-surface-hover);
-}
-
-[data-theme="dark"] .sp-hb--outline .sp-hb-icon {
-  color: var(--brand-brass);
+[data-theme="dark"] .sp-hb--outline .sp-hb-sub {
+  color: var(--text-muted);
 }
 
 /* Sizes */
 .sp-hb--lg {
-  min-height: 52px;
-  padding: 0 2.35rem;
-  font-size: 1.18rem;
+  height: 64px;
+}
+
+.sp-hb--lg .sp-hb-cap {
+  width: 32px;
+}
+
+.sp-hb--lg .sp-hb-mid {
+  padding-inline: 0.75rem 1.05rem;
+}
+
+.sp-hb--lg .sp-hb-label {
+  font-size: 1.48rem;
+  line-height: 1;
 }
 
 .sp-hb--md {
-  min-height: 44px;
-  padding: 0 1.85rem;
-  font-size: 1.02rem;
+  height: 46px;
+}
+
+.sp-hb--md .sp-hb-cap {
+  width: 23px;
+}
+
+.sp-hb--md .sp-hb-mid {
+  padding-inline: 0.5rem 0.7rem;
+}
+
+.sp-hb--md .sp-hb-label {
+  font-size: 1.08rem;
+  line-height: 1;
 }
 
 .sp-hb--sm {
-  min-height: 36px;
-  padding: 0 1.15rem;
-  font-size: 0.9rem;
+  height: 36px;
 }
 
-.sp-hb--sm .sp-hb-inner-ring {
-  inset: 2.5px;
+.sp-hb--sm .sp-hb-cap {
+  width: 18px;
+}
+
+.sp-hb--sm .sp-hb-mid {
+  padding-inline: 0.35rem 0.45rem;
+}
+
+.sp-hb--sm .sp-hb-label {
+  font-size: 0.92rem;
+  line-height: 1;
 }
 
 .sp-hb-content {
@@ -2605,7 +2642,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .sp-hb-icon {
@@ -2615,27 +2652,26 @@
   flex-shrink: 0;
 }
 
-.sp-hb-orn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  height: 78%;
-  width: auto;
-  pointer-events: none;
-  z-index: 0;
+.sp-hb-text-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
 }
 
-.sp-hb-orn--start {
-  inset-inline-start: 9px;
+.sp-hb--sm .sp-hb-text-stack,
+.sp-hb--md .sp-hb-text-stack {
+  align-items: center;
 }
 
-.sp-hb-orn--end {
-  inset-inline-end: 9px;
-  transform: translateY(-50%) scaleX(-1);
+.sp-hb-sub {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
 }
-
-.sp-hb--lg .sp-hb-orn--start { inset-inline-start: 11px; }
-.sp-hb--lg .sp-hb-orn--end { inset-inline-end: 11px; }
 
 /* ==========================================================================
    25. Final CTA Section & Espresso Heritage Footer

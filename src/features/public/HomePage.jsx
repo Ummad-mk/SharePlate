@@ -30,6 +30,8 @@ import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
 import {
   BakeryLoafIcon,
+  DonatePlateIcon,
+  FindRosetteIcon,
   HashiyaCard,
   HeritageBackdrop,
   HeritageButton,
@@ -324,7 +326,8 @@ export default function HomePage() {
                   to="/donor/post-food"
                   variant="primary"
                   size="lg"
-                  icon={<Utensils size={18} strokeWidth={1.8} />}
+                  icon={<DonatePlateIcon size={36} />}
+                  subtitle={lang === 'ur' ? 'عطیہ طعام' : 'Share Surplus'}
                 >
                   {t('donateFood')}
                 </HeritageButton>
@@ -332,7 +335,8 @@ export default function HomePage() {
                   to="/receiver/feed"
                   variant="outline"
                   size="lg"
-                  icon={<Search size={18} strokeWidth={1.8} />}
+                  icon={<FindRosetteIcon size={32} />}
+                  subtitle={lang === 'ur' ? 'کھانا تلاش کریں' : 'Explore Feed'}
                 >
                   {t('findFood')}
                 </HeritageButton>
