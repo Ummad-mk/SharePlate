@@ -170,3 +170,38 @@ export async function reportClaim(req, res, next) {
     next(err);
   }
 }
+
+export async function recordHandoverProof(req, res, next) {
+  try {
+    const claim = await Claim.findById(req.params.id).populate('donationId');
+    if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
+
+    const isClaimant = claim.claimantId.toString() === req.user._id.toString();
+    const isDonor = claim.donationId?.donorId?.toString() === req.user._id.toString();
+    if (!isClaimant && !isDonor && req.user.role !== 'admin') {
+      throw new AppError('Not allowed to record handover for this claim', 403, 'FORBIDDEN');
+    }
+
+    const tempC = req.body.tempC !== undefined && req.body.tempC !== '' ? Number(req.body.tempC) : null;
+    if (tempC !== null && (Number.isNaN(tempC) || tempC < -20 || tempC > 120)) {
+      throw new AppError('Temperature must be between -20°C and 120°C', 400, 'VALIDATION_ERROR');
+    }
+
+    claim.handoverPhotoUrl = String(req.body.photoUrl || '');
+    claim.handoverTempC = tempC;
+    claim.handoverNotes = String(req.body.notes || '').slice(0, 300);
+    claim.handoverVerifiedAt = new Date();
+    if (claim.status === 'claimed') {
+      claim.status = 'collected';
+      claim.collectedAt = new Date();
+    }
+    await claim.save();
+
+    const io = req.app.get('io');
+    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+
+    res.json({ claim });
+  } catch (err) {
+    next(err);
+  }
+}

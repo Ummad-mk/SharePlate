@@ -4,6 +4,7 @@ import {
   confirmPickup,
   listMyClaims,
   markCollected,
+  recordHandoverProof,
   reportClaim
 } from '../controllers/claimController.js';
 import { requireAuth } from '../middleware/auth.js';
@@ -20,6 +21,7 @@ router.post('/:id/collect', requireAuth, markCollected);
 router.post('/:id/confirm', requireAuth, validate(confirmClaimSchema), confirmPickup);
 router.post('/:id/cancel', requireAuth, cancelClaim);
 router.post('/:id/report', requireAuth, validate(reportSchema), reportClaim);
+router.post('/:id/handover', requireAuth, recordHandoverProof);
 router.use('/:id/messages', messagesRoutes);
 router.use('/:id/ratings', ratingsRoutes);
 
