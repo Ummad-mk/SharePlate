@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Globe, LogOut, Moon, Settings, Sun, Utensils } from 'lucide-react';
+import { Globe, LogOut, Moon, Settings, Sun } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
+import { DonatePlateIcon, HeritageButton } from '@/shared/components/heritage';
 
 export default function AppHeader({
   mode = 'public',
@@ -230,19 +231,37 @@ export default function AppHeader({
             {mode === 'public' ? (
               <>
                 <Link to={portalPath} className="sp-nav-login">
-                  {currentUser ? t('myPortal') : t('login')}
+                  <svg className="sp-nav-login-frame" viewBox="0 0 80 38" preserveAspectRatio="none" aria-hidden="true">
+                    <path
+                      d="M6 1.5 H74 L74 5.5 L78.5 5.5 V32.5 L74 32.5 L74 36.5 H6 L6 32.5 L1.5 32.5 V5.5 L6 5.5 Z"
+                      fill="var(--bg-surface)"
+                      stroke="#C5A678"
+                      strokeWidth="1.2"
+                    />
+                  </svg>
+                  <span className="sp-nav-btn-txt">{currentUser ? t('myPortal') : t('login')}</span>
                 </Link>
                 {!currentUser ? (
                   <Link to="/signup" className="sp-nav-signup">
                     <span className="sp-nav-signup-inner" aria-hidden="true" />
-                    <span className="sp-nav-signup-label">{t('signup')}</span>
+                    {['tl', 'tr', 'bl', 'br'].map((c) => (
+                      <svg key={c} className={`sp-nav-signup-curl sp-nav-signup-curl--${c}`} viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                        <path d="M1.5 9 C1.5 4.5 4.5 1.5 9 1.5" stroke="#C5A678" strokeWidth="0.9" strokeLinecap="round" />
+                        <circle cx="3.2" cy="3.2" r="1" fill="#C48F58" fillOpacity="0.8" />
+                      </svg>
+                    ))}
+                    <span className="sp-nav-btn-txt">{t('signup')}</span>
                   </Link>
                 ) : null}
-                <Link to="/donor/post-food" className="sp-nav-donate">
-                  <span className="sp-nav-donate-inner" aria-hidden="true" />
-                  <Utensils size={14} strokeWidth={1.85} className="sp-nav-donate-icon" aria-hidden="true" />
-                  <span className="sp-nav-donate-label">{t('donateFood')}</span>
-                </Link>
+                <HeritageButton
+                  to="/donor/post-food"
+                  variant="primary"
+                  size="sm"
+                  icon={<DonatePlateIcon size={22} />}
+                  className="sp-nav-hb-donate"
+                >
+                  {t('donateFood')}
+                </HeritageButton>
               </>
             ) : currentUser ? (
               <div id="user-nav-profile" className="sp-user-chip">
