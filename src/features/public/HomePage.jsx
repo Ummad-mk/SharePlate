@@ -8,14 +8,17 @@ import {
   Check,
   CheckCircle2,
   Clock,
+  FileText,
   Handshake,
   Map,
   MapPin,
   Package,
+  Scale,
   Search,
   ShieldCheck,
   Thermometer,
   Utensils,
+  Wheat,
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
@@ -28,6 +31,7 @@ import {
   HashiyaCard,
   HeritageBackdrop,
   HeritageDonationCard,
+  ImpactCartouche,
   JaliDivider,
   KashiMedallionRing,
   MehrabImageFrame,
@@ -53,25 +57,31 @@ const URDU_AREAS = {
 const TESTIMONIALS = [
   {
     quote:
-      '"At the end of every grand wedding, the heartbreak used to be throwing out 60 to 80 untouched buffet dishes. With SharePlate\'s wedding mode, volunteers arrive before midnight and feed 120 children nearby."',
+      'At the end of every grand wedding, the heartbreak used to be throwing out 60 to 80 untouched buffet dishes. With SharePlate\'s wedding mode, volunteers arrive before midnight and feed 120 children nearby.',
     name: 'Mian Tariq Rahman',
-    role: 'General Manager, Nishat Banquet Complex, Gulberg Lahore',
+    role: 'General Manager, Nishat Banquet Complex',
+    badge: '1,240+ Meals Shared',
+    hub: 'Verified Donor · Gulberg III Hub',
     avatar:
       'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=150&q=80',
   },
   {
     quote:
-      '"Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and PFA-aligned verification."',
+      'Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and PFA-aligned verification.',
     name: 'Fatima Begum',
-    role: 'Administrator, Edhi Foundation Shelter Lahore',
+    role: 'Administrator, Edhi Foundation Shelter',
+    badge: '890+ Meals Received',
+    hub: 'Verified Shelter · Model Town Hub',
     avatar:
       'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
   },
   {
     quote:
-      '"I deliver on my motorbike after evening classes at UET Lahore. Doing two food rescues a night takes less than an hour and warms dozens of homes."',
+      'I deliver on my motorbike after evening classes at UET Lahore. Doing two food rescues a night takes less than an hour and warms dozens of homes.',
     name: 'Hamza Malik',
-    role: 'Volunteer Rescuer, UET Lahore (240+ Meals Delivered)',
+    role: 'Volunteer Rescuer, UET Lahore',
+    badge: '240+ Meals Rescued',
+    hub: 'Verified Rider · Mughalpura & Walled City Hub',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
   },
@@ -287,7 +297,7 @@ export default function HomePage() {
     <PublicLayout>
       {/* 1. Warm Sandstone Editorial Heritage Split Hero */}
       <section className="sp-editorial-hero sp-lantern-focal" aria-labelledby="hero-heading">
-        <HeritageBackdrop />
+        <HeritageBackdrop showSpandrels={false} showMonuments />
 
         <div className="container">
           <div className="sp-editorial-hero-grid">
@@ -606,85 +616,134 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. Impact Counter Band */}
+      {/* 6. Impact Counter Band — Terracotta Heritage with Golden Cartouches */}
       <section
         id="impact-section"
         ref={impactRef}
-        className="impact-band heritage-jali-bg sp-lantern-focal"
+        className="sp-impact-terracotta"
         aria-labelledby="impact-heading"
       >
-        <div className="container">
-          <div className="section-header" style={{ marginBottom: 'var(--space-xl)' }}>
-            <h2 id="impact-heading" className="section-title" style={{ color: '#F3EFE6' }}>
+        <div className="sp-impact-frieze sp-impact-frieze--top" aria-hidden="true" />
+        <div className="sp-impact-frieze sp-impact-frieze--bottom" aria-hidden="true" />
+
+        <div className="container sp-impact-content">
+          <div className="sp-impact-header">
+            <h2 id="impact-heading" className="sp-impact-title">
               Measurable community impact
             </h2>
-            <p className="section-subtitle" style={{ color: 'var(--section-dark-muted)' }}>
+            <p className="sp-impact-subtitle">
               Every rescue across Lahore saves nutritious meals and prevents harmful landfill methane emissions.
             </p>
           </div>
 
-          <div className="impact-grid">
-            <div className="impact-stat">
-              <div className="impact-number tabular-nums">{counts.mealsSaved.toLocaleString()}</div>
-              <div className="impact-label">Warm meals shared</div>
-            </div>
-            <div className="impact-stat">
-              <div className="impact-number tabular-nums">{counts.kgDiverted.toLocaleString()} kg</div>
-              <div className="impact-label">Surplus food diverted</div>
-            </div>
-            <div className="impact-stat">
-              <div className="impact-number tabular-nums">{counts.activeDonors.toLocaleString()}</div>
-              <div className="impact-label">Active donor kitchens</div>
-            </div>
-            <div className="impact-stat">
-              <div className="impact-number tabular-nums">{counts.partnerNGOs.toLocaleString()}</div>
-              <div className="impact-label">Verified partner NGOs</div>
-            </div>
+          <div className="sp-impact-cartouche-grid">
+            <ImpactCartouche
+              value={counts.mealsSaved.toLocaleString()}
+              label="Warm meals shared"
+              leftIcon={<Utensils size={16} strokeWidth={1.6} />}
+              rightIcon={<Wheat size={16} strokeWidth={1.6} />}
+            />
+            <ImpactCartouche
+              value={`${counts.kgDiverted.toLocaleString()} kg`}
+              label="Surplus food diverted"
+              leftIcon={<Package size={16} strokeWidth={1.6} />}
+              rightIcon={<Scale size={16} strokeWidth={1.6} />}
+            />
+            <ImpactCartouche
+              value={counts.activeDonors.toLocaleString()}
+              label="Active donor kitchens"
+              leftIcon={<Building2 size={16} strokeWidth={1.6} />}
+              rightIcon={<Utensils size={16} strokeWidth={1.6} />}
+            />
+            <ImpactCartouche
+              value={counts.partnerNGOs.toLocaleString()}
+              label="Verified partner NGOs"
+              leftIcon={<ShieldCheck size={16} strokeWidth={1.6} />}
+              rightIcon={<Handshake size={16} strokeWidth={1.6} />}
+            />
           </div>
         </div>
       </section>
 
       {/* 7. Safety & Dignity Assurance */}
-      <section className="section-wrapper" aria-labelledby="safety-heading">
+      <section className="sp-safety-bricks" aria-labelledby="safety-heading">
         <div className="container">
-          <div className="sp-safety-grid">
+          <div className="sp-safety-heritage-grid">
             <div>
-              <SectionHeader
-                eyebrow="Safety & dignity first"
-                title="Every handover is verified for freshness"
-                subtitle="Thermal-window rules, sealed packaging checks, temperature logging, and 4-digit OTP confirmation ensure shelters receive food with confidence."
-              />
-              <div className="sp-inline-wrap">
-                <MuhrSeal variant="firoza" label="PFA Safety Aligned" />
-                <Link to="/how-it-works" className="btn btn-green btn-md">
-                  Read safety protocol
+              <div className="sp-how-eyebrow">
+                <span className="sp-how-eyebrow-dot" aria-hidden="true" />
+                <span>Safety &amp; dignity first &mdash; PFA aligned</span>
+              </div>
+              <h2 id="safety-heading" className="sp-safety-title">
+                Every handover is verified for freshness
+              </h2>
+              <p className="sp-safety-subtitle">
+                Thermal-window rules, sealed packaging checks, temperature logging, and 4-digit OTP confirmation ensure shelters receive food with confidence.
+              </p>
+              <div className="sp-safety-actions">
+                <span className="sp-pfa-badge">
+                  <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <span>PFA SAFETY ALIGNED</span>
+                </span>
+                <Link to="/how-it-works" className="btn btn-primary btn-md sp-safety-protocol-btn">
+                  <FileText size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>Read safety protocol</span>
                 </Link>
               </div>
             </div>
 
-            <HashiyaCard className="sp-stack-md">
-              <div className="sp-safety-row">
-                <Thermometer size={18} strokeWidth={1.7} className="sp-safety-icon" />
+            <div className="sp-safety-card-ornate">
+              {['tl', 'tr', 'bl', 'br'].map((corner) => (
+                <svg
+                  key={corner}
+                  className={`sp-safety-corner sp-safety-corner--${corner}`}
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M3 16 C3 8 8 3 16 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+                  <circle cx="6.5" cy="6.5" r="2.2" fill="#C4562C" fillOpacity="0.55" />
+                  <circle cx="12" cy="4.5" r="1.2" fill="currentColor" />
+                  <circle cx="4.5" cy="12" r="1.2" fill="currentColor" />
+                </svg>
+              ))}
+
+              <div className="sp-safety-item">
+                <span className="sp-safety-circle-icon" aria-hidden="true">
+                  <Thermometer size={19} strokeWidth={1.9} />
+                </span>
                 <div>
                   <strong>Two-hour thermal window</strong>
-                  <div className="sp-muted-xs">Listings automatically highlight urgency and log arrival temperatures.</div>
+                  <div className="sp-safety-item-desc">
+                    Listings automatically highlight urgency and log arrival temperatures.
+                  </div>
                 </div>
               </div>
-              <div className="sp-safety-row">
-                <ShieldCheck size={18} strokeWidth={1.7} className="sp-safety-icon" />
+
+              <div className="sp-safety-item">
+                <span className="sp-safety-circle-icon" aria-hidden="true">
+                  <Handshake size={19} strokeWidth={1.9} />
+                </span>
                 <div>
                   <strong>OTP-verified chain of custody</strong>
-                  <div className="sp-muted-xs">Donors, riders, and shelters confirm every handover with a 4-digit code.</div>
+                  <div className="sp-safety-item-desc">
+                    Donors, riders, and shelters confirm every handover with a 4-digit code.
+                  </div>
                 </div>
               </div>
-              <div className="sp-safety-row">
-                <Clock size={18} strokeWidth={1.7} className="sp-safety-icon" />
+
+              <div className="sp-safety-item">
+                <span className="sp-safety-circle-icon" aria-hidden="true">
+                  <MapPin size={19} strokeWidth={1.9} />
+                </span>
                 <div>
                   <strong>Privacy-first neighborhood mapping</strong>
-                  <div className="sp-muted-xs">Public analytics aggregate by Lahore neighborhood only.</div>
+                  <div className="sp-safety-item-desc">
+                    Public analytics aggregate by Lahore neighborhood only.
+                  </div>
                 </div>
               </div>
-            </HashiyaCard>
+            </div>
           </div>
         </div>
       </section>
@@ -693,66 +752,138 @@ export default function HomePage() {
         <JaliDivider />
       </div>
 
-      {/* 8. Stories of Hope Carousel */}
-      <section className="section-wrapper" style={{ paddingTop: 0 }} aria-labelledby="stories-heading">
-        <div className="container">
-          <SectionHeader
-            eyebrow="Community voices"
-            title="Stories of hope"
-            subtitle="Real moments of dignity, kindness, and nourishment across our Lahore network."
-            align="center"
+      {/* 8. Stories of Hope — Ornate Heritage Testimonial Carousel */}
+      <section className="sp-stories-section" aria-labelledby="stories-heading">
+        <div className="sp-stories-bg-deco" aria-hidden="true">
+          <img
+            src="/assets/heritage/lahore-fort.png"
+            alt=""
+            className="sp-stories-monument"
+            loading="lazy"
           />
+        </div>
 
-          <div className="carousel-container">
+        <div className="container">
+          <div className="sp-stories-header">
+            <div className="sp-stories-eyebrow">
+              <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
+              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
+              <span>Community voices &mdash; mehman-nawazi in action</span>
+              <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
+            </div>
+            <h2 id="stories-heading" className="sp-how-title">
+              Stories of hope
+            </h2>
+            <p className="sp-how-subtitle">
+              Real moments of dignity, kindness, and nourishment across our Lahore network.
+            </p>
+          </div>
+
+          <div className="sp-stories-carousel-shell">
             <button
               type="button"
-              className="btn-icon carousel-nav-btn carousel-prev"
+              className="sp-story-arrow sp-story-arrow--prev"
               aria-label="Previous Testimonial"
               onClick={() => setSlideIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
             >
-              <ArrowLeft size={18} strokeWidth={1.75} />
+              <ArrowLeft size={16} strokeWidth={1.85} />
             </button>
+
+            <div className="sp-story-card">
+              {['tl', 'tr', 'bl', 'br'].map((corner) => (
+                <svg
+                  key={corner}
+                  className={`sp-story-corner sp-story-corner--${corner}`}
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 40 C4 20 14 8 40 3"
+                    stroke="#C29C78"
+                    strokeWidth="1"
+                    strokeOpacity="0.65"
+                  />
+                  <path
+                    d="M8 22 C11 14 16 10 24 8"
+                    stroke="#C29C78"
+                    strokeWidth="0.9"
+                    strokeOpacity="0.55"
+                  />
+                  <circle cx="10" cy="10" r="3" fill="#C4562C" fillOpacity="0.5" />
+                  <circle cx="18" cy="6.5" r="1.4" fill="#C28A2E" fillOpacity="0.65" />
+                  <circle cx="6.5" cy="18" r="1.4" fill="#C28A2E" fillOpacity="0.65" />
+                </svg>
+              ))}
+
+              <div className="sp-story-viewport">
+                <div
+                  className="sp-story-track"
+                  style={{ transform: `translateX(-${slideIdx * 100}%)` }}
+                >
+                  {TESTIMONIALS.map((tItem) => (
+                    <div key={tItem.name} className="sp-story-slide">
+                      <div className="sp-story-quote-wrap">
+                        <span className="sp-story-quotemark sp-story-quotemark--open" aria-hidden="true">
+                          &ldquo;
+                        </span>
+                        <p className="sp-story-quote">
+                          &ldquo;{tItem.quote}&rdquo;
+                        </p>
+                        <span className="sp-story-quotemark sp-story-quotemark--close" aria-hidden="true">
+                          &rdquo;
+                        </span>
+                      </div>
+
+                      <div className="sp-story-author">
+                        <div className="sp-story-avatar-ring">
+                          <Avatar src={tItem.avatar} name={tItem.name} size="lg" />
+                        </div>
+                        <div className="sp-story-author-info">
+                          <strong className="sp-story-name">{tItem.name}</strong>
+                          <span className="sp-story-role">{tItem.role}</span>
+                          <span className="sp-story-milestone-pill">
+                            <ShieldCheck size={12} strokeWidth={2} aria-hidden="true" />
+                            {tItem.badge}
+                          </span>
+                          <span className="sp-story-hub">
+                            <CheckCircle2 size={12} strokeWidth={2} aria-hidden="true" />
+                            {tItem.hub}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <button
               type="button"
-              className="btn-icon carousel-nav-btn carousel-next"
+              className="sp-story-arrow sp-story-arrow--next"
               aria-label="Next Testimonial"
               onClick={() => setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
             >
-              <ArrowRight size={18} strokeWidth={1.75} />
+              <ArrowRight size={16} strokeWidth={1.85} />
             </button>
-
-            <div
-              className="testimonial-track"
-              style={{ transform: `translateX(-${slideIdx * 100}%)` }}
-            >
-              {TESTIMONIALS.map((tItem) => (
-                <div key={tItem.name} className="testimonial-slide">
-                  <p className="testimonial-quote">{tItem.quote}</p>
-                  <div className="testimonial-author">
-                    <Avatar src={tItem.avatar} name={tItem.name} size="lg" />
-                    <div style={{ textAlign: 'left' }}>
-                      <strong style={{ color: 'var(--text-strong)', fontSize: 'var(--size-base)' }}>
-                        {tItem.name}
-                      </strong>
-                      <div className="sp-muted-xs">{tItem.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
 
-          <div className="sp-carousel-dots" role="tablist" aria-label="Testimonial slides">
-            {TESTIMONIALS.map((tItem, idx) => (
-              <button
-                key={tItem.name}
-                type="button"
-                className="sp-carousel-dot"
-                aria-label={`Show testimonial ${idx + 1}`}
-                aria-current={slideIdx === idx ? 'true' : undefined}
-                onClick={() => setSlideIdx(idx)}
-              />
-            ))}
+          <div className="sp-story-dots-wrap">
+            <div className="sp-story-dots" role="tablist" aria-label="Testimonial slides">
+              {TESTIMONIALS.map((tItem, idx) => (
+                <button
+                  key={tItem.name}
+                  type="button"
+                  className={`sp-story-dot${slideIdx === idx ? ' active' : ''}`}
+                  aria-label={`Show testimonial ${idx + 1}`}
+                  aria-current={slideIdx === idx ? 'true' : undefined}
+                  onClick={() => setSlideIdx(idx)}
+                />
+              ))}
+            </div>
+            <div className="sp-story-counter tabular-nums">
+              {slideIdx + 1} of {TESTIMONIALS.length} stories
+            </div>
           </div>
         </div>
       </section>

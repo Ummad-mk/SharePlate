@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { StatusPill } from '@/shared/components/ui';
-import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
+import { KashiFrieze, MuhrSeal, PageCornerArches } from '@/shared/components/heritage';
 
 export default function AuthLayout({
   backTo = '/',
@@ -119,7 +119,8 @@ export default function AuthLayout({
           </blockquote>
         </aside>
 
-        <main className="sp-auth-form-pane">
+        <main className="sp-auth-form-pane sp-page-with-arches">
+          <PageCornerArches size="sm" />
           <div className="sp-auth-container" style={{ maxWidth }}>
             {children}
           </div>

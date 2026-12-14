@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import BottomTabBar from '@/shared/components/BottomTabBar.jsx';
+import { PageCornerArches } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
 const PORTAL_MENUS = {
@@ -121,7 +122,10 @@ export default function PortalLayout({ portal = 'donor', children }) {
           </Link>
         </aside>
 
-        <main className="dashboard-main sp-portal-main">{children}</main>
+        <main className="dashboard-main sp-portal-main sp-page-with-arches">
+          <PageCornerArches size="sm" />
+          {children}
+        </main>
       </div>
 
       <BottomTabBar portal={activePortal} />
