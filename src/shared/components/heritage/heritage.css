@@ -1019,3 +1019,612 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* ==========================================================================
+   16. Surplus Strip + Mehrab-Arched Heritage Donation Cards
+   ========================================================================== */
+.sp-surplus-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.sp-surplus-section .sp-mughal-spandrel {
+  width: clamp(95px, 11vw, 155px);
+}
+
+.sp-surplus-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  position: relative;
+  z-index: 1;
+}
+
+.sp-surplus-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+  color: var(--text-display, var(--text-strong));
+  line-height: 1.1;
+  margin: 0 0 0.35rem;
+}
+
+.sp-surplus-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.sp-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--status-available-bg);
+  color: var(--status-available-fg);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.sp-live-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-available);
+}
+
+.sp-surplus-view-btn {
+  border-color: #D2A387;
+  color: var(--action-primary-bg);
+  background: var(--bg-surface);
+}
+
+.sp-surplus-view-btn:hover {
+  border-color: var(--action-primary-bg);
+  background: var(--terracotta-50);
+}
+
+.sp-surplus-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .sp-surplus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1080px) {
+  .sp-surplus-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.sp-hd-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(46, 26, 18, 0.06);
+  overflow: hidden;
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.sp-hd-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(46, 26, 18, 0.11);
+}
+
+.sp-hd-arch-wrap {
+  position: relative;
+  padding: 6px 6px 0;
+  background: var(--bg-surface);
+}
+
+.sp-hd-spandrel {
+  position: absolute;
+  top: 6px;
+  width: 52px;
+  height: 52px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sp-hd-spandrel--start { inset-inline-start: 6px; }
+.sp-hd-spandrel--end { inset-inline-end: 6px; transform: scaleX(-1); }
+
+.sp-hd-arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-hd-status-pill {
+  position: absolute;
+  top: 42px;
+  inset-inline-start: 20px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: rgba(255, 253, 248, 0.94);
+  color: var(--status-available-fg);
+  font-size: 0.72rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.sp-hd-status-pill.is-urgent {
+  color: var(--status-urgent-fg);
+}
+
+.sp-hd-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.sp-hd-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.48rem;
+  padding: 0.85rem 1rem 0.95rem;
+  flex: 1;
+}
+
+.sp-hd-cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: #F7ECDA;
+  border: 1px solid #E5D2B5;
+  color: #825624;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+[data-theme="dark"] .sp-hd-cat-pill {
+  background: rgba(232, 168, 56, 0.14);
+  border-color: rgba(232, 168, 56, 0.3);
+  color: #FCD37D;
+}
+
+.sp-hd-area-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-badge, 6px);
+  background: #F7F1E6;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  color: var(--text-default);
+}
+
+[data-theme="dark"] .sp-hd-area-pill {
+  background: var(--bg-sunken);
+}
+
+.sp-hd-area-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action-accent-bg);
+}
+
+.sp-hd-area-sep {
+  color: var(--border-strong);
+}
+
+.sp-hd-area-ur {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.sp-hd-title {
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  line-height: 1.3;
+  margin: 0.1rem 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sp-hd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.sp-hd-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.sp-hd-meta-sep {
+  color: var(--border-strong);
+}
+
+.sp-hd-safe-pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.26rem 0.6rem;
+  border-radius: var(--radius-badge, 6px);
+  background: #FBF0D9;
+  border: 1px solid #EBD6B0;
+  color: #825614;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.sp-hd-safe-pill.is-urgent {
+  background: var(--status-urgent-bg);
+  border-color: rgba(184, 74, 38, 0.28);
+  color: var(--status-urgent-fg);
+}
+
+[data-theme="dark"] .sp-hd-safe-pill {
+  background: rgba(232, 168, 56, 0.14);
+  border-color: rgba(232, 168, 56, 0.3);
+  color: #FCD37D;
+}
+
+.sp-hd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.72rem 1rem;
+  background: #FAF4EA;
+  border-top: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .sp-hd-footer {
+  background: var(--bg-sunken);
+}
+
+.sp-hd-donor {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.sp-hd-donor-label {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.sp-hd-donor-name {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-strong);
+  min-width: 0;
+}
+
+.sp-hd-donor-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sp-hd-verified-icon {
+  color: var(--status-available);
+  flex-shrink: 0;
+}
+
+.sp-hd-claim-btn {
+  flex-shrink: 0;
+  border-radius: 8px;
+  gap: 0.35rem;
+  padding-inline: 0.9rem;
+}
+
+/* ==========================================================================
+   17. How SharePlate Works — Illustrated 3-Step Heritage Pipeline
+   ========================================================================== */
+.sp-how-section {
+  position: relative;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  background: var(--bg-canvas);
+}
+
+.sp-how-header {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+  margin-bottom: 2.25rem;
+}
+
+.sp-how-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.85rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: var(--bg-sunken);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.sp-how-eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action-accent-bg);
+}
+
+.sp-how-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.8vw, 3rem);
+  font-weight: 400;
+  color: var(--text-display, var(--text-strong));
+  line-height: 1.08;
+  margin: 0 0 0.6rem;
+}
+
+.sp-how-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--text-default);
+  margin: 0;
+}
+
+.sp-how-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  position: relative;
+}
+
+@media (min-width: 960px) {
+  .sp-how-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.sp-how-step-wrap {
+  position: relative;
+  display: flex;
+}
+
+.sp-how-arrow {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .sp-how-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 44%;
+    inset-inline-end: -1.45rem;
+    z-index: 4;
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--brand-brass);
+    pointer-events: none;
+  }
+}
+
+.sp-how-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: 0 6px 22px rgba(46, 26, 18, 0.06);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.sp-how-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(46, 26, 18, 0.1);
+}
+
+.sp-how-arch-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FAF4EA;
+}
+
+.sp-how-arch-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-how-spandrel {
+  position: absolute;
+  top: 0;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sp-how-spandrel--start { inset-inline-start: 0; }
+.sp-how-spandrel--end { inset-inline-end: 0; transform: scaleX(-1); }
+
+.sp-how-float-pill {
+  position: absolute;
+  bottom: 14px;
+  inset-inline-end: 14px;
+  z-index: 3;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1px solid #DFD1BC;
+  border-radius: 8px;
+  padding: 0.36rem 0.62rem;
+  box-shadow: 0 4px 12px rgba(46, 26, 18, 0.12);
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: var(--text-default);
+  max-width: 155px;
+}
+
+.sp-how-float-pill strong {
+  display: block;
+  color: var(--text-strong);
+  font-size: 0.7rem;
+}
+
+.sp-how-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 0.5rem 0.45rem;
+}
+
+.sp-how-step-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--text-display, var(--text-strong));
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+}
+
+.sp-how-step-desc {
+  font-size: 0.86rem;
+  line-height: 1.52;
+  color: var(--text-default);
+  margin: 0 0 0.85rem;
+  flex: 1;
+}
+
+.sp-how-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.34rem 0.65rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: #F6EFE2;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-default);
+  width: fit-content;
+}
+
+[data-theme="dark"] .sp-how-badge {
+  background: var(--bg-sunken);
+}
+
+.sp-how-badge-icon {
+  color: var(--action-accent-bg);
+  flex-shrink: 0;
+}
+
+/* Bottom Step Timeline */
+.sp-how-timeline {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .sp-how-timeline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.65rem;
+    padding-inline: 5rem;
+  }
+}
+
+.sp-how-timeline-pill {
+  padding: 0.28rem 0.9rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: #F4E9D6;
+  border: 1px solid #DFCCA8;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-display, var(--text-strong));
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .sp-how-timeline-pill {
+  background: var(--bg-sunken);
+  border-color: var(--border-strong);
+}
+
+.sp-how-timeline-line {
+  flex: 1;
+  height: 1px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--brand-brass) 0 4px,
+    transparent 4px 8px
+  );
+  opacity: 0.55;
+}
+
+.sp-how-timeline-flower {
+  color: var(--action-accent-bg);
+  opacity: 0.75;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  line-height: 1;
+}

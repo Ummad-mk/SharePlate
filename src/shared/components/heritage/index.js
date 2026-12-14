@@ -18,3 +18,4 @@ export {
   ShelterHomeIcon,
   ThermalRiderIcon,
 } from './HeritageIcons.jsx';
+export { HeritageDonationCard } from './HeritageDonationCard.jsx';

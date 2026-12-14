@@ -6,6 +6,7 @@ import {
   Bike,
   Building2,
   Check,
+  CheckCircle2,
   Clock,
   Handshake,
   Map,
@@ -13,7 +14,6 @@ import {
   Package,
   Search,
   ShieldCheck,
-  Smartphone,
   Thermometer,
   Utensils,
 } from 'lucide-react';
@@ -25,9 +25,9 @@ import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
 import {
   BakeryLoafIcon,
-  BilingualStamp,
   HashiyaCard,
   HeritageBackdrop,
+  HeritageDonationCard,
   JaliDivider,
   KashiMedallionRing,
   MuhrSeal,
@@ -75,6 +75,62 @@ const TESTIMONIALS = [
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
   },
 ];
+
+const HOW_STEPS = [
+  {
+    id: 'step-1',
+    num: '1',
+    title: '1. Post surplus',
+    desc: 'Donors snap a photo, enter quantity, and set a safe consumption window. Wedding mode schedules bulk late-night pickups.',
+    image: '/assets/heritage/how-step-1.jpg',
+    alt: 'Hands photographing Lahore banquet surplus trays under marigold garlands',
+    floatTitle: 'Post Surplus:',
+    floatSub: '120 Servings · Safe for 3 hrs',
+    badge: 'Done in 60 seconds · Wedding & Bakery mode',
+  },
+  {
+    id: 'step-2',
+    num: '2',
+    title: '2. Instant match',
+    desc: 'Nearby verified shelters receive alerts immediately and claim exact portion counts backed by transparent, real-time transaction matching.',
+    image: '/assets/heritage/how-step-2.jpg',
+    alt: 'Handshake match linked to a verified Lahore shelter house',
+    floatTitle: 'Alert:',
+    floatSub: '120 Servings · Claimed by Shelter #14',
+    badge: 'Instant notification · 74+ verified shelters',
+  },
+  {
+    id: 'step-3',
+    num: '3',
+    title: '3. Volunteer rescue',
+    desc: 'Local riders accept the dispatch chit, stream live GPS coordinates, and verify handover via 4-digit secure OTP.',
+    image: '/assets/heritage/how-step-3.jpg',
+    alt: 'Volunteer delivery rider passing Lahore Fort with insulated thermal food box',
+    floatTitle: 'OTP: 4821',
+    floatSub: 'Verified handover',
+    badge: '45 min avg. rescue · Live GPS tracking',
+  },
+];
+
+const HOW_ARCH_PATH =
+  'M 6 226 L 6 48 Q 6 34 24 32 Q 98 22 180 4 Q 262 22 336 32 Q 354 34 354 48 L 354 226 Q 354 234 346 234 L 14 234 Q 6 234 6 226 Z';
+
+function HowCornerAccent({ side }) {
+  return (
+    <svg
+      className={`sp-how-spandrel sp-how-spandrel--${side}`}
+      viewBox="0 0 60 60"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M2 2 H54 C32 4 16 18 6 46 V2 Z" fill="#E8D8C0" fillOpacity="0.32" />
+      <path d="M6 6 C18 6 27 13 21 22 C16 19 11 23 8 33" stroke="#C28A2E" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.65" />
+      <circle cx="13" cy="13" r="3" fill="#C4562C" fillOpacity="0.58" />
+      <circle cx="24" cy="9" r="1.5" fill="#1E6B7B" fillOpacity="0.55" />
+      <circle cx="9" cy="24" r="1.5" fill="#1E6B7B" fillOpacity="0.55" />
+    </svg>
+  );
+}
 
 const ECOSYSTEM_PILLARS = [
   { Icon: ShamianaIcon, title: 'Banquet & Wedding Halls', sub: 'Pre-scheduled late-night pickups' },
@@ -376,25 +432,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Live Availability Strip */}
-      <section className="live-strip-section" aria-labelledby="strip-heading">
+      {/* 3. Live Availability Strip — Mehrab-Arched Heritage Cards */}
+      <section className="sp-surplus-section" aria-labelledby="strip-heading">
         <div className="container">
-          <div className="strip-header">
-            <h2 id="strip-heading" style={{ fontSize: 'var(--font-size-xl)' }}>
-              Surplus available right now
-            </h2>
-            <Link to="/receiver/feed" className="btn btn-outline btn-sm">
-              View all feed &rarr;
+          <div className="sp-surplus-header">
+            <div>
+              <h2 id="strip-heading" className="sp-surplus-title">
+                Surplus available right now
+              </h2>
+              <div className="sp-surplus-meta-row">
+                <span>Real-time surplus food feed across Lahore &middot; PFA Verified &middot; Handled with care</span>
+                <span className="sp-live-badge">
+                  <span className="sp-live-badge-dot" aria-hidden="true" />
+                  LIVE
+                </span>
+              </div>
+            </div>
+            <Link to="/receiver/feed" className="btn btn-outline btn-sm sp-surplus-view-btn">
+              View All Feed &rarr;
             </Link>
           </div>
 
-          <div className="scroller-track" role="region" aria-label="Available Surplus Food">
+          <div className="sp-surplus-grid" role="region" aria-label="Available Surplus Food">
             {availableDonations.length === 0 ? (
               <div className="sp-muted-sm" style={{ padding: 'var(--space-md)' }}>
                 No surplus food currently posted. Check back in a few minutes.
               </div>
             ) : (
-              availableDonations.map((item) => <LiveStripCard key={item.id} item={item} />)
+              availableDonations.map((item) => (
+                <HeritageDonationCard key={item.id} item={item} claimTo="/login" />
+              ))
             )}
           </div>
         </div>
@@ -404,46 +471,89 @@ export default function HomePage() {
         <JaliDivider />
       </div>
 
-      {/* 4. How SharePlate Works */}
-      <section className="section-wrapper" style={{ paddingTop: 0 }} aria-labelledby="how-heading">
+      {/* 4. How SharePlate Works — Illustrated 3-Step Heritage Pipeline */}
+      <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
-          <SectionHeader
-            eyebrow="Three-step pipeline"
-            title="How SharePlate works"
-            subtitle="Food rescues take under 45 minutes on average, preventing edible meals from reaching landfills."
-            align="center"
-          />
+          <div className="sp-how-header">
+            <div className="sp-how-eyebrow">
+              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
+              <span>Three-step pipeline &mdash; community in action</span>
+            </div>
+            <h2 id="how-heading" className="sp-how-title">
+              How SharePlate works
+            </h2>
+            <p className="sp-how-subtitle">
+              Food rescues take under 45 minutes on average, preventing edible meals from reaching landfills and feeding neighbors across Lahore.
+            </p>
+          </div>
 
-          <div className="how-it-works-grid">
-            <HashiyaCard>
-              <div className="step-icon-box" aria-hidden="true">
-                <Smartphone size={22} strokeWidth={1.6} />
-              </div>
-              <h3 className="sp-card-h3">1. Post surplus</h3>
-              <p className="sp-muted-sm">
-                Donors snap a photo, enter quantity, and set a safe consumption window. Wedding mode schedules bulk pickups.
-              </p>
-            </HashiyaCard>
+          <div className="sp-how-grid">
+            {HOW_STEPS.map((step, idx) => (
+              <div key={step.id} className="sp-how-step-wrap">
+                <article className="sp-how-card">
+                  <div className="sp-how-arch-wrap">
+                    <HowCornerAccent side="start" />
+                    <HowCornerAccent side="end" />
+                    <svg
+                      className="sp-how-arch-svg"
+                      viewBox="0 0 360 240"
+                      preserveAspectRatio="xMidYMid slice"
+                      role="img"
+                      aria-label={step.alt}
+                    >
+                      <defs>
+                        <clipPath id={`sp-how-clip-${step.id}`}>
+                          <path d={HOW_ARCH_PATH} />
+                        </clipPath>
+                      </defs>
+                      <image
+                        href={step.image}
+                        width="360"
+                        height="240"
+                        preserveAspectRatio="xMidYMid slice"
+                        clipPath={`url(#sp-how-clip-${step.id})`}
+                      />
+                      <path
+                        d={HOW_ARCH_PATH}
+                        fill="none"
+                        stroke="#CBB496"
+                        strokeWidth="1.4"
+                      />
+                    </svg>
+                    <div className="sp-how-float-pill">
+                      <strong>{step.floatTitle}</strong>
+                      <span>{step.floatSub}</span>
+                    </div>
+                  </div>
 
-            <HashiyaCard>
-              <div className="step-icon-box" aria-hidden="true">
-                <Handshake size={22} strokeWidth={1.6} />
+                  <div className="sp-how-body">
+                    <h3 className="sp-how-step-title">{step.title}</h3>
+                    <p className="sp-how-step-desc">{step.desc}</p>
+                    <div className="sp-how-badge">
+                      <CheckCircle2 size={13} strokeWidth={2} className="sp-how-badge-icon" aria-hidden="true" />
+                      <span>{step.badge}</span>
+                    </div>
+                  </div>
+                </article>
+                {idx < HOW_STEPS.length - 1 ? (
+                  <span className="sp-how-arrow" aria-hidden="true">
+                    <ArrowRight size={16} strokeWidth={1.8} />
+                  </span>
+                ) : null}
               </div>
-              <h3 className="sp-card-h3">2. Instant match</h3>
-              <p className="sp-muted-sm">
-                Nearby verified shelters receive alerts immediately and claim exact portion counts backed by MongoDB transactions.
-              </p>
-            </HashiyaCard>
+            ))}
+          </div>
 
-            <HashiyaCard>
-              <div className="step-icon-box" aria-hidden="true">
-                <Bike size={22} strokeWidth={1.6} />
-              </div>
-              <h3 className="sp-card-h3">3. Volunteer rescue</h3>
-              <p className="sp-muted-sm">
-                Local riders accept the dispatch chit, stream live GPS coordinates, and verify handover via 4-digit OTP.
-              </p>
-            </HashiyaCard>
+          <div className="sp-how-timeline" aria-hidden="true">
+            <span className="sp-how-timeline-pill">Step 1</span>
+            <span className="sp-how-timeline-line" />
+            <span className="sp-how-timeline-flower">&#10048;</span>
+            <span className="sp-how-timeline-line" />
+            <span className="sp-how-timeline-pill">Step 2</span>
+            <span className="sp-how-timeline-line" />
+            <span className="sp-how-timeline-flower">&#10048;</span>
+            <span className="sp-how-timeline-line" />
+            <span className="sp-how-timeline-pill">Step 3</span>
           </div>
         </div>
       </section>
