@@ -25,12 +25,17 @@ import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
 import {
+  BakeryLoafIcon,
   BilingualStamp,
   HashiyaCard,
   HeritageBackdrop,
   JaliDivider,
   KashiMedallionRing,
   MuhrSeal,
+  OrnateTrustCard,
+  ShamianaIcon,
+  ShelterHomeIcon,
+  ThermalRiderIcon,
 } from '@/shared/components/heritage';
 
 const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.jpg';
@@ -73,10 +78,10 @@ const TESTIMONIALS = [
 ];
 
 const ECOSYSTEM_PILLARS = [
-  { Icon: Utensils, title: 'Banquet & Wedding Halls', sub: 'Pre-scheduled late-night pickups' },
-  { Icon: Package, title: 'Bakeries & Cafes', sub: 'End-of-day fresh bread & pastries' },
-  { Icon: Building2, title: 'Verified NGO Shelters', sub: '74+ registered relief homes' },
-  { Icon: Bike, title: 'Neighborhood Riders', sub: 'Insulated thermal bag dispatch' },
+  { Icon: ShamianaIcon, title: 'Banquet & Wedding Halls', sub: 'Pre-scheduled late-night pickups' },
+  { Icon: BakeryLoafIcon, title: 'Bakeries & Cafes', sub: 'End-of-day fresh bread & pastries' },
+  { Icon: ShelterHomeIcon, title: 'Verified NGO Shelters', sub: '74+ registered relief homes' },
+  { Icon: ThermalRiderIcon, title: 'Neighborhood Riders', sub: 'Insulated thermal bag dispatch' },
 ];
 
 const ROLE_PATHWAYS = [
@@ -371,15 +376,12 @@ export default function HomePage() {
             {ECOSYSTEM_PILLARS.map((pillar) => {
               const Icon = pillar.Icon;
               return (
-                <div key={pillar.title} className="sp-trust-item">
-                  <span className="sp-trust-icon" aria-hidden="true">
-                    <Icon size={18} strokeWidth={1.7} />
-                  </span>
-                  <div>
-                    <div className="sp-trust-title">{pillar.title}</div>
-                    <div className="sp-trust-sub">{pillar.sub}</div>
-                  </div>
-                </div>
+                <OrnateTrustCard
+                  key={pillar.title}
+                  icon={<Icon size={40} />}
+                  title={pillar.title}
+                  subtitle={pillar.sub}
+                />
               );
             })}
           </div>
