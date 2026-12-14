@@ -24,3 +24,4 @@ export { MiniArch, MiniArchSpandrel, buildMiniArchPath } from './MiniArch.jsx';
 export { ImpactCartouche } from './ImpactCartouche.jsx';
 export { PageCornerArches } from './PageCornerArches.jsx';
 export { HeritageButton, DonatePlateIcon, FindRosetteIcon } from './HeritageButton.jsx';
+export { HeritageEyebrow } from './HeritageEyebrow.jsx';

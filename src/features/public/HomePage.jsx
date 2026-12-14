@@ -27,7 +27,7 @@ import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
-import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
+import { Avatar } from '@/shared/components/ui';
 import {
   BakeryLoafIcon,
   DonatePlateIcon,
@@ -36,6 +36,7 @@ import {
   HeritageBackdrop,
   HeritageButton,
   HeritageDonationCard,
+  HeritageEyebrow,
   ImpactCartouche,
   JaliDivider,
   KashiMedallionRing,
@@ -308,10 +309,9 @@ export default function HomePage() {
           <div className="sp-editorial-hero-grid">
             {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
-              <div className="sp-hero-eyebrow-pill">
-                <span className="sp-hero-eyebrow-dot" aria-hidden="true" />
-                <span>{t('heroEyebrow')}</span>
-              </div>
+              <HeritageEyebrow className="sp-eb-wrap--start">
+                {t('heroEyebrow')}
+              </HeritageEyebrow>
 
               <h1 id="hero-heading" className="sp-editorial-h1">
                 {t('heroTitle')}
@@ -492,10 +492,9 @@ export default function HomePage() {
       <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
           <div className="sp-how-header">
-            <div className="sp-how-eyebrow">
-              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
-              <span>Three-step pipeline &mdash; community in action</span>
-            </div>
+            <HeritageEyebrow>
+              Three-step pipeline &mdash; community in action
+            </HeritageEyebrow>
             <h2 id="how-heading" className="sp-how-title">
               How SharePlate works
             </h2>
@@ -557,10 +556,9 @@ export default function HomePage() {
       <section className="sp-roles-section" aria-labelledby="roles-heading">
         <div className="container">
           <div className="sp-how-header">
-            <div className="sp-how-eyebrow">
-              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
-              <span>Role-based portals &mdash; mehman-nawazi in action</span>
-            </div>
+            <HeritageEyebrow>
+              Role-based portals &mdash; mehman-nawazi in action
+            </HeritageEyebrow>
             <h2 id="roles-heading" className="sp-how-title">
               Built for every part of the rescue
             </h2>
@@ -689,10 +687,9 @@ export default function HomePage() {
         <div className="container">
           <div className="sp-safety-heritage-grid">
             <div>
-              <div className="sp-how-eyebrow">
-                <span className="sp-how-eyebrow-dot" aria-hidden="true" />
-                <span>Safety &amp; dignity first &mdash; PFA aligned</span>
-              </div>
+              <HeritageEyebrow className="sp-eb-wrap--start">
+                Safety &amp; dignity first &mdash; PFA aligned
+              </HeritageEyebrow>
               <h2 id="safety-heading" className="sp-safety-title">
                 Every handover is verified for freshness
               </h2>
@@ -788,12 +785,9 @@ export default function HomePage() {
 
         <div className="container">
           <div className="sp-stories-header">
-            <div className="sp-stories-eyebrow">
-              <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
-              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
-              <span>Community voices &mdash; mehman-nawazi in action</span>
-              <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
-            </div>
+            <HeritageEyebrow>
+              Community voices &mdash; mehman-nawazi in action
+            </HeritageEyebrow>
             <h2 id="stories-heading" className="sp-how-title">
               Stories of hope
             </h2>
@@ -914,12 +908,17 @@ export default function HomePage() {
       {/* 9. Map Preview & CTA */}
       <section className="section-wrapper sp-sunken-band" aria-labelledby="map-preview-heading">
         <div className="container">
-          <SectionHeader
-            eyebrow="Live Lahore coverage"
-            title="Active food pins near you"
-            subtitle="Real-time rescue locations across Gulberg, Model Town, DHA, and the Walled City."
-            align="center"
-          />
+          <div className="sp-how-header">
+            <HeritageEyebrow>
+              Live Lahore coverage
+            </HeritageEyebrow>
+            <h2 id="map-preview-heading" className="sp-how-title">
+              Active food pins near you
+            </h2>
+            <p className="sp-how-subtitle">
+              Real-time rescue locations across Gulberg, Model Town, DHA, and the Walled City.
+            </p>
+          </div>
 
           <div className="sp-lantern-focal">
             <MapView isMini zoom={12} height="360px" showControls={false} />
@@ -949,12 +948,9 @@ export default function HomePage() {
             <span className="sp-final-divider-line" />
           </div>
 
-          <div className="sp-stories-eyebrow">
-            <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
-            <span className="sp-how-eyebrow-dot" aria-hidden="true" />
-            <span>Join the Lahore food rescue movement</span>
-            <span className="sp-stories-curl" aria-hidden="true">&#10087;</span>
-          </div>
+          <HeritageEyebrow>
+            Join the Lahore food rescue movement
+          </HeritageEyebrow>
 
           <h2 id="final-cta-heading" className="sp-final-cta-title">
             Ready to rescue your first meal?
