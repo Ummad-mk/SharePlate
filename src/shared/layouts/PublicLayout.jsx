@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
-import { KashiFrieze, MuhrSeal, PageCornerArches } from '@/shared/components/heritage';
+import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
 export default function PublicLayout({ children }) {
@@ -43,10 +43,7 @@ export default function PublicLayout({ children }) {
         }
       />
 
-      <main className="sp-page-with-arches">
-        <PageCornerArches size="md" />
-        {children}
-      </main>
+      <main>{children}</main>
 
       <footer className="site-footer sp-heritage-footer">
         <KashiFrieze />
