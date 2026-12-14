@@ -7,7 +7,7 @@ import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { compressImageFile } from '@/shared/utils/imageCompress.js';
 import { geocodeLahoreArea, reverseGeocodeLahore } from '@/shared/utils/geocode.js';
-import { donationsApi } from '@/shared/api';
+import { apiClient, donationsApi } from '@/shared/api';
 
 const DEFAULT_PHOTO =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
@@ -49,6 +49,8 @@ export default function DonorPostFoodPage() {
   const [safetyCert, setSafetyCert] = useState(false);
   const [photoPreview, setPhotoPreview] = useState('');
   const [romanUrduNote, setRomanUrduNote] = useState('');
+  const [shelterMatches, setShelterMatches] = useState([]);
+  const [matchingShelters, setMatchingShelters] = useState(false);
   const [errors, setErrors] = useState({});
 
   useEffect(() => {
@@ -153,6 +155,24 @@ export default function DonorPostFoodPage() {
         unit: last ? last.unit : 'servings'
       }
     ]);
+  };
+
+  const handleMatchShelters = async () => {
+    setMatchingShelters(true);
+    try {
+      const { data } = await apiClient.post('/ai/match-shelters', {
+        lat: coords.lat,
+        lng: coords.lng,
+        totalQty: parseInt(quantity, 10) || 40,
+        foodType: CATEGORY_TYPE_MAP[category] || 'cooked'
+      });
+      setShelterMatches(data?.matches || []);
+      toast('Smart shelter split suggestions loaded from MongoDB.', 'success', 2500);
+    } catch {
+      toast('Sign in as a donor to preview smart shelter matching.', 'info', 2500);
+    } finally {
+      setMatchingShelters(false);
+    }
   };
 
   const handleQuickHours = (hours) => {
@@ -559,6 +579,44 @@ export default function DonorPostFoodPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
+            </div>
+
+            <div className="form-group">
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span className="form-label" style={{ marginBottom: 0 }}>Smart Shelter Split Preview</span>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={handleMatchShelters}
+                  disabled={matchingShelters}
+                >
+                  <Sparkles size={13} strokeWidth={1.7} />
+                  <span>{matchingShelters ? 'Matching...' : 'Suggest nearby shelters'}</span>
+                </button>
+              </div>
+              {shelterMatches.length > 0 && (
+                <div
+                  style={{
+                    marginTop: '8px',
+                    padding: 'var(--space-sm)',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-sunken)',
+                    border: '1px solid var(--border-subtle)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px'
+                  }}
+                >
+                  {shelterMatches.map((m) => (
+                    <div key={m.id} className="flex-between" style={{ fontSize: 'var(--size-xs)' }}>
+                      <strong>{m.name}</strong>
+                      <span className="tabular-nums" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
+                        {m.suggestedQty} servings &middot; {m.distanceKm} km
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div
