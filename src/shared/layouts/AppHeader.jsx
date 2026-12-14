@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, Moon, Sun } from 'lucide-react';
+import { Globe, LogOut, Moon, Settings, Sun } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
@@ -18,15 +18,29 @@ export default function AppHeader({
   const { theme, toggleTheme } = useTheme();
   const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { toast } = useToast();
-  const { lang, toggleLanguage, t } = useLanguage();
+  const { lang, setLang, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
+  const settingsRef = useRef(null);
 
   useEffect(() => {
     setDrawerOpen(false);
+    setSettingsOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    if (!settingsOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (settingsRef.current && !settingsRef.current.contains(e.target)) {
+        setSettingsOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    return () => document.removeEventListener('mousedown', onPointerDown);
+  }, [settingsOpen]);
 
   useEffect(() => {
     document.body.classList.toggle('drawer-open', drawerOpen);
@@ -35,11 +49,14 @@ export default function AppHeader({
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape' && drawerOpen) setDrawerOpen(false);
+      if (e.key === 'Escape') {
+        if (drawerOpen) setDrawerOpen(false);
+        if (settingsOpen) setSettingsOpen(false);
+      }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen]);
+  }, [drawerOpen, settingsOpen]);
 
   useEffect(() => {
     if (!hideOnScroll) return undefined;
@@ -63,10 +80,18 @@ export default function AppHeader({
     return () => window.removeEventListener('scroll', onScroll);
   }, [drawerOpen, hideOnScroll]);
 
-  const handleThemeToggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    toggleTheme();
-    toast(`Switched to ${next} theme`, 'info', 2000);
+  const handleSetTheme = (next) => {
+    if (theme !== next) {
+      toggleTheme();
+      toast(`Switched to ${next} theme`, 'info', 2000);
+    }
+  };
+
+  const handleSetLanguage = (next) => {
+    if (lang !== next) {
+      setLang(next);
+      toast(next === 'ur' ? 'زبان اردو میں تبدیل کر دی گئی' : 'Switched language to English', 'info', 2000);
+    }
   };
 
   const handleLogout = () => {
@@ -117,27 +142,77 @@ export default function AppHeader({
           <div className="nav-actions">
             {currentUser ? <NotificationBell /> : null}
 
-            <button
-              type="button"
-              className="btn btn-outline btn-sm"
-              aria-label="Switch language"
-              onClick={toggleLanguage}
-            >
-              {lang === 'en' ? 'اردو' : 'EN'}
-            </button>
+            <div className="sp-settings-wrap" ref={settingsRef}>
+              <button
+                type="button"
+                className={`btn btn-outline btn-sm sp-settings-trigger${settingsOpen ? ' is-open' : ''}`}
+                aria-label={t('settings')}
+                aria-expanded={settingsOpen}
+                aria-haspopup="true"
+                onClick={() => setSettingsOpen((v) => !v)}
+              >
+                <Settings size={15} strokeWidth={1.7} />
+                <span className="sp-settings-label">{t('settings')}</span>
+              </button>
 
-            <button
-              type="button"
-              className="btn-icon theme-toggle-btn"
-              aria-label="Toggle dark mode"
-              onClick={handleThemeToggle}
-            >
-              {theme === 'dark' ? (
-                <Sun size={18} strokeWidth={1.6} />
-              ) : (
-                <Moon size={18} strokeWidth={1.6} />
-              )}
-            </button>
+              {settingsOpen ? (
+                <div className="sp-settings-panel" role="dialog" aria-label={t('settings')}>
+                  <div className="sp-settings-title">{t('settings')}</div>
+
+                  <div className="sp-settings-group">
+                    <span className="sp-settings-key">
+                      {theme === 'dark' ? <Moon size={14} strokeWidth={1.7} /> : <Sun size={14} strokeWidth={1.7} />}
+                      {t('appearance')}
+                    </span>
+                    <div className="sp-settings-segmented" role="group" aria-label={t('appearance')}>
+                      <button
+                        type="button"
+                        className={`sp-seg-btn${theme === 'light' ? ' active' : ''}`}
+                        aria-pressed={theme === 'light'}
+                        onClick={() => handleSetTheme('light')}
+                      >
+                        <Sun size={13} strokeWidth={1.7} />
+                        {t('lightMode')}
+                      </button>
+                      <button
+                        type="button"
+                        className={`sp-seg-btn${theme === 'dark' ? ' active' : ''}`}
+                        aria-pressed={theme === 'dark'}
+                        onClick={() => handleSetTheme('dark')}
+                      >
+                        <Moon size={13} strokeWidth={1.7} />
+                        {t('darkMode')}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="sp-settings-group">
+                    <span className="sp-settings-key">
+                      <Globe size={14} strokeWidth={1.7} />
+                      {t('language')}
+                    </span>
+                    <div className="sp-settings-segmented" role="group" aria-label={t('language')}>
+                      <button
+                        type="button"
+                        className={`sp-seg-btn${lang === 'en' ? ' active' : ''}`}
+                        aria-pressed={lang === 'en'}
+                        onClick={() => handleSetLanguage('en')}
+                      >
+                        English
+                      </button>
+                      <button
+                        type="button"
+                        className={`sp-seg-btn${lang === 'ur' ? ' active' : ''}`}
+                        aria-pressed={lang === 'ur'}
+                        onClick={() => handleSetLanguage('ur')}
+                      >
+                        اردو
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : null}
+            </div>
 
             {mode === 'public' ? (
               <>
@@ -213,6 +288,57 @@ export default function AppHeader({
             </NavLink>
           );
         })}
+        <hr className="sp-drawer-divider" />
+        <div className="sp-drawer-settings">
+          <div className="sp-settings-title">
+            <Settings size={13} strokeWidth={1.7} />
+            <span>{t('settings')}</span>
+          </div>
+          <div className="sp-settings-group">
+            <span className="sp-settings-key">{t('appearance')}</span>
+            <div className="sp-settings-segmented" role="group" aria-label={t('appearance')}>
+              <button
+                type="button"
+                className={`sp-seg-btn${theme === 'light' ? ' active' : ''}`}
+                aria-pressed={theme === 'light'}
+                onClick={() => handleSetTheme('light')}
+              >
+                <Sun size={13} strokeWidth={1.7} />
+                {t('lightMode')}
+              </button>
+              <button
+                type="button"
+                className={`sp-seg-btn${theme === 'dark' ? ' active' : ''}`}
+                aria-pressed={theme === 'dark'}
+                onClick={() => handleSetTheme('dark')}
+              >
+                <Moon size={13} strokeWidth={1.7} />
+                {t('darkMode')}
+              </button>
+            </div>
+          </div>
+          <div className="sp-settings-group">
+            <span className="sp-settings-key">{t('language')}</span>
+            <div className="sp-settings-segmented" role="group" aria-label={t('language')}>
+              <button
+                type="button"
+                className={`sp-seg-btn${lang === 'en' ? ' active' : ''}`}
+                aria-pressed={lang === 'en'}
+                onClick={() => handleSetLanguage('en')}
+              >
+                English
+              </button>
+              <button
+                type="button"
+                className={`sp-seg-btn${lang === 'ur' ? ' active' : ''}`}
+                aria-pressed={lang === 'ur'}
+                onClick={() => handleSetLanguage('ur')}
+              >
+                اردو
+              </button>
+            </div>
+          </div>
+        </div>
         {drawerFooter ? (
           <>
             <hr className="sp-drawer-divider" />
