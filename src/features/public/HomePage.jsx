@@ -30,6 +30,7 @@ import {
   HeritageDonationCard,
   JaliDivider,
   KashiMedallionRing,
+  MehrabImageFrame,
   MuhrSeal,
   OrnateTrustCard,
   ShamianaIcon,
@@ -112,26 +113,6 @@ const HOW_STEPS = [
   },
 ];
 
-const HOW_ARCH_PATH =
-  'M 6 226 L 6 48 Q 6 34 24 32 Q 98 22 180 4 Q 262 22 336 32 Q 354 34 354 48 L 354 226 Q 354 234 346 234 L 14 234 Q 6 234 6 226 Z';
-
-function HowCornerAccent({ side }) {
-  return (
-    <svg
-      className={`sp-how-spandrel sp-how-spandrel--${side}`}
-      viewBox="0 0 60 60"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M2 2 H54 C32 4 16 18 6 46 V2 Z" fill="#E8D8C0" fillOpacity="0.32" />
-      <path d="M6 6 C18 6 27 13 21 22 C16 19 11 23 8 33" stroke="#C28A2E" strokeWidth="1" strokeLinecap="round" strokeOpacity="0.65" />
-      <circle cx="13" cy="13" r="3" fill="#C4562C" fillOpacity="0.58" />
-      <circle cx="24" cy="9" r="1.5" fill="#1E6B7B" fillOpacity="0.55" />
-      <circle cx="9" cy="24" r="1.5" fill="#1E6B7B" fillOpacity="0.55" />
-    </svg>
-  );
-}
-
 const ECOSYSTEM_PILLARS = [
   { Icon: ShamianaIcon, title: 'Banquet & Wedding Halls', sub: 'Pre-scheduled late-night pickups' },
   { Icon: BakeryLoafIcon, title: 'Bakeries & Cafes', sub: 'End-of-day fresh bread & pastries' },
@@ -143,27 +124,38 @@ const ROLE_PATHWAYS = [
   {
     Icon: Utensils,
     badge: 'Kitchens & Hosts',
+    urduBadge: 'باورچی خانے اور ہال',
     title: 'Donate Surplus Food',
     desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact PDFs.',
     points: ['30-second batch posting', 'Wedding Mode scheduling', 'Smart shelter split matching'],
+    image: '/assets/heritage/role-donor.jpg',
+    alt: 'Chef checking phone beside copper handis and surplus trays in Lahore kitchen',
     to: '/donor/post-food',
     cta: 'Post surplus food',
+    primary: true,
   },
   {
-    Icon: Handshake,
+    Icon: ShieldCheck,
     badge: 'Shelters & NGOs',
+    urduBadge: 'فلاحی ادارے اور شیلٹرز',
     title: 'Claim Verified Meals',
     desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portions.',
     points: ['Zero cost to verified NGOs', '4-digit OTP handover chit', 'Temperature check proof'],
+    image: '/assets/heritage/role-shelter.jpg',
+    alt: 'Volunteers serving warm meals to community members in a Lahore sandstone courtyard',
     to: '/receiver/feed',
     cta: 'Browse live feed',
+    showVerifiedStamp: true,
   },
   {
     Icon: Bike,
     badge: 'Community Riders',
+    urduBadge: 'رضاکار بائیکرز',
     title: 'Deliver Rescue Routes',
     desc: 'Students and local volunteers accept nearby pickup-to-shelter missions with live GPS sharing.',
     points: ['Night-shift dispatch view', 'Short 2–5 km Lahore hops', 'Verified rescue milestones'],
+    image: '/assets/heritage/role-rider.jpg',
+    alt: 'Volunteer cyclist delivering food with insulated box toward Lahore Fort',
     to: '/volunteer/tasks',
     cta: 'View rescue tasks',
   },
@@ -491,40 +483,18 @@ export default function HomePage() {
             {HOW_STEPS.map((step, idx) => (
               <div key={step.id} className="sp-how-step-wrap">
                 <article className="sp-how-card">
-                  <div className="sp-how-arch-wrap">
-                    <HowCornerAccent side="start" />
-                    <HowCornerAccent side="end" />
-                    <svg
-                      className="sp-how-arch-svg"
-                      viewBox="0 0 360 240"
-                      preserveAspectRatio="xMidYMid slice"
-                      role="img"
-                      aria-label={step.alt}
-                    >
-                      <defs>
-                        <clipPath id={`sp-how-clip-${step.id}`}>
-                          <path d={HOW_ARCH_PATH} />
-                        </clipPath>
-                      </defs>
-                      <image
-                        href={step.image}
-                        width="360"
-                        height="240"
-                        preserveAspectRatio="xMidYMid slice"
-                        clipPath={`url(#sp-how-clip-${step.id})`}
-                      />
-                      <path
-                        d={HOW_ARCH_PATH}
-                        fill="none"
-                        stroke="#CBB496"
-                        strokeWidth="1.4"
-                      />
-                    </svg>
+                  <MehrabImageFrame
+                    src={step.image}
+                    alt={step.alt}
+                    width={360}
+                    height={240}
+                    className="sp-how-arch-wrap"
+                  >
                     <div className="sp-how-float-pill">
                       <strong>{step.floatTitle}</strong>
                       <span>{step.floatSub}</span>
                     </div>
-                  </div>
+                  </MehrabImageFrame>
 
                   <div className="sp-how-body">
                     <h3 className="sp-how-step-title">{step.title}</h3>
@@ -558,48 +528,78 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. Built for Every Role */}
-      <section className="section-wrapper sp-sunken-band" aria-labelledby="roles-heading">
+      {/* 5. Built for Every Role — Reusable Mehrab-Arched Portal Cards */}
+      <section className="sp-roles-section" aria-labelledby="roles-heading">
         <div className="container">
-          <SectionHeader
-            eyebrow="Role-based portals"
-            title="Built for every part of the rescue"
-            subtitle="Dedicated workflows for kitchens, verified shelters, and neighborhood volunteer riders."
-            align="center"
-          />
+          <div className="sp-how-header">
+            <div className="sp-how-eyebrow">
+              <span className="sp-how-eyebrow-dot" aria-hidden="true" />
+              <span>Role-based portals &mdash; mehman-nawazi in action</span>
+            </div>
+            <h2 id="roles-heading" className="sp-how-title">
+              Built for every part of the rescue
+            </h2>
+            <p className="sp-how-subtitle">
+              Dedicated workflows for kitchens, verified shelters, and neighborhood volunteer riders across Lahore.
+            </p>
+          </div>
 
-          <div className="grid-cols-3">
+          <div className="sp-roles-grid">
             {ROLE_PATHWAYS.map((item) => {
               const Icon = item.Icon;
               return (
-                <Card
-                  key={item.title}
-                  padding="lg"
-                  interactive
-                  style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
-                >
-                  <div className="flex-between">
-                    <span className="sp-trust-icon" aria-hidden="true">
-                      <Icon size={18} strokeWidth={1.7} />
-                    </span>
-                    <StatusPill status="available" label={item.badge} showDot={false} />
+                <article key={item.title} className="sp-role-portal-card">
+                  <MehrabImageFrame
+                    src={item.image}
+                    alt={item.alt}
+                    width={360}
+                    height={240}
+                  >
+                    {item.showVerifiedStamp ? (
+                      <div className="sp-role-verified-stamp" aria-label="Verified NGO">
+                        <ShieldCheck size={16} strokeWidth={2} aria-hidden="true" />
+                        <span>VERIFIED</span>
+                        <span>NGO</span>
+                      </div>
+                    ) : null}
+                  </MehrabImageFrame>
+
+                  <div className="sp-role-portal-body">
+                    <div className="sp-role-pill-row">
+                      <span className="sp-role-icon-circle" aria-hidden="true">
+                        <Icon size={15} strokeWidth={1.9} />
+                      </span>
+                      <span className="sp-role-bilingual-pill">
+                        <span>{item.badge}</span>
+                        <span aria-hidden="true">&bull;</span>
+                        <span lang="ur">{item.urduBadge}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="sp-role-portal-title">{item.title}</h3>
+                    <p className="sp-role-portal-desc">{item.desc}</p>
+
+                    <ul className="sp-role-check-list">
+                      {item.points.map((pt) => (
+                        <li key={pt}>
+                          <Check size={14} strokeWidth={2.2} className="sp-role-check-icon" aria-hidden="true" />
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <div className="sp-role-cta-wrap">
+                      <Link
+                        to={item.to}
+                        className={`btn btn-sm btn-block ${
+                          item.primary ? 'btn-primary' : 'btn-outline sp-role-cta-outline'
+                        }`}
+                      >
+                        {item.cta} &rarr;
+                      </Link>
+                    </div>
                   </div>
-                  <h3 className="sp-card-h3" style={{ marginBottom: 0 }}>{item.title}</h3>
-                  <p className="sp-muted-sm">{item.desc}</p>
-                  <ul className="sp-check-list" style={{ marginTop: 0 }}>
-                    {item.points.map((pt) => (
-                      <li key={pt}>
-                        <Check size={14} strokeWidth={1.8} />
-                        <span>{pt}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div style={{ marginTop: 'auto', paddingTop: 'var(--space-2)' }}>
-                    <Link to={item.to} className="btn btn-outline btn-sm btn-block">
-                      {item.cta} &rarr;
-                    </Link>
-                  </div>
-                </Card>
+                </article>
               );
             })}
           </div>

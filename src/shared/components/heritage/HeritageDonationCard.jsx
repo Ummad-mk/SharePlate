@@ -1,7 +1,8 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, MapPin, Package, Utensils } from 'lucide-react';
 import { formatCountdown } from '@/shared/utils/format.js';
+import { MehrabImageFrame } from './MehrabImageFrame.jsx';
 
 const URDU_AREAS = {
   'Model Town': 'ماڈل ٹاؤن',
@@ -25,33 +26,6 @@ function getCategoryLabel(item) {
   return 'SURPLUS MEAL';
 }
 
-function ArchCornerSpandrel({ side }) {
-  return (
-    <svg
-      className={`sp-hd-spandrel sp-hd-spandrel--${side}`}
-      viewBox="0 0 60 60"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 4 H52 C32 6 18 16 8 44 V4 Z"
-        fill="#E8D8C0"
-        fillOpacity="0.28"
-      />
-      <path
-        d="M7 7 C20 7 29 14 23 24 C17 20 12 24 9 34"
-        stroke="#B88E68"
-        strokeWidth="1"
-        strokeLinecap="round"
-        strokeOpacity="0.65"
-      />
-      <circle cx="14" cy="14" r="3" fill="#C4562C" fillOpacity="0.55" />
-      <circle cx="24" cy="10" r="1.5" fill="#C28A2E" fillOpacity="0.65" />
-      <circle cx="10" cy="24" r="1.5" fill="#C28A2E" fillOpacity="0.65" />
-    </svg>
-  );
-}
-
 /**
  * Reusable Mehrab-arched surplus food card matching SharePlate's Lahore heritage aesthetic.
  */
@@ -61,8 +35,6 @@ export function HeritageDonationCard({
   onClaim,
   className = '',
 }) {
-  const rawId = useId().replace(/:/g, '');
-  const clipId = `sp-hd-arch-${rawId}`;
   const [countdown, setCountdown] = useState(() => formatCountdown(item.safeUntil));
 
   useEffect(() => {
@@ -78,48 +50,22 @@ export function HeritageDonationCard({
   const urduArea = URDU_AREAS[area] || '';
   const donorName = item.donor?.name || 'Verified Partner';
   const categoryLabel = getCategoryLabel(item);
-  const archPath =
-    'M 6 196 L 6 52 Q 6 38 22 36 Q 82 28 150 4 Q 218 28 278 36 Q 294 38 294 52 L 294 196 Q 294 206 284 206 L 16 206 Q 6 206 6 196 Z';
 
   return (
     <article className={`sp-hd-card ${className}`.trim()}>
-      {/* Mehrab-arched image frame */}
-      <div className="sp-hd-arch-wrap">
-        <ArchCornerSpandrel side="start" />
-        <ArchCornerSpandrel side="end" />
-
-        <svg
-          className="sp-hd-arch-svg"
-          viewBox="0 0 300 212"
-          preserveAspectRatio="xMidYMid slice"
-          role="img"
-          aria-label={item.title}
-        >
-          <defs>
-            <clipPath id={clipId}>
-              <path d={archPath} />
-            </clipPath>
-          </defs>
-          <image
-            href={item.photo}
-            width="300"
-            height="212"
-            preserveAspectRatio="xMidYMid slice"
-            clipPath={`url(#${clipId})`}
-          />
-          <path
-            d={archPath}
-            fill="none"
-            stroke="#CBB496"
-            strokeWidth="1.4"
-          />
-        </svg>
-
+      {/* Reusable Mehrab-arched image frame */}
+      <MehrabImageFrame
+        src={item.photo}
+        alt={item.title}
+        width={300}
+        height={212}
+        className="sp-hd-arch-wrap"
+      >
         <span className={`sp-hd-status-pill${isUrgent ? ' is-urgent' : ''}`}>
           <span className="sp-hd-status-dot" aria-hidden="true" />
           {isUrgent ? 'Urgent' : 'Fresh & safe'}
         </span>
-      </div>
+      </MehrabImageFrame>
 
       {/* Card body */}
       <div className="sp-hd-body">

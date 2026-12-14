@@ -19,3 +19,4 @@ export {
   ThermalRiderIcon,
 } from './HeritageIcons.jsx';
 export { HeritageDonationCard } from './HeritageDonationCard.jsx';
+export { MehrabImageFrame } from './MehrabImageFrame.jsx';

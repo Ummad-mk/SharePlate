@@ -1163,8 +1163,8 @@
 
 .sp-hd-status-pill {
   position: absolute;
-  top: 42px;
-  inset-inline-start: 20px;
+  top: 54px;
+  inset-inline-start: 18px;
   z-index: 3;
   display: inline-flex;
   align-items: center;
@@ -1627,4 +1627,200 @@
   flex-shrink: 0;
   font-size: 0.95rem;
   line-height: 1;
+}
+
+/* ==========================================================================
+   18. Reusable MehrabImageFrame Component
+   ========================================================================== */
+.sp-mehrab-img-wrap {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.sp-mehrab-img-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  position: relative;
+  z-index: 2;
+}
+
+.sp-mehrab-spandrel {
+  position: absolute;
+  top: 0;
+  width: 72px;
+  height: 72px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sp-mehrab-spandrel--start { inset-inline-start: 0; }
+.sp-mehrab-spandrel--end { inset-inline-end: 0; transform: scaleX(-1); }
+
+/* ==========================================================================
+   19. Role-Based Portals — Built for Every Part of the Rescue
+   ========================================================================== */
+.sp-roles-section {
+  position: relative;
+  padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
+  background: var(--bg-sunken);
+  border-block: 1px solid var(--border-subtle);
+}
+
+.sp-roles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .sp-roles-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+.sp-role-portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: 0 6px 22px rgba(46, 26, 18, 0.06);
+  transition: transform var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.sp-role-portal-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  box-shadow: 0 12px 28px rgba(46, 26, 18, 0.1);
+}
+
+.sp-role-verified-stamp {
+  position: absolute;
+  bottom: 12px;
+  inset-inline-end: 12px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: rgba(255, 253, 248, 0.96);
+  border: 2px solid var(--status-available);
+  box-shadow: 0 4px 12px rgba(20, 60, 42, 0.18);
+  color: var(--status-available-fg);
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  letter-spacing: 0.03em;
+}
+
+.sp-role-portal-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0.95rem 0.5rem 0.45rem;
+}
+
+.sp-role-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.sp-role-icon-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--action-accent-bg);
+  color: #FFFDF8;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-role-bilingual-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--radius-pill, 9999px);
+  background: #F6EFE2;
+  border: 1px solid var(--border-subtle);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-display, var(--text-strong));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-theme="dark"] .sp-role-bilingual-pill {
+  background: var(--bg-sunken);
+}
+
+.sp-role-portal-title {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  color: var(--text-display, var(--text-strong));
+  line-height: 1.15;
+  margin: 0 0 0.45rem;
+}
+
+.sp-role-portal-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--text-default);
+  margin: 0 0 0.85rem;
+}
+
+.sp-role-check-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+  font-size: 0.82rem;
+  color: var(--text-default);
+}
+
+.sp-role-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+
+.sp-role-check-icon {
+  color: var(--action-accent-bg);
+  flex-shrink: 0;
+}
+
+.sp-role-cta-wrap {
+  margin-top: auto;
+}
+
+.sp-role-cta-outline {
+  border-color: #D2A387;
+  color: var(--action-primary-bg);
+  background: var(--bg-surface);
+}
+
+.sp-role-cta-outline:hover {
+  border-color: var(--action-primary-bg);
+  background: var(--terracotta-50);
 }
