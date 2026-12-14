@@ -3,6 +3,7 @@ import {
   adminApi,
   apiClient,
   claimsApi,
+  dispatchesApi,
   donationsApi,
   notificationsApi,
 } from '@/shared/api';
@@ -130,13 +131,14 @@ export function DonationsProvider({ children }) {
 
       if (token && currentUser) {
         const backendRole = currentUser.backendRole || currentUser.role;
-        const [mineDonRes, mineClaimsRes, notifRes, reportsRes] = await Promise.allSettled([
+        const [mineDonRes, mineClaimsRes, dispatchesRes, notifRes, reportsRes] = await Promise.allSettled([
           backendRole === 'donor' || backendRole === 'admin'
             ? donationsApi.mine()
             : Promise.resolve(null),
           backendRole === 'volunteer' || backendRole === 'receiver' || backendRole === 'admin'
             ? claimsApi.mine()
             : Promise.resolve(null),
+          dispatchesApi.list(),
           notificationsApi.list(),
           backendRole === 'admin' ? adminApi.listReports() : Promise.resolve(null),
         ]);
@@ -150,7 +152,23 @@ export function DonationsProvider({ children }) {
           baseList = Array.from(merged.values());
         }
 
-        if (mineClaimsRes.status === 'fulfilled' && Array.isArray(mineClaimsRes.value?.claims)) {
+        if (dispatchesRes.status === 'fulfilled' && Array.isArray(dispatchesRes.value?.dispatches) && dispatchesRes.value.dispatches.length > 0) {
+          setTasks(
+            dispatchesRes.value.dispatches.map((d) => ({
+              taskId: d._id,
+              donationId: d.donationId,
+              claimId: d.claimId,
+              title: d.title,
+              pickup: d.pickupAddress,
+              dropoff: d.dropoffAddress,
+              distance: `${d.distanceKm || 2.5} km`,
+              status: d.status === 'open' ? 'available' : d.status,
+              volunteerName: d.volunteerName,
+              riderLocation: d.riderLocation,
+              safeUntil: d.safeUntil,
+            }))
+          );
+        } else if (mineClaimsRes.status === 'fulfilled' && Array.isArray(mineClaimsRes.value?.claims)) {
           const normalizedClaims = mineClaimsRes.value.claims.map(normalizeClaim);
           setClaims(normalizedClaims);
           setTasks(
@@ -166,6 +184,10 @@ export function DonationsProvider({ children }) {
               safeUntil: c.claimedAt,
             }))
           );
+        }
+
+        if (mineClaimsRes.status === 'fulfilled' && Array.isArray(mineClaimsRes.value?.claims)) {
+          setClaims(mineClaimsRes.value.claims.map(normalizeClaim));
         }
 
         if (notifRes.status === 'fulfilled' && Array.isArray(notifRes.value?.notifications)) {
@@ -222,16 +244,45 @@ export function DonationsProvider({ children }) {
       ]);
     };
 
+    const onDispatchUpdated = (d) => {
+      setTasks((prev) =>
+        prev.map((t) =>
+          t.taskId === d._id
+            ? {
+                ...t,
+                status: d.status === 'open' ? 'available' : d.status,
+                volunteerName: d.volunteerName,
+                riderLocation: d.riderLocation,
+              }
+            : t
+        )
+      );
+    };
+
+    const onRiderLocation = ({ dispatchId, lat, lng, updatedAt }) => {
+      setTasks((prev) =>
+        prev.map((t) =>
+          t.taskId === dispatchId
+            ? { ...t, riderLocation: { lat, lng, updatedAt } }
+            : t
+        )
+      );
+    };
+
     socket.on('donation:new', onDonationNew);
     socket.on('donation:updated', onDonationUpdated);
     socket.on('donation:removed', onDonationRemoved);
     socket.on('notification:new', onNotificationNew);
+    socket.on('dispatch:updated', onDispatchUpdated);
+    socket.on('rider:location', onRiderLocation);
 
     return () => {
       socket.off('donation:new', onDonationNew);
       socket.off('donation:updated', onDonationUpdated);
       socket.off('donation:removed', onDonationRemoved);
       socket.off('notification:new', onNotificationNew);
+      socket.off('dispatch:updated', onDispatchUpdated);
+      socket.off('rider:location', onRiderLocation);
     };
   }, [socket]);
 
@@ -358,20 +409,44 @@ export function DonationsProvider({ children }) {
     }
   }, []);
 
-  const acceptTask = useCallback((taskId, volunteerName = 'Volunteer Partner') => {
+  const acceptTask = useCallback(async (taskId, volunteerName = 'Volunteer Partner') => {
     setTasks((prev) =>
       prev.map((t) => (t.taskId === taskId ? { ...t, status: 'assigned', volunteerName } : t))
     );
+    try {
+      await dispatchesApi.accept(taskId);
+    } catch {
+      // ignore for fallback sample tasks
+    }
   }, []);
 
   const updateTaskStatus = useCallback(async (taskId, newStatus) => {
     setTasks((prev) => prev.map((t) => (t.taskId === taskId ? { ...t, status: newStatus } : t)));
-    if (newStatus === 'in_transit') {
-      try {
-        await claimsApi.collect(taskId);
-      } catch {
-        // ignore for sample dispatches
+    try {
+      await dispatchesApi.updateStatus(taskId, newStatus);
+    } catch {
+      if (newStatus === 'in_transit') {
+        try {
+          await claimsApi.collect(taskId);
+        } catch {
+          // ignore
+        }
       }
+    }
+  }, []);
+
+  const broadcastRiderLocation = useCallback(async (taskId, lat, lng) => {
+    setTasks((prev) =>
+      prev.map((t) =>
+        t.taskId === taskId
+          ? { ...t, riderLocation: { lat, lng, updatedAt: new Date().toISOString() } }
+          : t
+      )
+    );
+    try {
+      await dispatchesApi.updateLocation(taskId, lat, lng);
+    } catch {
+      // ignore for sample dispatches
     }
   }, []);
 
@@ -413,6 +488,7 @@ export function DonationsProvider({ children }) {
         updateClaim,
         acceptTask,
         updateTaskStatus,
+        broadcastRiderLocation,
         addNotification,
         markNotificationsRead,
         saveReport,
