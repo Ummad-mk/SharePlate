@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   Smartphone,
   Thermometer,
-  Truck,
   Utensils,
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
@@ -352,17 +351,6 @@ export default function HomePage() {
                   <span>Walled City</span>
                 </div>
                 <MapView isMini zoom={12} height="200px" showControls={false} />
-              </div>
-
-              <div className="sp-plate-badges">
-                <div className="sp-floating-trust-pill">
-                  <span className="sp-floating-trust-dot" aria-hidden="true" />
-                  <span>Verified Rider Assigned</span>
-                </div>
-                <div className="sp-floating-trust-pill">
-                  <Truck size={13} strokeWidth={1.8} aria-hidden="true" />
-                  <span>Insulated Delivery</span>
-                </div>
               </div>
             </div>
           </div>
