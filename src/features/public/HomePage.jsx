@@ -20,6 +20,7 @@ import {
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar, Card, CountdownChip, SectionHeader, StatusPill } from '@/shared/components/ui';
 
@@ -135,6 +136,7 @@ function LiveStripCard({ item }) {
 
 export default function HomePage() {
   const { donations, impact } = useDonations();
+  const { t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
   const [slideIdx, setSlideIdx] = useState(0);
@@ -204,25 +206,24 @@ export default function HomePage() {
           <div className="hero-grid">
             <div className="hero-content fade-in">
               <div className="sp-mb-md">
-                <StatusPill status="claimed" label="Lahore food rescue network · PFA aligned" showDot={false} />
+                <StatusPill status="claimed" label={t('heroEyebrow')} showDot={false} />
               </div>
               <h1 id="hero-heading" className="hero-title">
-                Good food deserves a plate, not a bin.
+                {t('heroTitle')}
               </h1>
 
               <p className="hero-subtitle">
-                Connecting restaurants, banquet halls, and generous households with nearby shelters and
-                volunteer food heroes in real time. Fast, dignified, and safe.
+                {t('heroSubtitle')}
               </p>
 
               <div className="hero-actions">
                 <Link to="/donor/post-food" className="btn btn-primary btn-lg">
                   <Utensils size={18} strokeWidth={1.6} />
-                  <span>Donate food</span>
+                  <span>{t('donateFood')}</span>
                 </Link>
                 <Link to="/receiver/feed" className="btn btn-outline-white btn-lg">
                   <Search size={18} strokeWidth={1.6} />
-                  <span>Find food</span>
+                  <span>{t('findFood')}</span>
                 </Link>
               </div>
 

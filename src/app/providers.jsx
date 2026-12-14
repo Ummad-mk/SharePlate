@@ -2,6 +2,7 @@ import { BrowserRouter } from 'react-router-dom';
 import {
   AuthProvider,
   DonationsProvider,
+  LanguageProvider,
   SocketProvider,
   ThemeProvider,
   ToastProvider
@@ -10,15 +11,17 @@ import {
 export function AppProviders({ children }) {
   return (
     <BrowserRouter>
-      <ThemeProvider>
-        <ToastProvider>
-          <AuthProvider>
-            <SocketProvider>
-              <DonationsProvider>{children}</DonationsProvider>
-            </SocketProvider>
-          </AuthProvider>
-        </ToastProvider>
-      </ThemeProvider>
+      <LanguageProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <AuthProvider>
+              <SocketProvider>
+                <DonationsProvider>{children}</DonationsProvider>
+              </SocketProvider>
+            </AuthProvider>
+          </ToastProvider>
+        </ThemeProvider>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }
