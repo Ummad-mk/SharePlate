@@ -1,58 +1,225 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
-  INITIAL_CLAIMS,
-  INITIAL_DONATIONS,
-  INITIAL_IMPACT,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_TASKS,
-  STORAGE_KEYS
-} from '@/shared/data/seedData';
+  adminApi,
+  apiClient,
+  claimsApi,
+  donationsApi,
+  notificationsApi,
+} from '@/shared/api';
+import { useAuth } from './AuthContext.jsx';
 import { useSocket } from './SocketContext.jsx';
 
 const DonationsContext = createContext(null);
 
-function readOrSeed(key, fallback) {
-  try {
-    const raw = localStorage.getItem(key);
-    if (raw) return JSON.parse(raw);
-  } catch {
-    // ignore parse errors and re-seed
-  }
-  localStorage.setItem(key, JSON.stringify(fallback));
-  return fallback;
+const DEFAULT_PHOTO =
+  'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
+
+const FOOD_TYPE_LABELS = {
+  cooked: 'Cooked Meals',
+  bakery: 'Bakery & Bread',
+  fruit_veg: 'Raw Produce',
+  packaged: 'Packaged Snacks',
+  drinks: 'Beverages',
+  other: 'Dairy',
+};
+
+const VALID_FOOD_TYPES = new Set(['cooked', 'bakery', 'packaged', 'fruit_veg', 'drinks', 'other']);
+const VALID_UNITS = new Set(['meals', 'plates', 'kg', 'packs', 'pieces']);
+
+function normalizeDonation(d) {
+  if (!d) return null;
+  const primary = Array.isArray(d.items) && d.items.length > 0 ? d.items[0] : null;
+  const coords = d.location?.coordinates || d.publicLocation?.coordinates;
+  const lat = d.lat ?? (Array.isArray(coords) ? coords[1] : 31.5204);
+  const lng = d.lng ?? (Array.isArray(coords) ? coords[0] : 74.3587);
+  const totalQty =
+    d.totalMealsEstimate ||
+    (Array.isArray(d.items)
+      ? d.items.reduce((s, it) => s + (it.remainingQty ?? it.totalQty ?? 0), 0)
+      : 25);
+
+  return {
+    ...d,
+    id: d._id || d.id,
+    title: d.title || primary?.name || 'Surplus Food Batch',
+    category: d.category || FOOD_TYPE_LABELS[primary?.foodType] || 'Cooked Meals',
+    quantity: d.quantity || `${totalQty} servings`,
+    lat,
+    lng,
+    safeUntil: d.safeUntil || primary?.bestBefore || d.pickupWindowEnd || new Date(Date.now() + 3 * 3600000).toISOString(),
+    address: d.address || (d.areaName ? `${d.areaName}, Lahore` : 'Lahore'),
+    photo: d.photo || primary?.photoUrl || DEFAULT_PHOTO,
+    distance: d.distance || '1.8 km',
+    donor:
+      d.donor ||
+      (d.donorId && typeof d.donorId === 'object'
+        ? {
+            id: d.donorId._id || d.donorId.id,
+            name: d.donorId.orgName || d.donorId.name || 'Partner Kitchen',
+            verified: Boolean(d.donorId.isVerified),
+            rating: 4.9,
+          }
+        : { name: 'Partner Kitchen', verified: true, rating: 4.9 }),
+  };
+}
+
+function normalizeClaim(c) {
+  if (!c) return null;
+  const donationObj = c.donationId && typeof c.donationId === 'object' ? c.donationId : null;
+  const primary = donationObj?.items?.[0];
+  return {
+    ...c,
+    claimId: c.claimId || c._id,
+    _id: c._id || c.claimId,
+    donationId: donationObj?._id || c.donationId,
+    otpCode: c.pickupCode || c.otpCode,
+    title: c.title || primary?.name || 'Surplus Food Package',
+    donor: c.donor || donationObj?.areaName || 'Partner Kitchen',
+    address:
+      c.address ||
+      donationObj?.address ||
+      (donationObj?.areaName ? `${donationObj.areaName}, Lahore` : 'Pickup Point'),
+    claimedAt: c.claimedAt || c.createdAt || new Date().toISOString(),
+  };
 }
 
 export function DonationsProvider({ children }) {
-  const [donations, setDonations] = useState(() => readOrSeed(STORAGE_KEYS.DONATIONS, INITIAL_DONATIONS));
-  const [claims, setClaims] = useState(() => readOrSeed(STORAGE_KEYS.CLAIMS, INITIAL_CLAIMS));
-  const [tasks, setTasks] = useState(() => readOrSeed(STORAGE_KEYS.TASKS, INITIAL_TASKS));
-  const [notifications, setNotifications] = useState(() => readOrSeed(STORAGE_KEYS.NOTIFICATIONS, INITIAL_NOTIFICATIONS));
-  const [impact, setImpact] = useState(() => readOrSeed(STORAGE_KEYS.IMPACT, INITIAL_IMPACT));
-  const [reports, setReports] = useState(() => readOrSeed(STORAGE_KEYS.REPORTS, []));
+  const { currentUser } = useAuth();
   const socketCtx = useSocket();
   const socket = socketCtx?.socket;
+
+  const [donations, setDonations] = useState([]);
+  const [claims, setClaims] = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [notifications, setNotifications] = useState([]);
+  const [reports, setReports] = useState([]);
+  const [impact, setImpact] = useState({
+    mealsSaved: 0,
+    kgDiverted: 0,
+    co2SavedKg: 0,
+    activeDonors: 0,
+    partnerNGOs: 0,
+  });
+  const [loading, setLoading] = useState(true);
+
+  const refreshData = useCallback(async () => {
+    try {
+      const [donRes, impactRes] = await Promise.allSettled([
+        donationsApi.list(),
+        apiClient.get('/stats/impact'),
+      ]);
+
+      let baseList = [];
+      if (donRes.status === 'fulfilled' && Array.isArray(donRes.value?.donations)) {
+        baseList = donRes.value.donations.map(normalizeDonation);
+      }
+
+      if (impactRes.status === 'fulfilled' && impactRes.value?.data) {
+        const d = impactRes.value.data;
+        setImpact({
+          mealsSaved: d.mealsRescued ?? 0,
+          kgDiverted: d.kgDiverted ?? 0,
+          co2SavedKg: d.co2SavedKg ?? 0,
+          activeDonors: d.donors ?? 0,
+          partnerNGOs: d.volunteers ?? 0,
+        });
+      }
+
+      const token =
+        typeof localStorage !== 'undefined' ? localStorage.getItem('shareplate_jwt_v1') : null;
+
+      if (token && currentUser) {
+        const backendRole = currentUser.backendRole || currentUser.role;
+        const [mineDonRes, mineClaimsRes, notifRes, reportsRes] = await Promise.allSettled([
+          backendRole === 'donor' || backendRole === 'admin'
+            ? donationsApi.mine()
+            : Promise.resolve(null),
+          backendRole === 'volunteer' || backendRole === 'receiver' || backendRole === 'admin'
+            ? claimsApi.mine()
+            : Promise.resolve(null),
+          notificationsApi.list(),
+          backendRole === 'admin' ? adminApi.listReports() : Promise.resolve(null),
+        ]);
+
+        if (mineDonRes.status === 'fulfilled' && Array.isArray(mineDonRes.value?.donations)) {
+          const mineNormalized = mineDonRes.value.donations.map(normalizeDonation);
+          const merged = new Map();
+          [...mineNormalized, ...baseList].forEach((item) => {
+            if (item?.id) merged.set(item.id, item);
+          });
+          baseList = Array.from(merged.values());
+        }
+
+        if (mineClaimsRes.status === 'fulfilled' && Array.isArray(mineClaimsRes.value?.claims)) {
+          const normalizedClaims = mineClaimsRes.value.claims.map(normalizeClaim);
+          setClaims(normalizedClaims);
+          setTasks(
+            normalizedClaims.map((c) => ({
+              taskId: c.claimId,
+              donationId: c.donationId,
+              title: c.title,
+              pickup: c.address,
+              dropoff: currentUser.organization || currentUser.orgName || 'Verified Shelter',
+              distance: '2.4 km',
+              status: c.status === 'collected' ? 'in_transit' : c.status === 'picked_up' ? 'delivered' : 'assigned',
+              volunteerName: currentUser.name,
+              safeUntil: c.claimedAt,
+            }))
+          );
+        }
+
+        if (notifRes.status === 'fulfilled' && Array.isArray(notifRes.value?.notifications)) {
+          setNotifications(
+            notifRes.value.notifications.map((n) => ({
+              ...n,
+              id: n._id || n.id,
+              unread: n.isRead === false,
+            }))
+          );
+        }
+
+        if (reportsRes.status === 'fulfilled' && Array.isArray(reportsRes.value?.reports)) {
+          setReports(reportsRes.value.reports);
+        }
+      }
+
+      setDonations(baseList);
+    } finally {
+      setLoading(false);
+    }
+  }, [currentUser]);
+
+  useEffect(() => {
+    refreshData();
+  }, [refreshData]);
 
   useEffect(() => {
     if (!socket) return;
 
     const onDonationNew = (donation) => {
+      const norm = normalizeDonation(donation);
+      if (!norm) return;
       setDonations((prev) => {
-        if (prev.some((d) => (d._id || d.id) === (donation._id || donation.id))) return prev;
-        return [donation, ...prev];
+        if (prev.some((d) => d.id === norm.id)) return prev;
+        return [norm, ...prev];
       });
     };
 
     const onDonationUpdated = (donation) => {
-      const targetId = donation._id || donation.id;
-      setDonations((prev) => prev.map((d) => ((d._id || d.id) === targetId ? { ...d, ...donation } : d)));
+      const norm = normalizeDonation(donation);
+      if (!norm) return;
+      setDonations((prev) => prev.map((d) => (d.id === norm.id ? { ...d, ...norm } : d)));
     };
 
     const onDonationRemoved = ({ donationId }) => {
-      setDonations((prev) => prev.filter((d) => (d._id || d.id) !== donationId));
+      setDonations((prev) => prev.filter((d) => d.id !== donationId));
     };
 
     const onNotificationNew = (notif) => {
-      setNotifications((prev) => [{ unread: true, ...notif, id: notif._id || notif.id || `notif-${Date.now()}` }, ...prev]);
+      setNotifications((prev) => [
+        { unread: true, ...notif, id: notif._id || notif.id || `notif-${Date.now()}` },
+        ...prev,
+      ]);
     };
 
     socket.on('donation:new', onDonationNew);
@@ -68,192 +235,166 @@ export function DonationsProvider({ children }) {
     };
   }, [socket]);
 
-  const persistDonations = useCallback((updater) => {
-    setDonations((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      localStorage.setItem(STORAGE_KEYS.DONATIONS, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
-  const persistClaims = useCallback((updater) => {
-    setClaims((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
-  const persistTasks = useCallback((updater) => {
-    setTasks((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(next));
-      return next;
-    });
-  }, []);
-
   const addNotification = useCallback((notif) => {
-    setNotifications((prev) => {
-      const next = [{ id: `notif-${Date.now()}`, unread: true, ...notif }, ...prev];
-      localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(next));
-      return next;
-    });
+    setNotifications((prev) => [{ id: `notif-${Date.now()}`, unread: true, ...notif }, ...prev]);
   }, []);
 
-  const markNotificationsRead = useCallback(() => {
-    setNotifications((prev) => {
-      const next = prev.map((n) => ({ ...n, unread: false }));
-      localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(next));
-      return next;
-    });
+  const markNotificationsRead = useCallback(async () => {
+    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false, isRead: true })));
+    try {
+      await notificationsApi.markRead();
+    } catch {
+      // ignore if unauthenticated
+    }
   }, []);
 
-  const addDonation = useCallback((donationData) => {
-    const newDonation = {
-      id: `food-${Date.now()}`,
-      createdAt: new Date().toISOString(),
-      status: 'available',
-      ...donationData
+  const addDonation = useCallback(async (donationData) => {
+    const rawItems = Array.isArray(donationData.items) && donationData.items.length > 0
+      ? donationData.items
+      : [
+          {
+            name: donationData.title || 'Surplus Food Batch',
+            foodType: VALID_FOOD_TYPES.has(donationData.type) ? donationData.type : 'cooked',
+            unit: 'meals',
+            totalQty: parseInt(donationData.quantity, 10) || donationData.servingsEstimate || 25,
+            bestBefore: donationData.safeUntil || new Date(Date.now() + 4 * 3600000).toISOString(),
+            photoUrl: donationData.photo || '',
+          },
+        ];
+
+    const payload = {
+      address: donationData.address || 'Gulberg III, Lahore',
+      areaName: donationData.areaName || 'Gulberg III',
+      location: donationData.location || {
+        type: 'Point',
+        coordinates: [donationData.lng ?? 74.3512, donationData.lat ?? 31.5135],
+      },
+      pickupWindowStart: donationData.pickupWindowStart || new Date().toISOString(),
+      pickupWindowEnd:
+        donationData.pickupWindowEnd ||
+        donationData.safeUntil ||
+        new Date(Date.now() + 5 * 3600000).toISOString(),
+      allowPartial: donationData.allowPartial ?? true,
+      minPortion: Number(donationData.minPortion) || 5,
+      isWeddingSurplus: Boolean(donationData.isWeddingSurplus ?? donationData.isWedding),
+      items: rawItems.map((it) => ({
+        name: it.name || donationData.title || 'Surplus Food',
+        foodType: VALID_FOOD_TYPES.has(it.foodType)
+          ? it.foodType
+          : it.foodType === 'produce'
+            ? 'fruit_veg'
+            : 'cooked',
+        unit: VALID_UNITS.has(it.unit) ? it.unit : 'meals',
+        mealsPerUnit: Number(it.mealsPerUnit) || 1,
+        totalQty: Math.max(1, parseInt(it.totalQty, 10) || 25),
+        bestBefore: it.bestBefore || new Date(Date.now() + 4 * 3600000).toISOString(),
+        photoUrl: it.photoUrl || '',
+        note: it.note || '',
+        safetyChecks: {
+          cooked: true,
+          covered: true,
+          storedProperly: true,
+          noLeftoversFromPlates: true,
+        },
+      })),
     };
-    persistDonations((prev) => [newDonation, ...prev]);
 
-    setImpact((prev) => {
-      const next = {
-        ...prev,
-        mealsSaved: prev.mealsSaved + (parseInt(donationData.quantity, 10) || 25)
-      };
-      localStorage.setItem(STORAGE_KEYS.IMPACT, JSON.stringify(next));
-      return next;
-    });
+    const { donation } = await donationsApi.create(payload);
+    const normalized = normalizeDonation(donation);
+    setDonations((prev) => [normalized, ...prev.filter((d) => d.id !== normalized.id)]);
+    return normalized;
+  }, []);
 
-    addNotification({
-      title: 'New Donation Posted',
-      message: `${newDonation.title} is now available on the live receiver feed.`,
-      time: 'Just now'
-    });
+  const updateDonation = useCallback(async (id, updates) => {
+    setDonations((prev) => prev.map((d) => (d.id === id ? { ...d, ...updates } : d)));
+    try {
+      const { data } = await apiClient.patch(`/donations/${id}`, updates);
+      if (data?.donation) {
+        const norm = normalizeDonation(data.donation);
+        setDonations((prev) => prev.map((d) => (d.id === id ? norm : d)));
+        return norm;
+      }
+    } catch {
+      // keep optimistic state if backend rejects partial/status update
+    }
+    return null;
+  }, []);
 
-    return newDonation;
-  }, [persistDonations, addNotification]);
+  const claimDonation = useCallback(
+    async (donationId) => {
+      const target = donations.find((d) => d.id === donationId);
+      if (!target) return null;
 
-  const updateDonation = useCallback((id, updates) => {
-    let updated = null;
-    persistDonations((prev) =>
-      prev.map((d) => {
-        if (d.id === id) {
-          updated = { ...d, ...updates };
-          return updated;
-        }
-        return d;
-      })
-    );
-    return updated;
-  }, [persistDonations]);
+      const items = Array.isArray(target.items) ? target.items : [];
+      const lines = items
+        .filter((it) => (it.remainingQty ?? it.totalQty ?? 0) > 0)
+        .map((it) => ({
+          itemId: it._id || it.id,
+          qty: Math.min(it.remainingQty ?? it.totalQty, target.minPortion || it.remainingQty || 1),
+        }));
 
-  const claimDonation = useCallback((donationId, receiverName = 'Edhi Foundation Shelter Home') => {
-    const donation = donations.find((d) => d.id === donationId);
-    if (!donation) return null;
+      if (lines.length === 0) return null;
 
-    const otp = Math.floor(1000 + Math.random() * 9000).toString();
-    updateDonation(donationId, {
-      status: 'claimed',
-      claimedBy: receiverName,
-      claimedAt: new Date().toISOString(),
-      claimOtp: otp
-    });
+      const res = await claimsApi.create(donationId, lines);
+      const normClaim = normalizeClaim(res.claim);
+      setClaims((prev) => [normClaim, ...prev]);
+      if (res.donation) {
+        const normDon = normalizeDonation(res.donation);
+        setDonations((prev) => prev.map((d) => (d.id === donationId ? normDon : d)));
+      }
+      return normClaim;
+    },
+    [donations]
+  );
 
-    const newClaim = {
-      claimId: `CLM-${Math.floor(1000 + Math.random() * 9000)}`,
-      donationId,
-      receiverName,
-      status: 'Claimed',
-      claimedAt: new Date().toISOString(),
-      otpCode: otp,
-      title: donation.title,
-      donor: donation.donor?.name || 'Donor',
-      address: donation.address
-    };
-    persistClaims((prev) => [newClaim, ...prev]);
-
-    const newTask = {
-      taskId: `TSK-${Math.floor(100 + Math.random() * 900)}`,
-      donationId,
-      title: donation.title,
-      pickup: donation.address,
-      dropoff: `${receiverName} Center`,
-      distance: donation.distance || '2.8 km',
-      status: 'available',
-      volunteerName: null,
-      safeUntil: donation.safeUntil
-    };
-    persistTasks((prev) => [newTask, ...prev]);
-
-    addNotification({
-      title: 'Food Claimed Successfully',
-      message: `You claimed "${donation.title}". Verification OTP is ${otp}.`,
-      time: 'Just now'
-    });
-
-    return newClaim;
-  }, [donations, updateDonation, persistClaims, persistTasks, addNotification]);
-
-  const updateClaim = useCallback((claimId, updates) => {
-    persistClaims((prev) =>
-      prev.map((c) => (c.claimId === claimId ? { ...c, ...updates } : c))
-    );
-  }, [persistClaims]);
+  const updateClaim = useCallback(async (claimId, updates) => {
+    setClaims((prev) => prev.map((c) => (c.claimId === claimId ? { ...c, ...updates } : c)));
+    if (/received|collected/i.test(updates.status || '')) {
+      try {
+        await claimsApi.collect(claimId);
+      } catch {
+        // ignore if already collected
+      }
+    }
+  }, []);
 
   const acceptTask = useCallback((taskId, volunteerName = 'Volunteer Partner') => {
-    let targetDonationId = null;
-    persistTasks((prev) =>
-      prev.map((t) => {
-        if (t.taskId === taskId) {
-          targetDonationId = t.donationId;
-          return { ...t, status: 'assigned', volunteerName };
-        }
-        return t;
-      })
+    setTasks((prev) =>
+      prev.map((t) => (t.taskId === taskId ? { ...t, status: 'assigned', volunteerName } : t))
     );
-    if (targetDonationId) {
-      updateDonation(targetDonationId, { status: 'assigned', assignedVolunteer: volunteerName });
-    }
-  }, [persistTasks, updateDonation]);
-
-  const updateTaskStatus = useCallback((taskId, newStatus) => {
-    let targetDonationId = null;
-    persistTasks((prev) =>
-      prev.map((t) => {
-        if (t.taskId === taskId) {
-          targetDonationId = t.donationId;
-          return { ...t, status: newStatus };
-        }
-        return t;
-      })
-    );
-    if (targetDonationId) {
-      updateDonation(targetDonationId, { status: newStatus });
-    }
-  }, [persistTasks, updateDonation]);
-
-  const saveReport = useCallback((report) => {
-    setReports((prev) => {
-      const next = [{ id: `REP-${Date.now()}`, date: new Date().toISOString(), ...report }, ...prev];
-      localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(next));
-      return next;
-    });
   }, []);
 
-  const resetDemoData = useCallback(() => {
-    localStorage.setItem(STORAGE_KEYS.DONATIONS, JSON.stringify(INITIAL_DONATIONS));
-    localStorage.setItem(STORAGE_KEYS.CLAIMS, JSON.stringify(INITIAL_CLAIMS));
-    localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(INITIAL_TASKS));
-    localStorage.setItem(STORAGE_KEYS.NOTIFICATIONS, JSON.stringify(INITIAL_NOTIFICATIONS));
-    localStorage.setItem(STORAGE_KEYS.IMPACT, JSON.stringify(INITIAL_IMPACT));
-    setDonations(INITIAL_DONATIONS);
-    setClaims(INITIAL_CLAIMS);
-    setTasks(INITIAL_TASKS);
-    setNotifications(INITIAL_NOTIFICATIONS);
-    setImpact(INITIAL_IMPACT);
+  const updateTaskStatus = useCallback(async (taskId, newStatus) => {
+    setTasks((prev) => prev.map((t) => (t.taskId === taskId ? { ...t, status: newStatus } : t)));
+    if (newStatus === 'in_transit') {
+      try {
+        await claimsApi.collect(taskId);
+      } catch {
+        // ignore for sample dispatches
+      }
+    }
   }, []);
+
+  const saveReport = useCallback(async (report) => {
+    if (report?.claimId && report?.reason) {
+      try {
+        const res = await claimsApi.report(report.claimId, report.reason);
+        if (res?.report) {
+          setReports((prev) => [res.report, ...prev]);
+          return res.report;
+        }
+      } catch {
+        // fallback to in-memory
+      }
+    }
+    const nextReport = { id: `REP-${Date.now()}`, date: new Date().toISOString(), ...report };
+    setReports((prev) => [nextReport, ...prev]);
+    return nextReport;
+  }, []);
+
+  const resetDemoData = useCallback(async () => {
+    await refreshData();
+  }, [refreshData]);
 
   return (
     <DonationsContext.Provider
@@ -264,6 +405,8 @@ export function DonationsProvider({ children }) {
         notifications,
         impact,
         reports,
+        loading,
+        refreshData,
         addDonation,
         updateDonation,
         claimDonation,
@@ -273,7 +416,7 @@ export function DonationsProvider({ children }) {
         addNotification,
         markNotificationsRead,
         saveReport,
-        resetDemoData
+        resetDemoData,
       }}
     >
       {children}
@@ -283,6 +426,6 @@ export function DonationsProvider({ children }) {
 
 export function useDonations() {
   const ctx = useContext(DonationsContext);
-  if (!ctx) throw new Error('useDonations must be used within DonationsProvider');
+  if (!ctx) throw new Error('useDonations must be used inside <DonationsProvider>');
   return ctx;
 }

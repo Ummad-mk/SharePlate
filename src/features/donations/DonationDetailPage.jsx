@@ -83,7 +83,7 @@ export default function DonationDetailPage() {
         const res = await claimsApi.create(donation._id, lines);
         toast(`Claimed. Verification OTP: ${res.claim.pickupCode}`, 'success', 4500);
       } else {
-        const res = claimDonation(
+        const res = await claimDonation(
           donation._id || donation.id,
           currentUser.organization || currentUser.orgName || currentUser.name
         );

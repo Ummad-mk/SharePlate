@@ -1,90 +1,106 @@
-import { createContext, useCallback, useContext, useState } from 'react';
-import { DEFAULT_USERS, ROLE_DASHBOARD_ROUTES, ROLES, STORAGE_KEYS } from '@/shared/data/seedData';
+import { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { DEFAULT_USERS, ROLE_DASHBOARD_ROUTES, ROLES } from '@/shared/data/seedData';
 import { authApi, setAuthToken } from '@/shared/api';
 
 const AuthContext = createContext(null);
 
-function readStoredUser() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEYS.USER);
-    return raw ? JSON.parse(raw) : null;
-  } catch {
-    return null;
-  }
+function normalizeUser(rawUser, preferredRole) {
+  if (!rawUser) return null;
+  const org = rawUser.orgName || rawUser.organization || rawUser.name;
+  const email = String(rawUser.email || '').toLowerCase();
+  const inferredUiRole =
+    preferredRole ||
+    (rawUser.role === 'volunteer' && (email.includes('edhi') || email.includes('saylani'))
+      ? 'receiver'
+      : rawUser.role);
+
+  return {
+    ...rawUser,
+    organization: org,
+    backendRole: rawUser.role,
+    role: inferredUiRole || rawUser.role,
+  };
 }
 
 export function AuthProvider({ children }) {
-  const [currentUser, setCurrentUser] = useState(readStoredUser);
+  const [currentUser, setCurrentUser] = useState(null);
+  const [authReady, setAuthReady] = useState(false);
 
-  const persistUser = useCallback((user) => {
-    localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
-    setCurrentUser(user);
+  useEffect(() => {
+    const token =
+      typeof localStorage !== 'undefined' ? localStorage.getItem('shareplate_jwt_v1') : null;
+    if (!token) {
+      setAuthReady(true);
+      return;
+    }
+
+    authApi
+      .me()
+      .then(({ user }) => {
+        if (user) setCurrentUser(normalizeUser(user));
+      })
+      .catch(() => {
+        setAuthToken(null);
+      })
+      .finally(() => setAuthReady(true));
   }, []);
 
-  const loginAs = useCallback(
-    (roleKey, customData = {}) => {
-      const baseUser = DEFAULT_USERS[roleKey] || DEFAULT_USERS.donor;
-      const user = {
+  const loginAs = useCallback((roleKey, customData = {}) => {
+    const baseUser = DEFAULT_USERS[roleKey] || DEFAULT_USERS.donor;
+    const optimisticUser = normalizeUser(
+      {
         ...baseUser,
         ...customData,
         role: roleKey,
-        loggedInAt: new Date().toISOString()
-      };
-      persistUser(user);
-      return { user, redirectPath: ROLE_DASHBOARD_ROUTES[roleKey] || '/' };
-    },
-    [persistUser]
-  );
+        loggedInAt: new Date().toISOString(),
+      },
+      roleKey
+    );
+    setCurrentUser(optimisticUser);
 
-  const loginWithApi = useCallback(
-    async (email, password) => {
-      const { user, token } = await authApi.login({ email, password });
-      if (token) setAuthToken(token);
-      persistUser(user);
-      const redirectPath =
-        user.role === 'volunteer'
-          ? '/receiver/feed'
-          : ROLE_DASHBOARD_ROUTES[user.role] || '/';
-      return { user, redirectPath };
-    },
-    [persistUser]
-  );
+    // Upgrade to a real MongoDB-backed user + JWT session
+    authApi
+      .demoLogin(roleKey)
+      .then(({ user }) => {
+        if (user) {
+          setCurrentUser(normalizeUser({ ...user, ...customData }, roleKey));
+        }
+      })
+      .catch(() => {});
 
-  const signupWithApi = useCallback(
-    async (payload) => {
-      const { user, token } = await authApi.signup(payload);
-      if (token) setAuthToken(token);
-      persistUser(user);
-      const redirectPath =
-        user.role === 'volunteer'
-          ? '/receiver/feed'
-          : ROLE_DASHBOARD_ROUTES[user.role] || '/';
-      return { user, redirectPath };
-    },
-    [persistUser]
-  );
+    return { user: optimisticUser, redirectPath: ROLE_DASHBOARD_ROUTES[roleKey] || '/' };
+  }, []);
+
+  const loginWithApi = useCallback(async (email, password) => {
+    const { user, token } = await authApi.login({ email, password });
+    if (token) setAuthToken(token);
+    const normalized = normalizeUser(user);
+    setCurrentUser(normalized);
+    const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
+    return { user: normalized, redirectPath };
+  }, []);
+
+  const signupWithApi = useCallback(async (payload) => {
+    const { user, token } = await authApi.signup(payload);
+    if (token) setAuthToken(token);
+    const normalized = normalizeUser(user);
+    setCurrentUser(normalized);
+    const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
+    return { user: normalized, redirectPath };
+  }, []);
 
   const updateProfile = useCallback(
     async (updates) => {
-      try {
-        if (localStorage.getItem('shareplate_jwt_v1')) {
-          const { user } = await authApi.updateProfile(updates);
-          persistUser(user);
-          return user;
-        }
-      } catch {
-        // fallback to local update
-      }
-      const next = { ...(currentUser || {}), ...updates };
-      persistUser(next);
-      return next;
+      const { user } = await authApi.updateProfile(updates);
+      const normalized = normalizeUser(user, currentUser?.role);
+      setCurrentUser(normalized);
+      return normalized;
     },
-    [currentUser, persistUser]
+    [currentUser?.role]
   );
 
   const logout = useCallback(() => {
     setAuthToken(null);
-    localStorage.removeItem(STORAGE_KEYS.USER);
     setCurrentUser(null);
     authApi.logout().catch(() => {});
   }, []);
@@ -93,6 +109,7 @@ export function AuthProvider({ children }) {
     <AuthContext.Provider
       value={{
         currentUser,
+        authReady,
         role: currentUser?.role || null,
         ROLES,
         DEFAULT_USERS,
@@ -101,7 +118,7 @@ export function AuthProvider({ children }) {
         loginWithApi,
         signupWithApi,
         updateProfile,
-        logout
+        logout,
       }}
     >
       {children}
@@ -111,6 +128,6 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  if (!ctx) throw new Error('useAuth must be used inside <AuthProvider>');
   return ctx;
 }

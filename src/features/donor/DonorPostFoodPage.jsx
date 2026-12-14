@@ -15,9 +15,9 @@ const DEFAULT_PHOTO =
 const CATEGORY_TYPE_MAP = {
   'Cooked Meals': 'cooked',
   'Bakery & Bread': 'bakery',
-  'Raw Produce': 'produce',
+  'Raw Produce': 'fruit_veg',
   'Packaged Snacks': 'packaged',
-  Dairy: 'dairy'
+  Dairy: 'other'
 };
 
 function toLocalInputIso(hoursFromNow) {
@@ -160,7 +160,7 @@ export default function DonorPostFoodPage() {
     setSafeUntil(toLocalInputIso(hours));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const nextErrors = {};
 
@@ -191,7 +191,7 @@ export default function DonorPostFoodPage() {
         id: `item-${Date.now()}-0`,
         name: title.trim(),
         foodType: CATEGORY_TYPE_MAP[category] || 'cooked',
-        unit: 'servings',
+        unit: 'meals',
         totalQty: primaryQty,
         remainingQty: primaryQty,
         bestBefore: new Date(safeUntil).toISOString(),
@@ -211,34 +211,38 @@ export default function DonorPostFoodPage() {
         }))
     ];
 
-    addDonation({
-      title: title.trim(),
-      quantity: quantity.trim(),
-      category,
-      type: CATEGORY_TYPE_MAP[category] || 'cooked',
-      photo: photoPreview || DEFAULT_PHOTO,
-      address: address.trim(),
-      areaName: areaName.trim() || 'Lahore',
-      allowPartial,
-      minPortion: Number(minPortion) || 1,
-      items,
-      safeUntil: new Date(safeUntil).toISOString(),
-      isWeddingSurplus: isWedding,
-      foodSafetyVerified: true,
-      notes: notes.trim(),
-      lat: coords.lat,
-      lng: coords.lng,
-      distance: `${(0.5 + Math.random() * 3.5).toFixed(1)} km`,
-      donor: {
-        name: currentUser?.organization || currentUser?.name || 'Community Donor',
-        type: isWedding ? 'Wedding Hall / Caterer' : 'Restaurant / Donor',
-        rating: 4.9,
-        phone: currentUser?.phone || '+92 42 3575 8899'
-      }
-    });
+    try {
+      await addDonation({
+        title: title.trim(),
+        quantity: quantity.trim(),
+        category,
+        type: CATEGORY_TYPE_MAP[category] || 'cooked',
+        photo: photoPreview || DEFAULT_PHOTO,
+        address: address.trim(),
+        areaName: areaName.trim() || 'Lahore',
+        allowPartial,
+        minPortion: Number(minPortion) || 1,
+        items,
+        safeUntil: new Date(safeUntil).toISOString(),
+        isWeddingSurplus: isWedding,
+        foodSafetyVerified: true,
+        notes: notes.trim(),
+        lat: coords.lat,
+        lng: coords.lng,
+        distance: `${(0.5 + Math.random() * 3.5).toFixed(1)} km`,
+        donor: {
+          name: currentUser?.organization || currentUser?.name || 'Community Donor',
+          type: isWedding ? 'Wedding Hall / Caterer' : 'Restaurant / Donor',
+          rating: 4.9,
+          phone: currentUser?.phone || '+92 42 3575 8899'
+        }
+      });
 
-    toast('Food donation posted. It is now live on the feed.', 'success', 3000);
-    setTimeout(() => navigate('/donor/dashboard'), 900);
+      toast('Food donation posted to MongoDB. It is now live on the feed.', 'success', 3000);
+      setTimeout(() => navigate('/donor/dashboard'), 900);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to post donation. Make sure you are signed in as a donor.', 'danger', 4000);
+    }
   };
 
   const currentStep = safetyCert ? 2 : title.trim().length >= 5 && quantity.trim() ? 1 : 0;
