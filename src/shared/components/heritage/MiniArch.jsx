@@ -42,21 +42,6 @@ export function MiniArchSpandrel({ side = 'start' }) {
       fill="none"
       aria-hidden="true"
     >
-      {/* Rounded double-line outer frame hugging the corner */}
-      <path
-        d="M2 96 V22 Q2 2 22 2 H96"
-        stroke="#C5B197"
-        strokeWidth="1.4"
-        strokeLinecap="round"
-      />
-      <path
-        d="M8 96 V25 Q8 8 25 8 H96"
-        stroke="#C5B197"
-        strokeWidth="1"
-        strokeOpacity="0.82"
-        strokeLinecap="round"
-      />
-
       {/* Corner trefoil / fleur-de-lis leaf pointing diagonally to top-left */}
       <path
         d="M21 21 C18 16 14 14 13 13 C14 14 16 18 21 21 Z"
