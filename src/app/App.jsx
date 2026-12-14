@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { ProtectedRoute, ToastContainer } from '@/shared/components';
+import { KhatamLoader } from '@/shared/components/heritage';
 
 const HomePage = lazy(() => import('@/features/public/HomePage.jsx'));
 const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx'));
@@ -29,11 +30,7 @@ const FoodFlowMapPage = lazy(() => import('@/features/extensions/FoodFlowMapPage
 const HeatmapPage = lazy(() => import('@/features/extensions/HeatmapPage.jsx'));
 
 function PageFallback() {
-  return (
-    <div style={{ padding: '4rem 1rem', textAlign: 'center', color: 'var(--color-text-muted)', fontSize: 'var(--font-size-sm)' }}>
-      Loading SharePlate...
-    </div>
-  );
+  return <KhatamLoader fullScreen />;
 }
 
 export default function App() {
