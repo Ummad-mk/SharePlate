@@ -305,3 +305,60 @@
 [data-theme="dark"] .sp-bilingual-stamp__dot {
   background: var(--telemetry-jade);
 }
+
+/* 12. Heritage 3-Column Editorial Hero Grid */
+.sp-heritage-hero {
+  position: relative;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  background: var(--bg-canvas);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.sp-heritage-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6, 1.5rem);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .sp-heritage-hero-grid {
+    grid-template-columns: 0.9fr 1.2fr 0.9fr;
+    gap: var(--space-6, 1.5rem);
+  }
+}
+
+.sp-hero-impact-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 600;
+  color: var(--action-primary-bg);
+  line-height: 1.05;
+}
+
+.sp-hero-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brass-fg);
+  margin-bottom: 0.4rem;
+}
+
+.sp-hero-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: #F3EFE6;
+  margin: 0 0 0.5rem;
+}
+
+.sp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
