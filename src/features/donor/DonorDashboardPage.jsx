@@ -1,14 +1,83 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, Package, Star, Utensils } from 'lucide-react';
+import { CalendarClock, Package, Plus, Star, Trash2, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { EmptyState, PageHeader, RoleBadge, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
+import { useToast } from '@/shared/context/ToastContext.jsx';
+import { schedulesApi } from '@/shared/api';
+import {
+  Button,
+  Card,
+  EmptyState,
+  Field,
+  Input,
+  Modal,
+  PageHeader,
+  RoleBadge,
+  Select,
+  Stat,
+  StatGrid,
+  StatusPill,
+} from '@/shared/components/ui';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
   const { donations } = useDonations();
+  const { toast } = useToast();
+
+  const [schedules, setSchedules] = useState([]);
+  const [schedModalOpen, setSchedModalOpen] = useState(false);
+  const [schedTitle, setSchedTitle] = useState('Closing-Time Bakery Boxes');
+  const [schedQty, setSchedQty] = useState('35');
+  const [schedCadence, setSchedCadence] = useState('daily');
+  const [schedHour, setSchedHour] = useState('22');
+
+  useEffect(() => {
+    if (!localStorage.getItem('shareplate_jwt_v1')) return;
+    schedulesApi
+      .mine()
+      .then((d) => Array.isArray(d?.schedules) && setSchedules(d.schedules))
+      .catch(() => {});
+  }, []);
+
+  const handleCreateSchedule = async (e) => {
+    e.preventDefault();
+    try {
+      const { schedule } = await schedulesApi.create({
+        title: schedTitle,
+        totalQty: Number(schedQty) || 30,
+        cadence: schedCadence,
+        pickupHour: Number(schedHour) || 22,
+      });
+      setSchedules((prev) => [schedule, ...prev]);
+      setSchedModalOpen(false);
+      toast('Recurring surplus schedule saved to MongoDB.', 'success', 3000);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to save schedule.', 'danger');
+    }
+  };
+
+  const handleToggleSchedule = async (id) => {
+    try {
+      const { schedule } = await schedulesApi.toggle(id);
+      setSchedules((prev) => prev.map((s) => (s._id === id ? schedule : s)));
+      toast(schedule.active ? 'Schedule activated.' : 'Schedule paused.', 'info', 2000);
+    } catch {
+      toast('Unable to update schedule.', 'danger');
+    }
+  };
+
+  const handleDeleteSchedule = async (id) => {
+    try {
+      await schedulesApi.remove(id);
+      setSchedules((prev) => prev.filter((s) => s._id !== id));
+      toast('Schedule deleted.', 'info', 2000);
+    } catch {
+      toast('Unable to delete schedule.', 'danger');
+    }
+  };
 
   const orgName = currentUser?.organization || 'Nishat Banquets';
   const ownDonations = donations.filter(
@@ -104,7 +173,121 @@ export default function DonorDashboardPage() {
             </div>
           )}
         </section>
+
+        <section className="sp-mt-xl">
+          <div className="flex-between sp-mb-md" style={{ flexWrap: 'wrap', gap: 'var(--space-xs)' }}>
+            <div>
+              <h2 className="sp-section-title" style={{ fontSize: 'var(--size-xl)', marginBottom: 0 }}>
+                Recurring surplus schedules
+              </h2>
+              <p className="sp-muted-xs">
+                Auto-publish regular bakery closing or weekend banquet batches on schedule.
+              </p>
+            </div>
+            <Button variant="outline" size="sm" onClick={() => setSchedModalOpen(true)}>
+              <Plus size={14} strokeWidth={1.7} />
+              <span>Add schedule</span>
+            </Button>
+          </div>
+
+          {schedules.length === 0 ? (
+            <EmptyState
+              compact
+              icon={<CalendarClock size={22} />}
+              title="No recurring schedules yet"
+              description="Save a daily or weekend template so surplus batches publish automatically."
+            />
+          ) : (
+            <div className="sp-stack-sm">
+              {schedules.map((s) => (
+                <Card key={s._id} padding="md">
+                  <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
+                    <div>
+                      <div className="sp-inline-gap sp-mb-xs">
+                        <strong style={{ fontSize: 'var(--size-sm)' }}>{s.title}</strong>
+                        <StatusPill
+                          status={s.active ? 'available' : 'expired'}
+                          label={s.active ? 'Active' : 'Paused'}
+                        />
+                      </div>
+                      <div className="sp-muted-xs">
+                        {s.totalQty} {s.unit} &middot; {s.cadence} at {String(s.pickupHour).padStart(2, '0')}:00
+                      </div>
+                    </div>
+                    <div className="sp-inline-gap">
+                      <Button variant="outline" size="sm" onClick={() => handleToggleSchedule(s._id)}>
+                        {s.active ? 'Pause' : 'Resume'}
+                      </Button>
+                      <Button variant="ghost" size="sm" onClick={() => handleDeleteSchedule(s._id)} aria-label="Delete schedule">
+                        <Trash2 size={14} />
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          )}
+        </section>
       </div>
+
+      <Modal
+        open={schedModalOpen}
+        onClose={() => setSchedModalOpen(false)}
+        title="New recurring surplus schedule"
+        size="sm"
+      >
+        <form onSubmit={handleCreateSchedule}>
+          <Field label="Template title" htmlFor="sched-title" required>
+            <Input
+              id="sched-title"
+              value={schedTitle}
+              onChange={(e) => setSchedTitle(e.target.value)}
+              required
+            />
+          </Field>
+          <div className="grid-cols-2">
+            <Field label="Meals / portions" htmlFor="sched-qty" required>
+              <Input
+                id="sched-qty"
+                type="number"
+                min="1"
+                value={schedQty}
+                onChange={(e) => setSchedQty(e.target.value)}
+                required
+              />
+            </Field>
+            <Field label="Publish hour (0–23)" htmlFor="sched-hour">
+              <Input
+                id="sched-hour"
+                type="number"
+                min="0"
+                max="23"
+                value={schedHour}
+                onChange={(e) => setSchedHour(e.target.value)}
+              />
+            </Field>
+          </div>
+          <Field label="Cadence" htmlFor="sched-cadence">
+            <Select
+              id="sched-cadence"
+              value={schedCadence}
+              onChange={(e) => setSchedCadence(e.target.value)}
+            >
+              <option value="daily">Daily</option>
+              <option value="weekends">Weekends (Sat–Sun)</option>
+              <option value="weekly">Weekly</option>
+            </Select>
+          </Field>
+          <div className="sp-modal-footer">
+            <Button variant="outline" onClick={() => setSchedModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="primary">
+              Save schedule
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </PortalLayout>
   );
 }

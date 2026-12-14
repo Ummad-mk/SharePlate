@@ -83,14 +83,18 @@ export default function ReceiverFeedPage() {
     }
   }, [highlightId, filteredDonations]);
 
-  const handleConfirmClaim = () => {
+  const handleConfirmClaim = async () => {
     if (!selectedDonation) return;
     const receiverName = currentUser?.organization || 'Community Hope Shelter';
-    const claim = claimDonation(selectedDonation.id, receiverName);
-    setSelectedDonation(null);
-    setSpecialNotes('');
-    if (claim) {
-      toast(`Food reserved. Verification OTP: ${claim.otpCode}`, 'success', 4500);
+    try {
+      const claim = await claimDonation(selectedDonation.id, receiverName);
+      setSelectedDonation(null);
+      setSpecialNotes('');
+      if (claim) {
+        toast(`Food reserved. Verification OTP: ${claim.otpCode}`, 'success', 4500);
+      }
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to reserve food. Please try again.', 'danger', 3500);
     }
   };
 

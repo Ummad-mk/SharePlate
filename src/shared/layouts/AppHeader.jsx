@@ -4,6 +4,7 @@ import { LogOut, Moon, Sun } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
 
@@ -16,6 +17,7 @@ export default function AppHeader({
   const { theme, toggleTheme } = useTheme();
   const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { toast } = useToast();
+  const { lang, toggleLanguage, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -115,6 +117,15 @@ export default function AppHeader({
 
             <button
               type="button"
+              className="btn btn-outline btn-sm"
+              aria-label="Switch language"
+              onClick={toggleLanguage}
+            >
+              {lang === 'en' ? 'اردو' : 'EN'}
+            </button>
+
+            <button
+              type="button"
               className="btn-icon theme-toggle-btn"
               aria-label="Toggle dark mode"
               onClick={handleThemeToggle}
@@ -129,15 +140,15 @@ export default function AppHeader({
             {mode === 'public' ? (
               <>
                 <Link to={portalPath} className="btn btn-outline btn-sm">
-                  {currentUser ? 'My portal' : 'Log in'}
+                  {currentUser ? t('myPortal') : t('login')}
                 </Link>
                 {!currentUser ? (
                   <Link to="/signup" className="btn btn-outline btn-sm">
-                    Sign up
+                    {t('signup')}
                   </Link>
                 ) : null}
                 <Link to="/donor/post-food" className="btn btn-primary btn-sm">
-                  Donate food
+                  {t('donateFood')}
                 </Link>
               </>
             ) : currentUser ? (

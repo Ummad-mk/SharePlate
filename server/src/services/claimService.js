@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { Donation } from '../models/Donation.js';
 import { Claim } from '../models/Claim.js';
 import { Notification } from '../models/Notification.js';
+import { Dispatch } from '../models/Dispatch.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { recomputeDonationStatus } from './statusService.js';
 
@@ -112,6 +113,20 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
   }
 
   const updatedDonation = await recomputeDonationStatus(await Donation.findById(donationId));
+
+  try {
+    await Dispatch.create({
+      donationId: updatedDonation._id,
+      claimId: claim._id,
+      title: updatedDonation.items?.[0]?.name || 'Surplus Food Pickup',
+      pickupAddress: updatedDonation.address || updatedDonation.areaName,
+      dropoffAddress: claimant.orgName || claimant.name || 'Verified Shelter',
+      status: 'open',
+      safeUntil: updatedDonation.pickupWindowEnd
+    });
+  } catch {
+    // non-fatal dispatch creation failure
+  }
 
   const notif = await Notification.create({
     userId: updatedDonation.donorId,

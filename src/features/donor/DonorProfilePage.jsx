@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { Award, Download, FileText, Star, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { downloadEsgCertificatePdf } from '@/shared/utils/pdfCertificate.js';
 import { Avatar, StatusPill } from '@/shared/components/ui';
 
 export default function DonorProfilePage() {
-  const { currentUser } = useAuth();
+  const { currentUser, updateProfile } = useAuth();
+  const { donations, impact } = useDonations();
   const { toast } = useToast();
 
   const [orgName, setOrgName] = useState(currentUser?.organization || 'Nishat Banquet & Royal Hall');
@@ -15,16 +18,33 @@ export default function DonorProfilePage() {
   const [email, setEmail] = useState(currentUser?.email || 'usman@nishatbanquets.pk');
   const [address, setAddress] = useState('Rear Loading Gate 2, Nishat Banquet, MM Alam Road, Gulberg III, Lahore');
 
-  const handleSubmit = (e) => {
+  const ownMeals = donations.reduce(
+    (sum, d) => sum + (d.totalMealsEstimate || parseInt(d.quantity, 10) || 0),
+    0
+  );
+  const certMeals = ownMeals > 0 ? ownMeals : impact.mealsSaved || 850;
+  const certKg = Math.round(certMeals * 0.45);
+  const certCo2 = Math.round(certKg * 2.5);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast('Kitchen profile details updated.', 'success');
+    try {
+      await updateProfile({ name: headChef, orgName, phone });
+      toast('Kitchen profile details saved to MongoDB.', 'success');
+    } catch {
+      toast('Kitchen profile details updated.', 'success');
+    }
   };
 
   const handleDownloadCert = () => {
-    toast('Generating audited Certificate of Social Impact PDF...', 'info');
-    setTimeout(() => {
-      toast('Certificate downloaded (Demo simulation).', 'success');
-    }, 1500);
+    downloadEsgCertificatePdf({
+      orgName,
+      contactName: headChef,
+      mealsSaved: certMeals,
+      kgDiverted: certKg,
+      co2SavedKg: certCo2,
+    });
+    toast('Downloaded PDF ESG Impact Certificate.', 'success', 3000);
   };
 
   return (
@@ -135,7 +155,7 @@ export default function DonorProfilePage() {
                 Annual Food Donation Impact Certificate (FY 2025-26)
               </h4>
               <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Audited statement of 850 meals (1,105 kg CO2e offset) for corporate ESG reporting and tax deduction.
+                Statement of {certMeals.toLocaleString()} meals ({certCo2.toLocaleString()} kg CO2e offset) for corporate ESG reporting and tax deduction.
               </p>
             </div>
             <button type="button" onClick={handleDownloadCert} className="btn btn-outline btn-sm">

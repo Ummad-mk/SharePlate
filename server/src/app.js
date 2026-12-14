@@ -14,6 +14,8 @@ import statsRoutes from './routes/stats.js';
 import adminRoutes from './routes/admin.js';
 import uploadRoutes from './routes/upload.js';
 import aiRoutes from './routes/ai.js';
+import dispatchRoutes from './routes/dispatches.js';
+import scheduleRoutes from './routes/schedules.js';
 
 export function createApp() {
   const app = express();
@@ -42,6 +44,8 @@ export function createApp() {
   app.use('/api/admin', adminRoutes);
   app.use('/api/upload', uploadRoutes);
   app.use('/api/ai', aiRoutes);
+  app.use('/api/dispatches', dispatchRoutes);
+  app.use('/api/schedules', scheduleRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

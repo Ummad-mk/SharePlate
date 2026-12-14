@@ -29,7 +29,15 @@ const userSchema = new mongoose.Schema(
       emailAlerts: { type: Boolean, default: false }
     },
     nickname: { type: String, trim: true, default: '' },
-    showOnLeaderboard: { type: Boolean, default: true }
+    showOnLeaderboard: { type: Boolean, default: true },
+    pushEnabled: { type: Boolean, default: false },
+    pushSubscription: {
+      endpoint: { type: String, default: '' },
+      keys: {
+        p256dh: { type: String, default: '' },
+        auth: { type: String, default: '' }
+      }
+    }
   },
   { timestamps: true }
 );

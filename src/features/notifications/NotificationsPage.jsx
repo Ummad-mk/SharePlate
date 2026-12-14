@@ -1,4 +1,5 @@
-import { Bell, CheckCheck } from 'lucide-react';
+import { useState } from 'react';
+import { Bell, BellRing, CheckCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useToast } from '@/shared/context';
@@ -9,6 +10,8 @@ export default function NotificationsPage() {
   const { currentUser } = useAuth();
   const { notifications, markNotificationsRead } = useDonations();
   const { toast } = useToast();
+  const [pushEnabled, setPushEnabled] = useState(Boolean(currentUser?.pushEnabled));
+  const [subscribing, setSubscribing] = useState(false);
 
   const portal =
     currentUser?.role === 'donor'
@@ -27,6 +30,41 @@ export default function NotificationsPage() {
     toast('All notifications marked as read.', 'info', 2000);
   };
 
+  const handleTogglePush = async () => {
+    setSubscribing(true);
+    try {
+      if (pushEnabled) {
+        await notificationsApi.unsubscribePush();
+        setPushEnabled(false);
+        toast('Browser push alerts disabled.', 'info', 2500);
+        return;
+      }
+
+      if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+        await Notification.requestPermission();
+      }
+
+      let subscription = {};
+      if ('serviceWorker' in navigator) {
+        try {
+          const reg = await navigator.serviceWorker.ready;
+          const existing = await reg.pushManager?.getSubscription();
+          if (existing) subscription = existing.toJSON();
+        } catch {
+          // proceed with preference flag in MongoDB
+        }
+      }
+
+      await notificationsApi.subscribePush(subscription);
+      setPushEnabled(true);
+      toast('Push alert preferences saved to MongoDB.', 'success', 3000);
+    } catch {
+      toast('Unable to update push notification settings.', 'danger', 2500);
+    } finally {
+      setSubscribing(false);
+    }
+  };
+
   return (
     <PortalLayout portal={portal}>
       <div className="container sp-page-pad" style={{ maxWidth: '820px' }}>
@@ -34,10 +72,21 @@ export default function NotificationsPage() {
           title="Notifications"
           subtitle="Nearby surplus alerts, claim updates, and handover confirmations."
           actions={
-            <Button variant="outline" size="sm" onClick={handleMarkAllRead}>
-              <CheckCheck size={14} strokeWidth={1.6} />
-              <span>Mark all read</span>
-            </Button>
+            <div className="sp-inline-wrap">
+              <Button
+                variant={pushEnabled ? 'green' : 'outline'}
+                size="sm"
+                onClick={handleTogglePush}
+                loading={subscribing}
+              >
+                <BellRing size={14} strokeWidth={1.6} />
+                <span>{pushEnabled ? 'Push alerts on' : 'Enable push alerts'}</span>
+              </Button>
+              <Button variant="outline" size="sm" onClick={handleMarkAllRead}>
+                <CheckCheck size={14} strokeWidth={1.6} />
+                <span>Mark all read</span>
+              </Button>
+            </div>
           }
         />
 

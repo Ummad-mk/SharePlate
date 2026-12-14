@@ -1,6 +1,6 @@
 /* ==========================================================================
-   SharePlate Micro-Animations & Motion System
-   Compositor-only (transform + opacity) • Reduced-motion compliant
+   SharePlate Apple-Inspired Fluid Motion & Craft Layer
+   Critically damped curves • Pointer-down response • Compositor-only
    ========================================================================== */
 
 :root {
@@ -10,11 +10,23 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Smooth theme cross-fade (prevents abrupt brightness jumps) */
+body {
+  transition:
+    background-color var(--dur-quick) var(--ease-out-soft),
+    color var(--dur-quick) var(--ease-out-soft);
+}
+
 /* 1. Instant Pointer-Down Press Feedback (80-120ms) */
 .btn,
 .btn-icon,
 .filter-pill,
-.tab-item {
+.tab-item,
+.sp-btn,
+.sp-icon-btn,
+.sp-chip,
+.sp-tab,
+.sp-sidebar-link {
   transition:
     transform var(--dur-instant) var(--ease-out-soft),
     background-color var(--dur-quick) var(--ease-out-soft),
@@ -26,24 +38,35 @@
 .btn:active:not(:disabled),
 .btn-icon:active:not(:disabled),
 .filter-pill:active:not(:disabled),
-.tab-item:active {
+.tab-item:active,
+.sp-btn:active:not(:disabled),
+.sp-icon-btn:active:not(:disabled),
+.sp-chip:active:not(:disabled),
+.sp-tab:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-/* 2. Navigation & Sidebar Link Micro-Transitions */
-.nav-link,
-.sidebar-link {
-  transition:
-    background-color var(--dur-quick) var(--ease-out-soft),
-    color var(--dur-quick) var(--ease-out-soft),
-    transform var(--dur-instant) var(--ease-out-soft);
-}
-
-.sidebar-link:active {
+.sidebar-link:active,
+.sp-sidebar-link:active {
   transform: scale(0.985);
 }
 
-/* 3. Notification Dropdown Reveal */
+/* 2. Optical Typography Tuning */
+h1,
+h2,
+.sp-page-title,
+.sp-section-title,
+.hero-title {
+  font-optical-sizing: auto;
+  letter-spacing: -0.02em;
+}
+
+.sp-pill,
+.sp-countdown {
+  letter-spacing: 0.01em;
+}
+
+/* 3. Notification Dropdown Reveal (origin-anchored) */
 .notification-dropdown {
   opacity: 0;
   transform: translateY(-6px) scale(0.98);
@@ -89,7 +112,7 @@
     toastErrorShake 260ms var(--ease-out-soft) 120ms 1;
 }
 
-/* 5. Modal & Backdrop Settle */
+/* 5. Modal & Backdrop Settle (for both legacy .modal and .sp-modal) */
 @keyframes backdropFade {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -106,11 +129,13 @@
   }
 }
 
-.modal-backdrop.open {
+.modal-backdrop.open,
+.sp-modal-backdrop {
   animation: backdropFade var(--dur-quick) var(--ease-out-soft) forwards;
 }
 
-.modal-backdrop.open .modal.open {
+.modal-backdrop.open .modal.open,
+.sp-modal {
   animation: modalSettle var(--dur-standard) var(--ease-out-soft) forwards;
 }
 
@@ -127,27 +152,75 @@
 }
 
 .kpi-grid > .kpi-card,
+.sp-stat-grid > .sp-stat,
 .grid-cols-3 > .card:nth-child(-n+6),
-.grid-cols-2 > .card:nth-child(-n+4) {
+.grid-cols-3 > .sp-card:nth-child(-n+6),
+.grid-cols-2 > .card:nth-child(-n+4),
+.grid-cols-2 > .sp-card:nth-child(-n+4) {
   animation: itemReveal var(--dur-standard) var(--ease-out-soft) both;
 }
 
 .kpi-grid > .kpi-card:nth-child(1),
+.sp-stat-grid > .sp-stat:nth-child(1),
 .grid-cols-3 > .card:nth-child(1),
-.grid-cols-2 > .card:nth-child(1) { animation-delay: 0ms; }
-.kpi-grid > .kpi-card:nth-child(2),
-.grid-cols-3 > .card:nth-child(2),
-.grid-cols-2 > .card:nth-child(2) { animation-delay: 45ms; }
-.kpi-grid > .kpi-card:nth-child(3),
-.grid-cols-3 > .card:nth-child(3),
-.grid-cols-2 > .card:nth-child(3) { animation-delay: 90ms; }
-.kpi-grid > .kpi-card:nth-child(4),
-.grid-cols-3 > .card:nth-child(4),
-.grid-cols-2 > .card:nth-child(4) { animation-delay: 135ms; }
-.grid-cols-3 > .card:nth-child(5) { animation-delay: 180ms; }
-.grid-cols-3 > .card:nth-child(6) { animation-delay: 225ms; }
+.grid-cols-3 > .sp-card:nth-child(1),
+.grid-cols-2 > .card:nth-child(1),
+.grid-cols-2 > .sp-card:nth-child(1) { animation-delay: 0ms; }
 
-/* 7. Reduced-Motion Accessibility Contract */
+.kpi-grid > .kpi-card:nth-child(2),
+.sp-stat-grid > .sp-stat:nth-child(2),
+.grid-cols-3 > .card:nth-child(2),
+.grid-cols-3 > .sp-card:nth-child(2),
+.grid-cols-2 > .card:nth-child(2),
+.grid-cols-2 > .sp-card:nth-child(2) { animation-delay: 45ms; }
+
+.kpi-grid > .kpi-card:nth-child(3),
+.sp-stat-grid > .sp-stat:nth-child(3),
+.grid-cols-3 > .card:nth-child(3),
+.grid-cols-3 > .sp-card:nth-child(3),
+.grid-cols-2 > .card:nth-child(3),
+.grid-cols-2 > .sp-card:nth-child(3) { animation-delay: 90ms; }
+
+.kpi-grid > .kpi-card:nth-child(4),
+.sp-stat-grid > .sp-stat:nth-child(4),
+.grid-cols-3 > .card:nth-child(4),
+.grid-cols-3 > .sp-card:nth-child(4),
+.grid-cols-2 > .card:nth-child(4),
+.grid-cols-2 > .sp-card:nth-child(4) { animation-delay: 135ms; }
+
+.grid-cols-3 > .card:nth-child(5),
+.grid-cols-3 > .sp-card:nth-child(5) { animation-delay: 180ms; }
+
+.grid-cols-3 > .card:nth-child(6),
+.grid-cols-3 > .sp-card:nth-child(6) { animation-delay: 225ms; }
+
+/* 7. Translucent Floating Chrome (Navbar & BottomTabBar) */
+.navbar,
+.bottom-tab-bar {
+  background: color-mix(in srgb, var(--bg-surface) 84%, transparent);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .navbar,
+  .bottom-tab-bar {
+    background: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .navbar,
+  .bottom-tab-bar,
+  .sp-card,
+  .card {
+    border-color: var(--border-strong);
+  }
+}
+
+/* 8. Reduced-Motion Accessibility Contract */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -156,5 +229,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .sp-modal,
+  .modal-backdrop.open .modal.open,
+  .mobile-nav-drawer {
+    transform: none !important;
   }
 }

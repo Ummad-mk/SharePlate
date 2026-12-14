@@ -30,7 +30,7 @@ const SAMPLE_DISPATCHES = [
 ];
 
 export default function VolunteerTasksPage() {
-  const { tasks, claims, acceptTask, updateTaskStatus } = useDonations();
+  const { tasks, claims, acceptTask, updateTaskStatus, broadcastRiderLocation } = useDonations();
   const { currentUser } = useAuth();
   const { toast } = useToast();
 
@@ -146,6 +146,25 @@ export default function VolunteerTasksPage() {
 
   const jumpToMap = () => {
     routeMapContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const handleShareGps = () => {
+    if (!activeTask?.taskId) return;
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          broadcastRiderLocation(activeTask.taskId, pos.coords.latitude, pos.coords.longitude);
+          toast('Live GPS location shared with kitchen and shelter.', 'success', 2500);
+        },
+        () => {
+          broadcastRiderLocation(activeTask.taskId, 31.495, 74.318);
+          toast('Simulated Lahore GPS ping sent.', 'info', 2500);
+        }
+      );
+    } else {
+      broadcastRiderLocation(activeTask.taskId, 31.495, 74.318);
+      toast('Simulated Lahore GPS ping sent.', 'info', 2500);
+    }
   };
 
   return (
@@ -320,8 +339,16 @@ export default function VolunteerTasksPage() {
                     marginBottom: 'var(--space-md)'
                   }}
                 >
-                  <div style={{ fontSize: '12px', fontWeight: 700, marginBottom: 'var(--space-xs)' }}>
-                    Mission Progress
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-xs)' }}>
+                    <span style={{ fontSize: '12px', fontWeight: 700 }}>Mission Progress</span>
+                    <button
+                      type="button"
+                      className="btn btn-outline btn-sm"
+                      onClick={handleShareGps}
+                    >
+                      <Navigation size={12} strokeWidth={1.7} />
+                      <span>Share live GPS</span>
+                    </button>
                   </div>
                   <div className="flex-between" style={{ gap: 'var(--space-xs)' }}>
                     <button

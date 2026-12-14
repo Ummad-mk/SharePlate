@@ -1,24 +1,25 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import AppHeader from './AppHeader.jsx';
-
-const PUBLIC_NAV_LINKS = [
-  { to: '/how-it-works', label: 'How it works' },
-  { to: '/impact', label: 'Impact' },
-  { to: '/about', label: 'About us' },
-];
 
 export default function PublicLayout({ children }) {
   const { currentUser, ROLE_DASHBOARD_ROUTES } = useAuth();
+  const { t } = useLanguage();
   const portalPath = currentUser
     ? ROLE_DASHBOARD_ROUTES[currentUser.role] || '/login'
     : '/login';
+  const navLinks = [
+    { to: '/how-it-works', label: t('howItWorks') },
+    { to: '/impact', label: t('impact') },
+    { to: '/about', label: t('about') },
+  ];
 
   return (
     <>
       <AppHeader
         mode="public"
-        navLinks={PUBLIC_NAV_LINKS}
+        navLinks={navLinks}
         hideOnScroll
         drawerFooter={
           <>

@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Building2, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
+import { Building2, Eye, EyeOff, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
 import { useAuth, useToast } from '@/shared/context';
-import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
+import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
+import { Button, Card, Chip, Field, FilterBar, Input, StatusPill, Stepper } from '@/shared/components/ui';
+
+const QUICK_AREAS = ['Gulberg III', 'Model Town', 'DHA Phase 5', 'Johar Town'];
 
 export default function SignupPage() {
   const { signupWithApi, loginAs } = useAuth();
@@ -16,11 +19,14 @@ export default function SignupPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [phone, setPhone] = useState('');
   const [orgName, setOrgName] = useState('');
   const [areaQuery, setAreaQuery] = useState('Gulberg III');
   const [radiusKm, setRadiusKm] = useState(5);
   const [submitting, setSubmitting] = useState(false);
+
+  const currentStep = name.trim() && email.trim() && password.length >= 6 ? 1 : 0;
 
   const handleUseLocation = async () => {
     const pos = await locate();
@@ -31,8 +37,9 @@ export default function SignupPage() {
     }
   };
 
-  const handleAreaLookup = async () => {
-    const res = await geocodeLahoreArea(areaQuery);
+  const handleAreaLookup = async (query = areaQuery) => {
+    setAreaQuery(query);
+    const res = await geocodeLahoreArea(query);
     if (res) {
       setCoords({ lat: res.lat, lng: res.lng });
       toast(`Location set to ${res.displayName}`, 'info', 2500);
@@ -58,18 +65,17 @@ export default function SignupPage() {
         phone: phone.trim(),
         orgName: orgName.trim(),
         baseLocation: { type: 'Point', coordinates: [coords.lng, coords.lat] },
-        radiusKm: Number(radiusKm) || 5
+        radiusKm: Number(radiusKm) || 5,
       };
       const { redirectPath } = await signupWithApi(payload);
       toast('Account created. Welcome to SharePlate.', 'success', 3000);
       navigate(redirectPath, { replace: true });
     } catch {
-      // Offline / no-backend demo fallback
       const fallbackRole = role === 'volunteer' ? 'receiver' : 'donor';
       const { redirectPath } = loginAs(fallbackRole, {
         name: name.trim(),
         email: email.trim(),
-        organization: orgName.trim() || name.trim()
+        organization: orgName.trim() || name.trim(),
       });
       toast('Registered in local demo mode.', 'info', 3000);
       navigate(redirectPath, { replace: true });
@@ -79,170 +85,215 @@ export default function SignupPage() {
   };
 
   return (
-    <AuthLayout backTo="/login" backLabel="Log in" maxWidth="580px">
-          <div className="form-card fade-in">
-            <div style={{ textAlign: 'center', marginBottom: 'var(--space-lg)' }}>
-              <span className="section-tag">Create Account</span>
-              <h1 style={{ fontSize: 'var(--font-size-2xl)', marginTop: 'var(--space-xs)' }}>
-                Join SharePlate Lahore
-              </h1>
-              <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)' }}>
-                Register as a food donor or a volunteer / NGO shelter.
-              </p>
+    <AuthLayout
+      backTo="/login"
+      backLabel="Log in"
+      maxWidth="580px"
+      asideTitle="Turn evening surplus into neighborhood nourishment."
+      asideSubtitle="Whether you run a banquet kitchen, manage a shelter, or ride after classes, setup takes less than two minutes."
+    >
+      <Card padding="lg" className="fade-in">
+        <div style={{ textAlign: 'center', marginBottom: 'var(--space-5, 1.25rem)' }}>
+          <StatusPill status="available" label="Create account" showDot={false} />
+          <h1 className="sp-page-title sp-mt-md" style={{ fontSize: 'var(--size-2xl)' }}>
+            Join SharePlate Lahore
+          </h1>
+          <p className="sp-page-subtitle" style={{ marginInline: 'auto' }}>
+            Register as a food donor or a volunteer / NGO shelter.
+          </p>
+        </div>
+
+        <Stepper
+          steps={[
+            { id: 'account', label: 'Role & account' },
+            { id: 'location', label: 'Neighborhood & radius' },
+          ]}
+          currentStep={currentStep}
+        />
+
+        <form onSubmit={handleSubmit}>
+          <Field label="I want to join as">
+            <div className="grid-cols-2" style={{ gap: 'var(--space-2, 0.5rem)' }}>
+              <button
+                type="button"
+                className="sp-role-card"
+                aria-pressed={role === 'donor'}
+                onClick={() => setRole('donor')}
+              >
+                <Utensils size={18} strokeWidth={1.7} style={{ color: 'var(--action-primary-bg)', flexShrink: 0 }} />
+                <div>
+                  <strong style={{ display: 'block', fontSize: 'var(--size-xs)' }}>Food Donor</strong>
+                  <span className="sp-muted-xs">Kitchens, halls &amp; bakeries</span>
+                </div>
+              </button>
+              <button
+                type="button"
+                className="sp-role-card"
+                aria-pressed={role === 'volunteer'}
+                onClick={() => setRole('volunteer')}
+              >
+                <Building2 size={18} strokeWidth={1.7} style={{ color: 'var(--action-primary-bg)', flexShrink: 0 }} />
+                <div>
+                  <strong style={{ display: 'block', fontSize: 'var(--size-xs)' }}>Volunteer / NGO</strong>
+                  <span className="sp-muted-xs">Shelters &amp; rescue riders</span>
+                </div>
+              </button>
+            </div>
+          </Field>
+
+          <div className="grid-cols-2">
+            <Field label="Full name" htmlFor="signup-name" required>
+              <Input
+                id="signup-name"
+                type="text"
+                placeholder="e.g. Ayesha Khan"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                required
+              />
+            </Field>
+            <Field label="Phone number" htmlFor="signup-phone">
+              <Input
+                id="signup-phone"
+                type="tel"
+                placeholder="+92 300 1234567"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+              />
+            </Field>
+          </div>
+
+          <Field
+            label={role === 'donor' ? 'Kitchen / Organization name' : 'Shelter / NGO name (optional)'}
+            htmlFor="signup-org"
+          >
+            <Input
+              id="signup-org"
+              type="text"
+              placeholder={role === 'donor' ? 'e.g. Nishat Banquets' : 'e.g. Edhi Foundation'}
+              value={orgName}
+              onChange={(e) => setOrgName(e.target.value)}
+            />
+          </Field>
+
+          <div className="grid-cols-2">
+            <Field label="Email address" htmlFor="signup-email" required>
+              <Input
+                id="signup-email"
+                type="email"
+                placeholder="ayesha@example.pk"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+              />
+            </Field>
+            <Field label="Password" htmlFor="signup-password" required>
+              <div className="sp-input-wrap">
+                <Input
+                  id="signup-password"
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Min 6 characters"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  style={{ paddingInlineEnd: '42px' }}
+                  required
+                />
+                <button
+                  type="button"
+                  className="sp-input-eye"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPassword((v) => !v)}
+                >
+                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                </button>
+              </div>
+            </Field>
+          </div>
+
+          <div
+            style={{
+              padding: 'var(--space-4, 1rem)',
+              borderRadius: 'var(--radius-lg, 16px)',
+              background: 'var(--bg-sunken)',
+              border: '1px solid var(--border-subtle)',
+              marginBottom: 'var(--space-5, 1.25rem)',
+            }}
+          >
+            <div className="flex-between sp-mb-sm" style={{ flexWrap: 'wrap', gap: 'var(--space-2)' }}>
+              <span style={{ fontSize: 'var(--size-sm)', fontWeight: 600 }}>
+                Base neighborhood &amp; alert radius
+              </span>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleUseLocation}
+                loading={locating}
+              >
+                <Navigation size={13} strokeWidth={1.6} />
+                <span>{locating ? 'Locating...' : 'Use my location'}</span>
+              </Button>
             </div>
 
-            <form onSubmit={handleSubmit}>
-              <div className="form-group">
-                <label className="form-label">I want to join as</label>
-                <div className="grid-cols-2" style={{ gap: 'var(--space-xs)' }}>
-                  <button
-                    type="button"
-                    className={`btn ${role === 'donor' ? 'btn-green' : 'btn-outline'}`}
-                    onClick={() => setRole('donor')}
-                  >
-                    <Utensils size={16} strokeWidth={1.6} />
-                    <span>Food Donor</span>
-                  </button>
-                  <button
-                    type="button"
-                    className={`btn ${role === 'volunteer' ? 'btn-green' : 'btn-outline'}`}
-                    onClick={() => setRole('volunteer')}
-                  >
-                    <Building2 size={16} strokeWidth={1.6} />
-                    <span>Volunteer / NGO</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid-cols-2">
-                <div className="form-group">
-                  <label className="form-label" htmlFor="signup-name">Full Name *</label>
-                  <input
-                    id="signup-name"
-                    type="text"
-                    className="form-control"
-                    placeholder="Fatima Begum"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="signup-phone">Phone Number</label>
-                  <input
-                    id="signup-phone"
-                    type="tel"
-                    className="form-control"
-                    placeholder="+92 300 1234567"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                  />
-                </div>
-              </div>
-
-              <div className="grid-cols-2">
-                <div className="form-group">
-                  <label className="form-label" htmlFor="signup-email">Email *</label>
-                  <input
-                    id="signup-email"
-                    type="email"
-                    className="form-control"
-                    placeholder="name@organization.pk"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="form-group">
-                  <label className="form-label" htmlFor="signup-password">Password *</label>
-                  <input
-                    id="signup-password"
-                    type="password"
-                    className="form-control"
-                    placeholder="Min 6 characters"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    minLength={6}
-                    required
-                  />
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="signup-org">
-                  {role === 'volunteer' ? 'NGO / Shelter Name (leave blank if individual volunteer)' : 'Restaurant / Banquet / Kitchen Name'}
-                </label>
-                <input
-                  id="signup-org"
-                  type="text"
-                  className="form-control"
-                  placeholder={role === 'volunteer' ? 'Edhi Foundation Shelter Home' : 'Nishat Banquet Hall'}
-                  value={orgName}
-                  onChange={(e) => setOrgName(e.target.value)}
-                />
-              </div>
-
-              {role === 'volunteer' && (
-                <div
-                  style={{
-                    background: 'var(--color-bg-alt)',
-                    padding: 'var(--space-md)',
-                    borderRadius: 'var(--radius-md)',
-                    border: '1px solid var(--color-border)',
-                    marginBottom: 'var(--space-md)'
-                  }}
+            <FilterBar className="sp-mb-sm">
+              {QUICK_AREAS.map((area) => (
+                <Chip
+                  key={area}
+                  active={areaQuery === area}
+                  onClick={() => handleAreaLookup(area)}
                 >
-                  <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, marginBottom: 'var(--space-xs)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={14} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
-                    <span>Base Location &amp; Alert Radius</span>
-                  </div>
-                  <div style={{ display: 'flex', gap: 'var(--space-xs)', flexWrap: 'wrap', marginBottom: 'var(--space-xs)' }}>
-                    <input
-                      type="text"
-                      className="form-control"
-                      style={{ flex: 1 }}
-                      value={areaQuery}
-                      onChange={(e) => setAreaQuery(e.target.value)}
-                      placeholder="Neighborhood in Lahore"
-                    />
-                    <button type="button" className="btn btn-outline btn-sm" onClick={handleAreaLookup}>
-                      Find Area
-                    </button>
-                    <button type="button" className="btn btn-outline btn-sm" onClick={handleUseLocation} disabled={locating}>
-                      <Navigation size={13} strokeWidth={1.6} />
-                      <span>{locating ? 'Locating...' : 'GPS'}</span>
-                    </button>
-                  </div>
-                  <div className="flex-between" style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
-                    <span className="tabular-nums">Coords: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}</span>
-                    <label style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                      Radius:
-                      <select
-                        className="form-control"
-                        style={{ width: 'auto', padding: '2px 8px', fontSize: '12px' }}
-                        value={radiusKm}
-                        onChange={(e) => setRadiusKm(Number(e.target.value))}
-                      >
-                        <option value={3}>3 km</option>
-                        <option value={5}>5 km</option>
-                        <option value={10}>10 km</option>
-                        <option value={15}>15 km</option>
-                      </select>
-                    </label>
-                  </div>
-                </div>
-              )}
+                  {area}
+                </Chip>
+              ))}
+            </FilterBar>
 
-              <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={submitting}>
-                <UserPlus size={18} strokeWidth={1.6} />
-                <span>{submitting ? 'Creating Account...' : 'Create Account'}</span>
-              </button>
+            <div className="sp-inline-gap sp-mb-sm" style={{ width: '100%' }}>
+              <Input
+                type="text"
+                placeholder="Search Lahore neighborhood (e.g. Gulberg, DHA)"
+                value={areaQuery}
+                onChange={(e) => setAreaQuery(e.target.value)}
+              />
+              <Button variant="outline" size="sm" onClick={() => handleAreaLookup(areaQuery)}>
+                <MapPin size={13} strokeWidth={1.6} />
+                <span>Set</span>
+              </Button>
+            </div>
 
-              <p style={{ textAlign: 'center', fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: 'var(--space-md)' }}>
-                Already have an account? <Link to="/login" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>Log in</Link>
-              </p>
-            </form>
+            <div className="flex-between" style={{ gap: 'var(--space-3)' }}>
+              <span className="sp-muted-xs tabular-nums">
+                Coords: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
+              </span>
+              <label className="sp-inline-gap-xs sp-muted-xs">
+                <span>Radius:</span>
+                <strong style={{ color: 'var(--action-primary-bg)' }}>{radiusKm} km</strong>
+                <input
+                  type="range"
+                  min="1"
+                  max="15"
+                  value={radiusKm}
+                  onChange={(e) => setRadiusKm(Number(e.target.value))}
+                  style={{ accentColor: 'var(--action-primary-bg)' }}
+                />
+              </label>
+            </div>
           </div>
+
+          <Button type="submit" variant="primary" size="lg" fullWidth loading={submitting}>
+            <UserPlus size={18} strokeWidth={1.6} />
+            <span>{submitting ? 'Creating account...' : 'Create account'}</span>
+          </Button>
+
+          <p
+            className="sp-muted-xs"
+            style={{ textAlign: 'center', marginTop: 'var(--space-4, 1rem)' }}
+          >
+            Already have an account?{' '}
+            <Link to="/login" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
+              Log in
+            </Link>
+          </p>
+        </form>
+      </Card>
     </AuthLayout>
   );
 }

@@ -2,6 +2,8 @@ import cron from 'node-cron';
 import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
 import { Notification } from '../models/Notification.js';
+import { RecurringSchedule } from '../models/RecurringSchedule.js';
+import { toPublicLocation } from '../utils/geo.js';
 import { recomputeDonationStatus } from '../services/statusService.js';
 import { notifyNearbyVolunteers } from '../services/alertService.js';
 
@@ -107,6 +109,58 @@ export async function runMaintenanceTick(io) {
     d.escalationStage = 2;
     await d.save();
     await notifyNearbyVolunteers(d, io, 10);
+  }
+
+  // 5. Auto-publish due recurring surplus schedules
+  const currentHour = now.getHours();
+  const isWeekend = now.getDay() === 0 || now.getDay() === 6;
+  const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const dueSchedules = await RecurringSchedule.find({
+    active: true,
+    pickupHour: currentHour,
+    $or: [{ lastPublishedAt: null }, { lastPublishedAt: { $lt: startOfDay } }]
+  });
+
+  for (const sched of dueSchedules) {
+    if (sched.cadence === 'weekends' && !isWeekend) continue;
+    if (sched.cadence === 'weekly' && sched.lastPublishedAt) {
+      const daysSince = (now.getTime() - new Date(sched.lastPublishedAt).getTime()) / (24 * 3600 * 1000);
+      if (daysSince < 7) continue;
+    }
+    const coords = sched.location?.coordinates || [74.3512, 31.5135];
+    const bestBefore = new Date(now.getTime() + 4 * 3600 * 1000);
+    const created = await Donation.create({
+      donorId: sched.donorId,
+      address: sched.address,
+      areaName: sched.areaName,
+      location: { type: 'Point', coordinates: coords },
+      publicLocation: toPublicLocation(coords),
+      pickupWindowStart: now,
+      pickupWindowEnd: bestBefore,
+      allowPartial: true,
+      minPortion: 5,
+      totalMealsEstimate: sched.totalQty,
+      items: [
+        {
+          name: sched.title,
+          foodType: sched.foodType,
+          unit: sched.unit,
+          mealsPerUnit: 1,
+          totalQty: sched.totalQty,
+          remainingQty: sched.totalQty,
+          bestBefore,
+          safetyChecks: { cooked: true, covered: true, storedProperly: true, noLeftoversFromPlates: true }
+        }
+      ]
+    });
+    sched.lastPublishedAt = now;
+    await sched.save();
+    if (io) {
+      const pub = created.toObject();
+      delete pub.address;
+      delete pub.location;
+      io.to('browse').emit('donation:new', pub);
+    }
   }
 }
 

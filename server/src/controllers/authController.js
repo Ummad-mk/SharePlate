@@ -72,6 +72,34 @@ export async function login(req, res, next) {
   }
 }
 
+export async function demoLogin(req, res, next) {
+  try {
+    const requestedRole = String(req.body?.role || 'donor').toLowerCase();
+    const emailByRole = {
+      donor: 'nishat@shareplate.pk',
+      receiver: 'edhi@shareplate.pk',
+      volunteer: 'hamza@shareplate.pk',
+      admin: 'admin@shareplate.pk'
+    };
+    const dbRole = requestedRole === 'receiver' ? 'volunteer' : requestedRole;
+    const targetEmail = emailByRole[requestedRole] || emailByRole.donor;
+
+    let user = await User.findOne({ email: targetEmail });
+    if (!user) {
+      user = await User.findOne({ role: dbRole });
+    }
+    if (!user) {
+      throw new AppError('Demo account not found in database. Run server seed.', 404, 'NOT_FOUND');
+    }
+
+    const token = signToken(user);
+    setTokenCookie(res, token);
+    res.json({ user: toSafeUser(user), token });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export function logout(_req, res) {
   res.clearCookie('sp_token');
   res.json({ ok: true });

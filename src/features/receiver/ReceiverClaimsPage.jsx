@@ -1,21 +1,34 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, MapPin, Package, Truck } from 'lucide-react';
+import { Camera, Check, MapPin, Package, Thermometer, Truck } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { claimsApi, donationsApi } from '@/shared/api';
+import { compressImageFile } from '@/shared/utils/imageCompress.js';
 import {
   Button,
   Card,
   EmptyState,
+  Field,
+  Input,
+  Modal,
   OTPDisplay,
   PageHeader,
   RoleBadge,
   StatusPill,
+  Textarea,
 } from '@/shared/components/ui';
 
 export default function ReceiverClaimsPage() {
   const { claims, donations, updateClaim } = useDonations();
   const { toast } = useToast();
+
+  const [handoverTarget, setHandoverTarget] = useState(null);
+  const [tempC, setTempC] = useState('64');
+  const [photoUrl, setPhotoUrl] = useState('');
+  const [notes, setNotes] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const enrichedClaims = claims.map((claim) => {
     const d = donations.find((item) => item.id === claim.donationId);
@@ -27,12 +40,51 @@ export default function ReceiverClaimsPage() {
     };
   });
 
-  const handleConfirmHandover = (claimId) => {
-    updateClaim(claimId, {
-      status: 'Received',
-      receivedAt: new Date().toISOString(),
-    });
-    toast('Meal reception confirmed. Thank you for nourishing your community.', 'success', 4000);
+  const handlePhotoSelect = async (e) => {
+    const rawFile = e.target.files?.[0];
+    if (!rawFile) return;
+    const compressed = await compressImageFile(rawFile);
+    try {
+      const { url } = await donationsApi.uploadImage(compressed);
+      setPhotoUrl(url);
+    } catch {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (typeof ev.target?.result === 'string') setPhotoUrl(ev.target.result);
+      };
+      reader.readAsDataURL(compressed);
+    }
+  };
+
+  const handleSubmitHandover = async (e) => {
+    e.preventDefault();
+    if (!handoverTarget) return;
+    setSubmitting(true);
+    const parsedTemp = tempC !== '' ? Number(tempC) : null;
+    try {
+      if (handoverTarget._id && localStorage.getItem('shareplate_jwt_v1')) {
+        await claimsApi.submitHandover(handoverTarget._id, {
+          photoUrl,
+          tempC: parsedTemp,
+          notes,
+        });
+      }
+      await updateClaim(handoverTarget.claimId, {
+        status: 'Received',
+        receivedAt: new Date().toISOString(),
+        handoverTempC: parsedTemp,
+        handoverPhotoUrl: photoUrl,
+        handoverNotes: notes,
+      });
+      toast('Handover proof & temperature recorded in MongoDB.', 'success', 3500);
+      setHandoverTarget(null);
+      setPhotoUrl('');
+      setNotes('');
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to submit handover proof.', 'danger');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -63,7 +115,7 @@ export default function ReceiverClaimsPage() {
             />
           ) : (
             enrichedClaims.map((claim) => {
-              const received = /received/i.test(claim.status || '');
+              const received = /received|collected|picked_up/i.test(claim.status || '');
               return (
                 <Card
                   key={claim.claimId}
@@ -79,6 +131,18 @@ export default function ReceiverClaimsPage() {
                             label={claim.status}
                           />
                           <span className="sp-muted-xs">Claim {claim.claimId}</span>
+                          {typeof claim.handoverTempC === 'number' ? (
+                            <StatusPill
+                              status="available"
+                              showDot={false}
+                              label={
+                                <span className="sp-inline-gap-xs">
+                                  <Thermometer size={11} />
+                                  {claim.handoverTempC}°C verified
+                                </span>
+                              }
+                            />
+                          ) : null}
                         </div>
                         <h3 className="sp-card-h3">{claim.title}</h3>
                         <div className="sp-inline-gap-xs sp-muted-xs">
@@ -117,10 +181,10 @@ export default function ReceiverClaimsPage() {
                           variant="green"
                           size="sm"
                           disabled={received}
-                          onClick={() => handleConfirmHandover(claim.claimId)}
+                          onClick={() => setHandoverTarget(claim)}
                         >
                           <Check size={14} strokeWidth={1.8} />
-                          <span>{received ? 'Received' : 'Confirm handover'}</span>
+                          <span>{received ? 'Handover verified' : 'Confirm handover'}</span>
                         </Button>
                       </div>
                     </div>
@@ -131,6 +195,62 @@ export default function ReceiverClaimsPage() {
           )}
         </div>
       </div>
+
+      <Modal
+        open={Boolean(handoverTarget)}
+        onClose={() => setHandoverTarget(null)}
+        title="Verify handover & food temperature"
+        size="sm"
+      >
+        <form onSubmit={handleSubmitHandover}>
+          <Field
+            label="Food temperature on arrival (°C)"
+            htmlFor="handover-temp"
+            hint="Hot food should be ≥ 60°C; chilled food ≤ 5°C."
+          >
+            <Input
+              id="handover-temp"
+              type="number"
+              step="0.5"
+              value={tempC}
+              onChange={(e) => setTempC(e.target.value)}
+            />
+          </Field>
+
+          <Field label="Handover photo proof (optional)" htmlFor="handover-photo">
+            <label className="btn btn-outline btn-sm" style={{ width: 'fit-content' }}>
+              <Camera size={14} strokeWidth={1.6} />
+              <span>{photoUrl ? 'Photo attached' : 'Upload handover photo'}</span>
+              <input
+                id="handover-photo"
+                type="file"
+                accept="image/*"
+                style={{ display: 'none' }}
+                onChange={handlePhotoSelect}
+              />
+            </label>
+          </Field>
+
+          <Field label="Condition notes" htmlFor="handover-notes">
+            <Textarea
+              id="handover-notes"
+              rows={2}
+              placeholder="Sealed cambros intact, warm and fresh..."
+              value={notes}
+              onChange={(e) => setNotes(e.target.value)}
+            />
+          </Field>
+
+          <div className="sp-modal-footer">
+            <Button variant="outline" onClick={() => setHandoverTarget(null)}>
+              Cancel
+            </Button>
+            <Button type="submit" variant="green" loading={submitting}>
+              Save verification
+            </Button>
+          </div>
+        </form>
+      </Modal>
     </PortalLayout>
   );
 }

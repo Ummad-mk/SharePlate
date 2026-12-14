@@ -30,6 +30,10 @@ const claimSchema = new mongoose.Schema(
     confirmedAt: { type: Date, default: null },
     confirmedBy: { type: String, enum: ['donor', 'auto', null], default: null },
     reportedFlag: { type: Boolean, default: false },
+    handoverPhotoUrl: { type: String, default: '' },
+    handoverTempC: { type: Number, default: null },
+    handoverNotes: { type: String, trim: true, default: '' },
+    handoverVerifiedAt: { type: Date, default: null },
     deliveredTo: {
       name: { type: String, trim: true, default: '' },
       location: {

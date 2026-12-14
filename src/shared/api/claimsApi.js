@@ -28,5 +28,9 @@ export const claimsApi = {
   async rate(claimId, stars, comment = '') {
     const { data } = await apiClient.post(`/claims/${claimId}/ratings`, { stars, comment });
     return data;
+  },
+  async submitHandover(claimId, { photoUrl = '', tempC = null, notes = '' }) {
+    const { data } = await apiClient.post(`/claims/${claimId}/handover`, { photoUrl, tempC, notes });
+    return data;
   }
 };

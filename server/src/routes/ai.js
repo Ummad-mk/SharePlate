@@ -3,6 +3,18 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
+import { User } from '../models/User.js';
+
+function haversineKm([lng1, lat1], [lng2, lat2]) {
+  const toRad = (d) => (d * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 
 const router = Router();
 
@@ -62,6 +74,49 @@ router.post('/spam-check', requireAuth, requireRole('admin'), (req, res) => {
     flagged: spamSignals.length > 0,
     signals: spamSignals
   });
+});
+
+router.post('/match-shelters', requireAuth, aiLimiter, async (req, res, next) => {
+  try {
+    const lat = Number(req.body?.lat ?? 31.5135);
+    const lng = Number(req.body?.lng ?? 74.3512);
+    const totalQty = Math.max(1, Number(req.body?.totalQty) || 30);
+    const foodType = String(req.body?.foodType || 'cooked');
+
+    const volunteers = await User.find({ role: 'volunteer', isVerified: true })
+      .select('name orgName baseLocation radiusKm preferences')
+      .limit(20);
+
+    const ranked = volunteers
+      .map((v) => {
+        const coords = v.baseLocation?.coordinates || [74.33, 31.5];
+        const distKm = Number(haversineKm([lng, lat], coords).toFixed(1));
+        const prefTypes = v.preferences?.foodTypes || [];
+        const matchesPref = prefTypes.length === 0 || prefTypes.includes(foodType);
+        const withinRadius = distKm <= (v.radiusKm || 10);
+        const score = (withinRadius ? 50 : 10) + (matchesPref ? 25 : 0) - distKm;
+        return {
+          id: v._id.toString(),
+          name: v.orgName || v.name,
+          distanceKm: distKm,
+          matchesPref,
+          score
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 3);
+
+    const splitCount = Math.max(1, ranked.length);
+    const perShelter = Math.max(1, Math.floor(totalQty / splitCount));
+    const matches = ranked.map((m, idx) => ({
+      ...m,
+      suggestedQty: idx === 0 ? totalQty - perShelter * (splitCount - 1) : perShelter
+    }));
+
+    res.json({ matches });
+  } catch (err) {
+    next(err);
+  }
 });
 
 export default router;

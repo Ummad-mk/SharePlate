@@ -19,6 +19,14 @@ export const notificationsApi = {
   async markRead() {
     const { data } = await apiClient.patch('/notifications/read');
     return data;
+  },
+  async subscribePush(subscription = {}) {
+    const { data } = await apiClient.post('/notifications/subscribe', { subscription });
+    return data;
+  },
+  async unsubscribePush() {
+    const { data } = await apiClient.delete('/notifications/subscribe');
+    return data;
   }
 };
 
