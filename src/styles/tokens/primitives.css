@@ -25,6 +25,7 @@
 
   /* Shalimar Green (Primary) */
   --green-50: #E3F0EA;
+  --green-200: #B7D8C9;
   --green-500: #2F7D4F;
   --green-600: #1D5A45;
   --green-700: #154536;
@@ -72,8 +73,10 @@
   --space-2: 0.5rem;
   --space-3: 0.75rem;
   --space-4: 1rem;
+  --space-5: 1.25rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
+  --space-10: 2.5rem;
   --space-12: 3rem;
   --space-18: 4.5rem;
 

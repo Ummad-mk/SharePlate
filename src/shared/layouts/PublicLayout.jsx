@@ -13,6 +13,9 @@ export default function PublicLayout({ children }) {
   const navLinks = [
     { to: '/how-it-works', label: t('howItWorks') },
     { to: '/impact', label: t('impact') },
+    { to: '/leaderboard', label: t('leaderboard') },
+    { to: '/flow-map', label: t('flowMap') },
+    { to: '/heatmap', label: t('heatmap') },
     { to: '/about', label: t('about') },
   ];
 
