@@ -4,6 +4,7 @@ import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-r
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { Card, SectionHeader, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
+import { JaliDivider } from '@/shared/components/heritage';
 import { CategoryDoughnutChart, MonthlyLineChart } from './components/ImpactCharts.jsx';
 
 export default function ImpactPage() {
@@ -79,7 +80,9 @@ export default function ImpactPage() {
             </Card>
           </div>
 
-          <Card padding="lg" className="sp-mt-2xl">
+          <JaliDivider />
+
+          <Card padding="lg">
             <SectionHeader
               eyebrow="Calculate your potential"
               title="Are you a food business?"

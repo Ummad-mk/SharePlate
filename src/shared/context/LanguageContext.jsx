@@ -19,6 +19,13 @@ const DICTIONARY = {
       'Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.',
     activeDispatch: 'Active dispatch',
     openLiveFeed: 'Open live feed',
+    loadingLabel: 'SharePlate Lahore',
+    dashboard: 'Dashboard',
+    postFood: 'Post food',
+    trackDelivery: 'Track delivery',
+    messages: 'Messages',
+    alerts: 'Alerts',
+    profile: 'Profile',
   },
   ur: {
     howItWorks: 'طریقہ کار',
@@ -36,6 +43,13 @@ const DICTIONARY = {
       'ریسٹورنٹس، شادی ہالز اور گھروں کے فاضل کھانے کو فوری طور پر قریبی شیلٹرز اور رضاکاروں کے ذریعے ضرورت مندوں تک پہنچائیں۔',
     activeDispatch: 'جاری ترسیل',
     openLiveFeed: 'لائیو فیڈ دیکھیں',
+    loadingLabel: 'شیر پلیٹ لاہور',
+    dashboard: 'ڈیش بورڈ',
+    postFood: 'کھانا شامل کریں',
+    trackDelivery: 'ترسیل دیکھیں',
+    messages: 'پیغامات',
+    alerts: 'اطلاعات',
+    profile: 'پروفائل',
   },
 };
 
