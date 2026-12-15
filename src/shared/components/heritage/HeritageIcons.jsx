@@ -146,3 +146,113 @@ export function ThermalRiderIcon({ size = 40, className = '' }) {
     </svg>
   );
 }
+
+/* ============================================================================
+   Impact Band & Safety Section Bespoke Line Icons (Pale Gold / Heritage)
+   ============================================================================ */
+
+export function ImpactBowlIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M8 6.5C8 5 9 4 9 3M12 6C12 4.5 13 3.5 13 2.5M16 6.5C16 5 17 4 17 3" stroke="#F2C97D" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M4 11H20C19.5 15.8 16.2 19 12 19C7.8 19 4.5 15.8 4 11Z" fill="#F2C97D" fillOpacity="0.22" stroke="#F2C97D" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M8 20.5H16" stroke="#F2C97D" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function ImpactWheatIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M5 19L19 5" stroke="#F2C97D" strokeWidth="1.35" strokeLinecap="round" />
+      <ellipse cx="14.5" cy="6.5" rx="1.6" ry="3" transform="rotate(-35 14.5 6.5)" fill="#F2C97D" fillOpacity="0.85" />
+      <ellipse cx="11.5" cy="9.5" rx="1.6" ry="3" transform="rotate(-35 11.5 9.5)" fill="#F2C97D" fillOpacity="0.85" />
+      <ellipse cx="8.5" cy="12.5" rx="1.5" ry="2.8" transform="rotate(-35 8.5 12.5)" fill="#F2C97D" fillOpacity="0.85" />
+      <ellipse cx="17.5" cy="9.5" rx="1.6" ry="3" transform="rotate(35 17.5 9.5)" fill="#F2C97D" fillOpacity="0.85" />
+      <ellipse cx="14.5" cy="12.5" rx="1.6" ry="3" transform="rotate(35 14.5 12.5)" fill="#F2C97D" fillOpacity="0.85" />
+      <ellipse cx="11.5" cy="15.5" rx="1.5" ry="2.8" transform="rotate(35 11.5 15.5)" fill="#F2C97D" fillOpacity="0.85" />
+    </svg>
+  );
+}
+
+export function ImpactWeightIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="12" cy="6.5" r="2.2" stroke="#F2C97D" strokeWidth="1.35" />
+      <path d="M6.5 9.5H17.5L19.5 19.5H4.5L6.5 9.5Z" fill="#F2C97D" fillOpacity="0.25" stroke="#F2C97D" strokeWidth="1.4" strokeLinejoin="round" />
+      <path d="M9.5 14.5H14.5" stroke="#F2C97D" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function ImpactScalesIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4V20M7 20H17M5 8H19" stroke="#F2C97D" strokeWidth="1.35" strokeLinecap="round" />
+      <path d="M5 8L3 13.5H7L5 8ZM19 8L17 13.5H21L19 8Z" stroke="#F2C97D" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d="M2.5 13.5C2.5 15 3.6 16 5 16C6.4 16 7.5 15 7.5 13.5H2.5ZM16.5 13.5C16.5 15 17.6 16 19 16C20.4 16 21.5 15 21.5 13.5H16.5Z" fill="#F2C97D" fillOpacity="0.35" />
+    </svg>
+  );
+}
+
+export function ImpactBuildingIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 20V9C4 6 12 4 12 4C12 4 20 6 20 9V20H4Z" fill="#F2C97D" fillOpacity="0.18" stroke="#F2C97D" strokeWidth="1.35" strokeLinejoin="round" />
+      <path d="M9.5 20V14C9.5 12.6 10.6 11.5 12 11.5C13.4 11.5 14.5 12.6 14.5 14V20" stroke="#F2C97D" strokeWidth="1.25" />
+      <path d="M6.5 11.5H8M16 11.5H17.5M2.5 20H21.5" stroke="#F2C97D" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function ImpactCounterIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 4.5C12 3.5 12.5 3 12.5 2.5" stroke="#F2C97D" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M5 13C5 9 8.1 6 12 6C15.9 6 19 9 19 13H5Z" fill="#F2C97D" fillOpacity="0.22" stroke="#F2C97D" strokeWidth="1.35" strokeLinejoin="round" />
+      <path d="M3.5 15.5H20.5V20H3.5V15.5Z" fill="#F2C97D" fillOpacity="0.28" stroke="#F2C97D" strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ImpactArchwayIcon({ size = 18 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 3C13.8 5 16.5 6 18 7.5V20H6V7.5C7.5 6 10.2 5 12 3Z" fill="#F2C97D" fillOpacity="0.16" stroke="#F2C97D" strokeWidth="1.35" strokeLinejoin="round" />
+      <path d="M9 20V13.5C9 11.6 10.4 10.2 12 9.2C13.6 10.2 15 11.6 15 13.5V20" stroke="#F2C97D" strokeWidth="1.25" />
+      <path d="M3.5 20H20.5" stroke="#F2C97D" strokeWidth="1.3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SafetyApprovalStamp({ className = '' }) {
+  return (
+    <svg
+      className={className}
+      width="74"
+      height="74"
+      viewBox="0 0 84 84"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle cx="42" cy="42" r="34" fill="#FAF4E6" fillOpacity="0.88" stroke="#C9A86A" strokeWidth="1.35" />
+      <circle cx="42" cy="42" r="29" stroke="#C9A86A" strokeWidth="0.9" strokeOpacity="0.7" />
+      {/* Sealed meal container */}
+      <path d="M25 38 L29 31 H55 L59 38 H25 Z" fill="#F2E2C2" stroke="#9D763D" strokeWidth="1.2" strokeLinejoin="round" />
+      <rect x="27" y="38" width="30" height="15" rx="3" fill="#FFFDF7" stroke="#9D763D" strokeWidth="1.2" />
+      {/* Gold check seal center */}
+      <circle cx="42" cy="45.5" r="5.5" fill="#D5A64A" stroke="#8C6223" strokeWidth="0.9" />
+      <path d="M39.5 45.5 L41.2 47.2 L44.8 43.6" stroke="#FFFDF8" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Small olive sprigs & orange flower on bottom right */}
+      <path d="M51 64 C56 62 61 57 64 50" stroke="#4D7C4D" strokeWidth="1.2" strokeLinecap="round" />
+      <ellipse cx="55" cy="59" rx="3" ry="1.5" transform="rotate(-35 55 59)" fill="#588A52" />
+      <ellipse cx="62" cy="54" rx="2.8" ry="1.4" transform="rotate(-55 62 54)" fill="#588A52" />
+      <g transform="translate(62 63)">
+        {[0, 60, 120, 180, 240, 300].map((deg) => (
+          <ellipse key={deg} cx="0" cy="-3.4" rx="1.6" ry="2.8" transform={`rotate(${deg})`} fill="#D96B27" />
+        ))}
+        <circle cx="0" cy="0" r="2.2" fill="#F4C763" />
+      </g>
+    </svg>
+  );
+}

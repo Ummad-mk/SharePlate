@@ -9,8 +9,30 @@ import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
 import { DonatePlateIcon, HeritageButton } from '@/shared/components/heritage';
 
+function NavFlowerPip({ className = '' }) {
+  return (
+    <span className={`sp-nav-active-pip ${className}`.trim()} aria-hidden="true">
+      <svg width="9" height="9" viewBox="0 0 16 16" fill="none">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="8"
+            cy="3.4"
+            rx="1.45"
+            ry="2.6"
+            transform={`rotate(${deg} 8 8)`}
+            fill="#BD4A25"
+          />
+        ))}
+        <circle cx="8" cy="8" r="2.1" fill="#F6DFB0" stroke="#BD4A25" strokeWidth="0.7" />
+      </svg>
+    </span>
+  );
+}
+
 export default function AppHeader({
   mode = 'public',
+  home = false,
   navLinks = [],
   drawerFooter = null,
   hideOnScroll = false,
@@ -103,10 +125,14 @@ export default function AppHeader({
     ? ROLE_DASHBOARD_ROUTES[currentUser.role] || '/login'
     : '/login';
 
+  const isHomePublic = home && mode === 'public';
+
   return (
     <>
       <header
-        className={`navbar sp-heritage-navbar${navHidden ? ' nav-hidden' : ''}`}
+        className={`navbar sp-heritage-navbar${isHomePublic ? ' sp-heritage-navbar--home' : ''}${
+          navHidden ? ' nav-hidden' : ''
+        }`}
         role="banner"
       >
         <div className="sp-nav-kashi-strip" aria-hidden="true" />
@@ -140,12 +166,20 @@ export default function AppHeader({
                 {idx > 0 ? <span className="sp-nav-sep" aria-hidden="true" /> : null}
                 <NavLink
                   to={item.to}
-                  className={({ isActive }) => `nav-link sp-nav-link${isActive ? ' active' : ''}`}
+                  className={({ isActive }) =>
+                    `nav-link sp-nav-link${isActive ? ' active' : ''}${
+                      isHomePublic && idx === 0 ? ' sp-nav-link--home-hint' : ''
+                    }`
+                  }
                 >
                   {({ isActive }) => (
                     <>
                       <span>{item.label}</span>
-                      {isActive ? <span className="sp-nav-active-pip" aria-hidden="true">&#10048;</span> : null}
+                      <NavFlowerPip
+                        className={
+                          isActive || (isHomePublic && idx === 0) ? 'is-visible' : 'is-focus-only'
+                        }
+                      />
                     </>
                   )}
                 </NavLink>
@@ -231,11 +265,11 @@ export default function AppHeader({
             {mode === 'public' ? (
               <>
                 <Link to={portalPath} className="sp-nav-login">
-                  <svg className="sp-nav-login-frame" viewBox="0 0 80 38" preserveAspectRatio="none" aria-hidden="true">
+                  <svg className="sp-nav-login-frame" viewBox="0 0 68 42" preserveAspectRatio="none" aria-hidden="true">
                     <path
-                      d="M6 1.5 H74 L74 5.5 L78.5 5.5 V32.5 L74 32.5 L74 36.5 H6 L6 32.5 L1.5 32.5 V5.5 L6 5.5 Z"
+                      d="M5.5 1 H62.5 L67 5.5 V36.5 L62.5 41 H5.5 L1 36.5 V5.5 Z"
                       fill="var(--bg-surface)"
-                      stroke="#C5A678"
+                      stroke="#C5A267"
                       strokeWidth="1.2"
                     />
                   </svg>
@@ -257,7 +291,8 @@ export default function AppHeader({
                   to="/donor/post-food"
                   variant="primary"
                   size="sm"
-                  icon={<DonatePlateIcon size={22} />}
+                  flourish={isHomePublic}
+                  icon={<DonatePlateIcon size={isHomePublic ? 24 : 22} />}
                   className="sp-nav-hb-donate"
                 >
                   {t('donateFood')}

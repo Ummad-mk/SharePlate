@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
@@ -6,6 +6,8 @@ import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
 export default function PublicLayout({ children }) {
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
   const { currentUser, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { t } = useLanguage();
   const portalPath = currentUser
@@ -24,6 +26,7 @@ export default function PublicLayout({ children }) {
     <>
       <AppHeader
         mode="public"
+        home={isHome}
         navLinks={navLinks}
         hideOnScroll
         drawerFooter={
@@ -45,8 +48,8 @@ export default function PublicLayout({ children }) {
 
       <main>{children}</main>
 
-      <footer className="site-footer sp-heritage-footer">
-        <KashiFrieze />
+      <footer className={`site-footer sp-heritage-footer${isHome ? ' sp-heritage-footer--home' : ''}`}>
+        <KashiFrieze className={isHome ? 'sp-kashi-frieze--footer-home' : ''} />
         <div className="sp-footer-monuments" aria-hidden="true">
           <img src="/assets/heritage/badshahi-mosque.png" alt="" className="sp-footer-mon sp-footer-mon--start" loading="lazy" />
           <img src="/assets/heritage/lahore-fort.png" alt="" className="sp-footer-mon sp-footer-mon--end" loading="lazy" />
@@ -120,10 +123,16 @@ export default function PublicLayout({ children }) {
 
           <div className="footer-bottom sp-footer-bottom">
             <span>
-              &copy; 2026 SharePlate. SharePlate connects donors and shelters; recipients
-              verify food on handover.
+              {isHome
+                ? `© ${new Date().getFullYear()} SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.`
+                : '© 2026 SharePlate. SharePlate connects donors and shelters; recipients verify food on handover.'}
             </span>
-            <MuhrSeal variant="brass" size={16} label="PFA Food Safety Aligned" />
+            <MuhrSeal
+              variant="brass"
+              size={16}
+              label="PFA Food Safety Aligned"
+              className={isHome ? 'sp-footer-muhr-home' : ''}
+            />
           </div>
         </div>
       </footer>

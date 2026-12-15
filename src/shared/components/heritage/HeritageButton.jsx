@@ -1,7 +1,86 @@
 import { Link } from 'react-router-dom';
 
-function CartoucheCap({ side, variant }) {
+function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
+
+  if (appearance === 'hero') {
+    const fill = isPrimary ? '#BD4A25' : '#FCF9F2';
+    const strokeOuter = isPrimary ? '#E2B862' : '#B99260';
+    const strokeInner = isPrimary ? '#F5D896' : '#C6613A';
+    const accent = isPrimary ? '#F2C97D' : '#BA4924';
+
+    return (
+      <svg
+        className={`sp-hb-cap sp-hb-cap--hero sp-hb-cap--${side}`}
+        viewBox="0 0 46 80"
+        fill="none"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        {/* Stepped Mughal shoulder + broad semicircular end lobe matching 02-hero-buttons */}
+        <path
+          d="M46 2 H29 V9.5 H21 C11 14 3.5 26 3.5 40 C3.5 54 11 66 21 70.5 H29 V78 H46 Z"
+          fill={fill}
+        />
+        {/* Outer gold / ochre contour */}
+        <path
+          d="M46 2 H29 V9.5 H21 C11 14 3.5 26 3.5 40 C3.5 54 11 66 21 70.5 H29 V78 H46"
+          stroke={strokeOuter}
+          strokeWidth="1.65"
+          strokeLinejoin="miter"
+        />
+        {/* Inner parallel contour */}
+        <path
+          d="M46 6 H32.5 V13 H22.5 C13.8 17 7.5 27.5 7.5 40 C7.5 52.5 13.8 63 22.5 67 H32.5 V74 H46"
+          stroke={strokeInner}
+          strokeWidth="1"
+          strokeOpacity={isPrimary ? 0.9 : 0.72}
+        />
+        {isPrimary ? (
+          <>
+            {/* Corner geometric interlocking fretwork triangles inside top & bottom corners */}
+            <path
+              d="M35 8 H43 M35 12 H41 M39 8 V16 M35 8 V12 M35 72 H43 M35 68 H41 M39 72 V64 M35 72 V68"
+              stroke={accent}
+              strokeWidth="0.85"
+              strokeOpacity="0.85"
+            />
+            {/* Radiating filigree lotus fan inside the curved lobe */}
+            <g transform="translate(14 40)">
+              <path d="M-4 0 C-1 -5 2 -9 7 -11 C4 -5 4 -1 6 0 C4 1 4 5 7 11 C2 9 -1 5 -4 0 Z" stroke={accent} strokeWidth="0.95" strokeOpacity="0.85" fill={accent} fillOpacity="0.18" />
+              <path d="M-2 0 C1 -2 5 -3 9 0 C5 3 1 2 -2 0 Z" fill={accent} fillOpacity="0.8" />
+            </g>
+          </>
+        ) : (
+          <>
+            {/* Delicate floral vine dots tucked inside the ivory curved lobe */}
+            <g transform="translate(15 40)">
+              <circle cx="-1" cy="-16" r="1.6" fill={accent} fillOpacity="0.78" />
+              <circle cx="-4" cy="-9" r="1.4" fill="#C49A5A" fillOpacity="0.82" />
+              <circle cx="-5.5" cy="0" r="2.1" fill={accent} fillOpacity="0.85" />
+              <circle cx="-4" cy="9" r="1.4" fill="#C49A5A" fillOpacity="0.82" />
+              <circle cx="-1" cy="16" r="1.6" fill={accent} fillOpacity="0.78" />
+              <path
+                d="M1 -22 C-4 -14 -7 -7 -7 0 C-7 7 -4 14 1 22"
+                stroke="#C49A5A"
+                strokeWidth="0.8"
+                strokeOpacity="0.7"
+              />
+            </g>
+            {/* Subtle warm tracery arch inside the inner shoulder */}
+            <path
+              d="M27 16 C33 22 37 30 37 40 C37 50 33 58 27 64"
+              stroke="#C9B08A"
+              strokeWidth="0.9"
+              strokeOpacity="0.45"
+              fill="none"
+            />
+          </>
+        )}
+      </svg>
+    );
+  }
+
   const fill = isPrimary ? '#B84720' : '#FFFDF8';
   const strokeOuter = isPrimary ? '#DFB460' : '#B89B74';
   const strokeInner = isPrimary ? '#F4D594' : '#C96843';
@@ -58,30 +137,30 @@ function CartoucheCap({ side, variant }) {
  */
 export function DonatePlateIcon({ size = 34 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 36" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 42 36" fill="none" aria-hidden="true">
       {/* Fork left */}
-      <path d="M5 5V13C5 14.8 6.4 16 7.5 16V31" stroke="#F8E2B0" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M7.5 5V12.5M10 5V13C10 14.8 8.6 16 7.5 16" stroke="#F8E2B0" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
       {/* Ornate plate */}
-      <circle cx="21" cy="18" r="11" stroke="#F8E2B0" strokeWidth="1.35" />
-      <circle cx="21" cy="18" r="8.2" stroke="#F8E2B0" strokeWidth="0.9" strokeDasharray="1.8 1.5" />
-      <g transform="translate(21 18)">
+      <circle cx="22" cy="18" r="11.5" stroke="#F6DEAC" strokeWidth="1.45" />
+      <circle cx="22" cy="18" r="8.6" stroke="#F6DEAC" strokeWidth="0.85" strokeDasharray="1.8 1.5" />
+      <g transform="translate(22 18)">
         {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
           <ellipse
             key={deg}
             cx="0"
-            cy="-3.6"
+            cy="-3.8"
             rx="1.25"
-            ry="2.2"
+            ry="2.3"
             transform={`rotate(${deg})`}
-            fill="#F8E2B0"
-            fillOpacity="0.88"
+            fill="#F6DEAC"
+            fillOpacity="0.92"
           />
         ))}
-        <circle cx="0" cy="0" r="1.5" fill="#B84720" stroke="#F8E2B0" strokeWidth="0.7" />
+        <circle cx="0" cy="0" r="1.6" fill="#BD4A25" stroke="#F6DEAC" strokeWidth="0.75" />
       </g>
       {/* Knife right */}
-      <path d="M35.5 31V5C37.2 7 37.5 12 37.2 16.5L35.5 18" stroke="#F8E2B0" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -93,26 +172,28 @@ export function FindRosetteIcon({ size = 30 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
       {/* Handle */}
-      <path d="M23.5 23.5L31.5 31.5" stroke="#9C3F1E" strokeWidth="3.2" strokeLinecap="round" />
-      <path d="M23.5 23.5L31.5 31.5" stroke="#D97C52" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M23 23L31.5 31.5" stroke="#5A2210" strokeWidth="3.8" strokeLinecap="round" />
+      <path d="M23 23L31.5 31.5" stroke="#BD4A25" strokeWidth="2.1" strokeLinecap="round" />
       {/* Rim */}
-      <circle cx="16" cy="16" r="10.2" fill="#FFFDF8" stroke="#9C3F1E" strokeWidth="2.1" />
-      <circle cx="16" cy="16" r="8.2" stroke="#C89B62" strokeWidth="0.8" />
+      <circle cx="15.5" cy="15.5" r="10.4" fill="#FFFDF8" stroke="#5A2210" strokeWidth="1.2" />
+      <circle cx="15.5" cy="15.5" r="9.6" stroke="#BD4A25" strokeWidth="1.8" />
+      <circle cx="15.5" cy="15.5" r="7.4" stroke="#B58D53" strokeWidth="0.75" />
       {/* 8-petal rosette inside lens */}
-      <g transform="translate(16 16)">
+      <g transform="translate(15.5 15.5)">
         {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
           <ellipse
             key={deg}
             cx="0"
-            cy="-3.9"
-            rx="1.45"
-            ry="2.6"
+            cy="-3.6"
+            rx="1.4"
+            ry="2.5"
             transform={`rotate(${deg})`}
             fill="#C4562C"
-            fillOpacity="0.85"
+            stroke="#6E2912"
+            strokeWidth="0.45"
           />
         ))}
-        <circle cx="0" cy="0" r="1.9" fill="#F6D9A0" stroke="#9C3F1E" strokeWidth="0.8" />
+        <circle cx="0" cy="0" r="1.9" fill="#F2C97D" stroke="#6E2912" strokeWidth="0.7" />
       </g>
     </svg>
   );
@@ -125,6 +206,8 @@ export function FindRosetteIcon({ size = 30 }) {
 export function HeritageButton({
   variant = 'primary',
   size = 'md',
+  appearance = 'default',
+  flourish = false,
   to,
   icon,
   subtitle,
@@ -138,6 +221,7 @@ export function HeritageButton({
     'sp-hb',
     `sp-hb--${variant}`,
     `sp-hb--${size}`,
+    appearance !== 'default' ? `sp-hb--${appearance}` : '',
     subtitle ? 'sp-hb--with-sub' : '',
     fullWidth ? 'sp-hb--full' : '',
     className,
@@ -147,7 +231,7 @@ export function HeritageButton({
 
   const inner = (
     <>
-      <CartoucheCap side="start" variant={variant} />
+      <CartoucheCap side="start" variant={variant} appearance={appearance} />
       <span className="sp-hb-mid">
         <span className="sp-hb-mid-rails" aria-hidden="true" />
         <span className="sp-hb-content">
@@ -159,10 +243,16 @@ export function HeritageButton({
           <span className="sp-hb-text-stack">
             <span className="sp-hb-label">{children}</span>
             {subtitle ? <span className="sp-hb-sub">{subtitle}</span> : null}
+            {flourish ? (
+              <svg className="sp-hb-flourish" width="54" height="6" viewBox="0 0 54 6" fill="none" aria-hidden="true">
+                <path d="M2 3 H20 C22 1 24 5 27 3 C30 5 32 1 34 3 H52" stroke="#F4D594" strokeWidth="0.75" strokeOpacity="0.82" strokeLinecap="round" />
+                <circle cx="27" cy="3" r="1.2" fill="#F4D594" fillOpacity="0.9" />
+              </svg>
+            ) : null}
           </span>
         </span>
       </span>
-      <CartoucheCap side="end" variant={variant} />
+      <CartoucheCap side="end" variant={variant} appearance={appearance} />
     </>
   );
 

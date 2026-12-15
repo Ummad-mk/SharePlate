@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   Bike,
-  Building2,
   Check,
   CheckCircle2,
   Clock,
@@ -14,13 +13,10 @@ import {
   Map,
   MapPin,
   Package,
-  Scale,
-  Search,
   ShieldCheck,
   Thermometer,
   User,
   Utensils,
-  Wheat,
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
@@ -37,12 +33,20 @@ import {
   HeritageButton,
   HeritageDonationCard,
   HeritageEyebrow,
+  ImpactArchwayIcon,
+  ImpactBowlIcon,
+  ImpactBuildingIcon,
   ImpactCartouche,
+  ImpactCounterIcon,
+  ImpactScalesIcon,
+  ImpactWeightIcon,
+  ImpactWheatIcon,
   JaliDivider,
   KashiMedallionRing,
   MehrabImageFrame,
   MuhrSeal,
   OrnateTrustCard,
+  SafetyApprovalStamp,
   ShamianaIcon,
   ShelterHomeIcon,
   ThermalRiderIcon,
@@ -326,8 +330,15 @@ export default function HomePage() {
                   to="/donor/post-food"
                   variant="primary"
                   size="lg"
-                  icon={<DonatePlateIcon size={36} />}
-                  subtitle={lang === 'ur' ? 'عطیہ طعام' : 'Share Surplus'}
+                  appearance="hero"
+                  icon={<DonatePlateIcon size={40} />}
+                  subtitle={
+                    <span className="sp-hb-bilingual" dir="ltr">
+                      <bdi lang="ur" dir="rtl" className="ur-text">عطیہ طعام</bdi>
+                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
+                      <bdi lang="en" dir="ltr">Share Surplus</bdi>
+                    </span>
+                  }
                 >
                   {t('donateFood')}
                 </HeritageButton>
@@ -335,8 +346,15 @@ export default function HomePage() {
                   to="/receiver/feed"
                   variant="outline"
                   size="lg"
-                  icon={<FindRosetteIcon size={32} />}
-                  subtitle={lang === 'ur' ? 'کھانا تلاش کریں' : 'Explore Feed'}
+                  appearance="hero"
+                  icon={<FindRosetteIcon size={34} />}
+                  subtitle={
+                    <span className="sp-hb-bilingual" dir="ltr">
+                      <bdi lang="ur" dir="rtl" className="ur-text">کھانا تلاش کریں</bdi>
+                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
+                      <bdi lang="en" dir="ltr">Explore Feed</bdi>
+                    </span>
+                  }
                 >
                   {t('findFood')}
                 </HeritageButton>
@@ -492,7 +510,16 @@ export default function HomePage() {
       <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow>
+            <HeritageEyebrow
+              variant="pipeline"
+              subtitle={
+                <span className="sp-eb-bilingual" dir="ltr">
+                  <bdi lang="ur" dir="rtl" className="ur-text">مہمان نوازی</bdi>
+                  <span className="sp-eb-sub-dot" aria-hidden="true">&bull;</span>
+                  <bdi lang="en" dir="ltr">MEHMAN-NAWAZI IN ACTION</bdi>
+                </span>
+              }
+            >
               Three-step pipeline &mdash; community in action
             </HeritageEyebrow>
             <h2 id="how-heading" className="sp-how-title">
@@ -642,6 +669,12 @@ export default function HomePage() {
       >
         <div className="sp-impact-frieze sp-impact-frieze--top" aria-hidden="true" />
         <div className="sp-impact-frieze sp-impact-frieze--bottom" aria-hidden="true" />
+        <div className="sp-impact-frieze-v sp-impact-frieze-v--start" aria-hidden="true" />
+        <div className="sp-impact-frieze-v sp-impact-frieze-v--end" aria-hidden="true" />
+        <span className="sp-impact-corner-cap sp-impact-corner-cap--tl" aria-hidden="true" />
+        <span className="sp-impact-corner-cap sp-impact-corner-cap--tr" aria-hidden="true" />
+        <span className="sp-impact-corner-cap sp-impact-corner-cap--bl" aria-hidden="true" />
+        <span className="sp-impact-corner-cap sp-impact-corner-cap--br" aria-hidden="true" />
 
         <div className="container sp-impact-content">
           <div className="sp-impact-header">
@@ -657,26 +690,26 @@ export default function HomePage() {
             <ImpactCartouche
               value={counts.mealsSaved.toLocaleString()}
               label="Warm meals shared"
-              leftIcon={<Utensils size={16} strokeWidth={1.6} />}
-              rightIcon={<Wheat size={16} strokeWidth={1.6} />}
+              leftIcon={<ImpactBowlIcon size={18} />}
+              rightIcon={<ImpactWheatIcon size={18} />}
             />
             <ImpactCartouche
               value={`${counts.kgDiverted.toLocaleString()} kg`}
               label="Surplus food diverted"
-              leftIcon={<Package size={16} strokeWidth={1.6} />}
-              rightIcon={<Scale size={16} strokeWidth={1.6} />}
+              leftIcon={<ImpactWeightIcon size={18} />}
+              rightIcon={<ImpactScalesIcon size={18} />}
             />
             <ImpactCartouche
               value={counts.activeDonors.toLocaleString()}
               label="Active donor kitchens"
-              leftIcon={<Building2 size={16} strokeWidth={1.6} />}
-              rightIcon={<Utensils size={16} strokeWidth={1.6} />}
+              leftIcon={<ImpactBuildingIcon size={18} />}
+              rightIcon={<ImpactCounterIcon size={18} />}
             />
             <ImpactCartouche
               value={counts.partnerNGOs.toLocaleString()}
               label="Verified partner NGOs"
-              leftIcon={<ShieldCheck size={16} strokeWidth={1.6} />}
-              rightIcon={<Handshake size={16} strokeWidth={1.6} />}
+              leftIcon={<ImpactArchwayIcon size={18} />}
+              rightIcon={<Handshake size={16} strokeWidth={1.6} color="#F2C97D" />}
             />
           </div>
         </div>
@@ -686,10 +719,11 @@ export default function HomePage() {
       <section className="sp-safety-bricks" aria-labelledby="safety-heading">
         <div className="container">
           <div className="sp-safety-heritage-grid">
-            <div>
-              <HeritageEyebrow className="sp-eb-wrap--start">
-                Safety &amp; dignity first &mdash; PFA aligned
-              </HeritageEyebrow>
+            <div className="sp-safety-copy-col">
+              <span className="sp-safety-eyebrow-pill">
+                <span className="sp-safety-eyebrow-dot" aria-hidden="true" />
+                <span>Safety &amp; dignity first &mdash; PFA aligned</span>
+              </span>
               <h2 id="safety-heading" className="sp-safety-title">
                 Every handover is verified for freshness
               </h2>
@@ -698,17 +732,16 @@ export default function HomePage() {
               </p>
               <div className="sp-safety-actions">
                 <span className="sp-pfa-badge">
-                  <CheckCircle2 size={14} strokeWidth={2.2} aria-hidden="true" />
+                  <CheckCircle2 size={13} strokeWidth={2.2} aria-hidden="true" />
                   <span>PFA SAFETY ALIGNED</span>
                 </span>
-                <HeritageButton
-                  to="/how-it-works"
-                  variant="primary"
-                  size="md"
-                  icon={<FileText size={16} strokeWidth={1.8} />}
-                >
-                  Read safety protocol
-                </HeritageButton>
+                <span className="sp-safety-btn-wrap">
+                  <Link to="/how-it-works" className="sp-safety-protocol-pill">
+                    <FileText size={15} strokeWidth={1.85} aria-hidden="true" />
+                    <span>Read safety protocol</span>
+                  </Link>
+                  <SafetyApprovalStamp className="sp-safety-approval-stamp" />
+                </span>
               </div>
             </div>
 
@@ -717,14 +750,21 @@ export default function HomePage() {
                 <svg
                   key={corner}
                   className={`sp-safety-corner sp-safety-corner--${corner}`}
-                  viewBox="0 0 28 28"
+                  viewBox="0 0 36 36"
                   fill="none"
                   aria-hidden="true"
                 >
-                  <path d="M3 16 C3 8 8 3 16 3" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-                  <circle cx="6.5" cy="6.5" r="2.2" fill="#C4562C" fillOpacity="0.55" />
-                  <circle cx="12" cy="4.5" r="1.2" fill="currentColor" />
-                  <circle cx="4.5" cy="12" r="1.2" fill="currentColor" />
+                  <path d="M3 22 C4 12 10 5 22 3" stroke="#C59A6B" strokeWidth="1" strokeLinecap="round" />
+                  <path d="M5 12 C9 9 13 9 16 12" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
+                  <path d="M12 5 C9 9 9 13 12 16" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
+                  <g transform="translate(8 8)">
+                    {[0, 60, 120, 180, 240, 300].map((deg) => (
+                      <ellipse key={deg} cx="0" cy="-2.7" rx="1.1" ry="2.1" transform={`rotate(${deg})`} fill="#C4562C" fillOpacity="0.6" />
+                    ))}
+                    <circle cx="0" cy="0" r="1.4" fill="#D59E4C" />
+                  </g>
+                  <circle cx="20" cy="5.5" r="1.1" fill="#C4562C" fillOpacity="0.55" />
+                  <circle cx="5.5" cy="20" r="1.1" fill="#C4562C" fillOpacity="0.55" />
                 </svg>
               ))}
 
@@ -943,14 +983,29 @@ export default function HomePage() {
       <section className="sp-final-cta-section" aria-labelledby="final-cta-heading">
         <div className="container sp-final-cta-inner">
           <div className="sp-final-divider" aria-hidden="true">
-            <span className="sp-final-divider-line" />
-            <span className="sp-final-divider-rosette">&#10048;</span>
-            <span className="sp-final-divider-line" />
+            <span className="sp-final-divider-line sp-final-divider-line--start" />
+            <svg className="sp-final-divider-rosette" width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <g transform="translate(16 16)">
+                {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+                  <path key={deg} d="M0 -13 C2.2 -9 2.4 -5 0 -2.6 C-2.4 -5 -2.2 -9 0 -13 Z" transform={`rotate(${deg})`} fill="#D8A756" stroke="#8C4820" strokeWidth="0.6" />
+                ))}
+                <circle cx="0" cy="0" r="4.2" fill="#F8E4BA" stroke="#B84A26" strokeWidth="0.9" />
+                <circle cx="0" cy="0" r="1.8" fill="#BD4A25" />
+              </g>
+            </svg>
+            <span className="sp-final-divider-line sp-final-divider-line--end" />
           </div>
 
-          <HeritageEyebrow>
-            Join the Lahore food rescue movement
-          </HeritageEyebrow>
+          <div className="sp-final-eyebrow">
+            <svg width="16" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+              <path d="M16 7 C11 2 6 2 3 6 C2 8 4 11 7 10 C9 9 8 6 5 7" stroke="#A65E38" strokeWidth="1" strokeLinecap="round" />
+            </svg>
+            <span className="sp-final-eyebrow-dot" aria-hidden="true" />
+            <span>Join the Lahore food rescue movement</span>
+            <svg width="16" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
+              <path d="M16 7 C11 2 6 2 3 6 C2 8 4 11 7 10 C9 9 8 6 5 7" stroke="#A65E38" strokeWidth="1" strokeLinecap="round" />
+            </svg>
+          </div>
 
           <h2 id="final-cta-heading" className="sp-final-cta-title">
             Ready to rescue your first meal?
@@ -961,31 +1016,24 @@ export default function HomePage() {
             Let&apos;s share Lahore&apos;s hospitality with dignity.
           </p>
 
-          <div className="sp-center-actions">
+          <div className="sp-final-cta-actions">
             <HeritageButton
               to="/login"
               variant="primary"
-              size="md"
-              icon={<Utensils size={16} strokeWidth={1.8} />}
+              size="sm"
+              icon={<Utensils size={14} strokeWidth={1.85} />}
+              className="sp-final-btn-started"
             >
               Get started
             </HeritageButton>
-            <HeritageButton
-              to="/signup"
-              variant="primary"
-              size="md"
-              icon={<User size={16} strokeWidth={1.8} />}
-            >
-              Create account
-            </HeritageButton>
-            <HeritageButton
-              to="/impact"
-              variant="outline"
-              size="md"
-              icon={<HeartHandshake size={16} strokeWidth={1.8} />}
-            >
-              Explore live impact
-            </HeritageButton>
+            <Link to="/signup" className="sp-final-pill sp-final-pill--primary">
+              <User size={14} strokeWidth={1.9} aria-hidden="true" />
+              <span>Create account</span>
+            </Link>
+            <Link to="/impact" className="sp-final-pill sp-final-pill--outline">
+              <HeartHandshake size={14} strokeWidth={1.9} aria-hidden="true" />
+              <span>Explore live impact</span>
+            </Link>
           </div>
         </div>
       </section>

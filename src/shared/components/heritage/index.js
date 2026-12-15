@@ -17,6 +17,14 @@ export {
   BakeryLoafIcon,
   ShelterHomeIcon,
   ThermalRiderIcon,
+  ImpactBowlIcon,
+  ImpactWheatIcon,
+  ImpactWeightIcon,
+  ImpactScalesIcon,
+  ImpactBuildingIcon,
+  ImpactCounterIcon,
+  ImpactArchwayIcon,
+  SafetyApprovalStamp,
 } from './HeritageIcons.jsx';
 export { HeritageDonationCard } from './HeritageDonationCard.jsx';
 export { MehrabImageFrame } from './MehrabImageFrame.jsx';

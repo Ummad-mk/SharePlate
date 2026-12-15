@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ProtectedRoute, ToastContainer } from '@/shared/components';
 import { KhatamLoader } from '@/shared/components/heritage';
 
@@ -30,7 +30,15 @@ const FoodFlowMapPage = lazy(() => import('@/features/extensions/FoodFlowMapPage
 const HeatmapPage = lazy(() => import('@/features/extensions/HeatmapPage.jsx'));
 
 function PageFallback() {
-  return <KhatamLoader fullScreen />;
+  const { pathname } = useLocation();
+  const isHome = pathname === '/';
+  return (
+    <KhatamLoader
+      fullScreen
+      home={isHome}
+      urduLabel={isHome ? 'شیئر پلیٹ' : undefined}
+    />
+  );
 }
 
 export default function App() {
