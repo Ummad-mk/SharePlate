@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Bike, Eye, EyeOff, Handshake, ShieldCheck, Utensils } from 'lucide-react';
+import { ArrowRight, Bike, Check, Eye, EyeOff, Handshake, ShieldCheck, Utensils } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
-import { Button, Card, Field, Input, Select } from '@/shared/components/ui';
+import { Field, Input, Select } from '@/shared/components/ui';
+import { HeritageButton } from '@/shared/components/heritage';
 
 const QUICK_ROLES = [
   {
@@ -68,127 +69,145 @@ export default function LoginPage() {
   return (
     <AuthLayout
       backTo="/"
-      backLabel="← Back home"
+      backLabel="Back home"
       maxWidth="520px"
       asideTitle="Welcome back to the rescue table."
       asideSubtitle="Sign in to post surplus batches, claim meals for your shelter, or coordinate a neighborhood pickup route."
     >
-      <Card padding="lg" className="fade-in">
-        <div style={{ textAlign: 'center', marginBottom: 'var(--space-6, 1.5rem)' }}>
-          <img
-            src="/assets/shareplate_mark.svg"
-            alt="SharePlate"
-            style={{ width: '48px', height: '48px', margin: '0 auto var(--space-3, 0.75rem)' }}
-          />
-          <h1 className="sp-page-title" style={{ fontSize: 'var(--size-2xl)' }}>
-            Sign in to SharePlate
-          </h1>
-          <p className="sp-page-subtitle" style={{ marginInline: 'auto' }}>
-            Sign in with your account or switch to any community role below.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <Field label="Account role" htmlFor="login-role">
-            <Select
-              id="login-role"
-              value={role}
-              onChange={(e) => setRole(e.target.value)}
-            >
-              <option value="donor">Donor Kitchen (Restaurant / Banquet)</option>
-              <option value="receiver">Receiver NGO (Shelter / Relief Org)</option>
-              <option value="volunteer">Volunteer Food Hero (Rider)</option>
-              <option value="admin">Platform Administrator</option>
-            </Select>
-          </Field>
-
-          <Field label="Email address" htmlFor="login-email">
-            <Input
-              id="login-email"
-              type="email"
-              placeholder="name@organization.pk"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-            />
-          </Field>
-
-          <Field
-            label="Password"
-            htmlFor="login-password"
-            hint="Demo environment: any credentials or one-click role below will sign you in."
-          >
-            <div className="sp-input-wrap">
-              <Input
-                id="login-password"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                style={{ paddingInlineEnd: '42px' }}
-              />
-              <button
-                type="button"
-                className="sp-input-eye"
-                aria-label={showPassword ? 'Hide password' : 'Show password'}
-                onClick={() => setShowPassword((v) => !v)}
-              >
-                {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
-              </button>
-            </div>
-          </Field>
-
-          <Button type="submit" variant="primary" size="lg" fullWidth>
-            <span>Continue to dashboard</span>
-            <ArrowRight size={16} strokeWidth={1.8} />
-          </Button>
-        </form>
-
-        <div
-          style={{
-            marginTop: 'var(--space-6, 1.5rem)',
-            paddingTop: 'var(--space-5, 1.25rem)',
-            borderTop: '1px solid var(--border-subtle)',
-          }}
-        >
-          <div
-            className="sp-muted-xs"
-            style={{ fontWeight: 600, textAlign: 'center', marginBottom: 'var(--space-3, 0.75rem)' }}
-          >
-            One-click role switching
-          </div>
-          <div className="grid-cols-2" style={{ gap: 'var(--space-2, 0.5rem)' }}>
-            {QUICK_ROLES.map((item) => {
-              const Icon = item.Icon;
-              return (
-                <button
-                  key={item.role}
-                  type="button"
-                  className="sp-role-card"
-                  aria-pressed={role === item.role}
-                  onClick={() => handleLogin(item.role)}
-                >
-                  <Icon size={18} strokeWidth={1.7} style={{ color: 'var(--action-primary-bg)', flexShrink: 0 }} />
-                  <div>
-                    <strong style={{ display: 'block', fontSize: 'var(--size-xs)' }}>
-                      {item.title}
-                    </strong>
-                    <span className="sp-muted-xs">{item.subtitle}</span>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        <p
-          className="sp-muted-xs"
-          style={{ textAlign: 'center', marginTop: 'var(--space-5, 1.25rem)' }}
-        >
-          New to SharePlate?{' '}
-          <Link to="/signup" style={{ color: 'var(--action-primary-bg)', fontWeight: 600 }}>
-            Create an account
-          </Link>
+      <div className="sp-auth-head">
+        <span className="sp-auth-eyebrow">
+          <span className="sp-auth-eyebrow-dot" aria-hidden="true" />
+          <span>Community Portal &bull; PFA Aligned</span>
+        </span>
+        <h1 className="sp-auth-title">Sign in to SharePlate</h1>
+        <p className="sp-auth-subtitle">
+          Access your kitchen, shelter, or rider portal across Lahore.
         </p>
-      </Card>
+
+        <div className="sp-auth-mode-tabs" role="navigation" aria-label="Authentication mode">
+          <span className="sp-auth-mode-tab is-active" aria-current="page">
+            Sign in
+          </span>
+          <Link to="/signup" className="sp-auth-mode-tab">
+            Create account
+          </Link>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="sp-auth-form">
+        <Field label="Account role" htmlFor="login-role">
+          <Select
+            id="login-role"
+            name="role"
+            value={role}
+            onChange={(e) => setRole(e.target.value)}
+          >
+            <option value="donor">Donor Kitchen (Restaurant / Banquet)</option>
+            <option value="receiver">Receiver NGO (Shelter / Relief Org)</option>
+            <option value="volunteer">Volunteer Food Hero (Rider)</option>
+            <option value="admin">Platform Administrator</option>
+          </Select>
+        </Field>
+
+        <Field label="Email address" htmlFor="login-email" required>
+          <Input
+            id="login-email"
+            name="email"
+            type="email"
+            autoComplete="username"
+            spellCheck={false}
+            enterKeyHint="next"
+            placeholder="name@organization.pk"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </Field>
+
+        <Field
+          label="Password"
+          htmlFor="login-password"
+          hint="Demo environment: any credentials or one-click role below will sign you in."
+          required
+        >
+          <div className="sp-input-wrap">
+            <Input
+              id="login-password"
+              name="password"
+              type={showPassword ? 'text' : 'password'}
+              autoComplete="current-password"
+              enterKeyHint="done"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              style={{ paddingInlineEnd: '42px' }}
+              required
+            />
+            <button
+              type="button"
+              className="sp-input-eye"
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-pressed={showPassword}
+              onClick={() => setShowPassword((v) => !v)}
+            >
+              {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+            </button>
+          </div>
+        </Field>
+
+        <div className="sp-auth-submit-wrap">
+          <HeritageButton
+            type="submit"
+            variant="primary"
+            size="md"
+            fullWidth
+            icon={<ArrowRight size={16} strokeWidth={1.9} />}
+          >
+            Sign in
+          </HeritageButton>
+        </div>
+      </form>
+
+      <div className="sp-auth-divider" aria-hidden="true">
+        <span className="sp-auth-divider-line" />
+        <span className="sp-auth-divider-label">Instant demo access</span>
+        <span className="sp-auth-divider-line" />
+      </div>
+
+      <div className="sp-auth-role-grid">
+        {QUICK_ROLES.map((item) => {
+          const Icon = item.Icon;
+          const isSelected = role === item.role;
+          return (
+            <button
+              key={item.role}
+              type="button"
+              className="sp-role-card"
+              aria-pressed={isSelected}
+              onClick={() => handleLogin(item.role)}
+            >
+              <span className="sp-role-card-icon" aria-hidden="true">
+                <Icon size={16} strokeWidth={1.85} />
+              </span>
+              <span className="sp-role-card-copy">
+                <strong className="sp-role-card-title">{item.title}</strong>
+                <span className="sp-role-card-sub">{item.subtitle}</span>
+              </span>
+              {isSelected ? (
+                <span className="sp-role-card-check" aria-hidden="true">
+                  <Check size={12} strokeWidth={2.5} />
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+
+      <p className="sp-auth-footer-note">
+        New to SharePlate?{' '}
+        <Link to="/signup" className="sp-auth-inline-link">
+          Create an account
+        </Link>
+      </p>
     </AuthLayout>
   );
 }
