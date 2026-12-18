@@ -26,7 +26,6 @@ export default function PublicLayout({ children }) {
     <>
       <AppHeader
         mode="public"
-        home={isHome}
         navLinks={navLinks}
         hideOnScroll
         drawerFooter={

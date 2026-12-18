@@ -46,6 +46,7 @@ import {
   MehrabImageFrame,
   MuhrSeal,
   OrnateTrustCard,
+  PageCornerArches,
   SafetyApprovalStamp,
   ShamianaIcon,
   ShelterHomeIcon,
@@ -814,6 +815,7 @@ export default function HomePage() {
 
       {/* 8. Stories of Hope — Ornate Heritage Testimonial Carousel */}
       <section className="sp-stories-section" aria-labelledby="stories-heading">
+        <PageCornerArches size="sm" />
         <div className="sp-stories-bg-deco" aria-hidden="true">
           <img
             src="/assets/heritage/lahore-fort.png"

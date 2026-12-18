@@ -2180,6 +2180,15 @@
   background: var(--bg-canvas);
 }
 
+.sp-stories-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.sp-stories-section .sp-page-corner-arches {
+  z-index: 0;
+}
+
 .sp-stories-bg-deco {
   position: absolute;
   inset: 0;
@@ -2928,9 +2937,26 @@
    27. Signature Heritage Navbar (Kashi Floral Frieze & Distinct Action Frames)
    ========================================================================== */
 .sp-heritage-navbar {
+  height: auto !important;
   background: var(--bg-canvas) !important;
   border-bottom: 1px solid var(--border-subtle) !important;
   backdrop-filter: none !important;
+}
+
+.navbar.sp-heritage-navbar ~ .mobile-nav-backdrop,
+.navbar.sp-heritage-navbar ~ .mobile-nav-drawer {
+  top: 88px;
+  height: calc(100vh - 88px);
+  height: calc(100dvh - 88px);
+}
+
+@media (max-width: 768px) {
+  .navbar.sp-heritage-navbar ~ .mobile-nav-backdrop,
+  .navbar.sp-heritage-navbar ~ .mobile-nav-drawer {
+    top: 82px;
+    height: calc(100vh - 82px);
+    height: calc(100dvh - 82px);
+  }
 }
 
 .sp-nav-kashi-strip {
@@ -2944,8 +2970,15 @@
 }
 
 .sp-nav-container {
-  min-height: 76px;
+  height: auto;
+  min-height: 66px;
   gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .sp-nav-container {
+    min-height: 60px;
+  }
 }
 
 /* Brand Lockup: Double Brass Medallion Ring + Tagline */
