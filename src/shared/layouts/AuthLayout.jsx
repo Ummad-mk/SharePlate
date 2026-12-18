@@ -1,8 +1,37 @@
 import { Link } from 'react-router-dom';
-import { Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
+import { ArrowLeft, Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
 import { useTheme } from '@/shared/context/ThemeContext.jsx';
-import { StatusPill } from '@/shared/components/ui';
-import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
+import { MuhrSeal } from '@/shared/components/heritage';
+
+function AuthCardCorner({ corner }) {
+  return (
+    <svg
+      className={`sp-auth-card-corner sp-auth-card-corner--${corner}`}
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M3 22 C4 12 10 5 22 3" stroke="#C59A6B" strokeWidth="1" strokeLinecap="round" />
+      <path d="M5 12 C9 9 13 9 16 12" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
+      <path d="M12 5 C9 9 9 13 12 16" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
+      <g transform="translate(8 8)">
+        {[0, 60, 120, 180, 240, 300].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="0"
+            cy="-2.5"
+            rx="1.05"
+            ry="2"
+            transform={`rotate(${deg})`}
+            fill="#C4562C"
+            fillOpacity="0.6"
+          />
+        ))}
+        <circle cx="0" cy="0" r="1.3" fill="#D59E4C" />
+      </g>
+    </svg>
+  );
+}
 
 export default function AuthLayout({
   backTo = '/',
@@ -16,59 +45,74 @@ export default function AuthLayout({
 
   return (
     <div className="sp-auth-shell">
-      <header className="navbar" role="banner">
-        <KashiFrieze size="sm" />
-        <div className="container nav-container">
-          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
-            <img
-              src="/assets/shareplate_mark.svg"
-              alt="SharePlate"
-              className="brand-logo-img"
-              width="36"
-              height="36"
-            />
-            <span className="logo-text">
-              Share<span>Plate</span>
+      <header className="navbar sp-heritage-navbar sp-auth-navbar" role="banner">
+        <div className="sp-nav-kashi-strip" aria-hidden="true" />
+        <div className="container nav-container sp-nav-container">
+          <Link to="/" className="brand-logo sp-nav-brand" aria-label="SharePlate Home">
+            <span className="sp-nav-logo-ring" aria-hidden="true">
+              <img
+                src="/assets/shareplate_mark.svg"
+                alt="SharePlate"
+                className="brand-logo-img"
+                width="32"
+                height="32"
+              />
+            </span>
+            <span className="sp-nav-brand-copy">
+              <span className="logo-text sp-nav-wordmark">
+                Share<span>Plate</span>
+              </span>
+              <span className="sp-nav-tagline">
+                Lahore Food Rescue &bull; PFA Aligned
+              </span>
             </span>
           </Link>
 
-          <div className="nav-actions">
+          <div className="nav-actions sp-auth-nav-actions">
             <button
               type="button"
-              className="btn-icon theme-toggle-btn"
-              aria-label="Toggle dark mode"
+              className="sp-auth-theme-btn"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               onClick={toggleTheme}
             >
               {theme === 'dark' ? (
-                <Sun size={18} strokeWidth={1.6} />
+                <Sun size={15} strokeWidth={1.75} />
               ) : (
-                <Moon size={18} strokeWidth={1.6} />
+                <Moon size={15} strokeWidth={1.75} />
               )}
+              <span className="sp-auth-theme-label">
+                {theme === 'dark' ? 'Light' : 'Dark'}
+              </span>
             </button>
-            <Link to={backTo} className="btn btn-outline btn-sm">
-              {backLabel}
+            <Link to={backTo} className="sp-auth-back-link">
+              <ArrowLeft size={14} strokeWidth={1.85} aria-hidden="true" />
+              <span>{backLabel}</span>
             </Link>
           </div>
         </div>
       </header>
 
       <div className="sp-auth-split">
-        <aside className="sp-auth-aside heritage-jali-bg sp-lantern-focal" aria-label="SharePlate Network Overview">
-          <div>
-            <MuhrSeal variant="brass" label="Lahore Food Rescue Network" />
+        <aside className="sp-auth-aside" aria-label="SharePlate Network Overview">
+          <div className="sp-auth-aside-monument" aria-hidden="true">
+            <img src="/assets/heritage/badshahi-mosque.png" alt="" loading="lazy" />
+          </div>
+
+          <div className="sp-auth-aside-top">
+            <span className="sp-auth-aside-seal">
+              <MuhrSeal variant="brass" size={16} label="Lahore Food Rescue Network" />
+            </span>
             <h2 className="sp-auth-aside-title">{asideTitle}</h2>
             <p className="sp-auth-aside-sub">{asideSubtitle}</p>
 
             <div className="sp-auth-highlights">
               <div className="sp-auth-highlight">
                 <span className="sp-auth-highlight-icon" aria-hidden="true">
-                  <Clock size={18} strokeWidth={1.7} />
+                  <Clock size={17} strokeWidth={1.75} />
                 </span>
                 <div>
-                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
-                    45-minute average rescue
-                  </strong>
-                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                  <strong className="sp-auth-highlight-title">45-minute average rescue</strong>
+                  <div className="sp-auth-highlight-desc">
                     Real-time matching from kitchen post to shelter handover.
                   </div>
                 </div>
@@ -76,13 +120,11 @@ export default function AuthLayout({
 
               <div className="sp-auth-highlight">
                 <span className="sp-auth-highlight-icon" aria-hidden="true">
-                  <ShieldCheck size={18} strokeWidth={1.7} />
+                  <ShieldCheck size={17} strokeWidth={1.75} />
                 </span>
                 <div>
-                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
-                    PFA food safety aligned
-                  </strong>
-                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                  <strong className="sp-auth-highlight-title">PFA food safety aligned</strong>
+                  <div className="sp-auth-highlight-desc">
                     4-digit OTP verification and thermal window tracking on every batch.
                   </div>
                 </div>
@@ -90,13 +132,11 @@ export default function AuthLayout({
 
               <div className="sp-auth-highlight">
                 <span className="sp-auth-highlight-icon" aria-hidden="true">
-                  <Users size={18} strokeWidth={1.7} />
+                  <Users size={17} strokeWidth={1.75} />
                 </span>
                 <div>
-                  <strong style={{ color: '#fff', fontSize: 'var(--size-sm)' }}>
-                    74+ verified partner shelters
-                  </strong>
-                  <div style={{ fontSize: 'var(--size-xs)', color: 'var(--section-dark-muted)' }}>
+                  <strong className="sp-auth-highlight-title">74+ verified partner shelters</strong>
+                  <div className="sp-auth-highlight-desc">
                     Serving Gulberg, Model Town, DHA, Johar Town, and Allama Iqbal Town.
                   </div>
                 </div>
@@ -104,16 +144,12 @@ export default function AuthLayout({
             </div>
           </div>
 
-          <blockquote className="sp-auth-quote" style={{ margin: 0 }}>
-            &ldquo;With SharePlate&rsquo;s wedding mode, volunteers arrive before midnight and
-            deliver untouched banquet trays to 120 children nearby.&rdquo;
-            <footer
-              style={{
-                marginTop: 'var(--space-2)',
-                fontSize: 'var(--size-xs)',
-                color: 'var(--section-dark-muted)',
-              }}
-            >
+          <blockquote className="sp-auth-quote">
+            <p className="sp-auth-quote-text">
+              &ldquo;With SharePlate&rsquo;s wedding mode, volunteers arrive before midnight and
+              deliver untouched banquet trays to 120 children nearby.&rdquo;
+            </p>
+            <footer className="sp-auth-quote-author">
               &mdash; Mian Tariq Rahman, Nishat Banquet Complex
             </footer>
           </blockquote>
@@ -121,7 +157,13 @@ export default function AuthLayout({
 
         <main className="sp-auth-form-pane">
           <div className="sp-auth-container" style={{ maxWidth }}>
-            {children}
+            <div className="sp-auth-card fade-in">
+              <AuthCardCorner corner="tl" />
+              <AuthCardCorner corner="tr" />
+              <AuthCardCorner corner="bl" />
+              <AuthCardCorner corner="br" />
+              <div className="sp-auth-card-inner">{children}</div>
+            </div>
           </div>
         </main>
       </div>
