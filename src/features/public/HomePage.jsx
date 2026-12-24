@@ -311,7 +311,7 @@ export default function HomePage() {
                   variant="primary"
                   size="lg"
                   appearance="hero"
-                  icon={<DonatePlateIcon size={40} />}
+                  icon={<DonatePlateIcon size={26} />}
                   subtitle="Share Surplus"
                 >
                   Donate food
@@ -321,7 +321,7 @@ export default function HomePage() {
                   variant="outline"
                   size="lg"
                   appearance="hero"
-                  icon={<FindRosetteIcon size={34} />}
+                  icon={<FindRosetteIcon size={22} />}
                   subtitle="Explore Feed"
                 >
                   Find food
