@@ -819,7 +819,7 @@
   width: clamp(130px, 15.5vw, 220px);
   height: auto;
   display: block;
-  opacity: 0.92;
+  opacity: 0.35;
   user-select: none;
   pointer-events: none;
 }
@@ -2372,12 +2372,12 @@
 
 .sp-page-corner-arches--sm .sp-mughal-spandrel {
   width: clamp(92px, 10vw, 140px);
-  opacity: 0.78;
+  opacity: 0.25;
 }
 
 .sp-page-corner-arches--md .sp-mughal-spandrel {
   width: clamp(130px, 15.5vw, 220px);
-  opacity: 0.92;
+  opacity: 0.35;
 }
 
 /* ==========================================================================
