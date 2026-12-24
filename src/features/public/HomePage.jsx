@@ -291,7 +291,7 @@ export default function HomePage() {
     <PublicLayout>
       {/* 1. Warm Sandstone Editorial Heritage Split Hero */}
       <section className="sp-editorial-hero sp-lantern-focal" aria-labelledby="hero-heading">
-        <HeritageBackdrop showSpandrels showMonuments />
+        <HeritageBackdrop showSpandrels={false} showBotanical showMonuments />
 
         <div className="container">
           <div className="sp-editorial-hero-grid">
