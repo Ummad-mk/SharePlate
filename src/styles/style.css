@@ -286,14 +286,14 @@ p { margin-bottom: var(--space-xs); }
 }
 
 .btn-primary {
-  background: var(--action-accent-bg);
-  color: var(--action-accent-fg);
-  font-weight: 600;
+  background: var(--brand-saffron);
+  color: var(--brand-saffron-fg);
+  font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: var(--action-accent-hover);
-  color: var(--action-accent-fg);
+  background: var(--brand-saffron-hover);
+  color: var(--brand-saffron-fg);
 }
 
 .btn-green {

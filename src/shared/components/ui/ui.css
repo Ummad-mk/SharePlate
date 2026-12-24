@@ -59,12 +59,12 @@
 }
 
 .sp-btn--primary {
-  background: var(--action-accent-bg);
-  color: var(--action-accent-fg);
+  background: var(--brand-saffron);
+  color: var(--brand-saffron-fg);
 }
 .sp-btn--primary:hover:not(:disabled) {
-  background: var(--action-accent-hover);
-  color: var(--action-accent-fg);
+  background: var(--brand-saffron-hover);
+  color: var(--brand-saffron-fg);
 }
 
 .sp-btn--green {

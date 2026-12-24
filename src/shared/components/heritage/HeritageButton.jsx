@@ -4,10 +4,10 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#A63A19' : '#FFFFFF';
-    const strokeOuter = isPrimary ? '#E2B862' : '#C4B49D';
-    const strokeInner = isPrimary ? '#F5D896' : '#18468B';
-    const accent = isPrimary ? '#F2C97D' : '#A63A19';
+    const fill = isPrimary ? '#F4AF2A' : '#FFFFFF';
+    const strokeOuter = isPrimary ? '#FFD166' : '#0B7D79';
+    const strokeInner = isPrimary ? '#142238' : '#18468B';
+    const accent = isPrimary ? '#142238' : '#0B7D79';
 
     return (
       <svg
@@ -135,15 +135,15 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
 /**
  * Bespoke gold/cream fork + floral rosette plate + knife icon matching the reference primary CTA.
  */
-export function DonatePlateIcon({ size = 34 }) {
+export function DonatePlateIcon({ size = 34, color = '#142238' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 42 36" fill="none" aria-hidden="true">
       {/* Fork left */}
-      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
       {/* Ornate plate */}
-      <circle cx="22" cy="18" r="11.5" stroke="#F6DEAC" strokeWidth="1.45" />
-      <circle cx="22" cy="18" r="8.6" stroke="#F6DEAC" strokeWidth="0.85" strokeDasharray="1.8 1.5" />
+      <circle cx="22" cy="18" r="11.5" stroke={color} strokeWidth="1.45" />
+      <circle cx="22" cy="18" r="8.6" stroke={color} strokeWidth="0.85" strokeDasharray="1.8 1.5" />
       <g transform="translate(22 18)">
         {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
           <ellipse
@@ -153,14 +153,14 @@ export function DonatePlateIcon({ size = 34 }) {
             rx="1.25"
             ry="2.3"
             transform={`rotate(${deg})`}
-            fill="#F6DEAC"
+            fill={color}
             fillOpacity="0.92"
           />
         ))}
-        <circle cx="0" cy="0" r="1.6" fill="#BD4A25" stroke="#F6DEAC" strokeWidth="0.75" />
+        <circle cx="0" cy="0" r="1.6" fill="#F4AF2A" stroke={color} strokeWidth="0.75" />
       </g>
       {/* Knife right */}
-      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
