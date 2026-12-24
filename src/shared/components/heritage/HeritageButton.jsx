@@ -4,10 +4,10 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#0E6F73' : '#FFFFFF';
-    const strokeOuter = isPrimary ? '#E2B862' : '#9AB6B4';
-    const strokeInner = isPrimary ? '#F5D896' : '#9E3516';
-    const accent = isPrimary ? '#F2C97D' : '#0E6F73';
+    const fill = isPrimary ? '#A63A19' : '#FFFFFF';
+    const strokeOuter = isPrimary ? '#E2B862' : '#C4B49D';
+    const strokeInner = isPrimary ? '#F5D896' : '#18468B';
+    const accent = isPrimary ? '#F2C97D' : '#A63A19';
 
     return (
       <svg
