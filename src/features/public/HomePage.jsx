@@ -301,10 +301,6 @@ export default function HomePage() {
                 Good food deserves a plate, not a bin.
               </h1>
 
-              <p className="sp-editorial-subtitle">
-                Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.
-              </p>
-
               <div className="sp-editorial-ctas">
                 <HeritageButton
                   to="/donor/post-food"
