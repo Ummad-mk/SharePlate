@@ -4,7 +4,7 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#BD4A25' : '#FCF9F2';
+    const fill = isPrimary ? '#BD4A25' : '#F8FAF5';
     const strokeOuter = isPrimary ? '#E2B862' : '#B99260';
     const strokeInner = isPrimary ? '#F5D896' : '#C6613A';
     const accent = isPrimary ? '#F2C97D' : '#BA4924';

@@ -3,12 +3,12 @@
    ========================================================================== */
 
 :root {
-  /* Warm Paper & Ink Neutrals (Sand) */
+  /* Soft Sage Neutrals */
   --sand-0: #FFFFFF;
-  --sand-50: #FBF6EC;
-  --sand-100: #F3EADA;
-  --sand-200: #E3D6BF;
-  --sand-300: #D1BFA2;
+  --sand-50: #EDF2E8;
+  --sand-100: #E1E9D9;
+  --sand-200: #D0DAC6;
+  --sand-300: #B3C2A6;
   --sand-500: #6D6558;
   --sand-700: #534C41;
   --sand-900: #1E1A16;
