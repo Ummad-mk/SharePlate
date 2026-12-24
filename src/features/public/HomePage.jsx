@@ -21,7 +21,6 @@ import {
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar } from '@/shared/components/ui';
 import {
@@ -52,16 +51,6 @@ import {
 } from '@/shared/components/heritage';
 
 const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.jpg';
-
-const URDU_AREAS = {
-  'Model Town': 'ماڈل ٹاؤن',
-  'Gulberg III': 'گلبرگ',
-  'Gulberg': 'گلبرگ',
-  'Walled City': 'اندرون لاہور',
-  'DHA': 'ڈی ایچ اے',
-  'Johar Town': 'جوہر ٹاؤن',
-  'Bahria Town': 'بحریہ ٹاؤن',
-};
 
 const TESTIMONIALS = [
   {
@@ -143,7 +132,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: Utensils,
     badge: 'Kitchens & Hosts',
-    urduBadge: 'باورچی خانے اور ہال',
     title: 'Donate Surplus Food',
     desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact PDFs.',
     points: ['30-second batch posting', 'Wedding Mode scheduling', 'Smart shelter split matching'],
@@ -156,7 +144,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: ShieldCheck,
     badge: 'Shelters & NGOs',
-    urduBadge: 'فلاحی ادارے اور شیلٹرز',
     title: 'Claim Verified Meals',
     desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portions.',
     points: ['Zero cost to verified NGOs', '4-digit OTP handover chit', 'Temperature check proof'],
@@ -169,7 +156,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: Bike,
     badge: 'Community Riders',
-    urduBadge: 'رضاکار بائیکرز',
     title: 'Deliver Rescue Routes',
     desc: 'Students and local volunteers accept nearby pickup-to-shelter missions with live GPS sharing.',
     points: ['Night-shift dispatch view', 'Short 2–5 km Lahore hops', 'Verified rescue milestones'],
@@ -240,7 +226,6 @@ function LiveStripCard({ item }) {
 
 export default function HomePage() {
   const { donations, impact } = useDonations();
-  const { lang, t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
   const [slideIdx, setSlideIdx] = useState(0);
@@ -313,11 +298,11 @@ export default function HomePage() {
             {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
               <h1 id="hero-heading" className="sp-editorial-h1">
-                {t('heroTitle')}
+                Good food deserves a plate, not a bin.
               </h1>
 
               <p className="sp-editorial-subtitle">
-                {t('heroSubtitle')}
+                Connecting restaurants, banquet halls, and generous households with nearby shelters and volunteer food heroes in real time. Fast, dignified, and safe.
               </p>
 
               <div className="sp-editorial-ctas">
@@ -327,15 +312,9 @@ export default function HomePage() {
                   size="lg"
                   appearance="hero"
                   icon={<DonatePlateIcon size={40} />}
-                  subtitle={
-                    <span className="sp-hb-bilingual" dir="ltr">
-                      <bdi lang="ur" dir="rtl" className="ur-text">عطیہ طعام</bdi>
-                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
-                      <bdi lang="en" dir="ltr">Share Surplus</bdi>
-                    </span>
-                  }
+                  subtitle="Share Surplus"
                 >
-                  {t('donateFood')}
+                  Donate food
                 </HeritageButton>
                 <HeritageButton
                   to="/receiver/feed"
@@ -343,15 +322,9 @@ export default function HomePage() {
                   size="lg"
                   appearance="hero"
                   icon={<FindRosetteIcon size={34} />}
-                  subtitle={
-                    <span className="sp-hb-bilingual" dir="ltr">
-                      <bdi lang="ur" dir="rtl" className="ur-text">کھانا تلاش کریں</bdi>
-                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
-                      <bdi lang="en" dir="ltr">Explore Feed</bdi>
-                    </span>
-                  }
+                  subtitle="Explore Feed"
                 >
-                  {t('findFood')}
+                  Find food
                 </HeritageButton>
               </div>
 
@@ -389,14 +362,13 @@ export default function HomePage() {
 
               <div className="sp-dispatch-board">
                 <div className="sp-dispatch-board-head">
-                  <span>{t('activeDispatch')} &middot; {availableDonations.length} live now</span>
+                  <span>Active dispatch &middot; {availableDonations.length} live now</span>
                   <span>{availableDonations.length} active</span>
                 </div>
 
                 {(availableDonations.length > 0 ? availableDonations.slice(0, 2) : []).map((item, idx) => {
                   const cd = formatCountdown(item.safeUntil);
                   const area = item.areaName || 'Lahore';
-                  const urduArea = URDU_AREAS[area];
                   const shortId = String(item.id || '').slice(-8).toUpperCase();
                   return (
                     <Link
@@ -414,7 +386,6 @@ export default function HomePage() {
                         <div className="sp-dispatch-title">{item.title}</div>
                         <div className="sp-dispatch-sub">
                           {area}
-                          {lang === 'ur' && urduArea ? ` • ${urduArea}` : ''}
                           <br />
                           {item.quantity} &middot; {cd.text}
                         </div>
@@ -601,12 +572,6 @@ export default function HomePage() {
                       </span>
                       <span className="sp-role-bilingual-pill">
                         <span>{item.badge}</span>
-                        {lang === 'ur' && item.urduBadge ? (
-                          <>
-                            <span aria-hidden="true">&bull;</span>
-                            <span lang="ur">{item.urduBadge}</span>
-                          </>
-                        ) : null}
                       </span>
                     </div>
 

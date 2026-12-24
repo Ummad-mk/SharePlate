@@ -48,7 +48,6 @@ export default function DonorPostFoodPage() {
   const [notes, setNotes] = useState('');
   const [safetyCert, setSafetyCert] = useState(false);
   const [photoPreview, setPhotoPreview] = useState('');
-  const [romanUrduNote, setRomanUrduNote] = useState('');
   const [shelterMatches, setShelterMatches] = useState([]);
   const [matchingShelters, setMatchingShelters] = useState(false);
   const [errors, setErrors] = useState({});
@@ -131,16 +130,6 @@ export default function DonorPostFoodPage() {
     );
     setQuantity((prev) => (prev.trim() ? prev : '30 servings'));
     toast('Draft fields suggested. Review all details and verify food safety manually.', 'info', 3500);
-  };
-
-  const handleGenerateRomanUrdu = () => {
-    const t = title.trim() || 'Taza Khana';
-    const q = quantity.trim() || '25 servings';
-    const a = areaName.trim() || 'Lahore';
-    const summary = `${a} mein ${t} (${q}) dastiyab hai. Mehfooz aur saaf packing mein, fori pickup ke liye claim karein.`;
-    setRomanUrduNote(summary);
-    setNotes((prev) => (prev ? `${prev}\n${summary}` : summary));
-    toast('Roman Urdu summary added to notes.', 'info', 2500);
   };
 
   const handleDuplicateLast = () => {
@@ -444,15 +433,7 @@ export default function DonorPostFoodPage() {
                   <Sparkles size={14} strokeWidth={1.6} />
                   <span>Suggest Draft Fields</span>
                 </button>
-                <button type="button" className="btn btn-outline btn-sm" onClick={handleGenerateRomanUrdu}>
-                  <span>Roman Urdu Summary</span>
-                </button>
               </div>
-              {romanUrduNote && (
-                <div style={{ fontSize: '11px', color: 'var(--color-text-secondary)', marginTop: '6px' }}>
-                  Preview: {romanUrduNote}
-                </div>
-              )}
             </div>
 
             <div className="form-group">

@@ -36,7 +36,6 @@ function PageFallback() {
     <KhatamLoader
       fullScreen
       home={isHome}
-      urduLabel={isHome ? 'شیئر پلیٹ' : undefined}
     />
   );
 }

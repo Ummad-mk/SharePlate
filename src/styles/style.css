@@ -94,13 +94,6 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.025em;
 }
 
-[lang="ur"],
-.ur-text {
-  font-family: var(--font-urdu);
-  line-height: 2.15;
-  letter-spacing: normal;
-}
-
 h1, h2, h3 {
   text-wrap: balance;
 }

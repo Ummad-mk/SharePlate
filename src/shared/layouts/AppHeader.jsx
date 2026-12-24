@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Globe, LogOut, Settings } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { useToast } from '@/shared/context/ToastContext.jsx';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
 
@@ -14,30 +12,14 @@ export default function AppHeader({
   hideOnScroll = false,
 }) {
   const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
-  const { toast } = useToast();
-  const { lang, setLang, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [navHidden, setNavHidden] = useState(false);
-  const settingsRef = useRef(null);
 
   useEffect(() => {
     setDrawerOpen(false);
-    setSettingsOpen(false);
   }, [location.pathname]);
-
-  useEffect(() => {
-    if (!settingsOpen) return undefined;
-    const onPointerDown = (e) => {
-      if (settingsRef.current && !settingsRef.current.contains(e.target)) {
-        setSettingsOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', onPointerDown);
-    return () => document.removeEventListener('mousedown', onPointerDown);
-  }, [settingsOpen]);
 
   useEffect(() => {
     document.body.classList.toggle('drawer-open', drawerOpen);
@@ -46,14 +28,13 @@ export default function AppHeader({
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        if (drawerOpen) setDrawerOpen(false);
-        if (settingsOpen) setSettingsOpen(false);
+      if (e.key === 'Escape' && drawerOpen) {
+        setDrawerOpen(false);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, [drawerOpen, settingsOpen]);
+  }, [drawerOpen]);
 
   useEffect(() => {
     if (!hideOnScroll) return undefined;
@@ -76,13 +57,6 @@ export default function AppHeader({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, [drawerOpen, hideOnScroll]);
-
-  const handleSetLanguage = (next) => {
-    if (lang !== next) {
-      setLang(next);
-      toast(next === 'ur' ? 'زبان اردو میں تبدیل کر دی گئی' : 'Switched language to English', 'info', 2000);
-    }
-  };
 
   const handleLogout = () => {
     logout();
@@ -131,63 +105,18 @@ export default function AppHeader({
           <div className="nav-actions">
             {currentUser ? <NotificationBell /> : null}
 
-            <div className="sp-settings-wrap" ref={settingsRef}>
-              <button
-                type="button"
-                className={`btn btn-outline btn-sm sp-settings-trigger${settingsOpen ? ' is-open' : ''}`}
-                aria-label={t('settings')}
-                aria-expanded={settingsOpen}
-                aria-haspopup="true"
-                onClick={() => setSettingsOpen((v) => !v)}
-              >
-                <Settings size={15} strokeWidth={1.75} />
-                <span className="sp-settings-label">{t('settings')}</span>
-              </button>
-
-              {settingsOpen ? (
-                <div className="sp-settings-panel" role="dialog" aria-label={t('settings')}>
-                  <div className="sp-settings-title">{t('settings')}</div>
-
-                  <div className="sp-settings-group">
-                    <span className="sp-settings-key">
-                      <Globe size={14} strokeWidth={1.7} />
-                      {t('language')}
-                    </span>
-                    <div className="sp-settings-segmented" role="group" aria-label={t('language')}>
-                      <button
-                        type="button"
-                        className={`sp-seg-btn${lang === 'en' ? ' active' : ''}`}
-                        aria-pressed={lang === 'en'}
-                        onClick={() => handleSetLanguage('en')}
-                      >
-                        English
-                      </button>
-                      <button
-                        type="button"
-                        className={`sp-seg-btn${lang === 'ur' ? ' active' : ''}`}
-                        aria-pressed={lang === 'ur'}
-                        onClick={() => handleSetLanguage('ur')}
-                      >
-                        اردو
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ) : null}
-            </div>
-
             {mode === 'public' ? (
               <>
                 <Link to={portalPath} className="btn btn-sm sp-nav-login-btn">
-                  {currentUser ? t('myPortal') : t('login')}
+                  {currentUser ? 'My portal' : 'Log in'}
                 </Link>
                 {!currentUser ? (
                   <Link to="/signup" className="btn btn-outline btn-sm">
-                    {t('signup')}
+                    Sign up
                   </Link>
                 ) : null}
                 <Link to="/donor/post-food" className="btn btn-primary btn-sm">
-                  {t('donateFood')}
+                  Donate food
                 </Link>
               </>
             ) : currentUser ? (
@@ -250,34 +179,6 @@ export default function AppHeader({
             </NavLink>
           );
         })}
-        <hr className="sp-drawer-divider" />
-        <div className="sp-drawer-settings">
-          <div className="sp-settings-title">
-            <Settings size={13} strokeWidth={1.7} />
-            <span>{t('settings')}</span>
-          </div>
-          <div className="sp-settings-group">
-            <span className="sp-settings-key">{t('language')}</span>
-            <div className="sp-settings-segmented" role="group" aria-label={t('language')}>
-              <button
-                type="button"
-                className={`sp-seg-btn${lang === 'en' ? ' active' : ''}`}
-                aria-pressed={lang === 'en'}
-                onClick={() => handleSetLanguage('en')}
-              >
-                English
-              </button>
-              <button
-                type="button"
-                className={`sp-seg-btn${lang === 'ur' ? ' active' : ''}`}
-                aria-pressed={lang === 'ur'}
-                onClick={() => handleSetLanguage('ur')}
-              >
-                اردو
-              </button>
-            </div>
-          </div>
-        </div>
         {drawerFooter ? (
           <>
             <hr className="sp-drawer-divider" />
@@ -300,7 +201,7 @@ export default function AppHeader({
               className="btn btn-outline btn-block"
             >
               <LogOut size={15} strokeWidth={1.7} />
-              <span>{t('logout')}</span>
+              <span>Log out</span>
             </button>
           </>
         ) : null}
