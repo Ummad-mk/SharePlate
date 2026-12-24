@@ -4,10 +4,10 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#C43A1B' : '#FFFFFF';
-    const strokeOuter = isPrimary ? '#FFFFFF' : '#18468B';
-    const strokeInner = isPrimary ? '#FCE8E2' : '#0E6F73';
-    const accent = isPrimary ? '#FCE8E2' : '#C43A1B';
+    const fill = isPrimary ? '#BC2F21' : '#FFFFFF';
+    const strokeOuter = isPrimary ? '#FFD9D4' : '#0E6F73';
+    const strokeInner = isPrimary ? '#F9ECEC' : '#18468B';
+    const accent = isPrimary ? '#FFD9D4' : '#BC2F21';
 
     return (
       <svg
@@ -157,7 +157,7 @@ export function DonatePlateIcon({ size = 34, color = '#FFFDF5' }) {
             fillOpacity="0.92"
           />
         ))}
-        <circle cx="0" cy="0" r="1.6" fill="#C43A1B" stroke={color} strokeWidth="0.75" />
+        <circle cx="0" cy="0" r="1.6" fill="#BC2F21" stroke={color} strokeWidth="0.75" />
       </g>
       {/* Knife right */}
       <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

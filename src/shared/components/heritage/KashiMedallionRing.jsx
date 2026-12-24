@@ -16,8 +16,8 @@ export function KashiMedallionRing({
   const petals = Array.from({ length: petalCount }, (_, i) => {
     const angle = (i * 360) / petalCount;
     const isAccent = i % 2 === 0;
-    const fill = isAccent ? '#C43A1B' : '#FFFFFF';
-    const dotFill = isAccent ? '#FFFFFF' : '#18468B';
+    const fill = isAccent ? '#BC2F21' : '#FCFBF8';
+    const dotFill = isAccent ? '#FCFBF8' : '#0E6F73';
     return { angle, fill, dotFill, isAccent };
   });
 
@@ -38,15 +38,15 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={innerR - 4}
-        stroke="#FFFFFF"
+        stroke="#FCFBF8"
         strokeWidth="1.4"
-        strokeOpacity="0.88"
+        strokeOpacity="0.9"
       />
       <circle
         cx={cx}
         cy={cy}
         r={innerR}
-        stroke="#C43A1B"
+        stroke="#BC2F21"
         strokeWidth="1.6"
         strokeOpacity="0.9"
       />
@@ -54,9 +54,9 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={outerR}
-        stroke="#FCE8E2"
+        stroke="#FFD9D4"
         strokeWidth="1.2"
-        strokeOpacity="0.8"
+        strokeOpacity="0.82"
         strokeDasharray="3 4"
       />
 
@@ -66,7 +66,7 @@ export function KashiMedallionRing({
           <path
             d={`M ${cx - 8} ${cy - innerR - 1} Q ${cx} ${cy - petalR - 6} ${cx + 8} ${cy - innerR - 1} Z`}
             fill={p.fill}
-            fillOpacity={p.isAccent ? 0.94 : 0.86}
+            fillOpacity={p.isAccent ? 0.94 : 0.88}
           />
           <circle
             cx={cx}
@@ -84,14 +84,14 @@ export function KashiMedallionRing({
             cx={cx}
             cy={cy - outerR - 5}
             r="3.2"
-            fill="#FFFFFF"
-            fillOpacity="0.92"
+            fill="#FFD9D4"
+            fillOpacity="0.95"
           />
           <circle
             cx={cx}
             cy={cy - innerR + 4}
             r="1.4"
-            fill="#C43A1B"
+            fill="#BC2F21"
             fillOpacity="0.8"
           />
         </g>
