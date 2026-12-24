@@ -2075,10 +2075,6 @@
   z-index: 1;
 }
 
-.sp-stories-section .sp-page-corner-arches {
-  z-index: 0;
-}
-
 .sp-stories-bg-deco {
   position: absolute;
   inset: 0;
