@@ -16,8 +16,8 @@ export function KashiMedallionRing({
   const petals = Array.from({ length: petalCount }, (_, i) => {
     const angle = (i * 360) / petalCount;
     const isAccent = i % 2 === 0;
-    const fill = isAccent ? '#BC2F21' : '#FCFBF8';
-    const dotFill = isAccent ? '#FCFBF8' : '#0E6F73';
+    const fill = isAccent ? '#D14111' : '#FBF9F5';
+    const dotFill = isAccent ? '#FBF9F5' : '#0B3B2E';
     return { angle, fill, dotFill, isAccent };
   });
 
@@ -38,7 +38,7 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={innerR - 4}
-        stroke="#FCFBF8"
+        stroke="#FBF9F5"
         strokeWidth="1.4"
         strokeOpacity="0.9"
       />
@@ -46,7 +46,7 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={innerR}
-        stroke="#BC2F21"
+        stroke="#D14111"
         strokeWidth="1.6"
         strokeOpacity="0.9"
       />
@@ -54,7 +54,7 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={outerR}
-        stroke="#FFD9D4"
+        stroke="#FFE0D4"
         strokeWidth="1.2"
         strokeOpacity="0.82"
         strokeDasharray="3 4"
@@ -84,14 +84,14 @@ export function KashiMedallionRing({
             cx={cx}
             cy={cy - outerR - 5}
             r="3.2"
-            fill="#FFD9D4"
+            fill="#FFE0D4"
             fillOpacity="0.95"
           />
           <circle
             cx={cx}
             cy={cy - innerR + 4}
             r="1.4"
-            fill="#BC2F21"
+            fill="#D14111"
             fillOpacity="0.8"
           />
         </g>

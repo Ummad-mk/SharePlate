@@ -1,90 +1,90 @@
 /* ==========================================================================
    SharePlate Lahore Semantic Tokens
-   Light Mode: Pomegranate & Peacock Tile (Zero-Yellow Vibrant Theme)
+   Light Mode: Porcelain, Deep Botanical Pine & Ember Persimmon
    ========================================================================== */
 
 :root {
-  /* Surfaces — Alabaster, Sea-Glass Tile, Pomegranate-Mist & Peacock Teal */
-  --bg-canvas: #FCFBF8;
+  /* Surfaces — Warm Porcelain, Soft Linen & Pure White */
+  --bg-canvas: #FBF9F5;
   --bg-surface: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-sunken: #E2F1F0;
-  --bg-surface-hover: #CEE7E5;
-  --bg-hero-block: #0E6F73;
-  --bg-band-warm: #F9ECEC;
-  --bg-band-fresh: #E2F1F0;
-  --bg-inverse: #0F2D30;
+  --bg-sunken: #F2EDE4;
+  --bg-surface-hover: #EAE2D6;
+  --bg-hero-block: #0B3B2E;
+  --bg-band-warm: #FFF3ED;
+  --bg-band-fresh: #E6F3EE;
+  --bg-inverse: #0B3B2E;
 
-  /* Ink — Deep Peacock Teal & Crisp Slate */
-  --text-strong: #182A2C;
-  --text-display: #0B5255;
-  --text-default: #2B3E40;
-  --text-muted: #4D6062;
-  --text-inverse: #FFFFFF;
+  /* Ink — Obsidian Pine & Sage Slate */
+  --text-strong: #121815;
+  --text-display: #0B3B2E;
+  --text-default: #26332D;
+  --text-muted: #52605A;
+  --text-inverse: #FBF9F5;
   --text-on-accent: #FFFFFF;
 
-  /* Borders — Crisp Tile Framing */
-  --border-subtle: #CFE0DF;
-  --border-strong: #0E6F73;
-  --border-focus: #BC2F21;
+  /* Borders — Warm Hairline Framing */
+  --border-subtle: #E5DFD5;
+  --border-strong: #0B3B2E;
+  --border-focus: #D14111;
 
-  /* Actions — Peacock Teal Primary + Royal Lapis Secondary + Pomegranate Highlight */
-  --action-primary-bg: #0E6F73;
+  /* Actions — Deep Botanical Pine Primary + Ember Persimmon Spark */
+  --action-primary-bg: #0B3B2E;
   --action-primary-fg: #FFFFFF;
-  --action-primary-hover: #0A575A;
+  --action-primary-hover: #082B21;
 
-  --action-accent-bg: #18468B;
+  --action-accent-bg: #D14111;
   --action-accent-fg: #FFFFFF;
-  --action-accent-hover: #12366D;
+  --action-accent-hover: #B3340B;
 
-  --brand-saffron: #BC2F21;
-  --brand-saffron-hover: #9B2418;
+  --brand-saffron: #D14111;
+  --brand-saffron-hover: #B3340B;
   --brand-saffron-fg: #FFFFFF;
 
-  --action-danger-bg: #BC2F21;
+  --action-danger-bg: #B42318;
   --action-danger-fg: #FFFFFF;
-  --action-danger-hover: #9B2418;
+  --action-danger-hover: #911C13;
 
-  /* Heritage Accents (Zero Yellow) */
-  --brand-firoza: #0E6F73;
-  --brand-brass: #18468B;
-  --brass-fg: #18468B;
-  --lapis-50: #E6EEF8;
-  --terracotta-50: #F9ECEC;
-  --telemetry-jade: #0D5C3E;
-  --lapis-glow: #18468B;
-  --terracotta-glow: #BC2F21;
+  /* Heritage Accents */
+  --brand-firoza: #0B3B2E;
+  --brand-brass: #D14111;
+  --brass-fg: #B8350A;
+  --lapis-50: #E6F3EE;
+  --terracotta-50: #FFEFE8;
+  --telemetry-jade: #0E6B4B;
+  --lapis-glow: #125241;
+  --terracotta-glow: #D14111;
 
   /* Unified Status Vocabulary */
-  --status-available: #0D5C3E;
-  --status-available-bg: #D7F1E8;
-  --status-available-fg: #0D5C3E;
+  --status-available: #0E6B4B;
+  --status-available-bg: #E6F3EE;
+  --status-available-fg: #0B3B2E;
 
-  --status-urgent: #BC2F21;
-  --status-urgent-bg: #F9ECEC;
-  --status-urgent-fg: #8F1D2C;
+  --status-urgent: #D14111;
+  --status-urgent-bg: #FFEFE8;
+  --status-urgent-fg: #B8350A;
 
-  --status-claimed: #18468B;
-  --status-claimed-bg: #E6EEF8;
-  --status-claimed-fg: #18468B;
+  --status-claimed: #125241;
+  --status-claimed-bg: #E6F3EE;
+  --status-claimed-fg: #0B3B2E;
 
-  --status-in-transit: #2A5C8A;
-  --status-in-transit-bg: #E6EFF7;
-  --status-in-transit-fg: #1D4569;
+  --status-in-transit: #1F5B4A;
+  --status-in-transit-bg: #E8F2EE;
+  --status-in-transit-fg: #124033;
 
-  --status-delivered: #2A6F4E;
-  --status-delivered-bg: #E7F2EC;
-  --status-delivered-fg: #1E553B;
+  --status-delivered: #0B3B2E;
+  --status-delivered-bg: #E6F3EE;
+  --status-delivered-fg: #0B3B2E;
 
-  --status-expired: #4D6062;
-  --status-expired-bg: #E9EEEE;
-  --status-expired-fg: #354547;
+  --status-expired: #52605A;
+  --status-expired-bg: #EDEAE4;
+  --status-expired-fg: #3A4540;
 
   /* Dark Section Theme (Impact Band, Auth Aside & Footer) */
-  --section-dark-bg: #0F2D30;
-  --section-dark-border: #1B494E;
-  --section-dark-fg: #FCFBF8;
-  --section-dark-muted: #B9D5D4;
+  --section-dark-bg: #0B3B2E;
+  --section-dark-border: #1A5745;
+  --section-dark-fg: #FBF9F5;
+  --section-dark-muted: #A6D1C3;
 
   /* Typography */
   --font-display: 'Instrument Serif', Georgia, serif;
