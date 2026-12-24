@@ -229,6 +229,8 @@ export function HeritageButton({
     .filter(Boolean)
     .join(' ');
 
+  const flourishColor = variant === 'primary' ? '#FFE0D4' : '#D14111';
+
   const inner = (
     <>
       <CartoucheCap side="start" variant={variant} appearance={appearance} />
@@ -244,9 +246,13 @@ export function HeritageButton({
             <span className="sp-hb-label">{children}</span>
             {subtitle ? <span className="sp-hb-sub">{subtitle}</span> : null}
             {flourish ? (
-              <svg className="sp-hb-flourish" width="54" height="6" viewBox="0 0 54 6" fill="none" aria-hidden="true">
-                <path d="M2 3 H20 C22 1 24 5 27 3 C30 5 32 1 34 3 H52" stroke="#F4D594" strokeWidth="0.75" strokeOpacity="0.82" strokeLinecap="round" />
-                <circle cx="27" cy="3" r="1.2" fill="#F4D594" fillOpacity="0.9" />
+              <svg className="sp-hb-flourish" width="84" height="9" viewBox="0 0 84 9" fill="none" aria-hidden="true">
+                <path d="M2 4.5 H26 C29 1.5 32 7.5 36 4.5 H48 C52 7.5 55 1.5 58 4.5 H82" stroke={flourishColor} strokeWidth="0.85" strokeOpacity="0.85" strokeLinecap="round" />
+                <path d="M42 1 L45 4.5 L42 8 L39 4.5 Z" fill={flourishColor} fillOpacity="0.95" />
+                <circle cx="33" cy="4.5" r="1" fill={flourishColor} />
+                <circle cx="51" cy="4.5" r="1" fill={flourishColor} />
+                <circle cx="22" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
+                <circle cx="62" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
               </svg>
             ) : null}
           </span>

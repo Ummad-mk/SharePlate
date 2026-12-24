@@ -312,7 +312,7 @@ export default function HomePage() {
                   size="lg"
                   appearance="hero"
                   icon={<DonatePlateIcon size={26} />}
-                  subtitle="Share Surplus"
+                  flourish
                 >
                   Donate food
                 </HeritageButton>
@@ -322,7 +322,7 @@ export default function HomePage() {
                   size="lg"
                   appearance="hero"
                   icon={<FindRosetteIcon size={22} />}
-                  subtitle="Explore Feed"
+                  flourish
                 >
                   Find food
                 </HeritageButton>

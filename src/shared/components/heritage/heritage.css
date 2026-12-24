@@ -356,13 +356,13 @@
 }
 
 .sp-editorial-hero .sp-mughal-spandrel {
-  filter: grayscale(1) invert(1) sepia(0.45) saturate(1.55) hue-rotate(-6deg) brightness(0.92);
-  opacity: 0.45;
+  filter: grayscale(1) invert(1) brightness(2.2) contrast(1.15) sepia(0.4) saturate(1.6);
+  opacity: 0.8;
 }
 
 .sp-editorial-hero .sp-monument-watermark {
-  filter: grayscale(1) invert(1) sepia(0.35) saturate(1.2) brightness(0.85);
-  opacity: 0.32;
+  filter: grayscale(1) invert(1) brightness(2.2) contrast(1.15) sepia(0.4) saturate(1.6);
+  opacity: 0.8;
 }
 
 .sp-editorial-hero .sp-kashi-ring {
@@ -3085,6 +3085,26 @@
   background-repeat: repeat-x;
   background-size: 22px 7px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7' fill='none'%3E%3Cline x1='0' y1='6' x2='22' y2='6' stroke='%23C6613A' stroke-width='0.75' stroke-opacity='0.72'/%3E%3Cpath d='M0 3.5 C3 1.5 5 5 8 3 C11 1.5 14 5 17 3 C19 2 20.5 4 22 3.5' stroke='%23C49A5A' stroke-width='0.75' stroke-opacity='0.85'/%3E%3Ccircle cx='5.5' cy='3' r='1.35' fill='%23BD4A25'/%3E%3Ccircle cx='16.5' cy='3' r='1.35' fill='%23BD4A25'/%3E%3Ccircle cx='11' cy='3' r='0.9' fill='%23D69F4B'/%3E%3C/svg%3E");
+}
+
+.sp-hb--primary.sp-hb--hero .sp-hb-mid-rails::before,
+.sp-hb--primary.sp-hb--hero .sp-hb-mid-rails::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 7px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 22px 7px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='7' viewBox='0 0 22 7' fill='none'%3E%3Cline x1='0' y1='6' x2='22' y2='6' stroke='%23FFE0D4' stroke-width='0.75' stroke-opacity='0.6'/%3E%3Cpath d='M0 3.5 C3 1.5 5 5 8 3 C11 1.5 14 5 17 3 C19 2 20.5 4 22 3.5' stroke='%23FFE0D4' stroke-width='0.75' stroke-opacity='0.8'/%3E%3Ccircle cx='5.5' cy='3' r='1.2' fill='%23FFF3ED'/%3E%3Ccircle cx='16.5' cy='3' r='1.2' fill='%23FFF3ED'/%3E%3Ccircle cx='11' cy='3' r='0.8' fill='%23FFE0D4'/%3E%3C/svg%3E");
+}
+
+.sp-hb--primary.sp-hb--hero .sp-hb-mid-rails::before { top: 0; }
+.sp-hb--primary.sp-hb--hero .sp-hb-mid-rails::after { bottom: 0; transform: scaleY(-1); }
+
+.sp-hb--hero .sp-hb-flourish {
+  display: block;
+  margin-top: 3px;
 }
 
 .sp-hb--outline.sp-hb--hero .sp-hb-mid-rails::before { top: 0; }
