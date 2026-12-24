@@ -357,12 +357,12 @@
 
 .sp-editorial-hero .sp-mughal-spandrel {
   filter: invert(1) sepia(0.55) saturate(1.4) hue-rotate(340deg);
-  opacity: 0.18;
+  opacity: 0.55;
 }
 
 .sp-editorial-hero .sp-monument-watermark {
-  filter: invert(1) brightness(0.75) sepia(0.25);
-  opacity: 0.15;
+  filter: invert(1) brightness(0.95) sepia(0.3);
+  opacity: 0.42;
 }
 
 .sp-hero-corner {
@@ -372,7 +372,7 @@
   height: clamp(120px, 14vw, 190px);
   pointer-events: none;
   z-index: 0;
-  opacity: 0.65;
+  opacity: 0.85;
   color: var(--brand-brass);
 }
 

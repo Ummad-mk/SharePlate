@@ -327,27 +327,6 @@ export default function HomePage() {
                   Find food
                 </HeritageButton>
               </div>
-
-              <div className="sp-impact-map-card">
-                <div>
-                  <div className="sp-impact-card-num tabular-nums">
-                    {(impact.mealsSaved || 14850).toLocaleString()}
-                  </div>
-                  <div className="sp-impact-card-label">Meals rescued across Lahore</div>
-                  <div className="sp-impact-card-meta">
-                    <Clock size={13} strokeWidth={1.8} aria-hidden="true" />
-                    <span>45 min average rescue time</span>
-                  </div>
-                  <hr className="sp-impact-card-rule" />
-                  <div className="sp-impact-card-seal">
-                    <ShieldCheck size={13} strokeWidth={1.8} aria-hidden="true" />
-                    <span>PFA Approved &middot; 74+ verified NGO shelters</span>
-                  </div>
-                </div>
-                <div className="sp-impact-card-map">
-                  <MapView isMini zoom={11} height="148px" showControls={false} />
-                </div>
-              </div>
             </div>
 
             {/* Right Column: Layered Biryani Medallion + Active Dispatch + Map */}
