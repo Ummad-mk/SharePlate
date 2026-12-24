@@ -345,10 +345,10 @@
   overflow: hidden;
   padding-block: clamp(1.75rem, 3.2vw, 2.75rem) clamp(2rem, 3.5vw, 3rem);
   background:
-    radial-gradient(ellipse 58% 52% at 78% 45%, rgba(20, 32, 56, 0.42), transparent 68%),
-    radial-gradient(ellipse 50% 45% at 15% 15%, rgba(201, 53, 30, 0.28), transparent 65%),
-    #8E1B2B;
-  border-bottom: 4px solid #142038;
+    radial-gradient(ellipse 58% 52% at 78% 45%, rgba(188, 47, 33, 0.2), transparent 68%),
+    radial-gradient(ellipse 50% 45% at 15% 15%, rgba(24, 70, 139, 0.24), transparent 65%),
+    #0E6F73;
+  border-bottom: 4px solid #BC2F21;
 }
 
 .sp-editorial-hero .sp-heritage-backdrop {
@@ -470,7 +470,7 @@
 .sp-editorial-subtitle {
   font-size: clamp(0.95rem, 1.15vw, 1.0625rem);
   line-height: 1.62;
-  color: #F7DCE0;
+  color: #E0F2F1;
   max-width: 48ch;
   margin: 0 0 var(--space-6, 1.5rem);
 }
@@ -981,7 +981,7 @@
   position: relative;
   overflow: hidden;
   background: var(--bg-band-fresh);
-  border-bottom: 1px solid #C6D4E6;
+  border-bottom: 1px solid #B6D7D5;
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
@@ -1548,8 +1548,8 @@
 .sp-how-timeline-pill {
   padding: 0.28rem 0.9rem;
   border-radius: var(--radius-pill, 9999px);
-  background: #F7DCE0;
-  border: 1px solid #DFB3BB;
+  background: #F9ECEC;
+  border: 1px solid #DFB0AE;
   font-family: var(--font-sans);
   font-size: 0.74rem;
   font-weight: 700;
@@ -1613,7 +1613,7 @@
   position: relative;
   padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
   background: var(--bg-band-warm);
-  border-block: 1px solid #EBC6CD;
+  border-block: 1px solid #E8C5C3;
 }
 
 .sp-roles-grid {
@@ -2929,7 +2929,7 @@
   width: 100%;
   height: 6px;
   border-radius: 9999px;
-  background: #E8EEF6;
+  background: #E2F1F0;
   border: 1px solid #D8C4A0;
   overflow: hidden;
 }
@@ -3054,24 +3054,24 @@
 }
 
 .sp-hb--primary.sp-hb--hero .sp-hb-mid {
-  background-color: #FFFFFF;
+  background-color: #BC2F21;
   background-image: none;
 }
 
 .sp-hb--primary.sp-hb--hero .sp-hb-mid-rails {
-  border-top: 1.65px solid #F7DCE0;
-  border-bottom: 1.65px solid #F7DCE0;
-  box-shadow: inset 0 4px 0 -3px #8E1B2B, inset 0 -4px 0 -3px #8E1B2B;
+  border-top: 1.65px solid #FFD9D4;
+  border-bottom: 1.65px solid #FFD9D4;
+  box-shadow: inset 0 4px 0 -3px #F9ECEC, inset 0 -4px 0 -3px #F9ECEC;
 }
 
 .sp-hb--outline.sp-hb--hero .sp-hb-mid {
-  background-color: #142038;
+  background-color: #FFFFFF;
   background-image: none;
 }
 
 .sp-hb--outline.sp-hb--hero .sp-hb-mid-rails {
-  border-top: 1.6px solid #F7DCE0;
-  border-bottom: 1.6px solid #F7DCE0;
+  border-top: 1.6px solid #0E6F73;
+  border-bottom: 1.6px solid #0E6F73;
   box-shadow: none;
 }
 
@@ -3109,11 +3109,11 @@
 }
 
 .sp-hb--primary.sp-hb--hero .sp-hb-label {
-  color: #8E1B2B;
+  color: #FFFFFF;
 }
 
 .sp-hb--outline.sp-hb--hero .sp-hb-label {
-  color: #FFFFFF;
+  color: #0B5255;
 }
 
 .sp-hb--hero .sp-hb-sub {
@@ -3124,21 +3124,21 @@
 }
 
 .sp-hb--primary.sp-hb--hero .sp-hb-sub {
-  color: #525B6E;
+  color: #FFD9D4;
 }
 
 .sp-hb--outline.sp-hb--hero .sp-hb-sub {
-  color: #F7DCE0;
+  color: #8F1D2C;
 }
 
 /* --- D. Full-Screen Home Loader (.sp-khatam-loader--home) --- */
 .sp-khatam-loader--home.sp-heritage-loader-screen {
   min-height: 100dvh;
-  background-color: #FDFCFA;
+  background-color: #FCFBF8;
   background-size: auto, 61px 61px;
   background-image:
-    radial-gradient(circle at 50% 42%, rgba(253, 252, 250, 0.94), rgba(253, 252, 250, 0.15) 58%, transparent 80%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='61' height='61' viewBox='0 0 61 61' fill='none' stroke='%238E1B2B' stroke-opacity='0.14' stroke-width='0.75'%3E%3Crect x='19' y='19' width='23' height='23'/%3E%3Crect x='19' y='19' width='23' height='23' transform='rotate(45 30.5 30.5)'/%3E%3Cpath d='M30.5 0V10M30.5 51V61M0 30.5H10M51 30.5H61'/%3E%3Cpath d='M0 0L10 10M61 0L51 10M0 61L10 51M61 61L51 51'/%3E%3C/svg%3E");
+    radial-gradient(circle at 50% 42%, rgba(252, 251, 248, 0.94), rgba(252, 251, 248, 0.15) 58%, transparent 80%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='61' height='61' viewBox='0 0 61 61' fill='none' stroke='%230E6F73' stroke-opacity='0.14' stroke-width='0.75'%3E%3Crect x='19' y='19' width='23' height='23'/%3E%3Crect x='19' y='19' width='23' height='23' transform='rotate(45 30.5 30.5)'/%3E%3Cpath d='M30.5 0V10M30.5 51V61M0 30.5H10M51 30.5H61'/%3E%3Cpath d='M0 0L10 10M61 0L51 10M0 61L10 51M61 61L51 51'/%3E%3C/svg%3E");
   padding: clamp(1rem, 2.5dvh, 2rem) 1rem;
   display: flex;
   align-items: center;
@@ -3147,8 +3147,8 @@
 
 .sp-khatam-loader--home .sp-loader-frame {
   inset: clamp(10px, 2vw, 20px);
-  border: 1px solid #8E1B2B;
-  box-shadow: inset 0 0 0 4px #FDFCFA, inset 0 0 0 5px rgba(24, 70, 139, 0.45);
+  border: 1px solid #0E6F73;
+  box-shadow: inset 0 0 0 4px #FCFBF8, inset 0 0 0 5px rgba(188, 47, 33, 0.45);
 }
 
 .sp-loader-corner--home {
@@ -3227,7 +3227,7 @@
 
 .sp-khatam-loader--home .sp-loader-bar-track {
   height: 12px;
-  background: #E8EEF6;
+  background: #E2F1F0;
   border: 1px solid #CBB28A;
 }
 
@@ -3319,7 +3319,7 @@
 
 /* --- F. Safety & Dignity Assurance --- */
 .sp-safety-bricks {
-  background-color: #E8EEF6;
+  background-color: #E2F1F0;
   padding-block: clamp(2.75rem, 4.5vw, 4rem);
 }
 
@@ -3458,7 +3458,7 @@
 
 /* --- H. Closing Invitation (.sp-final-cta-section) --- */
 .sp-final-cta-section {
-  background-color: #FDFCFA;
+  background-color: #FCFBF8;
   padding-block: clamp(2.75rem, 4.5vw, 3.25rem) clamp(2.75rem, 4.5vw, 3rem);
 }
 
@@ -3560,10 +3560,10 @@
 
 .sp-final-pill--primary {
   min-width: 159px;
-  background: #C9351E;
+  background: #BC2F21;
   color: #FFFFFF;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(201, 53, 30, 0.3);
+  box-shadow: 0 4px 12px rgba(188, 47, 33, 0.3);
 }
 
 .sp-final-pill--outline {
@@ -3584,7 +3584,7 @@
 }
 
 .sp-heritage-footer--home {
-  background: radial-gradient(ellipse 62% 80% at 50% 42%, #1E3259 0%, #142038 100%) !important;
+  background: radial-gradient(ellipse 62% 80% at 50% 42%, #0E6F73 0%, #0F2D30 100%) !important;
   padding-bottom: 20px;
 }
 
@@ -3622,8 +3622,8 @@
   padding: 0 12px;
   border: 1px solid #9A7840;
   border-radius: 4px;
-  box-shadow: inset 0 0 0 2px #142038, inset 0 0 0 3px rgba(247, 220, 224, 0.65);
-  color: #F7DCE0;
+  box-shadow: inset 0 0 0 2px #0F2D30, inset 0 0 0 3px rgba(188, 47, 33, 0.75);
+  color: #FFD9D4;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.055em;

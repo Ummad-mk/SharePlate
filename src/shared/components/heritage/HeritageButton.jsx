@@ -4,10 +4,10 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#FFFFFF' : '#142038';
-    const strokeOuter = isPrimary ? '#F7DCE0' : '#F7DCE0';
-    const strokeInner = isPrimary ? '#8E1B2B' : '#FFFFFF';
-    const accent = isPrimary ? '#8E1B2B' : '#F7DCE0';
+    const fill = isPrimary ? '#BC2F21' : '#FFFFFF';
+    const strokeOuter = isPrimary ? '#FFD9D4' : '#0E6F73';
+    const strokeInner = isPrimary ? '#F9ECEC' : '#18468B';
+    const accent = isPrimary ? '#FFD9D4' : '#BC2F21';
 
     return (
       <svg
@@ -135,7 +135,7 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
 /**
  * Bespoke gold/cream fork + floral rosette plate + knife icon matching the reference primary CTA.
  */
-export function DonatePlateIcon({ size = 34, color = '#8E1B2B' }) {
+export function DonatePlateIcon({ size = 34, color = '#FFFDF5' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 42 36" fill="none" aria-hidden="true">
       {/* Fork left */}
@@ -157,7 +157,7 @@ export function DonatePlateIcon({ size = 34, color = '#8E1B2B' }) {
             fillOpacity="0.92"
           />
         ))}
-        <circle cx="0" cy="0" r="1.6" fill="#FFFFFF" stroke={color} strokeWidth="0.75" />
+        <circle cx="0" cy="0" r="1.6" fill="#BC2F21" stroke={color} strokeWidth="0.75" />
       </g>
       {/* Knife right */}
       <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
