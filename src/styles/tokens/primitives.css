@@ -3,12 +3,12 @@
    ========================================================================== */
 
 :root {
-  /* Warm Paper & Ink Neutrals (Sand) */
+  /* Alabaster & Sea-Glass Neutrals */
   --sand-0: #FFFFFF;
-  --sand-50: #FBF6EC;
-  --sand-100: #F3EADA;
-  --sand-200: #E3D6BF;
-  --sand-300: #D1BFA2;
+  --sand-50: #FCFBF8;
+  --sand-100: #E2F1F0;
+  --sand-200: #CFE0DF;
+  --sand-300: #A5C2C1;
   --sand-500: #6D6558;
   --sand-700: #534C41;
   --sand-900: #1E1A16;

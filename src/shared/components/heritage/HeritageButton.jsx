@@ -4,10 +4,10 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#BD4A25' : '#FCF9F2';
-    const strokeOuter = isPrimary ? '#E2B862' : '#B99260';
-    const strokeInner = isPrimary ? '#F5D896' : '#C6613A';
-    const accent = isPrimary ? '#F2C97D' : '#BA4924';
+    const fill = isPrimary ? '#D14111' : '#FFFFFF';
+    const strokeOuter = isPrimary ? '#FFE0D4' : '#0B3B2E';
+    const strokeInner = isPrimary ? '#FFF3ED' : '#125241';
+    const accent = isPrimary ? '#FFE0D4' : '#D14111';
 
     return (
       <svg
@@ -135,15 +135,15 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
 /**
  * Bespoke gold/cream fork + floral rosette plate + knife icon matching the reference primary CTA.
  */
-export function DonatePlateIcon({ size = 34 }) {
+export function DonatePlateIcon({ size = 34, color = '#FFFDF5' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 42 36" fill="none" aria-hidden="true">
       {/* Fork left */}
-      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
       {/* Ornate plate */}
-      <circle cx="22" cy="18" r="11.5" stroke="#F6DEAC" strokeWidth="1.45" />
-      <circle cx="22" cy="18" r="8.6" stroke="#F6DEAC" strokeWidth="0.85" strokeDasharray="1.8 1.5" />
+      <circle cx="22" cy="18" r="11.5" stroke={color} strokeWidth="1.45" />
+      <circle cx="22" cy="18" r="8.6" stroke={color} strokeWidth="0.85" strokeDasharray="1.8 1.5" />
       <g transform="translate(22 18)">
         {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
           <ellipse
@@ -153,14 +153,14 @@ export function DonatePlateIcon({ size = 34 }) {
             rx="1.25"
             ry="2.3"
             transform={`rotate(${deg})`}
-            fill="#F6DEAC"
+            fill={color}
             fillOpacity="0.92"
           />
         ))}
-        <circle cx="0" cy="0" r="1.6" fill="#BD4A25" stroke="#F6DEAC" strokeWidth="0.75" />
+        <circle cx="0" cy="0" r="1.6" fill="#BC2F21" stroke={color} strokeWidth="0.75" />
       </g>
       {/* Knife right */}
-      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke="#F6DEAC" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
@@ -229,6 +229,8 @@ export function HeritageButton({
     .filter(Boolean)
     .join(' ');
 
+  const flourishColor = variant === 'primary' ? '#FFE0D4' : '#D14111';
+
   const inner = (
     <>
       <CartoucheCap side="start" variant={variant} appearance={appearance} />
@@ -244,9 +246,13 @@ export function HeritageButton({
             <span className="sp-hb-label">{children}</span>
             {subtitle ? <span className="sp-hb-sub">{subtitle}</span> : null}
             {flourish ? (
-              <svg className="sp-hb-flourish" width="54" height="6" viewBox="0 0 54 6" fill="none" aria-hidden="true">
-                <path d="M2 3 H20 C22 1 24 5 27 3 C30 5 32 1 34 3 H52" stroke="#F4D594" strokeWidth="0.75" strokeOpacity="0.82" strokeLinecap="round" />
-                <circle cx="27" cy="3" r="1.2" fill="#F4D594" fillOpacity="0.9" />
+              <svg className="sp-hb-flourish" width="84" height="9" viewBox="0 0 84 9" fill="none" aria-hidden="true">
+                <path d="M2 4.5 H26 C29 1.5 32 7.5 36 4.5 H48 C52 7.5 55 1.5 58 4.5 H82" stroke={flourishColor} strokeWidth="0.85" strokeOpacity="0.85" strokeLinecap="round" />
+                <path d="M42 1 L45 4.5 L42 8 L39 4.5 Z" fill={flourishColor} fillOpacity="0.95" />
+                <circle cx="33" cy="4.5" r="1" fill={flourishColor} />
+                <circle cx="51" cy="4.5" r="1" fill={flourishColor} />
+                <circle cx="22" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
+                <circle cx="62" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
               </svg>
             ) : null}
           </span>

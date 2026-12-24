@@ -1,22 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, MapPin, Package, Utensils } from 'lucide-react';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { HeritageButton } from './HeritageButton.jsx';
 import { MehrabImageFrame } from './MehrabImageFrame.jsx';
-
-const URDU_AREAS = {
-  'Model Town': 'ماڈل ٹاؤن',
-  'Gulberg III': 'گلبرگ',
-  Gulberg: 'گلبرگ',
-  'Walled City': 'اندرون لاہور',
-  'DHA Phase 5': 'ڈی ایچ اے',
-  DHA: 'ڈی ایچ اے',
-  'Johar Town': 'جوہر ٹاؤن',
-  'Bahria Town': 'بحریہ ٹاؤن',
-  Lahore: 'لاہور',
-};
 
 function getCategoryLabel(item) {
   if (item.isWeddingSurplus) return 'WEDDING FEAST';
@@ -37,7 +24,6 @@ export function HeritageDonationCard({
   onClaim,
   className = '',
 }) {
-  const { lang } = useLanguage();
   const [countdown, setCountdown] = useState(() => formatCountdown(item.safeUntil));
 
   useEffect(() => {
@@ -50,7 +36,6 @@ export function HeritageDonationCard({
 
   const isUrgent = countdown.isExpired || countdown.isUrgent;
   const area = item.areaName || 'Lahore';
-  const urduArea = URDU_AREAS[area] || '';
   const donorName = item.donor?.name || 'Verified Partner';
   const categoryLabel = getCategoryLabel(item);
 
@@ -77,12 +62,6 @@ export function HeritageDonationCard({
         <div className="sp-hd-area-pill">
           <span className="sp-hd-area-dot" aria-hidden="true" />
           <span>{area}</span>
-          {lang === 'ur' && urduArea ? (
-            <>
-              <span className="sp-hd-area-sep" aria-hidden="true">&bull;</span>
-              <span className="sp-hd-area-ur" lang="ur">{urduArea}</span>
-            </>
-          ) : null}
         </div>
 
         <h4 className="sp-hd-title">{item.title}</h4>

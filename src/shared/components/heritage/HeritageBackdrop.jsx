@@ -1,13 +1,15 @@
 import { MughalSpandrel } from './MughalSpandrel.jsx';
+import { BotanicalSprig } from './BotanicalSprig.jsx';
 import { LahoreMonumentWatermark } from './LahoreMonumentWatermark.jsx';
 
 /**
  * Reusable Lahore heritage backdrop layer combining Mughal floral spandrel arches
- * in the upper corners and fine architectural etchings of Badshahi Mosque & Lahore Fort
- * along the bottom horizon.
+ * (or soft botanical leaf sprigs) in the upper corners and fine architectural etchings
+ * of Badshahi Mosque & Lahore Fort along the bottom horizon.
  */
 export function HeritageBackdrop({
   showSpandrels = true,
+  showBotanical = false,
   showMonuments = true,
   className = '',
 }) {
@@ -17,6 +19,12 @@ export function HeritageBackdrop({
         <>
           <MughalSpandrel side="start" />
           <MughalSpandrel side="end" />
+        </>
+      ) : null}
+      {showBotanical ? (
+        <>
+          <BotanicalSprig side="start" />
+          <BotanicalSprig side="end" />
         </>
       ) : null}
       {showMonuments ? (

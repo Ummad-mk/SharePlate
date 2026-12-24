@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
   <!-- Octagonal Muhr seal emblem -->
-  <polygon points="58.79,43.10 43.10,58.79 20.90,58.79 5.21,43.10 5.21,20.90 20.90,5.21 43.10,5.21 58.79,20.90" fill="#18468B" stroke="#B87D14" stroke-width="2.5" stroke-linejoin="miter"/>
-  <polygon points="52.5,40.5 40.5,52.5 23.5,52.5 11.5,40.5 11.5,23.5 23.5,11.5 40.5,11.5 52.5,23.5" stroke="#F7F3EA" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 2.5"/>
+  <polygon points="58.79,43.10 43.10,58.79 20.90,58.79 5.21,43.10 5.21,20.90 20.90,5.21 43.10,5.21 58.79,20.90" fill="#18468B" stroke="#0E6F73" stroke-width="2.5" stroke-linejoin="miter"/>
+  <polygon points="52.5,40.5 40.5,52.5 23.5,52.5 11.5,40.5 11.5,23.5 23.5,11.5 40.5,11.5 52.5,23.5" stroke="#FCFBF8" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 2.5"/>
   <!-- Sharing bowl arc inside Muhr -->
-  <path d="M19 34C19 41.18 24.82 47 32 47C39.18 47 45 41.18 45 34H19Z" fill="#E8A838"/>
+  <path d="M19 34C19 41.18 24.82 47 32 47C39.18 47 45 41.18 45 34H19Z" fill="#BC2F21"/>
   <!-- Fresh sprout / Khatam diamond above bowl -->
-  <rect x="28" y="19" width="8" height="8" transform="rotate(45 32 23)" fill="#F7F3EA"/>
+  <rect x="28" y="19" width="8" height="8" transform="rotate(45 32 23)" fill="#FCFBF8"/>
   <circle cx="32" cy="23" r="1.8" fill="#0E6F73"/>
 </svg>

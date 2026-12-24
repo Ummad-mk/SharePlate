@@ -94,13 +94,6 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: -0.025em;
 }
 
-[lang="ur"],
-.ur-text {
-  font-family: var(--font-urdu);
-  line-height: 2.15;
-  letter-spacing: normal;
-}
-
 h1, h2, h3 {
   text-wrap: balance;
 }
@@ -293,14 +286,14 @@ p { margin-bottom: var(--space-xs); }
 }
 
 .btn-primary {
-  background: var(--action-accent-bg);
-  color: var(--action-accent-fg);
-  font-weight: 600;
+  background: var(--brand-saffron);
+  color: var(--brand-saffron-fg);
+  font-weight: 700;
 }
 
 .btn-primary:hover {
-  background: var(--action-accent-hover);
-  color: var(--action-accent-fg);
+  background: var(--brand-saffron-hover);
+  color: var(--brand-saffron-fg);
 }
 
 .btn-green {
@@ -766,123 +759,159 @@ dialog.modal::backdrop {
   top: 0;
   z-index: 201; /* Always above backdrop (190) and drawer (200) so navbar stays clickable */
   height: var(--navbar-height);
-  background: var(--color-bg);
-  border-bottom: 1px solid var(--color-border);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-fast);
-  will-change: transform;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color var(--transition-normal), border-color var(--transition-normal), box-shadow var(--transition-fast);
 }
 
-.navbar.nav-hidden {
+.navbar.nav-hidden:not(:focus-within) {
   transform: translateY(-100%);
 }
 
 .navbar.nav-scrolled {
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
-}
-
-[data-theme="dark"] .navbar {
-  background: var(--color-bg);
+  box-shadow: var(--shadow-sm);
 }
 
 .nav-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-md);
   height: 100%;
 }
 
 .brand-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-xs);
-  font-family: var(--font-heading);
-  font-size: var(--font-size-xl);
-  font-weight: 800;
-  color: var(--color-primary);
+  gap: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-strong);
   text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  border-radius: var(--radius-sm);
 }
 
-[data-theme="dark"] .brand-logo {
-  color: #FFFFFF;
+.brand-logo:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 4px;
 }
 
 .brand-logo-img,
 .logo-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   object-fit: contain;
-  border: 1px solid var(--color-border);
-  transition: border-color var(--transition-fast);
 }
 
 .logo-icon {
   background: var(--color-primary);
   color: var(--color-saffron);
-}
-
-.brand-logo:hover .brand-logo-img,
-.brand-logo:hover .logo-icon {
-  border-color: var(--color-primary);
+  border-radius: var(--radius-full);
 }
 
 .logo-text {
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  line-height: 1;
 }
 
 .logo-text span {
-  color: var(--color-saffron);
+  color: var(--action-primary-bg);
 }
 
 .nav-menu {
   display: none;
   align-items: center;
-  gap: var(--space-lg);
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .nav-link {
+  display: inline-flex;
+  align-items: center;
   font-size: var(--font-size-sm);
   font-weight: 500;
-  color: var(--color-text-secondary);
+  color: var(--text-default);
   position: relative;
-  padding-block: var(--space-2xs);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-btn);
+  white-space: nowrap;
+  transition: color var(--transition-fast), background-color var(--transition-fast);
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: var(--color-primary);
+.nav-link:hover {
+  color: var(--text-strong);
+  background: var(--bg-sunken);
 }
 
-.nav-link.active::after {
+.nav-link:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+.nav-link.active,
+.nav-link[aria-current="page"] {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.nav-link.active::after,
+.nav-link[aria-current="page"]::after {
   content: '';
   position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 100%;
+  bottom: 2px;
+  left: 0.65rem;
+  right: 0.65rem;
   height: 2px;
-  background: var(--color-primary);
+  background: var(--action-primary-bg);
   border-radius: var(--radius-full);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
-@media (min-width: 900px) {
+.sp-nav-login-btn {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-default);
+  font-weight: 500;
+}
+
+.sp-nav-login-btn:hover {
+  background: var(--bg-sunken);
+  color: var(--text-strong);
+  box-shadow: none;
+}
+
+.nav-actions .btn-sm {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 0.875rem;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
   .nav-menu {
     display: flex;
   }
 }
 
-@media (max-width: 899px) {
-  .nav-actions > a.btn:not(.nav-back-btn),
-  .nav-actions > button.btn:not(.btn-icon):not(.hamburger-btn) {
+@media (max-width: 1079px) {
+  .navbar:not(.sp-auth-navbar) .nav-actions > a.btn:not(.nav-back-btn),
+  .navbar:not(.sp-auth-navbar) .nav-actions > button.btn:not(.btn-icon):not(.hamburger-btn),
+  .navbar:not(.sp-auth-navbar) .sp-user-chip {
     display: none !important;
   }
 }
@@ -893,14 +922,27 @@ dialog.modal::backdrop {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-btn);
   gap: 5px;
   background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
 }
 
-@media (min-width: 900px) {
+.hamburger-btn:hover {
+  background: var(--bg-sunken);
+}
+
+.hamburger-btn:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1080px) {
   .hamburger-btn {
     display: none;
   }

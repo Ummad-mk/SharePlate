@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 
 function LoaderCornerScroll({ corner, ornate = false }) {
   if (ornate) {
@@ -114,13 +113,11 @@ export function KhatamLoader({
   fullScreen = false,
   home = false,
   label = 'SharePlate',
-  urduLabel = 'شیئر پلیٹ',
   statusText = 'Loading food rescue feed...',
   tagline = 'Community Food Rescue · PFA Aligned',
   progress,
   className = '',
 }) {
-  const { lang } = useLanguage();
   const [autoProgress, setAutoProgress] = useState(18);
 
   useEffect(() => {
@@ -134,7 +131,6 @@ export function KhatamLoader({
   const pct = progress != null ? progress : autoProgress;
   const outerPetals = Array.from({ length: 16 }, (_, i) => i * 22.5);
   const innerPetals = Array.from({ length: 12 }, (_, i) => i * 30);
-  const showUrdu = Boolean(urduLabel && (home || lang === 'ur'));
 
   return (
     <div
@@ -423,11 +419,6 @@ export function KhatamLoader({
         </div>
 
         <div className="sp-loader-wordmark">{label}</div>
-        {showUrdu ? (
-          <div className="sp-khatam-loader__urdu ur-text" lang="ur" dir="rtl">
-            {urduLabel}
-          </div>
-        ) : null}
 
         <div className="sp-loader-tagline">
           {home ? (

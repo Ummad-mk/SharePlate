@@ -21,7 +21,6 @@ import {
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar } from '@/shared/components/ui';
 import {
@@ -32,7 +31,6 @@ import {
   HeritageBackdrop,
   HeritageButton,
   HeritageDonationCard,
-  HeritageEyebrow,
   ImpactArchwayIcon,
   ImpactBowlIcon,
   ImpactBuildingIcon,
@@ -46,7 +44,6 @@ import {
   MehrabImageFrame,
   MuhrSeal,
   OrnateTrustCard,
-  PageCornerArches,
   SafetyApprovalStamp,
   ShamianaIcon,
   ShelterHomeIcon,
@@ -54,16 +51,6 @@ import {
 } from '@/shared/components/heritage';
 
 const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.jpg';
-
-const URDU_AREAS = {
-  'Model Town': 'ماڈل ٹاؤن',
-  'Gulberg III': 'گلبرگ',
-  'Gulberg': 'گلبرگ',
-  'Walled City': 'اندرون لاہور',
-  'DHA': 'ڈی ایچ اے',
-  'Johar Town': 'جوہر ٹاؤن',
-  'Bahria Town': 'بحریہ ٹاؤن',
-};
 
 const TESTIMONIALS = [
   {
@@ -145,7 +132,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: Utensils,
     badge: 'Kitchens & Hosts',
-    urduBadge: 'باورچی خانے اور ہال',
     title: 'Donate Surplus Food',
     desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact PDFs.',
     points: ['30-second batch posting', 'Wedding Mode scheduling', 'Smart shelter split matching'],
@@ -158,7 +144,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: ShieldCheck,
     badge: 'Shelters & NGOs',
-    urduBadge: 'فلاحی ادارے اور شیلٹرز',
     title: 'Claim Verified Meals',
     desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portions.',
     points: ['Zero cost to verified NGOs', '4-digit OTP handover chit', 'Temperature check proof'],
@@ -171,7 +156,6 @@ const ROLE_PATHWAYS = [
   {
     Icon: Bike,
     badge: 'Community Riders',
-    urduBadge: 'رضاکار بائیکرز',
     title: 'Deliver Rescue Routes',
     desc: 'Students and local volunteers accept nearby pickup-to-shelter missions with live GPS sharing.',
     points: ['Night-shift dispatch view', 'Short 2–5 km Lahore hops', 'Verified rescue milestones'],
@@ -242,7 +226,6 @@ function LiveStripCard({ item }) {
 
 export default function HomePage() {
   const { donations, impact } = useDonations();
-  const { lang, t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
   const [slideIdx, setSlideIdx] = useState(0);
@@ -308,23 +291,15 @@ export default function HomePage() {
     <PublicLayout>
       {/* 1. Warm Sandstone Editorial Heritage Split Hero */}
       <section className="sp-editorial-hero sp-lantern-focal" aria-labelledby="hero-heading">
-        <HeritageBackdrop showSpandrels showMonuments />
+        <HeritageBackdrop showSpandrels={false} showBotanical showMonuments />
 
         <div className="container">
           <div className="sp-editorial-hero-grid">
             {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
-              <HeritageEyebrow className="sp-eb-wrap--start">
-                {t('heroEyebrow')}
-              </HeritageEyebrow>
-
               <h1 id="hero-heading" className="sp-editorial-h1">
-                {t('heroTitle')}
+                Good food deserves a plate, not a bin.
               </h1>
-
-              <p className="sp-editorial-subtitle">
-                {t('heroSubtitle')}
-              </p>
 
               <div className="sp-editorial-ctas">
                 <HeritageButton
@@ -332,54 +307,21 @@ export default function HomePage() {
                   variant="primary"
                   size="lg"
                   appearance="hero"
-                  icon={<DonatePlateIcon size={40} />}
-                  subtitle={
-                    <span className="sp-hb-bilingual" dir="ltr">
-                      <bdi lang="ur" dir="rtl" className="ur-text">عطیہ طعام</bdi>
-                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
-                      <bdi lang="en" dir="ltr">Share Surplus</bdi>
-                    </span>
-                  }
+                  icon={<DonatePlateIcon size={26} />}
+                  flourish
                 >
-                  {t('donateFood')}
+                  Donate food
                 </HeritageButton>
                 <HeritageButton
                   to="/receiver/feed"
                   variant="outline"
                   size="lg"
                   appearance="hero"
-                  icon={<FindRosetteIcon size={34} />}
-                  subtitle={
-                    <span className="sp-hb-bilingual" dir="ltr">
-                      <bdi lang="ur" dir="rtl" className="ur-text">کھانا تلاش کریں</bdi>
-                      <span className="sp-hb-dot" aria-hidden="true">&bull;</span>
-                      <bdi lang="en" dir="ltr">Explore Feed</bdi>
-                    </span>
-                  }
+                  icon={<FindRosetteIcon size={22} />}
+                  flourish
                 >
-                  {t('findFood')}
+                  Find food
                 </HeritageButton>
-              </div>
-
-              <div className="sp-impact-map-card">
-                <div>
-                  <div className="sp-impact-card-num tabular-nums">
-                    {(impact.mealsSaved || 14850).toLocaleString()}
-                  </div>
-                  <div className="sp-impact-card-label">Meals rescued across Lahore</div>
-                  <div className="sp-impact-card-meta">
-                    <Clock size={13} strokeWidth={1.8} aria-hidden="true" />
-                    <span>45 min average rescue time</span>
-                  </div>
-                  <hr className="sp-impact-card-rule" />
-                  <div className="sp-impact-card-seal">
-                    <ShieldCheck size={13} strokeWidth={1.8} aria-hidden="true" />
-                    <span>PFA Approved &middot; 74+ verified NGO shelters</span>
-                  </div>
-                </div>
-                <div className="sp-impact-card-map">
-                  <MapView isMini zoom={11} height="148px" showControls={false} />
-                </div>
               </div>
             </div>
 
@@ -395,14 +337,13 @@ export default function HomePage() {
 
               <div className="sp-dispatch-board">
                 <div className="sp-dispatch-board-head">
-                  <span>{t('activeDispatch')} &middot; {availableDonations.length} live now</span>
+                  <span>Active dispatch &middot; {availableDonations.length} live now</span>
                   <span>{availableDonations.length} active</span>
                 </div>
 
                 {(availableDonations.length > 0 ? availableDonations.slice(0, 2) : []).map((item, idx) => {
                   const cd = formatCountdown(item.safeUntil);
                   const area = item.areaName || 'Lahore';
-                  const urduArea = URDU_AREAS[area];
                   const shortId = String(item.id || '').slice(-8).toUpperCase();
                   return (
                     <Link
@@ -420,7 +361,6 @@ export default function HomePage() {
                         <div className="sp-dispatch-title">{item.title}</div>
                         <div className="sp-dispatch-sub">
                           {area}
-                          {lang === 'ur' && urduArea ? ` • ${urduArea}` : ''}
                           <br />
                           {item.quantity} &middot; {cd.text}
                         </div>
@@ -511,18 +451,6 @@ export default function HomePage() {
       <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow
-              variant="pipeline"
-              subtitle={
-                <span className="sp-eb-bilingual" dir="ltr">
-                  <bdi lang="ur" dir="rtl" className="ur-text">مہمان نوازی</bdi>
-                  <span className="sp-eb-sub-dot" aria-hidden="true">&bull;</span>
-                  <bdi lang="en" dir="ltr">MEHMAN-NAWAZI IN ACTION</bdi>
-                </span>
-              }
-            >
-              Three-step pipeline &mdash; community in action
-            </HeritageEyebrow>
             <h2 id="how-heading" className="sp-how-title">
               How SharePlate works
             </h2>
@@ -584,9 +512,6 @@ export default function HomePage() {
       <section className="sp-roles-section" aria-labelledby="roles-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow>
-              Role-based portals &mdash; mehman-nawazi in action
-            </HeritageEyebrow>
             <h2 id="roles-heading" className="sp-how-title">
               Built for every part of the rescue
             </h2>
@@ -622,12 +547,6 @@ export default function HomePage() {
                       </span>
                       <span className="sp-role-bilingual-pill">
                         <span>{item.badge}</span>
-                        {lang === 'ur' && item.urduBadge ? (
-                          <>
-                            <span aria-hidden="true">&bull;</span>
-                            <span lang="ur">{item.urduBadge}</span>
-                          </>
-                        ) : null}
                       </span>
                     </div>
 
@@ -815,7 +734,6 @@ export default function HomePage() {
 
       {/* 8. Stories of Hope — Ornate Heritage Testimonial Carousel */}
       <section className="sp-stories-section" aria-labelledby="stories-heading">
-        <PageCornerArches size="sm" />
         <div className="sp-stories-bg-deco" aria-hidden="true">
           <img
             src="/assets/heritage/lahore-fort.png"
@@ -827,9 +745,6 @@ export default function HomePage() {
 
         <div className="container">
           <div className="sp-stories-header">
-            <HeritageEyebrow>
-              Community voices &mdash; mehman-nawazi in action
-            </HeritageEyebrow>
             <h2 id="stories-heading" className="sp-how-title">
               Stories of hope
             </h2>
@@ -951,9 +866,6 @@ export default function HomePage() {
       <section className="section-wrapper sp-sunken-band" aria-labelledby="map-preview-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow>
-              Live Lahore coverage
-            </HeritageEyebrow>
             <h2 id="map-preview-heading" className="sp-how-title">
               Active food pins near you
             </h2>

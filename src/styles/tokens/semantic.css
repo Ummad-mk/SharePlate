@@ -1,84 +1,90 @@
 /* ==========================================================================
    SharePlate Lahore Semantic Tokens
-   Light Mode: Kashi & Vellum (Wazir Khan Editorial)
-   Dark Mode:  Androon Nocturne (Night-Shift Lahore Telemetry)
+   Light Mode: Porcelain, Deep Botanical Pine & Ember Persimmon
    ========================================================================== */
 
 :root {
-  /* Surfaces — Warm Sandstone & Parchment */
-  --bg-canvas: #FAF5EA;
-  --bg-surface: #FFFDF8;
+  /* Surfaces — Warm Porcelain, Soft Linen & Pure White */
+  --bg-canvas: #FBF9F5;
+  --bg-surface: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-sunken: #F2EADB;
-  --bg-surface-hover: #F5EFE2;
-  --bg-inverse: #1C1512;
+  --bg-sunken: #F2EDE4;
+  --bg-surface-hover: #EAE2D6;
+  --bg-hero-block: #0B3B2E;
+  --bg-band-warm: #FFF3ED;
+  --bg-band-fresh: #E6F3EE;
+  --bg-inverse: #0B3B2E;
 
-  /* Ink — Deep Terracotta-Bark & Warm Slate */
-  --text-strong: #2E1A12;
-  --text-display: #5B2819;
-  --text-default: #4B3E36;
-  --text-muted: #76665A;
-  --text-inverse: #FFFDF8;
-  --text-on-accent: #FFFDF8;
+  /* Ink — Obsidian Pine & Sage Slate */
+  --text-strong: #121815;
+  --text-display: #0B3B2E;
+  --text-default: #26332D;
+  --text-muted: #52605A;
+  --text-inverse: #FBF9F5;
+  --text-on-accent: #FFFFFF;
 
-  /* Borders — Soft Heritage Sand */
-  --border-subtle: #E4D8C5;
-  --border-strong: #CBBAA0;
-  --border-focus: #B84A26;
+  /* Borders — Warm Hairline Framing */
+  --border-subtle: #E5DFD5;
+  --border-strong: #0B3B2E;
+  --border-focus: #D14111;
 
-  /* Actions — Warm Burnt Terracotta + Lapis Support */
-  --action-primary-bg: #B84A26;
-  --action-primary-fg: #FFFDF8;
-  --action-primary-hover: #9B3C1D;
+  /* Actions — Deep Botanical Pine Primary + Ember Persimmon Spark */
+  --action-primary-bg: #0B3B2E;
+  --action-primary-fg: #FFFFFF;
+  --action-primary-hover: #082B21;
 
-  --action-accent-bg: #C4562C;
-  --action-accent-fg: #FFFDF8;
-  --action-accent-hover: #A64420;
+  --action-accent-bg: #D14111;
+  --action-accent-fg: #FFFFFF;
+  --action-accent-hover: #B3340B;
+
+  --brand-saffron: #D14111;
+  --brand-saffron-hover: #B3340B;
+  --brand-saffron-fg: #FFFFFF;
 
   --action-danger-bg: #B42318;
-  --action-danger-fg: #FFFDF8;
-  --action-danger-hover: #8E1B12;
+  --action-danger-fg: #FFFFFF;
+  --action-danger-hover: #911C13;
 
   /* Heritage Accents */
-  --brand-firoza: #1E6B7B;
-  --brand-brass: #C28A2E;
-  --brass-fg: #8C5C0E;
-  --lapis-50: #E8F0F7;
-  --terracotta-50: #FAECE5;
-  --telemetry-jade: #2A6F4E;
-  --lapis-glow: #2A5C8A;
-  --terracotta-glow: #C4562C;
+  --brand-firoza: #0B3B2E;
+  --brand-brass: #D14111;
+  --brass-fg: #B8350A;
+  --lapis-50: #E6F3EE;
+  --terracotta-50: #FFEFE8;
+  --telemetry-jade: #0E6B4B;
+  --lapis-glow: #125241;
+  --terracotta-glow: #D14111;
 
   /* Unified Status Vocabulary */
-  --status-available: #2A6F4E;
-  --status-available-bg: #E7F2EC;
-  --status-available-fg: #1E553B;
+  --status-available: #0E6B4B;
+  --status-available-bg: #E6F3EE;
+  --status-available-fg: #0B3B2E;
 
-  --status-urgent: #C4562C;
-  --status-urgent-bg: #FAECE5;
-  --status-urgent-fg: #933B1A;
+  --status-urgent: #D14111;
+  --status-urgent-bg: #FFEFE8;
+  --status-urgent-fg: #B8350A;
 
-  --status-claimed: #B07718;
-  --status-claimed-bg: #FCF2DC;
-  --status-claimed-fg: #7E520A;
+  --status-claimed: #125241;
+  --status-claimed-bg: #E6F3EE;
+  --status-claimed-fg: #0B3B2E;
 
-  --status-in-transit: #2A5C8A;
-  --status-in-transit-bg: #E6EFF7;
-  --status-in-transit-fg: #1D4569;
+  --status-in-transit: #1F5B4A;
+  --status-in-transit-bg: #E8F2EE;
+  --status-in-transit-fg: #124033;
 
-  --status-delivered: #2A6F4E;
-  --status-delivered-bg: #E7F2EC;
-  --status-delivered-fg: #1E553B;
+  --status-delivered: #0B3B2E;
+  --status-delivered-bg: #E6F3EE;
+  --status-delivered-fg: #0B3B2E;
 
-  --status-expired: #76665A;
-  --status-expired-bg: #EEE7DB;
-  --status-expired-fg: #54473E;
+  --status-expired: #52605A;
+  --status-expired-bg: #EDEAE4;
+  --status-expired-fg: #3A4540;
 
   /* Dark Section Theme (Impact Band, Auth Aside & Footer) */
-  --section-dark-bg: #241914;
-  --section-dark-border: #38271F;
-  --section-dark-fg: #FBF6EC;
-  --section-dark-muted: #BFAEA0;
+  --section-dark-bg: #0B3B2E;
+  --section-dark-border: #1A5745;
+  --section-dark-fg: #FBF9F5;
+  --section-dark-muted: #A6D1C3;
 
   /* Typography */
   --font-display: 'Instrument Serif', Georgia, serif;
@@ -86,7 +92,6 @@
   --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --font-urdu: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
 
   /* Type Scale Aliases */
   --font-size-xs: var(--size-12);
@@ -146,7 +151,7 @@
   --transition-bounce: 240ms cubic-bezier(0.22, 1, 0.36, 1);
 
   --container-max-width: 1240px;
-  --navbar-height: 76px;
+  --navbar-height: 64px;
   --bottom-nav-height: 64px;
   --sidebar-width: 256px;
   --z-dropdown: 50;
@@ -189,74 +194,4 @@
   --color-text-secondary: var(--text-default);
   --color-text-muted: var(--text-muted);
   --color-text-inverse: var(--text-inverse);
-}
-
-[data-theme="dark"] {
-  /* Dark Mode: Androon Nocturne (Night-Shift Lahore Telemetry) */
-  --bg-canvas: #0E1117;
-  --bg-surface: #161B24;
-  --bg-elevated: #1E2531;
-  --bg-sunken: #0A0D12;
-  --bg-surface-hover: #1E2531;
-  --bg-inverse: #F3EFE6;
-
-  --text-strong: #F3EFE6;
-  --text-display: #F6EFE2;
-  --text-default: #D4CFC4;
-  --text-muted: #949BA8;
-  --text-inverse: #12100C;
-  --text-on-accent: #12100C;
-
-  --border-subtle: #2A3342;
-  --border-strong: #3D495E;
-  --border-focus: #E8A838;
-
-  --action-primary-bg: #E8A838;
-  --action-primary-fg: #12100C;
-  --action-primary-hover: #F2B952;
-
-  --action-accent-bg: #4CD49A;
-  --action-accent-fg: #09140E;
-  --action-accent-hover: #6EE7B7;
-
-  --brand-firoza: #2DD4BF;
-  --brand-brass: #E8A838;
-  --brass-fg: #FCD37D;
-  --lapis-50: #16233B;
-  --terracotta-50: #331B16;
-  --telemetry-jade: #4CD49A;
-  --lapis-glow: #7BA8F0;
-  --terracotta-glow: #EE7A5A;
-
-  --status-available: #4CD49A;
-  --status-available-bg: #122B22;
-  --status-available-fg: #6EE7B7;
-
-  --status-urgent: #EE7A5A;
-  --status-urgent-bg: #331B16;
-  --status-urgent-fg: #FDA48A;
-
-  --status-claimed: #E8A838;
-  --status-claimed-bg: #2E2311;
-  --status-claimed-fg: #FCD37D;
-
-  --status-in-transit: #2DD4BF;
-  --status-in-transit-bg: #112A2E;
-  --status-in-transit-fg: #67E8DF;
-
-  --status-delivered: #6096F5;
-  --status-delivered-bg: #16233B;
-  --status-delivered-fg: #93BBFD;
-
-  --status-expired: #525C6E;
-  --status-expired-bg: #1C212B;
-  --status-expired-fg: #A6AEBB;
-
-  --color-danger: #F87171;
-  --color-danger-bg: #341619;
-
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.45);
-  --shadow-sm: 0 4px 10px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 10px 24px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.7);
 }

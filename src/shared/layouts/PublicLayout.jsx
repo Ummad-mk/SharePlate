@@ -1,7 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
@@ -9,17 +8,16 @@ export default function PublicLayout({ children }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const { currentUser, ROLE_DASHBOARD_ROUTES } = useAuth();
-  const { t } = useLanguage();
   const portalPath = currentUser
     ? ROLE_DASHBOARD_ROUTES[currentUser.role] || '/login'
     : '/login';
   const navLinks = [
-    { to: '/how-it-works', label: t('howItWorks') },
-    { to: '/impact', label: t('impact') },
-    { to: '/leaderboard', label: t('leaderboard') },
-    { to: '/flow-map', label: t('flowMap') },
-    { to: '/heatmap', label: t('heatmap') },
-    { to: '/about', label: t('about') },
+    { to: '/how-it-works', label: 'How it works' },
+    { to: '/impact', label: 'Impact' },
+    { to: '/leaderboard', label: 'Leaderboard' },
+    { to: '/flow-map', label: 'Flow map' },
+    { to: '/heatmap', label: 'Heatmap' },
+    { to: '/about', label: 'About us' },
   ];
 
   return (
