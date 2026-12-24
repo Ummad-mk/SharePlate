@@ -1,5 +1,4 @@
 import React from 'react';
-import { HeritageEyebrow } from '../heritage/HeritageEyebrow.jsx';
 
 export function PageHeader({
   eyebrow,
@@ -11,11 +10,7 @@ export function PageHeader({
   return (
     <header className={`sp-page-header ${className}`.trim()}>
       <div>
-        {eyebrow ? (
-        <HeritageEyebrow className={align === 'center' ? '' : 'sp-eb-wrap--start'}>
-          {eyebrow}
-        </HeritageEyebrow>
-      ) : null}
+        {eyebrow ? <div className="sp-page-eyebrow">{eyebrow}</div> : null}
         <h1 className="sp-page-title">{title}</h1>
         {subtitle ? <p className="sp-page-subtitle">{subtitle}</p> : null}
       </div>
@@ -37,11 +32,7 @@ export function SectionHeader({
         align === 'center' ? 'sp-section-header--center' : ''
       } ${className}`.trim()}
     >
-      {eyebrow ? (
-        <HeritageEyebrow className={align === 'center' ? '' : 'sp-eb-wrap--start'}>
-          {eyebrow}
-        </HeritageEyebrow>
-      ) : null}
+      {eyebrow ? <div className="sp-page-eyebrow">{eyebrow}</div> : null}
       <h2 className="sp-section-title">{title}</h2>
       {subtitle ? <p className="sp-section-subtitle">{subtitle}</p> : null}
     </div>

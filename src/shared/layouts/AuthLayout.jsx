@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Clock, Moon, ShieldCheck, Sun, Users } from 'lucide-react';
-import { useTheme } from '@/shared/context/ThemeContext.jsx';
+import { ArrowLeft, Clock, ShieldCheck, Users } from 'lucide-react';
 import { MuhrSeal } from '@/shared/components/heritage';
 
 function AuthCardCorner({ corner }) {
@@ -41,50 +40,25 @@ export default function AuthLayout({
   asideSubtitle = 'Join Lahore kitchens, verified NGOs, and volunteer riders moving warm meals from events and bakeries to neighborhood shelters.',
   children,
 }) {
-  const { theme, toggleTheme } = useTheme();
-
   return (
     <div className="sp-auth-shell">
-      <header className="navbar sp-heritage-navbar sp-auth-navbar" role="banner">
-        <div className="sp-nav-kashi-strip" aria-hidden="true" />
-        <div className="container nav-container sp-nav-container">
-          <Link to="/" className="brand-logo sp-nav-brand" aria-label="SharePlate Home">
-            <span className="sp-nav-logo-ring" aria-hidden="true">
-              <img
-                src="/assets/shareplate_mark.svg"
-                alt="SharePlate"
-                className="brand-logo-img"
-                width="32"
-                height="32"
-              />
-            </span>
-            <span className="sp-nav-brand-copy">
-              <span className="logo-text sp-nav-wordmark">
-                Share<span>Plate</span>
-              </span>
-              <span className="sp-nav-tagline">
-                Lahore Food Rescue &bull; PFA Aligned
-              </span>
+      <header className="navbar sp-auth-navbar" role="banner">
+        <div className="container nav-container">
+          <Link to="/" className="brand-logo" aria-label="SharePlate Home">
+            <img
+              src="/assets/shareplate_mark.svg"
+              alt=""
+              className="brand-logo-img"
+              width="32"
+              height="32"
+            />
+            <span className="logo-text">
+              Share<span>Plate</span>
             </span>
           </Link>
 
           <div className="nav-actions sp-auth-nav-actions">
-            <button
-              type="button"
-              className="sp-auth-theme-btn"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              onClick={toggleTheme}
-            >
-              {theme === 'dark' ? (
-                <Sun size={15} strokeWidth={1.75} />
-              ) : (
-                <Moon size={15} strokeWidth={1.75} />
-              )}
-              <span className="sp-auth-theme-label">
-                {theme === 'dark' ? 'Light' : 'Dark'}
-              </span>
-            </button>
-            <Link to={backTo} className="sp-auth-back-link">
+            <Link to={backTo} className="btn btn-outline btn-sm sp-auth-back-link">
               <ArrowLeft size={14} strokeWidth={1.85} aria-hidden="true" />
               <span>{backLabel}</span>
             </Link>

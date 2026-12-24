@@ -32,7 +32,6 @@ import {
   HeritageBackdrop,
   HeritageButton,
   HeritageDonationCard,
-  HeritageEyebrow,
   ImpactArchwayIcon,
   ImpactBowlIcon,
   ImpactBuildingIcon,
@@ -314,10 +313,6 @@ export default function HomePage() {
           <div className="sp-editorial-hero-grid">
             {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
-              <HeritageEyebrow className="sp-eb-wrap--start">
-                {t('heroEyebrow')}
-              </HeritageEyebrow>
-
               <h1 id="hero-heading" className="sp-editorial-h1">
                 {t('heroTitle')}
               </h1>
@@ -511,18 +506,6 @@ export default function HomePage() {
       <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow
-              variant="pipeline"
-              subtitle={
-                <span className="sp-eb-bilingual" dir="ltr">
-                  <bdi lang="ur" dir="rtl" className="ur-text">مہمان نوازی</bdi>
-                  <span className="sp-eb-sub-dot" aria-hidden="true">&bull;</span>
-                  <bdi lang="en" dir="ltr">MEHMAN-NAWAZI IN ACTION</bdi>
-                </span>
-              }
-            >
-              Three-step pipeline &mdash; community in action
-            </HeritageEyebrow>
             <h2 id="how-heading" className="sp-how-title">
               How SharePlate works
             </h2>
@@ -584,9 +567,6 @@ export default function HomePage() {
       <section className="sp-roles-section" aria-labelledby="roles-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow>
-              Role-based portals &mdash; mehman-nawazi in action
-            </HeritageEyebrow>
             <h2 id="roles-heading" className="sp-how-title">
               Built for every part of the rescue
             </h2>
@@ -827,9 +807,6 @@ export default function HomePage() {
 
         <div className="container">
           <div className="sp-stories-header">
-            <HeritageEyebrow>
-              Community voices &mdash; mehman-nawazi in action
-            </HeritageEyebrow>
             <h2 id="stories-heading" className="sp-how-title">
               Stories of hope
             </h2>
@@ -951,9 +928,6 @@ export default function HomePage() {
       <section className="section-wrapper sp-sunken-band" aria-labelledby="map-preview-heading">
         <div className="container">
           <div className="sp-how-header">
-            <HeritageEyebrow>
-              Live Lahore coverage
-            </HeritageEyebrow>
             <h2 id="map-preview-heading" className="sp-how-title">
               Active food pins near you
             </h2>
