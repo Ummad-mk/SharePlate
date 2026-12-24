@@ -159,10 +159,10 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 2.5rem;
-    background: radial-gradient(ellipse 68% 72% at 32% 28%, #18468B 0%, #102342 100%);
-    color: #fffbf2;
+    background: radial-gradient(ellipse 68% 72% at 32% 28%, #0E6F73 0%, #0F2F31 100%);
+    color: #fffdf5;
     padding: clamp(2.5rem, 4vw, 3.75rem);
-    border-inline-end: 1px solid rgba(244, 175, 42, 0.28);
+    border-inline-end: 1px solid rgba(255, 224, 130, 0.28);
   }
 
   .sp-auth-aside::before {
