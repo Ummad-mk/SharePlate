@@ -16,8 +16,8 @@ export function KashiMedallionRing({
   const petals = Array.from({ length: petalCount }, (_, i) => {
     const angle = (i * 360) / petalCount;
     const isAccent = i % 2 === 0;
-    const fill = isAccent ? '#FFE082' : '#BE3617';
-    const dotFill = isAccent ? '#0E6F73' : '#FFFDF5';
+    const fill = isAccent ? '#C43A1B' : '#FFFFFF';
+    const dotFill = isAccent ? '#FFFFFF' : '#18468B';
     return { angle, fill, dotFill, isAccent };
   });
 
@@ -38,23 +38,23 @@ export function KashiMedallionRing({
         cx={cx}
         cy={cy}
         r={innerR - 4}
-        stroke="#FFE082"
+        stroke="#FFFFFF"
         strokeWidth="1.4"
-        strokeOpacity="0.9"
+        strokeOpacity="0.88"
       />
       <circle
         cx={cx}
         cy={cy}
         r={innerR}
-        stroke="#BE3617"
+        stroke="#C43A1B"
         strokeWidth="1.6"
-        strokeOpacity="0.85"
+        strokeOpacity="0.9"
       />
       <circle
         cx={cx}
         cy={cy}
         r={outerR}
-        stroke="#FFE082"
+        stroke="#FCE8E2"
         strokeWidth="1.2"
         strokeOpacity="0.8"
         strokeDasharray="3 4"
@@ -66,7 +66,7 @@ export function KashiMedallionRing({
           <path
             d={`M ${cx - 8} ${cy - innerR - 1} Q ${cx} ${cy - petalR - 6} ${cx + 8} ${cy - innerR - 1} Z`}
             fill={p.fill}
-            fillOpacity={p.isAccent ? 0.92 : 0.85}
+            fillOpacity={p.isAccent ? 0.94 : 0.86}
           />
           <circle
             cx={cx}
@@ -77,22 +77,22 @@ export function KashiMedallionRing({
         </g>
       ))}
 
-      {/* Interstitial golden rosette diamonds */}
+      {/* Interstitial rosette diamonds */}
       {florets.map((f, idx) => (
         <g key={`f-${idx}`} transform={`rotate(${f.angle} ${cx} ${cy})`}>
           <circle
             cx={cx}
             cy={cy - outerR - 5}
             r="3.2"
-            fill="#FFE082"
-            fillOpacity="0.95"
+            fill="#FFFFFF"
+            fillOpacity="0.92"
           />
           <circle
             cx={cx}
             cy={cy - innerR + 4}
             r="1.4"
-            fill="#BE3617"
-            fillOpacity="0.75"
+            fill="#C43A1B"
+            fillOpacity="0.8"
           />
         </g>
       ))}

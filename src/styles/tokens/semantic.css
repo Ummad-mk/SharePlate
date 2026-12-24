@@ -1,68 +1,68 @@
 /* ==========================================================================
    SharePlate Lahore Semantic Tokens
-   Light Mode: Marigold Bazaar & Peacock Teal (Vibrant Spice-Market Blocking)
+   Light Mode: Tandoor Vermilion & Royal Cobalt (Zero-Yellow Vibrant Blocking)
    ========================================================================== */
 
 :root {
-  /* Surfaces — Sunlit Cream, Peacock-Mint, Marigold & Peacock Teal */
-  --bg-canvas: #FFFDF5;
+  /* Surfaces — Crisp Ivory, Cool Mint-Feed & Royal Cobalt */
+  --bg-canvas: #FFFDF8;
   --bg-surface: #FFFFFF;
   --bg-elevated: #FFFFFF;
-  --bg-sunken: #D6F3EE;
-  --bg-surface-hover: #C2EAE3;
-  --bg-hero-block: #0E6F73;
-  --bg-band-warm: #FFE082;
-  --bg-band-fresh: #D6F3EE;
-  --bg-inverse: #0F2F31;
+  --bg-sunken: #DDF3F0;
+  --bg-surface-hover: #CAEBE7;
+  --bg-hero-block: #18468B;
+  --bg-band-warm: #FCE8E2;
+  --bg-band-fresh: #DDF3F0;
+  --bg-inverse: #241914;
 
-  /* Ink — Deep Peacock Teal & Warm Slate */
-  --text-strong: #182C2D;
-  --text-display: #0A5457;
-  --text-default: #293B3B;
-  --text-muted: #4B5F5E;
+  /* Ink — Royal Cobalt Display & Warm Charcoal */
+  --text-strong: #1F1918;
+  --text-display: #18468B;
+  --text-default: #3A2E2B;
+  --text-muted: #63504B;
   --text-inverse: #FFFFFF;
   --text-on-accent: #FFFFFF;
 
-  /* Borders — Bold Spice-Tile Framing */
-  --border-subtle: #EDE1C2;
-  --border-strong: #0E6F73;
-  --border-focus: #BE3617;
+  /* Borders — High-Energy Poster Rules */
+  --border-subtle: #E8DFD5;
+  --border-strong: #C43A1B;
+  --border-focus: #18468B;
 
-  /* Actions — Peacock Teal Primary + Royal Lapis Secondary + Pomegranate Highlight */
-  --action-primary-bg: #0E6F73;
+  /* Actions — Tandoor Vermilion Primary + Royal Cobalt Secondary + Teal Accent */
+  --action-primary-bg: #18468B;
   --action-primary-fg: #FFFFFF;
-  --action-primary-hover: #0A575A;
+  --action-primary-hover: #12366D;
 
-  --action-accent-bg: #18468B;
+  --action-accent-bg: #0E6F73;
   --action-accent-fg: #FFFFFF;
-  --action-accent-hover: #12366D;
+  --action-accent-hover: #0A575A;
 
-  --brand-saffron: #BE3617;
-  --brand-saffron-hover: #9E2B11;
+  --brand-saffron: #C43A1B;
+  --brand-saffron-hover: #A32E14;
   --brand-saffron-fg: #FFFFFF;
 
-  --action-danger-bg: #BE3617;
+  --action-danger-bg: #C43A1B;
   --action-danger-fg: #FFFFFF;
-  --action-danger-hover: #9E2B11;
+  --action-danger-hover: #A32E14;
 
   /* Heritage Accents */
   --brand-firoza: #0E6F73;
-  --brand-brass: #FFE082;
-  --brass-fg: #7E520A;
-  --lapis-50: #E6EEF7;
-  --terracotta-50: #FDEAE4;
+  --brand-brass: #C43A1B;
+  --brass-fg: #8C2A12;
+  --lapis-50: #E6EEF8;
+  --terracotta-50: #FCE8E2;
   --telemetry-jade: #0E6F73;
   --lapis-glow: #18468B;
-  --terracotta-glow: #BE3617;
+  --terracotta-glow: #C43A1B;
 
   /* Unified Status Vocabulary */
   --status-available: #0E6F73;
-  --status-available-bg: #D6F3EE;
-  --status-available-fg: #09524F;
+  --status-available-bg: #E0F4F2;
+  --status-available-fg: #0B5A5E;
 
-  --status-urgent: #BE3617;
-  --status-urgent-bg: #FDEAE4;
-  --status-urgent-fg: #9E2B11;
+  --status-urgent: #C43A1B;
+  --status-urgent-bg: #FCE8E2;
+  --status-urgent-fg: #9E290F;
 
   --status-claimed: #B07718;
   --status-claimed-bg: #FCF2DC;
@@ -76,15 +76,15 @@
   --status-delivered-bg: #E7F2EC;
   --status-delivered-fg: #1E553B;
 
-  --status-expired: #4B5F5E;
-  --status-expired-bg: #E7F0EF;
-  --status-expired-fg: #344645;
+  --status-expired: #63504B;
+  --status-expired-bg: #EFE9E4;
+  --status-expired-fg: #453734;
 
   /* Dark Section Theme (Impact Band, Auth Aside & Footer) */
-  --section-dark-bg: #0F2F31;
-  --section-dark-border: #1C4A4D;
-  --section-dark-fg: #FFFDF5;
-  --section-dark-muted: #B8D4D2;
+  --section-dark-bg: #241914;
+  --section-dark-border: #38271F;
+  --section-dark-fg: #FBF6EC;
+  --section-dark-muted: #BFAEA0;
 
   /* Typography */
   --font-display: 'Instrument Serif', Georgia, serif;
