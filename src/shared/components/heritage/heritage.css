@@ -1709,19 +1709,20 @@
 
 .sp-mehrab-spandrel {
   position: absolute;
-  top: -8px;
-  width: 82px;
-  height: 82px;
+  top: 0;
+  width: 16.5%;
+  height: auto;
+  aspect-ratio: 1 / 1;
   pointer-events: none;
   z-index: 1;
 }
 
 .sp-mehrab-spandrel--start {
-  inset-inline-start: -8px;
+  inset-inline-start: 0;
 }
 
 .sp-mehrab-spandrel--end {
-  inset-inline-end: -8px;
+  inset-inline-end: 0;
   transform: scaleX(-1);
 }
 
