@@ -13,10 +13,13 @@ if (isConfigured) {
   });
 }
 
-export async function uploadImageBuffer(buffer, folder = 'shareplate') {
+export async function uploadImageBuffer(buffer, folder = 'shareplate', mimeType = 'image/jpeg') {
   if (!isConfigured) {
     // Fallback to base64 data URL in local dev when Cloudinary keys are absent
-    return `data:image/jpeg;base64,${buffer.toString('base64')}`;
+    const safeMime = ['image/jpeg', 'image/png', 'image/webp'].includes(mimeType)
+      ? mimeType
+      : 'image/jpeg';
+    return `data:${safeMime};base64,${buffer.toString('base64')}`;
   }
 
   return new Promise((resolve, reject) => {

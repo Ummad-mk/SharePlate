@@ -45,7 +45,7 @@ router.post('/', requireAuth, uploadLimiter, upload.single('image'), async (req,
     if (!matchesImageMagicBytes(req.file.buffer)) {
       throw new AppError('Uploaded file content is not a valid JPEG, PNG, or WebP image', 400, 'INVALID_FILE_CONTENT');
     }
-    const url = await uploadImageBuffer(req.file.buffer, 'shareplate-donations');
+    const url = await uploadImageBuffer(req.file.buffer, 'shareplate-donations', req.file.mimetype);
     res.status(201).json({ url });
   } catch (err) {
     next(err);

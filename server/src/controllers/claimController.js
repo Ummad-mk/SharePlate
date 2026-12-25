@@ -41,18 +41,20 @@ export async function listMyClaims(req, res, next) {
 
 export async function markCollected(req, res, next) {
   try {
-    const claim = await Claim.findById(req.params.id);
-    if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
-    if (claim.claimantId.toString() !== req.user._id.toString()) {
+    const existing = await Claim.findById(req.params.id);
+    if (!existing) throw new AppError('Claim not found', 404, 'NOT_FOUND');
+    if (existing.claimantId.toString() !== req.user._id.toString()) {
       throw new AppError('Only the claimant can mark collected', 403, 'FORBIDDEN');
     }
-    if (claim.status !== 'claimed') {
+
+    const claim = await Claim.findOneAndUpdate(
+      { _id: req.params.id, claimantId: req.user._id, status: 'claimed' },
+      { $set: { status: 'collected', collectedAt: new Date() } },
+      { new: true }
+    );
+    if (!claim) {
       throw new AppError('Claim cannot be marked collected in its current state', 409, 'INVALID_STATE');
     }
-
-    claim.status = 'collected';
-    claim.collectedAt = new Date();
-    await claim.save();
 
     const io = req.app.get('io');
     if (io) io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));

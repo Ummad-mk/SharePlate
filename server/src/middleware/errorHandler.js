@@ -20,6 +20,14 @@ export function errorHandler(err, _req, res, _next) {
     });
   }
 
+  if (err?.name === 'ValidationError') {
+    const first = Object.values(err.errors || {})[0];
+    return res.status(400).json({
+      message: first?.message || 'Validation error',
+      code: 'VALIDATION_ERROR'
+    });
+  }
+
   if (err?.code === 11000) {
     return res.status(409).json({
       message: 'A record with that unique value already exists',

@@ -7,7 +7,7 @@ import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { validate } from '../middleware/validate.js';
-import { updateReportSchema } from '../validators/schemas.js';
+import { updateReportSchema, verifyUserSchema } from '../validators/schemas.js';
 
 const router = Router();
 
@@ -22,13 +22,13 @@ router.get('/users', async (_req, res, next) => {
   }
 });
 
-router.patch('/users/:id/verify', async (req, res, next) => {
+router.patch('/users/:id/verify', validate(verifyUserSchema), async (req, res, next) => {
   try {
-    const isVerified = req.body.isVerified !== undefined ? Boolean(req.body.isVerified) : true;
+    const { isVerified } = req.body;
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { $set: { isVerified } },
-      { new: true }
+      { new: true, runValidators: true }
     ).select('-passwordHash');
     if (!user) throw new AppError('User not found', 404, 'NOT_FOUND');
     res.json({ user });
