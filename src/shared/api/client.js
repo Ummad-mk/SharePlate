@@ -28,10 +28,20 @@ apiClient.interceptors.response.use(
   }
 );
 
+const AUTH_TOKEN_KEY = 'shareplate_jwt_v1';
+
+export function getAuthToken() {
+  return localStorage.getItem(AUTH_TOKEN_KEY);
+}
+
+export function hasAuthToken() {
+  return Boolean(getAuthToken());
+}
+
 export function setAuthToken(token) {
   if (token) {
-    localStorage.setItem('shareplate_jwt_v1', token);
+    localStorage.setItem(AUTH_TOKEN_KEY, token);
   } else {
-    localStorage.removeItem('shareplate_jwt_v1');
+    localStorage.removeItem(AUTH_TOKEN_KEY);
   }
 }

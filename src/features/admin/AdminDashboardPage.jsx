@@ -21,6 +21,7 @@ import {
   ConfirmDialog,
   CountdownChip,
   PageHeader,
+  RoleBadge,
   Stat,
   StatGrid,
   StatusPill,

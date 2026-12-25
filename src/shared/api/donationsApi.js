@@ -13,6 +13,10 @@ export const donationsApi = {
     const { data } = await apiClient.post('/donations', payload);
     return data;
   },
+  async update(id, updates) {
+    const { data } = await apiClient.patch(`/donations/${id}`, updates);
+    return data;
+  },
   async mine() {
     const { data } = await apiClient.get('/donations/mine');
     return data;

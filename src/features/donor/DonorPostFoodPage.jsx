@@ -7,7 +7,7 @@ import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { compressImageFile } from '@/shared/utils/imageCompress.js';
 import { geocodeLahoreArea, reverseGeocodeLahore } from '@/shared/utils/geocode.js';
-import { apiClient, donationsApi } from '@/shared/api';
+import { aiApi, donationsApi } from '@/shared/api';
 
 const DEFAULT_PHOTO =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
@@ -132,24 +132,10 @@ export default function DonorPostFoodPage() {
     toast('Draft fields suggested. Review all details and verify food safety manually.', 'info', 3500);
   };
 
-  const handleDuplicateLast = () => {
-    if (extraItems.length >= 9) return;
-    const last = extraItems[extraItems.length - 1];
-    setExtraItems((prev) => [
-      ...prev,
-      {
-        id: `extra-${Date.now()}`,
-        name: last ? last.name : title,
-        qty: last ? last.qty : parseInt(quantity, 10) || 20,
-        unit: last ? last.unit : 'servings'
-      }
-    ]);
-  };
-
   const handleMatchShelters = async () => {
     setMatchingShelters(true);
     try {
-      const { data } = await apiClient.post('/ai/match-shelters', {
+      const data = await aiApi.matchShelters({
         lat: coords.lat,
         lng: coords.lng,
         totalQty: parseInt(quantity, 10) || 40,

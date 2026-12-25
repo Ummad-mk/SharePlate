@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Award, Trophy, Users } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
-import { apiClient } from '@/shared/api';
+import { statsApi } from '@/shared/api';
 import { Card, Chip, EmptyState, FilterBar, ListSkeleton, PageHeader, StatusPill } from '@/shared/components/ui';
 
 export default function LeaderboardPage() {
@@ -14,9 +14,9 @@ export default function LeaderboardPage() {
     let active = true;
     setLoading(true);
     setError('');
-    apiClient
-      .get('/stats/leaderboard', { params: { period } })
-      .then(({ data }) => {
+    statsApi
+      .leaderboard({ period })
+      .then((data) => {
         if (!active) return;
         setBoard({
           volunteers: Array.isArray(data?.volunteers) ? data.volunteers : [],

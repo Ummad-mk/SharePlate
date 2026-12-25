@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
-import { apiClient } from '@/shared/api';
+import { statsApi } from '@/shared/api';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { Chip, FilterBar, PageHeader } from '@/shared/components/ui';
 
@@ -16,9 +16,9 @@ export default function FoodFlowMapPage() {
     let active = true;
     setLoading(true);
     setError('');
-    apiClient
-      .get('/stats/flow', { params: { period } })
-      .then(({ data }) => {
+    statsApi
+      .flow({ period })
+      .then((data) => {
         if (!active) return;
         setFlows(Array.isArray(data?.flows) ? data.flows : []);
       })

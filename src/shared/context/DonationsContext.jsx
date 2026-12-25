@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import {
   adminApi,
-  apiClient,
   claimsApi,
   dispatchesApi,
   donationsApi,
+  hasAuthToken,
   notificationsApi,
+  statsApi,
 } from '@/shared/api';
 import { useAuth } from './AuthContext.jsx';
 import { useSocket } from './SocketContext.jsx';
@@ -107,7 +108,7 @@ export function DonationsProvider({ children }) {
     try {
       const [donRes, impactRes] = await Promise.allSettled([
         donationsApi.list(),
-        apiClient.get('/stats/impact'),
+        statsApi.impact(),
       ]);
 
       let baseList = [];
@@ -115,8 +116,8 @@ export function DonationsProvider({ children }) {
         baseList = donRes.value.donations.map(normalizeDonation);
       }
 
-      if (impactRes.status === 'fulfilled' && impactRes.value?.data) {
-        const d = impactRes.value.data;
+      if (impactRes.status === 'fulfilled' && impactRes.value) {
+        const d = impactRes.value;
         setImpact({
           mealsSaved: d.mealsRescued ?? 0,
           kgDiverted: d.kgDiverted ?? 0,
@@ -359,7 +360,7 @@ export function DonationsProvider({ children }) {
   const updateDonation = useCallback(async (id, updates) => {
     setDonations((prev) => prev.map((d) => (d.id === id ? { ...d, ...updates } : d)));
     try {
-      const { data } = await apiClient.patch(`/donations/${id}`, updates);
+      const data = await donationsApi.update(id, updates);
       if (data?.donation) {
         const norm = normalizeDonation(data.donation);
         setDonations((prev) => prev.map((d) => (d.id === id ? norm : d)));

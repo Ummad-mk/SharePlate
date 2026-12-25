@@ -164,64 +164,6 @@ const ROLE_PATHWAYS = [
   },
 ];
 
-function LiveStripCard({ item }) {
-  const [countdown, setCountdown] = useState(() => formatCountdown(item.safeUntil));
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCountdown(formatCountdown(item.safeUntil));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, [item.safeUntil]);
-
-  return (
-    <div className="scroller-card">
-      <Card
-        status={countdown.isExpired || countdown.isUrgent ? 'urgent' : 'available'}
-        padding="none"
-        interactive
-        style={{ height: '100%', display: 'flex', flexDirection: 'column' }}
-      >
-        <div className="card-img-wrap" style={{ height: '164px' }}>
-          <StatusPill
-            status={countdown.isExpired || countdown.isUrgent ? 'urgent' : 'available'}
-            label={countdown.isUrgent ? 'Urgent' : 'Fresh & safe'}
-            className="badge-overlay"
-          />
-          <img src={item.photo} alt={item.title} loading="lazy" />
-        </div>
-        <div className="card-body">
-          <div className="sp-mb-xs">
-            <BilingualStamp area={item.areaName || 'Lahore'} />
-          </div>
-          <h4 className="card-title">{item.title}</h4>
-          <div className="card-meta">
-            <span className="sp-inline-gap-xs">
-              <Package size={13} strokeWidth={1.6} />
-              {item.quantity}
-            </span>
-            <span className="sp-inline-gap-xs">
-              <MapPin size={13} strokeWidth={1.6} />
-              {item.distance}
-            </span>
-          </div>
-          <div style={{ marginTop: 'auto', paddingTop: 'var(--space-xs)' }}>
-            <CountdownChip text={countdown.text} urgent={countdown.isExpired || countdown.isUrgent} />
-          </div>
-        </div>
-        <div className="card-footer">
-          <span className="sp-muted-xs">
-            {item.donor ? item.donor.name.split(' ')[0] : 'Partner'}
-          </span>
-          <Link to="/login" className="btn btn-primary btn-sm">
-            Claim
-          </Link>
-        </div>
-      </Card>
-    </div>
-  );
-}
-
 export default function HomePage() {
   const { donations, impact } = useDonations();
   const availableDonations = donations.filter((d) => d.status === 'available');

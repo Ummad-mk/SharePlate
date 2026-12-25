@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
-import { apiClient } from '@/shared/api';
+import { statsApi } from '@/shared/api';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { PageHeader, Select } from '@/shared/components/ui';
 
@@ -17,9 +17,9 @@ export default function HeatmapPage() {
     let active = true;
     setLoading(true);
     setError('');
-    apiClient
-      .get('/stats/heatmap', { params: { measure, period } })
-      .then(({ data }) => {
+    statsApi
+      .heatmap({ measure, period })
+      .then((data) => {
         if (!active) return;
         setPoints(Array.isArray(data?.points) ? data.points : []);
       })
