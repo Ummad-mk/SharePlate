@@ -894,6 +894,11 @@
 .sp-calc-label { font-size: var(--size-sm, 0.875rem); font-weight: 600; display: flex; justify-content: space-between; }
 .sp-calc-val { color: var(--action-primary-bg); font-size: var(--size-base, 1rem); font-weight: 700; }
 .sp-calc-slider { width: 100%; margin-top: 8px; accent-color: var(--action-primary-bg); }
+@media (max-width: 767px) {
+  .sp-calc-label { align-items: baseline; gap: var(--space-3, 0.75rem); }
+  .sp-calc-val { white-space: nowrap; flex-shrink: 0; }
+  .sp-calc-slider { min-height: 44px; }
+}
 .sp-calc-results {
   background: var(--bg-sunken);
   border: 1px solid var(--border-subtle);

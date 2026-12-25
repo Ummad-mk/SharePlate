@@ -2644,11 +2644,16 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
 
   /* Comfortable tap targets */
   .navbar .brand-logo {
-    min-height: 40px;
+    min-height: 44px;
+  }
+
+  .hamburger-btn {
+    width: 44px;
+    height: 44px;
   }
 
   input[type="range"] {
-    min-height: 32px;
+    min-height: 44px;
   }
 
   .btn-sm {
@@ -2662,7 +2667,12 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   .site-footer a {
     display: inline-flex;
     align-items: center;
-    min-height: 36px;
+    min-height: 44px;
+  }
+
+  .site-footer .brand-logo {
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .footer-links li {
@@ -2718,8 +2728,8 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 
   .hamburger-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
   }
 
   .btn-icon {
@@ -2732,6 +2742,13 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   /* Very narrow phones (Galaxy Fold / 320px): give icons room */
   .logo-text {
     display: none;
+  }
+
+  .navbar .brand-logo,
+  .site-footer .brand-logo {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
   }
 }
 
