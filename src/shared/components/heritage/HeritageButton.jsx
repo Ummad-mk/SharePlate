@@ -4,79 +4,48 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
   const isPrimary = variant === 'primary';
 
   if (appearance === 'hero') {
-    const fill = isPrimary ? '#D14111' : '#FFFFFF';
-    const strokeOuter = isPrimary ? '#FFE0D4' : '#0B3B2E';
-    const strokeInner = isPrimary ? '#FFF3ED' : '#125241';
-    const accent = isPrimary ? '#FFE0D4' : '#D14111';
+    const fill = isPrimary ? '#D94616' : '#FBF9F4';
+    const strokeOuter = isPrimary ? '#FDEEE3' : '#0F3A2E';
+    const cornerAccent = isPrimary ? '#FDEEE3' : '#C59A5B';
 
     return (
       <svg
         className={`sp-hb-cap sp-hb-cap--hero sp-hb-cap--${side}`}
-        viewBox="0 0 46 80"
+        viewBox="0 0 44 80"
         fill="none"
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {/* Stepped Mughal shoulder + broad semicircular end lobe flush to top/bottom rails */}
+        {/* Crisp Mughal cartouche ear lobe flush to straight top/bottom rails */}
         <path
-          d="M46 0 H29 V8.5 H21 C11 13.5 3.5 25.5 3.5 40 C3.5 54.5 11 66.5 21 71.5 H29 V80 H46 Z"
+          d="M44 0 H29.5 C26.4 0 24.8 1.9 24.8 5 V7.4 C12.4 11.4 2 24 2 40 C2 56 12.4 68.6 24.8 72.6 V75 C24.8 78.1 26.4 80 29.5 80 H44 Z"
           fill={fill}
         />
-        {/* Outer gold / ochre contour */}
+        {/* Single clean hairline contour following the entire cartouche */}
         <path
-          d="M46 0.85 H29 V8.5 H21 C11 13.5 3.5 25.5 3.5 40 C3.5 54.5 11 66.5 21 71.5 H29 V79.15 H46"
+          d="M44 4.5 H31.5 C29.8 4.5 29.2 5.4 29.2 7 V11.4 C17.8 14.5 7.5 25.6 7.5 40 C7.5 54.4 17.8 65.5 29.2 68.6 V73 C29.2 74.6 29.8 75.5 31.5 75.5 H44"
           stroke={strokeOuter}
-          strokeWidth="1.65"
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+        {/* Top stepped Mughal corner bracket */}
+        <path
+          d="M32 14.8 H35.2 V8.6 H41.2 M32 10.6 H35.2"
+          stroke={cornerAccent}
+          strokeWidth="1"
+          strokeLinecap="square"
           strokeLinejoin="miter"
         />
-        {/* Inner parallel contour */}
+        <rect x="35.2" y="8.6" width="2.5" height="2.5" stroke={cornerAccent} strokeWidth="0.9" fill="none" />
+        {/* Bottom stepped Mughal corner bracket */}
         <path
-          d="M46 5.5 H32.5 V12.5 H22.5 C13.8 16.8 7.5 27.5 7.5 40 C7.5 52.5 13.8 63.2 22.5 67.5 H32.5 V74.5 H46"
-          stroke={strokeInner}
+          d="M32 65.2 H35.2 V71.4 H41.2 M32 69.4 H35.2"
+          stroke={cornerAccent}
           strokeWidth="1"
-          strokeOpacity={isPrimary ? 0.9 : 0.72}
+          strokeLinecap="square"
+          strokeLinejoin="miter"
         />
-        {isPrimary ? (
-          <>
-            {/* Corner geometric interlocking fretwork triangles inside top & bottom corners */}
-            <path
-              d="M35 8 H43 M35 12 H41 M39 8 V16 M35 8 V12 M35 72 H43 M35 68 H41 M39 72 V64 M35 72 V68"
-              stroke={accent}
-              strokeWidth="0.85"
-              strokeOpacity="0.85"
-            />
-            {/* Radiating filigree lotus fan inside the curved lobe */}
-            <g transform="translate(14 40)">
-              <path d="M-4 0 C-1 -5 2 -9 7 -11 C4 -5 4 -1 6 0 C4 1 4 5 7 11 C2 9 -1 5 -4 0 Z" stroke={accent} strokeWidth="0.95" strokeOpacity="0.85" fill={accent} fillOpacity="0.18" />
-              <path d="M-2 0 C1 -2 5 -3 9 0 C5 3 1 2 -2 0 Z" fill={accent} fillOpacity="0.8" />
-            </g>
-          </>
-        ) : (
-          <>
-            {/* Delicate floral vine dots tucked inside the ivory curved lobe */}
-            <g transform="translate(15 40)">
-              <circle cx="-1" cy="-16" r="1.6" fill={accent} fillOpacity="0.78" />
-              <circle cx="-4" cy="-9" r="1.4" fill="#C49A5A" fillOpacity="0.82" />
-              <circle cx="-5.5" cy="0" r="2.1" fill={accent} fillOpacity="0.85" />
-              <circle cx="-4" cy="9" r="1.4" fill="#C49A5A" fillOpacity="0.82" />
-              <circle cx="-1" cy="16" r="1.6" fill={accent} fillOpacity="0.78" />
-              <path
-                d="M1 -22 C-4 -14 -7 -7 -7 0 C-7 7 -4 14 1 22"
-                stroke="#C49A5A"
-                strokeWidth="0.8"
-                strokeOpacity="0.7"
-              />
-            </g>
-            {/* Subtle warm tracery arch inside the inner shoulder */}
-            <path
-              d="M27 16 C33 22 37 30 37 40 C37 50 33 58 27 64"
-              stroke="#C9B08A"
-              strokeWidth="0.9"
-              strokeOpacity="0.45"
-              fill="none"
-            />
-          </>
-        )}
+        <rect x="35.2" y="68.9" width="2.5" height="2.5" stroke={cornerAccent} strokeWidth="0.9" fill="none" />
       </svg>
     );
   }
@@ -133,68 +102,68 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
 }
 
 /**
- * Bespoke gold/cream fork + floral rosette plate + knife icon matching the reference primary CTA.
+ * Bespoke white fork + smiling plate + knife icon matching the hero Donate food cartouche CTA.
  */
-export function DonatePlateIcon({ size = 34, color = '#FFFDF5' }) {
+export function DonatePlateIcon({ size = 34, color = '#FFFDF9' }) {
   return (
     <svg width={size} height={size} viewBox="0 0 42 36" fill="none" aria-hidden="true">
-      {/* Fork left */}
-      <path d="M4.5 5.5V13C4.5 15 6 16.3 7.2 16.5V30.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M7.2 5.5V12.5M9.9 5.5V13C9.9 15 8.4 16.3 7.2 16.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      {/* Ornate plate */}
-      <circle cx="22" cy="18" r="11.5" stroke={color} strokeWidth="1.45" />
-      <circle cx="22" cy="18" r="8.6" stroke={color} strokeWidth="0.85" strokeDasharray="1.8 1.5" />
-      <g transform="translate(22 18)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-          <ellipse
-            key={deg}
-            cx="0"
-            cy="-3.8"
-            rx="1.25"
-            ry="2.3"
-            transform={`rotate(${deg})`}
-            fill={color}
-            fillOpacity="0.92"
-          />
-        ))}
-        <circle cx="0" cy="0" r="1.6" fill="#BC2F21" stroke={color} strokeWidth="0.75" />
-      </g>
-      {/* Knife right */}
-      <path d="M36.5 30.5V5.5C38.4 7.5 38.8 12.5 38.4 17L36.5 18.5" stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Left fork */}
+      <path
+        d="M5 6.5 V12.5 C5 14.3 6 15.6 7.4 16 V29.5 C7.4 30.2 8 30.8 8.7 30.8 C9.4 30.8 10 30.2 10 29.5 V16 C11.4 15.6 12.4 14.3 12.4 12.5 V6.5"
+        stroke={color}
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M8.7 6.5 V12.6" stroke={color} strokeWidth="1.3" strokeLinecap="round" />
+      <rect x="7.5" y="16" width="2.4" height="14.5" rx="1.2" fill={color} />
+      {/* Center smiling plate */}
+      <circle cx="22" cy="18" r="9.8" fill={color} />
+      <circle cx="22" cy="14.8" r="1.45" fill="#D94616" />
+      <path
+        d="M16.2 17.6 C16.9 22.8 27.1 22.8 27.8 17.6"
+        stroke="#D94616"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M18 18 C18.5 21.1 25.5 21.1 26 18 Z"
+        fill="#D94616"
+      />
+      {/* Right knife */}
+      <path
+        d="M34.2 30.2 V6.2 C34.2 5.4 35.1 5.1 35.7 5.7 C37.2 7.3 37.9 11.4 37.4 16.5 L36.1 17.5 V30.2 C36.1 30.7 35.7 31 35.15 31 C34.6 31 34.2 30.7 34.2 30.2 Z"
+        fill={color}
+      />
     </svg>
   );
 }
 
 /**
- * Bespoke terracotta magnifying glass framing an 8-petal floral rosette matching the reference outline CTA.
+ * Bespoke emerald magnifying glass with smiling bowl & terracotta dot/handle matching the hero Find food cartouche CTA.
  */
 export function FindRosetteIcon({ size = 30 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" fill="none" aria-hidden="true">
-      {/* Handle */}
-      <path d="M23 23L31.5 31.5" stroke="#5A2210" strokeWidth="3.8" strokeLinecap="round" />
-      <path d="M23 23L31.5 31.5" stroke="#BD4A25" strokeWidth="2.1" strokeLinecap="round" />
-      {/* Rim */}
-      <circle cx="15.5" cy="15.5" r="10.4" fill="#FFFDF8" stroke="#5A2210" strokeWidth="1.2" />
-      <circle cx="15.5" cy="15.5" r="9.6" stroke="#BD4A25" strokeWidth="1.8" />
-      <circle cx="15.5" cy="15.5" r="7.4" stroke="#B58D53" strokeWidth="0.75" />
-      {/* 8-petal rosette inside lens */}
-      <g transform="translate(15.5 15.5)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-          <ellipse
-            key={deg}
-            cx="0"
-            cy="-3.6"
-            rx="1.4"
-            ry="2.5"
-            transform={`rotate(${deg})`}
-            fill="#C4562C"
-            stroke="#6E2912"
-            strokeWidth="0.45"
-          />
-        ))}
-        <circle cx="0" cy="0" r="1.9" fill="#F2C97D" stroke="#6E2912" strokeWidth="0.7" />
-      </g>
+      {/* Handle with dark emerald outline and terracotta core */}
+      <path d="M22.2 22.2 L30.8 30.8" stroke="#0F3A2E" strokeWidth="5.4" strokeLinecap="round" />
+      <path d="M22.2 22.2 L30.8 30.8" stroke="#D94616" strokeWidth="2.8" strokeLinecap="round" />
+      {/* Lens outer rim */}
+      <circle cx="15" cy="15" r="9.4" fill="#FBF9F4" stroke="#0F3A2E" strokeWidth="2.35" />
+      {/* Inner smiling bowl motif */}
+      <circle cx="15" cy="12.2" r="1.75" fill="#D94616" />
+      <path
+        d="M9.6 15.2 C10.3 20.1 19.7 20.1 20.4 15.2"
+        stroke="#0F3A2E"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path
+        d="M11.3 15.5 C11.8 18.4 18.2 18.4 18.7 15.5 Z"
+        fill="#0F3A2E"
+      />
     </svg>
   );
 }
@@ -229,7 +198,7 @@ export function HeritageButton({
     .filter(Boolean)
     .join(' ');
 
-  const flourishColor = variant === 'primary' ? '#FFE0D4' : '#D14111';
+  const flourishColor = variant === 'primary' ? '#FFF4EC' : '#0F3A2E';
 
   const inner = (
     <>
@@ -246,13 +215,12 @@ export function HeritageButton({
             <span className="sp-hb-label">{children}</span>
             {subtitle ? <span className="sp-hb-sub">{subtitle}</span> : null}
             {flourish ? (
-              <svg className="sp-hb-flourish" width="84" height="9" viewBox="0 0 84 9" fill="none" aria-hidden="true">
-                <path d="M2 4.5 H26 C29 1.5 32 7.5 36 4.5 H48 C52 7.5 55 1.5 58 4.5 H82" stroke={flourishColor} strokeWidth="0.85" strokeOpacity="0.85" strokeLinecap="round" />
-                <path d="M42 1 L45 4.5 L42 8 L39 4.5 Z" fill={flourishColor} fillOpacity="0.95" />
-                <circle cx="33" cy="4.5" r="1" fill={flourishColor} />
-                <circle cx="51" cy="4.5" r="1" fill={flourishColor} />
-                <circle cx="22" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
-                <circle cx="62" cy="4.5" r="0.8" fill={flourishColor} fillOpacity="0.7" />
+              <svg className="sp-hb-flourish" width="112" height="12" viewBox="0 0 112 12" fill="none" aria-hidden="true">
+                <path d="M2 6 H34 M78 6 H110" stroke={flourishColor} strokeWidth="1" strokeLinecap="round" />
+                <path d="M34 6 L37 3.6 H47.5 L50.5 6 L47.5 8.4 H37 Z" stroke={flourishColor} strokeWidth="1" strokeLinejoin="round" />
+                <path d="M61.5 6 L64.5 3.6 H75 L78 6 L75 8.4 H64.5 Z" stroke={flourishColor} strokeWidth="1" strokeLinejoin="round" />
+                <path d="M56 1.2 L61 6 L56 10.8 L51 6 Z" stroke={flourishColor} strokeWidth="1.05" strokeLinejoin="round" />
+                <circle cx="56" cy="6" r="1.45" fill={flourishColor} />
               </svg>
             ) : null}
           </span>
