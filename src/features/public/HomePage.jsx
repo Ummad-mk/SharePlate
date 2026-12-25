@@ -20,6 +20,7 @@ import {
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar } from '@/shared/components/ui';
@@ -173,6 +174,7 @@ export default function HomePage() {
     canonicalPath: '/',
   });
   const { donations, impact } = useDonations();
+  const { t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
   const [slideIdx, setSlideIdx] = useState(0);
@@ -246,7 +248,7 @@ export default function HomePage() {
             {/* Left Column: Open-Canvas Typography, CTAs, Impact + Mini Map Card */}
             <div>
               <h1 id="hero-heading" className="sp-editorial-h1">
-                Good food deserves a plate, not a bin.
+                {t('hero.title', 'Good food deserves a plate, not a bin.')}
               </h1>
 
               <div className="sp-editorial-ctas">
@@ -258,7 +260,7 @@ export default function HomePage() {
                   icon={<DonatePlateIcon size={26} />}
                   flourish
                 >
-                  Donate food
+                  {t('hero.donate', 'Donate food')}
                 </HeritageButton>
                 <HeritageButton
                   to="/receiver/feed"
@@ -268,7 +270,7 @@ export default function HomePage() {
                   icon={<FindRosetteIcon size={22} />}
                   flourish
                 >
-                  Find food
+                  {t('hero.find', 'Find food')}
                 </HeritageButton>
               </div>
             </div>

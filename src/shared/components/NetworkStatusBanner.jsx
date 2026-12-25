@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Loader2, WifiOff } from 'lucide-react';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 
 /**
  * Displays a subtle, non-blocking pill banner when the user is offline
  * or when an API request takes >3.5s (e.g., Render free-tier cold start).
  */
 export default function NetworkStatusBanner() {
+  const { t } = useLanguage();
   const [offline, setOffline] = useState(
     () => typeof navigator !== 'undefined' && !navigator.onLine
   );
@@ -37,12 +39,12 @@ export default function NetworkStatusBanner() {
       {offline ? (
         <>
           <WifiOff size={15} strokeWidth={2} aria-hidden="true" />
-          <span>You&rsquo;re offline &mdash; some live updates are paused</span>
+          <span>{t('net.offline', "You're offline — some live updates are paused")}</span>
         </>
       ) : (
         <>
           <Loader2 size={15} strokeWidth={2} className="sp-net-banner-spin" aria-hidden="true" />
-          <span>Waking up server &mdash; hang tight, this can take a moment&hellip;</span>
+          <span>{t('net.waking', 'Waking up server — hang tight, this can take a moment…')}</span>
         </>
       )}
     </div>

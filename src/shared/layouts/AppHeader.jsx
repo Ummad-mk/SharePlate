@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
 import { prefetchRoute } from '@/app/routePrefetch.js';
@@ -13,6 +14,7 @@ export default function AppHeader({
   hideOnScroll = false,
 }) {
   const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
+  const { isUrdu, toggleLang, t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -107,6 +109,16 @@ export default function AppHeader({
           </nav>
 
           <div className="nav-actions">
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="btn btn-outline btn-sm sp-lang-toggle"
+              aria-label={t('lang.toggleLabel', 'Switch language')}
+              title={t('lang.toggleLabel', 'Switch language')}
+            >
+              {t('lang.toggleText', isUrdu ? 'EN' : 'اردو')}
+            </button>
+
             {currentUser ? <NotificationBell /> : null}
 
             {mode === 'public' ? (
@@ -117,7 +129,7 @@ export default function AppHeader({
                   onFocus={() => prefetchRoute(portalPath)}
                   className="btn btn-sm sp-nav-login-btn"
                 >
-                  {currentUser ? 'My portal' : 'Log in'}
+                  {currentUser ? t('nav.myPortal', 'My portal') : t('nav.login', 'Log in')}
                 </Link>
                 {!currentUser ? (
                   <Link
@@ -126,7 +138,7 @@ export default function AppHeader({
                     onFocus={() => prefetchRoute('/signup')}
                     className="btn btn-outline btn-sm"
                   >
-                    Sign up
+                    {t('nav.signup', 'Sign up')}
                   </Link>
                 ) : null}
                 <Link
@@ -135,7 +147,7 @@ export default function AppHeader({
                   onFocus={() => prefetchRoute('/donor/post-food')}
                   className="btn btn-primary btn-sm"
                 >
-                  Donate food
+                  {t('nav.donateFood', 'Donate food')}
                 </Link>
               </>
             ) : currentUser ? (
@@ -149,11 +161,11 @@ export default function AppHeader({
                   type="button"
                   onClick={handleLogout}
                   className="btn btn-outline btn-sm logout-nav-btn"
-                  title="Log out"
-                  aria-label="Log out"
+                  title={t('nav.logout', 'Log out')}
+                  aria-label={t('nav.logout', 'Log out')}
                 >
                   <LogOut size={14} strokeWidth={1.7} />
-                  <span className="logout-label">Log out</span>
+                  <span className="logout-label">{t('nav.logout', 'Log out')}</span>
                 </button>
               </div>
             ) : null}

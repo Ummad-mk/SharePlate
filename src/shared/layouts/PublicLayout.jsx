@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
+import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { KashiFrieze } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
@@ -8,16 +9,17 @@ export default function PublicLayout({ children }) {
   const { pathname } = useLocation();
   const isHome = pathname === '/';
   const { currentUser, ROLE_DASHBOARD_ROUTES } = useAuth();
+  const { t } = useLanguage();
   const portalPath = currentUser
     ? ROLE_DASHBOARD_ROUTES[currentUser.role] || '/login'
     : '/login';
   const navLinks = [
-    { to: '/how-it-works', label: 'How it works' },
-    { to: '/impact', label: 'Impact' },
-    { to: '/leaderboard', label: 'Leaderboard' },
-    { to: '/flow-map', label: 'Flow map' },
-    { to: '/heatmap', label: 'Heatmap' },
-    { to: '/about', label: 'About us' },
+    { to: '/how-it-works', label: t('nav.howItWorks', 'How it works') },
+    { to: '/impact', label: t('nav.impact', 'Impact') },
+    { to: '/leaderboard', label: t('nav.leaderboard', 'Leaderboard') },
+    { to: '/flow-map', label: t('nav.flowMap', 'Flow map') },
+    { to: '/heatmap', label: t('nav.heatmap', 'Heatmap') },
+    { to: '/about', label: t('nav.about', 'About us') },
   ];
 
   return (
@@ -29,15 +31,15 @@ export default function PublicLayout({ children }) {
         drawerFooter={
           <>
             <Link to={portalPath} className="btn btn-outline btn-block">
-              {currentUser ? 'My portal' : 'Log in / Switch role'}
+              {currentUser ? t('nav.myPortal', 'My portal') : t('nav.loginSwitch', 'Log in / Switch role')}
             </Link>
             {!currentUser ? (
               <Link to="/signup" className="btn btn-outline btn-block">
-                Create account
+                {t('nav.createAccount', 'Create account')}
               </Link>
             ) : null}
             <Link to="/donor/post-food" className="btn btn-primary btn-block">
-              Donate surplus food
+              {t('nav.donateSurplus', 'Donate surplus food')}
             </Link>
           </>
         }
@@ -74,18 +76,15 @@ export default function PublicLayout({ children }) {
                   Share<span>Plate</span>
                 </span>
               </Link>
-              <p>
-                Good food deserves a plate, not a bin. Connecting surplus hospitality,
-                banquet, and household food across Lahore with verified NGOs and shelters in real-time.
-              </p>
+              <p>{t('footer.tagline', 'Good food deserves a plate, not a bin. Connecting surplus hospitality, banquet, and household food across Lahore with verified NGOs and shelters in real-time.')}</p>
               <div className="sp-footer-loc">
                 <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
-                <span>Lahore, Punjab &bull; PFA Food Safety Aligned</span>
+                <span>{t('footer.location', 'Lahore, Punjab • PFA Food Safety Aligned')}</span>
               </div>
             </div>
 
             <div className="footer-col">
-              <h4>Platform</h4>
+              <h4>{t('footer.platform', 'Platform')}</h4>
               <ul className="footer-links">
                 <li><Link to="/how-it-works">How it works</Link></li>
                 <li><Link to="/impact">Impact metrics</Link></li>
