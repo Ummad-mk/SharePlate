@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, Package, Plus, Star, Trash2, Utensils } from 'lucide-react';
+import { CalendarClock, Package, Plus, RotateCcw, Star, Trash2, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
@@ -98,9 +98,30 @@ export default function DonorDashboardPage() {
           title={orgName}
           subtitle="Your surplus food feeds shelter residents across Lahore every week."
           actions={
-            <Link to="/donor/post-food" className="btn btn-primary btn-lg">
-              + Post food surplus
-            </Link>
+            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+              {displayDonations.length > 0 ? (
+                <Link
+                  to="/donor/post-food"
+                  state={{
+                    repostDraft: {
+                      title: displayDonations[0].title,
+                      category: displayDonations[0].category,
+                      quantity: displayDonations[0].quantity,
+                      areaName: displayDonations[0].areaName,
+                      address: displayDonations[0].location?.address || displayDonations[0].address,
+                      notes: displayDonations[0].notes || '',
+                    },
+                  }}
+                  className="btn btn-outline btn-lg"
+                >
+                  <RotateCcw size={16} strokeWidth={1.85} aria-hidden="true" />
+                  <span>Re-post last</span>
+                </Link>
+              ) : null}
+              <Link to="/donor/post-food" className="btn btn-primary btn-lg">
+                + Post food surplus
+              </Link>
+            </div>
           }
         />
 

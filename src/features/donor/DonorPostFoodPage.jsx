@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Camera, MapPin, Navigation, Plus, Sparkles, Trash2 } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { PageHeader, Stepper } from '@/shared/components/ui';
@@ -30,8 +30,10 @@ export default function DonorPostFoodPage() {
   const { addDonation } = useDonations();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const location = useLocation();
   const [searchParams] = useSearchParams();
   const fileInputRef = useRef(null);
+  const repostHandledRef = useRef(false);
 
   const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const [isWedding, setIsWedding] = useState(searchParams.get('mode') === 'wedding');
@@ -57,6 +59,21 @@ export default function DonorPostFoodPage() {
       setIsWedding(true);
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    const draft = location.state?.repostDraft;
+    if (!draft || repostHandledRef.current) return;
+    repostHandledRef.current = true;
+    if (draft.title) setTitle(draft.title);
+    if (draft.category) setCategory(draft.category);
+    if (draft.quantity) setQuantity(String(draft.quantity));
+    if (draft.areaName) setAreaName(draft.areaName);
+    if (draft.address) setAddress(draft.address);
+    if (draft.notes) setNotes(draft.notes);
+    setSafeUntil(toLocalInputIso(4));
+    setActiveHourPreset(4);
+    toast('Prefilled from your last donation — please set a fresh pickup window.', 'info', 3500);
+  }, [location.state, toast]);
 
   const handlePhotoChange = async (e) => {
     const rawFile = e.target.files?.[0];
