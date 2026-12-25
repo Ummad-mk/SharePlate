@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { LogOut } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
-import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
 import { prefetchRoute } from '@/app/routePrefetch.js';
 
@@ -109,8 +108,6 @@ export default function AppHeader({
           </nav>
 
           <div className="nav-actions">
-            {currentUser ? <NotificationBell /> : null}
-
             {mode === 'public' ? (
               <>
                 <Link
