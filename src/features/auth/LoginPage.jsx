@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Eye, EyeOff, LogIn } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { getApiErrorMessage } from '@/shared/api';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Field, Input } from '@/shared/components/ui';
@@ -13,6 +14,12 @@ import { DemoAccessPanel } from './DemoAccessPanel.jsx';
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO === 'true';
 
 export default function LoginPage() {
+  usePageMeta({
+    title: 'Log in | SharePlate Lahore',
+    description: 'Sign in to your SharePlate donor, shelter, volunteer, or admin portal.',
+    canonicalPath: '/login',
+    noIndex: true,
+  });
   const { loginWithApi, loginWithGoogle, loginAs, currentUser, isEmailVerified, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();

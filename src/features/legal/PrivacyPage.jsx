@@ -1,7 +1,14 @@
 import { Link } from 'react-router-dom';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 
 export default function PrivacyPage() {
+  usePageMeta({
+    title: 'Privacy Policy | SharePlate Lahore',
+    description:
+      'How SharePlate protects donor, shelter, and volunteer privacy and approximates pickup locations across Lahore.',
+    canonicalPath: '/privacy',
+  });
   return (
     <PublicLayout>
       <section className="sp-legal" aria-labelledby="privacy-title">
@@ -9,7 +16,7 @@ export default function PrivacyPage() {
           <header className="sp-legal-head">
             <h1 id="privacy-title">Privacy Policy</h1>
             <p className="sp-legal-meta">
-              Effective date: December 25, 2026 &bull; SharePlate Lahore (`shareplate.online`)
+              Effective date: December 25, 2026 &bull; SharePlate Lahore (shareplate.online)
             </p>
           </header>
 

@@ -18,7 +18,9 @@ export function LahoreMonumentWatermark({
       alt=""
       aria-hidden="true"
       className={`sp-monument-watermark sp-monument-watermark--${side} sp-monument-watermark--${monument} ${className}`.trim()}
-      loading="eager"
+      width="420"
+      height="240"
+      loading="lazy"
       decoding="async"
     />
   );

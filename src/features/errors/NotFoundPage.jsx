@@ -1,8 +1,14 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Home, Search } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 
 export default function NotFoundPage() {
+  usePageMeta({
+    title: 'Page Not Found (404) | SharePlate',
+    description: 'The requested SharePlate page could not be found.',
+    noIndex: true,
+  });
   return (
     <PublicLayout>
       <section className="sp-error-page" aria-labelledby="err-404-title">

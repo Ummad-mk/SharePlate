@@ -706,6 +706,7 @@
   box-shadow: 0 14px 36px rgba(46, 26, 18, 0.11);
   width: 100%;
   max-width: 356px;
+  min-height: 52px;
 }
 
 .sp-dispatch-board-head {

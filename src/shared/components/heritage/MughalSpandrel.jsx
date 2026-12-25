@@ -13,7 +13,9 @@ export function MughalSpandrel({
       alt=""
       aria-hidden="true"
       className={`sp-mughal-spandrel sp-mughal-spandrel--${side} ${className}`.trim()}
-      loading="eager"
+      width="220"
+      height="220"
+      loading="lazy"
       decoding="async"
     />
   );

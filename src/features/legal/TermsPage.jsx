@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 
 const SECTIONS = [
   { id: 'acceptance', title: '1. Acceptance of Terms' },
@@ -12,6 +13,12 @@ const SECTIONS = [
 ];
 
 export default function TermsPage() {
+  usePageMeta({
+    title: 'Terms of Service | SharePlate Lahore',
+    description:
+      'Terms of service governing food donors, verified shelters, and volunteer riders using SharePlate across Lahore.',
+    canonicalPath: '/terms',
+  });
   return (
     <PublicLayout>
       <section className="sp-legal" aria-labelledby="terms-title">
@@ -19,7 +26,7 @@ export default function TermsPage() {
           <header className="sp-legal-head">
             <h1 id="terms-title">Terms of Service</h1>
             <p className="sp-legal-meta">
-              Effective date: December 25, 2026 &bull; SharePlate Lahore (`shareplate.online`)
+              Effective date: December 25, 2026 &bull; SharePlate Lahore (shareplate.online)
             </p>
           </header>
 

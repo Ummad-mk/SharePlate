@@ -1,8 +1,40 @@
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
+import { useEffect } from 'react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Card, SectionHeader } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
+
+const FAQ_SCHEMA = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    {
+      '@type': 'Question',
+      name: 'Is there any charge for NGOs or shelters?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'How does wedding mode work?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Wedding and event hosts can pre-schedule a surplus window days ahead. Our dispatcher reserves dedicated volunteer teams to arrive at 11:30 PM with clean insulated containers.',
+      },
+    },
+    {
+      '@type': 'Question',
+      name: 'Can individual households donate single meals?',
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: 'Yes. Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.',
+      },
+    },
+  ],
+};
 
 export default function HowItWorksPage() {
   usePageMeta({
@@ -11,6 +43,22 @@ export default function HowItWorksPage() {
       'See how donors post surplus food, shelters claim verified meals with a 4-digit OTP, and volunteer riders deliver in under 60 minutes.',
     canonicalPath: '/how-it-works',
   });
+
+  useEffect(() => {
+    const id = 'sp-faq-jsonld';
+    let script = document.getElementById(id);
+    if (!script) {
+      script = document.createElement('script');
+      script.id = id;
+      script.type = 'application/ld+json';
+      document.head.appendChild(script);
+    }
+    script.textContent = JSON.stringify(FAQ_SCHEMA);
+    return () => {
+      script.remove();
+    };
+  }, []);
+
   return (
     <PublicLayout>
       <section className="section-wrapper sp-surface-band">
@@ -26,6 +74,7 @@ export default function HowItWorksPage() {
 
       <section className="section-wrapper">
         <div className="container">
+          <h2 className="sr-only">Three-step rescue process</h2>
           <div className="grid-cols-3">
             <Card padding="lg">
               <div className="sp-primary-icon"><Utensils size={28} strokeWidth={1.6} aria-hidden="true" /></div>

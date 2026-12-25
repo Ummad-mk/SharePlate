@@ -2,9 +2,15 @@ import { useEffect, useState } from 'react';
 import { Award, Trophy, Users } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { statsApi } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Card, Chip, EmptyState, FilterBar, ListSkeleton, PageHeader, StatusPill } from '@/shared/components/ui';
 
 export default function LeaderboardPage() {
+  usePageMeta({
+    title: 'Community Leaderboard | SharePlate Lahore',
+    description: 'Top volunteer food rescue heroes and partner kitchens across Lahore.',
+    canonicalPath: '/leaderboard',
+  });
   const [period, setPeriod] = useState('all');
   const [board, setBoard] = useState({ volunteers: [], donors: [] });
   const [loading, setLoading] = useState(true);

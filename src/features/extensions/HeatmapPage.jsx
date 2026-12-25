@@ -2,10 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { statsApi } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { PageHeader, Select } from '@/shared/components/ui';
 
 export default function HeatmapPage() {
+  usePageMeta({
+    title: 'Lahore Food Rescue Heatmap | SharePlate',
+    description: 'Neighborhood-level giving and food rescue density across Lahore.',
+    canonicalPath: '/heatmap',
+  });
   const [measure, setMeasure] = useState('giving');
   const [period, setPeriod] = useState('month');
   const [points, setPoints] = useState([]);

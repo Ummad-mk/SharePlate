@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Building2, Check, Eye, EyeOff, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
 import { useAuth, useToast } from '@/shared/context';
 import { getApiErrorMessage } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
@@ -13,6 +14,12 @@ import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
 const QUICK_AREAS = ['Gulberg III', 'Model Town', 'DHA Phase 5', 'Johar Town'];
 
 export default function SignupPage() {
+  usePageMeta({
+    title: 'Create Account | SharePlate Lahore',
+    description: 'Join SharePlate as a food donor kitchen, verified shelter, or volunteer rider in Lahore.',
+    canonicalPath: '/signup',
+    noIndex: true,
+  });
   const { signupWithApi, loginWithGoogle } = useAuth();
   const { toast } = useToast();
   const { coords, setCoords, loading: locating, locate } = useGeolocation();

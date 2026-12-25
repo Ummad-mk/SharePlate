@@ -2,10 +2,16 @@ import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { statsApi } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { Chip, FilterBar, PageHeader } from '@/shared/components/ui';
 
 export default function FoodFlowMapPage() {
+  usePageMeta({
+    title: 'Food Flow Map | SharePlate Lahore',
+    description: 'Explore surplus food rescue corridors connecting Lahore kitchens and shelters.',
+    canonicalPath: '/flow-map',
+  });
   const [period, setPeriod] = useState('month');
   const [flows, setFlows] = useState([]);
   const [loading, setLoading] = useState(true);
