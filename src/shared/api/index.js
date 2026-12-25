@@ -7,3 +7,4 @@ export { dispatchesApi } from './dispatchesApi.js';
 export { schedulesApi } from './schedulesApi.js';
 export { statsApi } from './statsApi.js';
 export { aiApi } from './aiApi.js';
+export { contactApi } from './contactApi.js';

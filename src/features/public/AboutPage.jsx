@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Clock, Globe, Handshake, HeartHandshake, Leaf, Mail, MapPin, Scale, Utensils, Zap } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { contactApi, getApiErrorMessage } from '@/shared/api';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
@@ -68,11 +69,25 @@ export default function AboutPage() {
   const { impact } = useDonations();
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    toast('Thank you for reaching out. A coordinator will contact you within 24 hours.', 'success', 4000);
-    setForm({ name: '', email: '', message: '' });
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const res = await contactApi.send(form);
+      toast(
+        res?.message || 'Thank you for reaching out. A coordinator will contact you within 24 hours.',
+        'success',
+        4500
+      );
+      setForm({ name: '', email: '', message: '' });
+    } catch (err) {
+      toast(getApiErrorMessage(err, 'Could not send your message. Please try again.'), 'danger', 5000);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -210,7 +225,9 @@ export default function AboutPage() {
               <div className="sp-stack-sm">
                 <div className="sp-inline-gap sp-muted-sm">
                   <Mail size={16} strokeWidth={1.6} style={{ color: 'var(--action-primary-bg)' }} aria-hidden="true" />
-                  <span>hello@shareplate.pk</span>
+                  <a href="mailto:hello@shareplate.online" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+                    hello@shareplate.online
+                  </a>
                 </div>
                 <div className="sp-inline-gap sp-muted-sm">
                   <MapPin size={16} strokeWidth={1.6} style={{ color: 'var(--action-primary-bg)' }} aria-hidden="true" />
@@ -259,8 +276,8 @@ export default function AboutPage() {
                   />
                 </Field>
 
-                <Button type="submit" variant="primary" fullWidth>
-                  Send message
+                <Button type="submit" variant="primary" fullWidth disabled={submitting}>
+                  {submitting ? 'Sending...' : 'Send message'}
                 </Button>
               </form>
             </Card>

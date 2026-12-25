@@ -46,3 +46,12 @@ export const uploadLimiter = rateLimit({
   legacyHeaders: false,
   message: { message: 'Too many uploads, try again later', code: 'RATE_LIMITED' }
 });
+
+export const contactLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 8,
+  skip: skipInTest,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many inquiries sent, please try again later', code: 'RATE_LIMITED' }
+});

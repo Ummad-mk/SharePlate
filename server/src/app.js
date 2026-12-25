@@ -16,6 +16,7 @@ import uploadRoutes from './routes/upload.js';
 import aiRoutes from './routes/ai.js';
 import dispatchRoutes from './routes/dispatches.js';
 import scheduleRoutes from './routes/schedules.js';
+import contactRoutes from './routes/contact.js';
 import { redisStatus } from './config/redis.js';
 
 export function isAllowedOrigin(origin) {
@@ -96,6 +97,7 @@ export function createApp() {
   app.use('/api/ai', aiRoutes);
   app.use('/api/dispatches', dispatchRoutes);
   app.use('/api/schedules', scheduleRoutes);
+  app.use('/api/contact', contactRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
