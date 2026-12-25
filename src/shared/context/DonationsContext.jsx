@@ -50,7 +50,7 @@ function normalizeDonation(d) {
     safeUntil: d.safeUntil || primary?.bestBefore || d.pickupWindowEnd || new Date(Date.now() + 3 * 3600000).toISOString(),
     address: d.address || (d.areaName ? `${d.areaName}, Lahore` : 'Lahore'),
     photo: d.photo || primary?.photoUrl || DEFAULT_PHOTO,
-    distance: d.distance || '1.8 km',
+    distance: d.distance || '',
     donor:
       d.donor ||
       (d.donorId && typeof d.donorId === 'object'
@@ -58,9 +58,9 @@ function normalizeDonation(d) {
             id: d.donorId._id || d.donorId.id,
             name: d.donorId.orgName || d.donorId.name || 'Partner Kitchen',
             verified: Boolean(d.donorId.isVerified),
-            rating: 4.9,
+            rating: d.donorId.rating ?? null,
           }
-        : { name: 'Partner Kitchen', verified: true, rating: 4.9 }),
+        : { name: 'Partner Kitchen', verified: false, rating: null }),
   };
 }
 

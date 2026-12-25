@@ -106,7 +106,7 @@ const HOW_STEPS = [
     alt: 'Handshake match linked to a verified Lahore shelter house',
     floatTitle: 'Alert:',
     floatSub: '120 Servings · Claimed by Shelter #14',
-    badge: 'Instant notification · 74+ verified shelters',
+    badge: 'Instant notification · Verified shelters',
   },
   {
     id: 'step-3',
@@ -124,7 +124,7 @@ const HOW_STEPS = [
 const ECOSYSTEM_PILLARS = [
   { Icon: ShamianaIcon, title: 'Banquet & Wedding Halls', sub: 'Pre-scheduled late-night pickups' },
   { Icon: BakeryLoafIcon, title: 'Bakeries & Cafes', sub: 'End-of-day fresh bread & pastries' },
-  { Icon: ShelterHomeIcon, title: 'Verified NGO Shelters', sub: '74+ registered relief homes' },
+  { Icon: ShelterHomeIcon, title: 'Verified NGO Shelters', sub: 'Registered relief homes' },
   { Icon: ThermalRiderIcon, title: 'Neighborhood Riders', sub: 'Insulated thermal bag dispatch' },
 ];
 
@@ -253,10 +253,10 @@ export default function HomePage() {
       const duration = 1600;
       const start = performance.now();
       const targets = {
-        mealsSaved: impact.mealsSaved || 14850,
-        kgDiverted: impact.kgDiverted || 6920,
-        activeDonors: impact.activeDonors || 165,
-        partnerNGOs: impact.partnerNGOs || 74,
+        mealsSaved: impact.mealsSaved ?? 0,
+        kgDiverted: impact.kgDiverted ?? 0,
+        activeDonors: impact.activeDonors ?? 0,
+        partnerNGOs: impact.partnerNGOs ?? 0,
       };
 
       const step = (now) => {

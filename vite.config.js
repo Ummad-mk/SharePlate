@@ -8,6 +8,12 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      workbox: {
+        clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
+        navigateFallback: '/index.html'
+      },
       includeAssets: ['assets/shareplate_logo.ico', 'assets/shareplate_logo.svg', 'assets/shareplate_logo.png'],
       manifest: {
         name: 'SharePlate - Surplus Food Sharing',

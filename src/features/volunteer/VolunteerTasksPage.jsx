@@ -178,7 +178,7 @@ export default function VolunteerTasksPage() {
             />
           }
           title={currentUser?.name || 'Hamza Malik'}
-          subtitle="Swift Wheels Lahore volunteer · 42 hunger relief missions completed this month."
+          subtitle="SharePlate Lahore volunteer food rescue rider."
           actions={
             <div className="sp-inline-wrap">
               <Button

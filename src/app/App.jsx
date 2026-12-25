@@ -5,39 +5,74 @@ import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
 import { KhatamLoader } from '@/shared/components/heritage';
 import { PageSkeleton } from '@/shared/components/ui';
 
-const HomePage = lazy(() => import('@/features/public/HomePage.jsx'));
-const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx'));
-const ImpactPage = lazy(() => import('@/features/public/ImpactPage.jsx'));
-const AboutPage = lazy(() => import('@/features/public/AboutPage.jsx'));
-const TermsPage = lazy(() => import('@/features/legal/TermsPage.jsx'));
-const PrivacyPage = lazy(() => import('@/features/legal/PrivacyPage.jsx'));
-const NotFoundPage = lazy(() => import('@/features/errors/NotFoundPage.jsx'));
-const ServerErrorPage = lazy(() => import('@/features/errors/ServerErrorPage.jsx'));
+/**
+ * Wraps React.lazy so that stale chunk errors after a fresh deploy
+ * trigger a single automatic reload instead of flashing the 500 error page.
+ */
+function lazyWithRetry(importer) {
+  return lazy(() =>
+    importer()
+      .then((mod) => {
+        if (typeof sessionStorage !== 'undefined') {
+          sessionStorage.removeItem('sp_chunk_reload_once');
+        }
+        return mod;
+      })
+      .catch((err) => {
+      const msg = String(err?.message || '');
+      const isChunkError =
+        msg.includes('Failed to fetch dynamically imported module') ||
+        msg.includes('Importing a module script failed') ||
+        msg.includes('Loading chunk') ||
+        err?.name === 'ChunkLoadError';
 
-const LoginPage = lazy(() => import('@/features/auth/LoginPage.jsx'));
-const SignupPage = lazy(() => import('@/features/auth/SignupPage.jsx'));
-const VerifyEmailPage = lazy(() => import('@/features/auth/VerifyEmailPage.jsx'));
-const ForgotPasswordPage = lazy(() => import('@/features/auth/ForgotPasswordPage.jsx'));
-const ResetPasswordPage = lazy(() => import('@/features/auth/ResetPasswordPage.jsx'));
+      const reloadKey = 'sp_chunk_reload_once';
+      if (isChunkError && typeof sessionStorage !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
+        sessionStorage.setItem(reloadKey, '1');
+        window.location.reload();
+        return new Promise(() => {});
+      }
+      if (typeof sessionStorage !== 'undefined') {
+        sessionStorage.removeItem(reloadKey);
+      }
+      throw err;
+    })
+  );
+}
 
-const DonorDashboardPage = lazy(() => import('@/features/donor/DonorDashboardPage.jsx'));
-const DonorPostFoodPage = lazy(() => import('@/features/donor/DonorPostFoodPage.jsx'));
-const DonorTrackPage = lazy(() => import('@/features/donor/DonorTrackPage.jsx'));
-const DonorProfilePage = lazy(() => import('@/features/donor/DonorProfilePage.jsx'));
+const HomePage = lazyWithRetry(() => import('@/features/public/HomePage.jsx'));
+const HowItWorksPage = lazyWithRetry(() => import('@/features/public/HowItWorksPage.jsx'));
+const ImpactPage = lazyWithRetry(() => import('@/features/public/ImpactPage.jsx'));
+const AboutPage = lazyWithRetry(() => import('@/features/public/AboutPage.jsx'));
+const TermsPage = lazyWithRetry(() => import('@/features/legal/TermsPage.jsx'));
+const PrivacyPage = lazyWithRetry(() => import('@/features/legal/PrivacyPage.jsx'));
+const NotFoundPage = lazyWithRetry(() => import('@/features/errors/NotFoundPage.jsx'));
+const ServerErrorPage = lazyWithRetry(() => import('@/features/errors/ServerErrorPage.jsx'));
 
-const ReceiverFeedPage = lazy(() => import('@/features/receiver/ReceiverFeedPage.jsx'));
-const ReceiverMapPage = lazy(() => import('@/features/receiver/ReceiverMapPage.jsx'));
-const ReceiverClaimsPage = lazy(() => import('@/features/receiver/ReceiverClaimsPage.jsx'));
-const ReceiverProfilePage = lazy(() => import('@/features/receiver/ReceiverProfilePage.jsx'));
+const LoginPage = lazyWithRetry(() => import('@/features/auth/LoginPage.jsx'));
+const SignupPage = lazyWithRetry(() => import('@/features/auth/SignupPage.jsx'));
+const VerifyEmailPage = lazyWithRetry(() => import('@/features/auth/VerifyEmailPage.jsx'));
+const ForgotPasswordPage = lazyWithRetry(() => import('@/features/auth/ForgotPasswordPage.jsx'));
+const ResetPasswordPage = lazyWithRetry(() => import('@/features/auth/ResetPasswordPage.jsx'));
 
-const VolunteerTasksPage = lazy(() => import('@/features/volunteer/VolunteerTasksPage.jsx'));
-const AdminDashboardPage = lazy(() => import('@/features/admin/AdminDashboardPage.jsx'));
-const DonationDetailPage = lazy(() => import('@/features/donations/DonationDetailPage.jsx'));
-const MessagesPage = lazy(() => import('@/features/messages/MessagesPage.jsx'));
-const NotificationsPage = lazy(() => import('@/features/notifications/NotificationsPage.jsx'));
-const LeaderboardPage = lazy(() => import('@/features/extensions/LeaderboardPage.jsx'));
-const FoodFlowMapPage = lazy(() => import('@/features/extensions/FoodFlowMapPage.jsx'));
-const HeatmapPage = lazy(() => import('@/features/extensions/HeatmapPage.jsx'));
+const DonorDashboardPage = lazyWithRetry(() => import('@/features/donor/DonorDashboardPage.jsx'));
+const DonorPostFoodPage = lazyWithRetry(() => import('@/features/donor/DonorPostFoodPage.jsx'));
+const DonorTrackPage = lazyWithRetry(() => import('@/features/donor/DonorTrackPage.jsx'));
+const DonorProfilePage = lazyWithRetry(() => import('@/features/donor/DonorProfilePage.jsx'));
+
+const ReceiverFeedPage = lazyWithRetry(() => import('@/features/receiver/ReceiverFeedPage.jsx'));
+const ReceiverMapPage = lazyWithRetry(() => import('@/features/receiver/ReceiverMapPage.jsx'));
+const ReceiverClaimsPage = lazyWithRetry(() => import('@/features/receiver/ReceiverClaimsPage.jsx'));
+const ReceiverProfilePage = lazyWithRetry(() => import('@/features/receiver/ReceiverProfilePage.jsx'));
+
+const VolunteerTasksPage = lazyWithRetry(() => import('@/features/volunteer/VolunteerTasksPage.jsx'));
+const AdminDashboardPage = lazyWithRetry(() => import('@/features/admin/AdminDashboardPage.jsx'));
+const DonationDetailPage = lazyWithRetry(() => import('@/features/donations/DonationDetailPage.jsx'));
+const MessagesPage = lazyWithRetry(() => import('@/features/messages/MessagesPage.jsx'));
+const NotificationsPage = lazyWithRetry(() => import('@/features/notifications/NotificationsPage.jsx'));
+const LeaderboardPage = lazyWithRetry(() => import('@/features/extensions/LeaderboardPage.jsx'));
+const FoodFlowMapPage = lazyWithRetry(() => import('@/features/extensions/FoodFlowMapPage.jsx'));
+const HeatmapPage = lazyWithRetry(() => import('@/features/extensions/HeatmapPage.jsx'));
 
 function PageFallback() {
   const { pathname } = useLocation();

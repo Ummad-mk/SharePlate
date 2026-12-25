@@ -105,7 +105,7 @@ export default function AuthLayout({
                   <Users size={17} strokeWidth={1.75} />
                 </span>
                 <div>
-                  <strong className="sp-auth-highlight-title">74+ verified partner shelters</strong>
+                  <strong className="sp-auth-highlight-title">Verified partner shelters</strong>
                   <div className="sp-auth-highlight-desc">
                     Serving Gulberg, Model Town, DHA, Johar Town, and Allama Iqbal Town.
                   </div>

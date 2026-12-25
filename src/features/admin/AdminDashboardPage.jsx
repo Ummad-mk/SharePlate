@@ -281,7 +281,7 @@ export default function AdminDashboardPage() {
           <Stat
             icon={<Utensils size={20} strokeWidth={1.6} />}
             tone="green"
-            value={`${(impact?.mealsSaved || 4850).toLocaleString()}+`}
+            value={(impact?.mealsSaved ?? 0).toLocaleString()}
             label="Cumulative meals rescued"
           />
           <Stat
