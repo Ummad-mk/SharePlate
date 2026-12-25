@@ -2282,6 +2282,32 @@ dialog.modal::backdrop {
   }
 }
 
+/* Language Toggle & Urdu RTL Support */
+.sp-lang-toggle {
+  min-width: 44px;
+  font-weight: 600;
+  letter-spacing: 0;
+  padding-inline: 0.65rem;
+}
+
+html[lang="ur"] body {
+  font-family: 'Noto Sans Arabic', 'IBM Plex Sans', sans-serif;
+}
+
+html[lang="ur"] .sp-editorial-h1,
+html[lang="ur"] h1,
+html[lang="ur"] h2,
+html[lang="ur"] h3 {
+  font-family: 'Noto Sans Arabic', 'IBM Plex Sans', sans-serif;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
+html[dir="rtl"] .brand-logo .logo-text {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .site-footer .logo-text {
   color: #FFFFFF;
 }
