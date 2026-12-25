@@ -2039,8 +2039,7 @@
   justify-content: center;
   gap: 0.65rem;
   padding: 0.7rem 0.45rem;
-  border-radius: 10px;
-  background: rgba(255, 236, 198, 0.06);
+  background: transparent;
 }
 
 .sp-cartouche-icon {
