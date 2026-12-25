@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
-import { ProtectedRoute, ToastContainer } from '@/shared/components';
+import { NetworkStatusBanner, ProtectedRoute, ToastContainer } from '@/shared/components';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
 import { KhatamLoader } from '@/shared/components/heritage';
 import { PageSkeleton } from '@/shared/components/ui';
@@ -95,6 +95,7 @@ export default function App() {
     <ErrorBoundary>
       <ScrollToTop />
       <ToastContainer />
+      <NetworkStatusBanner />
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />

@@ -9,7 +9,42 @@ export const apiClient = axios.create({
   timeout: 45000
 });
 
+// Track slow API requests (e.g., Render free-tier cold starts) so the UI can inform users.
+let inFlightCount = 0;
+let slowTimer = null;
+let isSlowActive = false;
+
+function emitSlow(slow) {
+  if (isSlowActive === slow) return;
+  isSlowActive = slow;
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('sp:api-slow', { detail: { slow } }));
+  }
+}
+
+function trackStart() {
+  inFlightCount += 1;
+  if (inFlightCount === 1 && !slowTimer && typeof window !== 'undefined') {
+    slowTimer = window.setTimeout(() => {
+      slowTimer = null;
+      if (inFlightCount > 0) emitSlow(true);
+    }, 3500);
+  }
+}
+
+function trackEnd() {
+  inFlightCount = Math.max(0, inFlightCount - 1);
+  if (inFlightCount === 0) {
+    if (slowTimer) {
+      window.clearTimeout(slowTimer);
+      slowTimer = null;
+    }
+    emitSlow(false);
+  }
+}
+
 apiClient.interceptors.request.use((config) => {
+  trackStart();
   const token = localStorage.getItem('shareplate_jwt_v1');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
@@ -18,8 +53,12 @@ apiClient.interceptors.request.use((config) => {
 });
 
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    trackEnd();
+    return response;
+  },
   (error) => {
+    trackEnd();
     const code = error?.response?.data?.code;
     if (code === 'EMAIL_NOT_VERIFIED' && !window.location.pathname.startsWith('/verify-email')) {
       window.location.assign('/verify-email');
