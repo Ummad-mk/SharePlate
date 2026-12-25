@@ -1,14 +1,24 @@
 import { lazy, Suspense } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { ProtectedRoute, ToastContainer } from '@/shared/components';
+import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
 import { KhatamLoader } from '@/shared/components/heritage';
+import { PageSkeleton } from '@/shared/components/ui';
 
 const HomePage = lazy(() => import('@/features/public/HomePage.jsx'));
 const HowItWorksPage = lazy(() => import('@/features/public/HowItWorksPage.jsx'));
 const ImpactPage = lazy(() => import('@/features/public/ImpactPage.jsx'));
 const AboutPage = lazy(() => import('@/features/public/AboutPage.jsx'));
+const TermsPage = lazy(() => import('@/features/legal/TermsPage.jsx'));
+const PrivacyPage = lazy(() => import('@/features/legal/PrivacyPage.jsx'));
+const NotFoundPage = lazy(() => import('@/features/errors/NotFoundPage.jsx'));
+const ServerErrorPage = lazy(() => import('@/features/errors/ServerErrorPage.jsx'));
+
 const LoginPage = lazy(() => import('@/features/auth/LoginPage.jsx'));
 const SignupPage = lazy(() => import('@/features/auth/SignupPage.jsx'));
+const VerifyEmailPage = lazy(() => import('@/features/auth/VerifyEmailPage.jsx'));
+const ForgotPasswordPage = lazy(() => import('@/features/auth/ForgotPasswordPage.jsx'));
+const ResetPasswordPage = lazy(() => import('@/features/auth/ResetPasswordPage.jsx'));
 
 const DonorDashboardPage = lazy(() => import('@/features/donor/DonorDashboardPage.jsx'));
 const DonorPostFoodPage = lazy(() => import('@/features/donor/DonorPostFoodPage.jsx'));
@@ -31,18 +41,15 @@ const HeatmapPage = lazy(() => import('@/features/extensions/HeatmapPage.jsx'));
 
 function PageFallback() {
   const { pathname } = useLocation();
-  const isHome = pathname === '/';
-  return (
-    <KhatamLoader
-      fullScreen
-      home={isHome}
-    />
-  );
+  if (pathname === '/') {
+    return <KhatamLoader fullScreen home />;
+  }
+  return <PageSkeleton />;
 }
 
 export default function App() {
   return (
-    <>
+    <ErrorBoundary>
       <ToastContainer />
       <Suspense fallback={<PageFallback />}>
         <Routes>
@@ -50,11 +57,18 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/leaderboard" element={<LeaderboardPage />} />
           <Route path="/flow-map" element={<FoodFlowMapPage />} />
           <Route path="/heatmap" element={<HeatmapPage />} />
+
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
+          <Route path="/verify-email" element={<VerifyEmailPage />} />
+          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          <Route path="/reset-password" element={<ResetPasswordPage />} />
+
           <Route path="/donations/:id" element={<DonationDetailPage />} />
           <Route
             path="/messages"
@@ -76,7 +90,7 @@ export default function App() {
           <Route
             path="/donor/dashboard"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <DonorDashboardPage />
               </ProtectedRoute>
             }
@@ -84,7 +98,7 @@ export default function App() {
           <Route
             path="/donor/post-food"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <DonorPostFoodPage />
               </ProtectedRoute>
             }
@@ -92,7 +106,7 @@ export default function App() {
           <Route
             path="/donor/track"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <DonorTrackPage />
               </ProtectedRoute>
             }
@@ -100,7 +114,7 @@ export default function App() {
           <Route
             path="/donor/profile"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <DonorProfilePage />
               </ProtectedRoute>
             }
@@ -109,7 +123,7 @@ export default function App() {
           <Route
             path="/receiver/feed"
             element={
-              <ProtectedRoute role="receiver">
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverFeedPage />
               </ProtectedRoute>
             }
@@ -117,7 +131,7 @@ export default function App() {
           <Route
             path="/receiver/map"
             element={
-              <ProtectedRoute role="receiver">
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverMapPage />
               </ProtectedRoute>
             }
@@ -125,7 +139,7 @@ export default function App() {
           <Route
             path="/receiver/claims"
             element={
-              <ProtectedRoute role="receiver">
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverClaimsPage />
               </ProtectedRoute>
             }
@@ -133,7 +147,7 @@ export default function App() {
           <Route
             path="/receiver/profile"
             element={
-              <ProtectedRoute role="receiver">
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverProfilePage />
               </ProtectedRoute>
             }
@@ -142,7 +156,7 @@ export default function App() {
           <Route
             path="/volunteer/tasks"
             element={
-              <ProtectedRoute role="volunteer">
+              <ProtectedRoute allowedRoles={['volunteer']}>
                 <VolunteerTasksPage />
               </ProtectedRoute>
             }
@@ -151,15 +165,16 @@ export default function App() {
           <Route
             path="/admin/dashboard"
             element={
-              <ProtectedRoute role="admin">
+              <ProtectedRoute allowedRoles={['admin']}>
                 <AdminDashboardPage />
               </ProtectedRoute>
             }
           />
 
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="/error" element={<ServerErrorPage />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-    </>
+    </ErrorBoundary>
   );
 }
