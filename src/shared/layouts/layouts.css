@@ -712,3 +712,40 @@
   color: var(--text-strong);
   background: var(--bg-sunken);
 }
+
+/* Mobile-only auth touch target polish (desktop >= 769px untouched) */
+@media (max-width: 768px) {
+  .navbar .sp-auth-nav-actions .sp-auth-back-link,
+  .sp-auth-back-link {
+    min-height: 44px;
+    height: 44px;
+  }
+
+  .sp-auth-mode-tab {
+    height: 42px;
+    min-height: 42px;
+  }
+
+  .sp-input-eye {
+    width: 42px;
+    height: 42px;
+    inset-inline-end: 2px;
+  }
+
+  .sp-auth-row-end .sp-auth-inline-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+
+  .sp-auth-location-head .sp-btn {
+    min-height: 40px;
+  }
+
+  .sp-auth-location-head .sp-auth-inline-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding-inline: 8px !important;
+  }
+}
