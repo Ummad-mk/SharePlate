@@ -50,7 +50,7 @@ export async function markCollected(req, res, next) {
     const claim = await Claim.findOneAndUpdate(
       { _id: req.params.id, claimantId: req.user._id, status: 'claimed' },
       { $set: { status: 'collected', collectedAt: new Date() } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!claim) {
       throw new AppError('Claim cannot be marked collected in its current state', 409, 'INVALID_STATE');
@@ -111,7 +111,7 @@ export async function confirmPickup(req, res, next) {
           $or: [{ codeLockedUntil: null }, { codeLockedUntil: { $lte: now } }]
         },
         { $inc: { failedCodeAttempts: 1 } },
-        { new: true }
+        { returnDocument: 'after' }
       );
       if (!updated) {
         throw new AppError('Too many failed code attempts. Try again in 10 minutes.', 429, 'CODE_LOCKED');
@@ -136,7 +136,7 @@ export async function confirmPickup(req, res, next) {
           codeLockedUntil: null
         }
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!confirmed) {
       throw new AppError('Claim cannot be confirmed in its current state', 409, 'INVALID_STATE');
@@ -164,7 +164,7 @@ export async function cancelClaim(req, res, next) {
     const claim = await Claim.findOneAndUpdate(
       { _id: req.params.id, claimantId: req.user._id, status: { $in: ['claimed', 'collected'] } },
       { $set: { status: 'cancelled' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!claim) {
       throw new AppError('Claim cannot be cancelled in its current state', 409, 'INVALID_STATE');

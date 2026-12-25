@@ -28,7 +28,7 @@ router.patch('/users/:id/verify', validate(verifyUserSchema), async (req, res, n
     const user = await User.findByIdAndUpdate(
       req.params.id,
       { $set: { isVerified } },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).select('-passwordHash');
     if (!user) throw new AppError('User not found', 404, 'NOT_FOUND');
     res.json({ user });
@@ -70,7 +70,7 @@ router.patch('/reports/:id', validate(updateReportSchema), async (req, res, next
     const report = await Report.findByIdAndUpdate(
       req.params.id,
       { $set: { status, adminNote } },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     );
     if (!report) throw new AppError('Report not found', 404, 'NOT_FOUND');
     res.json({ report });

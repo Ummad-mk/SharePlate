@@ -20,7 +20,7 @@ export async function runMaintenanceTick(io) {
     const locked = await Claim.findOneAndUpdate(
       { _id: claim._id, status: 'claimed' },
       { $set: { status: 'timed_out' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!locked) continue;
 
@@ -82,7 +82,7 @@ export async function runMaintenanceTick(io) {
     const claim = await Claim.findOneAndUpdate(
       { _id: stub._id, status: 'collected' },
       { $set: { status: 'picked_up', confirmedAt: now, confirmedBy: 'auto' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!claim) continue;
 
@@ -110,7 +110,7 @@ export async function runMaintenanceTick(io) {
     const d = await Donation.findOneAndUpdate(
       { _id: stub._id, escalationStage: 0 },
       { $set: { escalationStage: 1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!d) continue;
     await notifyNearbyVolunteers(d, io, 6);
@@ -127,7 +127,7 @@ export async function runMaintenanceTick(io) {
     const d = await Donation.findOneAndUpdate(
       { _id: stub._id, escalationStage: 1 },
       { $set: { escalationStage: 2 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!d) continue;
     await notifyNearbyVolunteers(d, io, 10);
@@ -156,7 +156,7 @@ export async function runMaintenanceTick(io) {
         $or: [{ lastPublishedAt: null }, { lastPublishedAt: { $lt: startOfDay } }]
       },
       { $set: { lastPublishedAt: now } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!lockedSched) continue;
 

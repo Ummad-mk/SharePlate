@@ -1,6 +1,7 @@
 # Dependencies
 node_modules/
 .npm/
+.vite/
 dist/
 .env
 .env.local

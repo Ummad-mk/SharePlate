@@ -271,8 +271,8 @@ export default function DonorPostFoodPage() {
 
         <Stepper
           steps={[
-            { id: 'details', label: 'Food details' },
-            { id: 'pickup', label: 'Pickup & safety' },
+            { id: 'details', label: 'Details' },
+            { id: 'pickup', label: 'Pickup' },
             { id: 'confirm', label: 'Confirm' },
           ]}
           currentStep={currentStep}
@@ -305,7 +305,8 @@ export default function DonorPostFoodPage() {
                 type="text"
                 id="food-title"
                 className={`form-control${errors.title ? ' is-invalid' : ''}`}
-                placeholder="e.g. 60 Servings Shahi Paneer, Pulao & Naan"
+                placeholder="e.g. 60 servings biryani & naan"
+                enterKeyHint="next"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 required
@@ -375,7 +376,8 @@ export default function DonorPostFoodPage() {
                       type="number"
                       min={1}
                       className="form-control tabular-nums"
-                      style={{ width: '72px', padding: '2px 8px', fontSize: '12px' }}
+                      inputMode="numeric"
+                      style={{ width: '72px', minHeight: '40px', padding: '4px 8px', fontSize: '14px' }}
                       value={minPortion}
                       onChange={(e) => setMinPortion(Number(e.target.value) || 1)}
                     />

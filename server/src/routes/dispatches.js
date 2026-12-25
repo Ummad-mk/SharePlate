@@ -49,7 +49,7 @@ router.post('/:id/accept', async (req, res, next) => {
           status: 'assigned'
         }
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!dispatch) {
       throw new AppError('Dispatch not found or already assigned', 409, 'DISPATCH_UNAVAILABLE');
@@ -89,7 +89,7 @@ router.patch('/:id/status', validate(statusSchema), async (req, res, next) => {
         ...(req.user.role === 'admin' ? {} : { volunteerId: req.user._id })
       },
       { $set: { status } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!updated) {
       throw new AppError(`Cannot transition dispatch from ${existing.status} to ${status}`, 409, 'INVALID_TRANSITION');
@@ -121,7 +121,7 @@ router.patch('/:id/location', validate(locationSchema), async (req, res, next) =
           riderLocation: { lat, lng, updatedAt: new Date() }
         }
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!dispatch) throw new AppError('Dispatch not found or not assigned to you', 404, 'NOT_FOUND');
 

@@ -129,7 +129,7 @@ async function consumeOtp(user, field, { token, code }) {
     const updated = await User.findOneAndUpdate(
       { _id: user._id, [`${field}.attempts`]: { $lt: MAX_CODE_ATTEMPTS } },
       { $inc: { [`${field}.attempts`]: 1 } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!updated) {
       throw new AppError('Too many incorrect attempts. Please request a new code.', 429, 'OTP_LOCKED');
@@ -342,7 +342,7 @@ export async function updateMe(req, res, next) {
     const user = await User.findByIdAndUpdate(
       req.user._id,
       { $set: updates },
-      { new: true, runValidators: true }
+      { returnDocument: 'after', runValidators: true }
     ).select('-passwordHash');
     res.json({ user });
   } catch (err) {
@@ -371,7 +371,7 @@ export async function verifyEmail(req, res, next) {
     const verifiedUser = await User.findOneAndUpdate(
       { _id: user._id, emailVerified: false },
       { $set: { emailVerified: true }, $unset: { emailVerification: '' } },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!verifiedUser) {
       throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
@@ -454,7 +454,7 @@ export async function resetPassword(req, res, next) {
         $unset: { passwordReset: '', emailVerification: '' },
         $inc: { tokenVersion: 1 }
       },
-      { new: true }
+      { returnDocument: 'after' }
     );
     if (!updatedUser) {
       throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
