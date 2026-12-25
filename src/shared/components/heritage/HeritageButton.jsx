@@ -17,21 +17,21 @@ function CartoucheCap({ side, variant, appearance = 'default' }) {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {/* Stepped Mughal shoulder + broad semicircular end lobe matching 02-hero-buttons */}
+        {/* Stepped Mughal shoulder + broad semicircular end lobe flush to top/bottom rails */}
         <path
-          d="M46 2 H29 V9.5 H21 C11 14 3.5 26 3.5 40 C3.5 54 11 66 21 70.5 H29 V78 H46 Z"
+          d="M46 0 H29 V8.5 H21 C11 13.5 3.5 25.5 3.5 40 C3.5 54.5 11 66.5 21 71.5 H29 V80 H46 Z"
           fill={fill}
         />
         {/* Outer gold / ochre contour */}
         <path
-          d="M46 2 H29 V9.5 H21 C11 14 3.5 26 3.5 40 C3.5 54 11 66 21 70.5 H29 V78 H46"
+          d="M46 0.85 H29 V8.5 H21 C11 13.5 3.5 25.5 3.5 40 C3.5 54.5 11 66.5 21 71.5 H29 V79.15 H46"
           stroke={strokeOuter}
           strokeWidth="1.65"
           strokeLinejoin="miter"
         />
         {/* Inner parallel contour */}
         <path
-          d="M46 6 H32.5 V13 H22.5 C13.8 17 7.5 27.5 7.5 40 C7.5 52.5 13.8 63 22.5 67 H32.5 V74 H46"
+          d="M46 5.5 H32.5 V12.5 H22.5 C13.8 16.8 7.5 27.5 7.5 40 C7.5 52.5 13.8 63.2 22.5 67.5 H32.5 V74.5 H46"
           stroke={strokeInner}
           strokeWidth="1"
           strokeOpacity={isPrimary ? 0.9 : 0.72}
