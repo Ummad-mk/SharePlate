@@ -63,5 +63,6 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.index({ baseLocation: '2dsphere' });
+userSchema.index({ role: 1, isVerified: 1 });
 
 export const User = mongoose.model('User', userSchema);

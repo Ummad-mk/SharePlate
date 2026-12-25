@@ -70,5 +70,8 @@ const donationSchema = new mongoose.Schema(
 donationSchema.index({ location: '2dsphere' });
 donationSchema.index({ publicLocation: '2dsphere' });
 donationSchema.index({ status: 1, 'items.bestBefore': 1 });
+donationSchema.index({ status: 1, createdAt: -1 });
+donationSchema.index({ donorId: 1, createdAt: -1 });
+donationSchema.index({ status: 1, escalationStage: 1, createdAt: 1 });
 
 export const Donation = mongoose.model('Donation', donationSchema);
