@@ -5,24 +5,34 @@ import { apiClient } from '@/shared/api';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { Chip, FilterBar, PageHeader } from '@/shared/components/ui';
 
-const DEMO_FLOWS = [
-  { id: 'f1', fromArea: 'Gulberg III', from: [31.5135, 74.3512], toName: 'Edhi Foundation Shelter Home', to: [31.505, 74.298], meals: 120 },
-  { id: 'f2', fromArea: 'Model Town', from: [31.483, 74.324], toName: 'Saylani Welfare Trust', to: [31.482, 74.335], meals: 45 },
-  { id: 'f3', fromArea: 'DHA Phase 5', from: [31.468, 74.405], toName: "SOS Children's Village", to: [31.495, 74.338], meals: 85 }
-];
-
 export default function FoodFlowMapPage() {
   const [period, setPeriod] = useState('month');
-  const [flows, setFlows] = useState(DEMO_FLOWS);
+  const [flows, setFlows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const mapContainerRef = useRef(null);
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
     apiClient
       .get('/stats/flow', { params: { period } })
       .then(({ data }) => {
-        if (data?.flows?.length) setFlows(data.flows);
+        if (!active) return;
+        setFlows(Array.isArray(data?.flows) ? data.flows : []);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!active) return;
+        setFlows([]);
+        setError('Could not load flow map data right now.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [period]);
 
   useEffect(() => {
@@ -51,9 +61,9 @@ export default function FoodFlowMapPage() {
     return () => map.remove();
   }, [flows]);
 
-    const colors = getMapPinColors();
+  const colors = getMapPinColors();
 
-    return (
+  return (
     <PublicLayout>
       <div className="container" style={{ paddingBlock: 'var(--space-xl)' }}>
         <PageHeader
@@ -80,6 +90,12 @@ export default function FoodFlowMapPage() {
         />
 
         <div ref={mapContainerRef} className="sp-map-frame" />
+
+        {!loading && flows.length === 0 ? (
+          <p className="sp-muted-sm" style={{ marginTop: 'var(--space-sm)', textAlign: 'center' }}>
+            {error || 'No confirmed food corridors for this period yet. Live routes appear here as handovers complete.'}
+          </p>
+        ) : null}
 
         <MapLegend
           items={[

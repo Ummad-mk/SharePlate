@@ -5,27 +5,35 @@ import { apiClient } from '@/shared/api';
 import { getMapPinColors, MapLegend } from '@/shared/components/map';
 import { PageHeader, Select } from '@/shared/components/ui';
 
-const DEMO_HEAT_POINTS = [
-  { areaName: 'Gulberg III', lat: 31.5135, lng: 74.3512, giving: 420, receiving: 380, gap: 40 },
-  { areaName: 'Model Town', lat: 31.483, lng: 74.324, giving: 180, receiving: 165, gap: 15 },
-  { areaName: 'Allama Iqbal Town', lat: 31.505, lng: 74.298, giving: 90, receiving: 310, gap: 0 },
-  { areaName: 'DHA Phase 5', lat: 31.468, lng: 74.405, giving: 340, receiving: 210, gap: 130 },
-  { areaName: 'Johar Town', lat: 31.4697, lng: 74.2728, giving: 160, receiving: 140, gap: 20 }
-];
-
 export default function HeatmapPage() {
   const [measure, setMeasure] = useState('giving');
   const [period, setPeriod] = useState('month');
-  const [points, setPoints] = useState(DEMO_HEAT_POINTS);
+  const [points, setPoints] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
   const mapRef = useRef(null);
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
     apiClient
       .get('/stats/heatmap', { params: { measure, period } })
       .then(({ data }) => {
-        if (data?.points?.length) setPoints(data.points);
+        if (!active) return;
+        setPoints(Array.isArray(data?.points) ? data.points : []);
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!active) return;
+        setPoints([]);
+        setError('Could not load heatmap data right now.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [measure, period]);
 
   useEffect(() => {
@@ -45,7 +53,8 @@ export default function HeatmapPage() {
           : colors.claimed;
 
     points.forEach((p) => {
-      const val = p[measure] ?? p.intensity ?? 50;
+      const val = p[measure] ?? p.intensity ?? 0;
+      if (val <= 0) return;
       const radius = Math.max(450, Math.min(1800, val * 4));
       L.circle([p.lat, p.lng], {
         radius,
@@ -95,6 +104,12 @@ export default function HeatmapPage() {
         />
 
         <div ref={mapRef} className="sp-map-frame" />
+
+        {!loading && points.length === 0 ? (
+          <p className="sp-muted-sm" style={{ marginTop: 'var(--space-sm)', textAlign: 'center' }}>
+            {error || 'No heatmap activity recorded for this period yet. Data populates live as donations are posted and rescued.'}
+          </p>
+        ) : null}
 
         <MapLegend
           items={[

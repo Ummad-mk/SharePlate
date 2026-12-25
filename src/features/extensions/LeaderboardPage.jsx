@@ -2,126 +2,91 @@ import { useEffect, useState } from 'react';
 import { Award, Trophy, Users } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { apiClient } from '@/shared/api';
-import { Card, Chip, FilterBar, PageHeader, StatusPill } from '@/shared/components/ui';
-
-const DEMO_LEADERBOARD = {
-  volunteers: [
-    {
-      id: 'v1',
-      displayName: 'Edhi Foundation Shelter Home',
-      meals: 1840,
-      rescues: 28,
-      badges: [
-        { key: 'first_rescue', label: 'First rescue' },
-        { key: 'ten_meals_saved', label: '10 meals saved' },
-        { key: 'fast_responder', label: 'Fast responder' },
-        { key: 'reliable', label: 'Reliable' },
-      ],
-    },
-    {
-      id: 'v2',
-      displayName: 'Hamza Malik (Swift Wheels)',
-      meals: 1280,
-      rescues: 42,
-      badges: [
-        { key: 'first_rescue', label: 'First rescue' },
-        { key: 'ten_meals_saved', label: '10 meals saved' },
-        { key: 'reliable', label: 'Reliable' },
-      ],
-    },
-    {
-      id: 'v3',
-      displayName: 'Saylani Welfare Trust',
-      meals: 960,
-      rescues: 16,
-      badges: [
-        { key: 'first_rescue', label: 'First rescue' },
-        { key: 'ten_meals_saved', label: '10 meals saved' },
-      ],
-    },
-  ],
-  donors: [
-    {
-      id: 'd1',
-      displayName: 'Nishat Banquet & Royal Hall',
-      meals: 2450,
-      rescues: 19,
-      badges: [
-        { key: 'first_rescue', label: 'First rescue' },
-        { key: 'ten_meals_saved', label: '10 meals saved' },
-        { key: 'reliable', label: 'Reliable' },
-      ],
-    },
-    {
-      id: 'd2',
-      displayName: 'Jalal Sons Bakery Model Town',
-      meals: 1120,
-      rescues: 31,
-      badges: [
-        { key: 'first_rescue', label: 'First rescue' },
-        { key: 'ten_meals_saved', label: '10 meals saved' },
-      ],
-    },
-  ],
-};
+import { Card, Chip, EmptyState, FilterBar, ListSkeleton, PageHeader, StatusPill } from '@/shared/components/ui';
 
 export default function LeaderboardPage() {
   const [period, setPeriod] = useState('all');
-  const [board, setBoard] = useState(DEMO_LEADERBOARD);
+  const [board, setBoard] = useState({ volunteers: [], donors: [] });
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
 
   useEffect(() => {
+    let active = true;
+    setLoading(true);
+    setError('');
     apiClient
       .get('/stats/leaderboard', { params: { period } })
       .then(({ data }) => {
-        if (data?.volunteers?.length || data?.donors?.length) {
-          setBoard(data);
-        }
+        if (!active) return;
+        setBoard({
+          volunteers: Array.isArray(data?.volunteers) ? data.volunteers : [],
+          donors: Array.isArray(data?.donors) ? data.donors : [],
+        });
       })
-      .catch(() => {});
+      .catch(() => {
+        if (!active) return;
+        setBoard({ volunteers: [], donors: [] });
+        setError('Could not load leaderboard right now.');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [period]);
 
-  const renderColumn = (title, rows, Icon) => (
+  const renderColumn = (title, rows, Icon, emptyText) => (
     <Card padding="lg">
       <h2 className="sp-chart-heading sp-mb-md">
         <Icon size={18} strokeWidth={1.6} aria-hidden="true" />
         <span>{title}</span>
       </h2>
-      <div className="sp-stack-sm">
-        {rows.map((row, idx) => (
-          <div
-            key={row.id}
-            className={`sp-leader-row${idx === 0 ? ' sp-leader-row--top' : ''}`}
-          >
-            <div className="flex-between sp-mb-xs">
-              <div className="sp-inline-gap">
-                <span className="tabular-nums sp-leader-rank">#{idx + 1}</span>
-                <strong className="sp-leader-name">{row.displayName}</strong>
+      {loading ? (
+        <ListSkeleton rows={4} />
+      ) : rows.length === 0 ? (
+        <EmptyState
+          title="No entries yet"
+          description={error || emptyText}
+        />
+      ) : (
+        <div className="sp-stack-sm">
+          {rows.map((row, idx) => (
+            <div
+              key={row.id}
+              className={`sp-leader-row${idx === 0 ? ' sp-leader-row--top' : ''}`}
+            >
+              <div className="flex-between sp-mb-xs">
+                <div className="sp-inline-gap">
+                  <span className="tabular-nums sp-leader-rank">#{idx + 1}</span>
+                  <strong className="sp-leader-name">{row.displayName}</strong>
+                </div>
+                <span className="tabular-nums sp-leader-meals">
+                  {row.meals.toLocaleString()} meals
+                </span>
               </div>
-              <span className="tabular-nums sp-leader-meals">
-                {row.meals.toLocaleString()} meals
-              </span>
+              <div className="sp-inline-wrap">
+                <span className="tabular-nums sp-leader-rescues">
+                  {row.rescues} confirmed rescues
+                </span>
+                {row.badges?.map((b) => (
+                  <StatusPill
+                    key={b.key}
+                    status="claimed"
+                    showDot={false}
+                    label={
+                      <span className="sp-inline-gap-xs">
+                        <Award size={10} strokeWidth={1.75} aria-hidden="true" />
+                        {b.label}
+                      </span>
+                    }
+                  />
+                ))}
+              </div>
             </div>
-            <div className="sp-inline-wrap">
-              <span className="tabular-nums sp-leader-rescues">
-                {row.rescues} confirmed rescues
-              </span>
-              {row.badges?.map((b) => (
-                <StatusPill
-                  key={b.key}
-                  status="claimed"
-                  showDot={false}
-                  label={
-                    <span className="sp-inline-gap-xs">
-                      <Award size={10} strokeWidth={1.75} aria-hidden="true" />
-                      {b.label}
-                    </span>
-                  }
-                />
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </Card>
   );
 
@@ -152,8 +117,18 @@ export default function LeaderboardPage() {
         />
 
         <div className="grid-cols-2">
-          {renderColumn('Top volunteers and NGOs', board.volunteers, Trophy)}
-          {renderColumn('Top food donors', board.donors, Users)}
+          {renderColumn(
+            'Top volunteers and NGOs',
+            board.volunteers,
+            Trophy,
+            'Confirmed pickups will appear here automatically once handovers are completed.'
+          )}
+          {renderColumn(
+            'Top food donors',
+            board.donors,
+            Users,
+            'Donors will appear here once their posted meals are rescued and verified.'
+          )}
         </div>
       </div>
     </PublicLayout>

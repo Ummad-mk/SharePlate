@@ -28,33 +28,6 @@ import {
   Tabs,
 } from '@/shared/components/ui';
 
-const DEMO_USERS_LIST = [
-  {
-    _id: 'u-1',
-    name: 'Fatima Begum',
-    orgName: 'Edhi Foundation Shelter Home',
-    email: 'care@edhilahore.org',
-    role: 'volunteer',
-    isVerified: true,
-  },
-  {
-    _id: 'u-2',
-    name: 'Omar Farooq',
-    orgName: 'New Hope Community Kitchen',
-    email: 'pending@shareplate.pk',
-    role: 'volunteer',
-    isVerified: false,
-  },
-  {
-    _id: 'u-3',
-    name: 'Chef Usman Tariq',
-    orgName: 'Nishat Banquet & Royal Hall',
-    email: 'usman@nishatbanquets.pk',
-    role: 'donor',
-    isVerified: true,
-  },
-];
-
 function CountdownCell({ safeUntil }) {
   const [countdown, setCountdown] = useState(() => formatCountdown(safeUntil));
 
@@ -86,19 +59,8 @@ export default function AdminDashboardPage() {
   const { toast } = useToast();
   const [activeTab, setActiveTab] = useState('listings');
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
-  const [users, setUsers] = useState(DEMO_USERS_LIST);
-  const [adminReports, setAdminReports] = useState(() =>
-    reports.length > 0
-      ? reports
-      : [
-          {
-            _id: 'rep-1',
-            reason: 'Delay at pickup gate (>25 min wait)',
-            status: 'open',
-            createdAt: new Date().toISOString(),
-          },
-        ]
-  );
+  const [users, setUsers] = useState([]);
+  const [adminReports, setAdminReports] = useState(() => reports || []);
 
   useEffect(() => {
     if (!localStorage.getItem('shareplate_jwt_v1')) return;
