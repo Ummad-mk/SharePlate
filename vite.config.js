@@ -15,13 +15,18 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/api\//]
       },
-      includeAssets: ['assets/shareplate_logo.ico', 'assets/shareplate_logo.svg', 'assets/shareplate_logo.png'],
+      includeAssets: [
+        'assets/shareplate_mark.svg',
+        'assets/shareplate_logo.svg',
+        'assets/shareplate_logo.png',
+        'assets/shareplate_logo.ico'
+      ],
       manifest: {
         name: 'SharePlate - Surplus Food Sharing',
         short_name: 'SharePlate',
         description: 'Connect surplus hospitality and household food in Lahore with verified shelters and volunteers.',
-        theme_color: '#1F5C4A',
-        background_color: '#FFF8EE',
+        theme_color: '#0B3B2E',
+        background_color: '#FBF9F5',
         display: 'standalone',
         start_url: '/',
         icons: [

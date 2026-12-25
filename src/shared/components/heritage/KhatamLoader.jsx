@@ -362,7 +362,7 @@ export function KhatamLoader({
                   ))}
                 </g>
 
-                {/* Center 8-point octagonal Kashi-kari SharePlate medallion */}
+                {/* Center 8-point octagonal SharePlate medallion */}
                 <g transform="translate(140 140)">
                   <rect
                     x="-46"
@@ -370,8 +370,8 @@ export function KhatamLoader({
                     width="92"
                     height="92"
                     rx="6"
-                    fill="#1D4A75"
-                    stroke="#C89232"
+                    fill="#0B3B2E"
+                    stroke="#D6B87A"
                     strokeWidth="2.5"
                   />
                   <rect
@@ -381,29 +381,38 @@ export function KhatamLoader({
                     height="92"
                     rx="6"
                     transform="rotate(45)"
-                    fill="#1D4A75"
-                    stroke="#C89232"
+                    fill="#0B3B2E"
+                    stroke="#D6B87A"
                     strokeWidth="2.5"
                   />
-                  <circle cx="0" cy="0" r="44" fill="#FBF6EC" stroke="#C4562C" strokeWidth="2.5" />
-                  <circle cx="0" cy="0" r="39" fill="none" stroke="#1D4A75" strokeWidth="1" strokeDasharray="3 3" />
+                  <circle cx="0" cy="0" r="44" fill="#125241" stroke="#D6B87A" strokeWidth="1.5" />
+                  <circle cx="0" cy="0" r="39" fill="none" stroke="#D6B87A" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="3 3" />
 
-                  <g className="sp-khatam-pulse" transform="translate(0 -12)">
-                    <path
-                      d="M0 -9 L2.4 -2.4 L9 0 L2.4 2.4 L0 9 L-2.4 2.4 L-9 0 L-2.4 -2.4 Z"
-                      fill="#D6A142"
-                    />
-                    <circle cx="0" cy="0" r="2" fill="#FFFDF8" />
+                  <g className="sp-khatam-pulse" transform="translate(0 -14)">
+                    <polygon points="0,-7.5 4.8,0 0,7.5 -4.8,0" fill="#D6B87A" />
+                    <circle cx="0" cy="0" r="2.1" fill="#0B3B2E" />
                   </g>
 
                   <path
-                    d="M-21 4 H21 C20 18 11 26 0 26 C-11 26 -20 18 -21 4 Z"
-                    fill="#1D4A75"
-                    stroke="#16395C"
-                    strokeWidth="1.2"
+                    d="M0 1 C0 -8 -9 -14 -17 -13 C-16.5 -4.5 -9.5 1 0 1 Z"
+                    fill="#FBF9F5"
+                    fillOpacity="0.95"
                   />
-                  <ellipse cx="0" cy="4" rx="21" ry="4.5" fill="#C89232" stroke="#9D6C1E" strokeWidth="1" />
-                  <ellipse cx="0" cy="4" rx="16.5" ry="2.8" fill="#FBF6EC" />
+                  <path
+                    d="M0 1 C0 -8 9 -14 17 -13 C16.5 -4.5 9.5 1 0 1 Z"
+                    fill="#FBF9F5"
+                    fillOpacity="0.95"
+                  />
+
+                  <path
+                    d="M-23 5 H23 C22 19 12 27 0 27 C-12 27 -22 19 -23 5 Z"
+                    fill="#D14111"
+                    stroke="#FBF9F5"
+                    strokeWidth="2"
+                    strokeLinejoin="round"
+                  />
+                  <line x1="-19" y1="5" x2="19" y2="5" stroke="#FBF9F5" strokeWidth="2.4" strokeLinecap="round" />
+                  <line x1="-10" y1="30.5" x2="10" y2="30.5" stroke="#D6B87A" strokeWidth="2.4" strokeLinecap="round" />
                 </g>
 
                 <defs>

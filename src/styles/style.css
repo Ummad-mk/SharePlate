@@ -829,7 +829,7 @@ dialog.modal::backdrop {
 }
 
 .logo-text span {
-  color: var(--action-primary-bg);
+  color: var(--action-accent-bg);
 }
 
 .nav-menu {
