@@ -1,8 +1,15 @@
+import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
+import { sendMail } from '../config/mailer.js';
 import { User } from '../models/User.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { buildPasswordResetEmail, buildVerificationEmail } from '../services/emailTemplates.js';
+
+const OTP_TTL_MS = 30 * 60 * 1000;
+const RESEND_COOLDOWN_MS = 60 * 1000;
+const MAX_CODE_ATTEMPTS = 5;
 
 function signToken(user) {
   return jwt.sign({ sub: user._id.toString(), role: user.role }, env.jwtSecret, {
@@ -13,7 +20,7 @@ function signToken(user) {
 function setTokenCookie(res, token) {
   res.cookie('sp_token', token, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production',
     maxAge: 7 * 24 * 60 * 60 * 1000
   });
@@ -22,7 +29,75 @@ function setTokenCookie(res, token) {
 function toSafeUser(user) {
   const obj = user.toObject ? user.toObject() : { ...user };
   delete obj.passwordHash;
+  delete obj.emailVerification;
+  delete obj.passwordReset;
   return obj;
+}
+
+const sha256 = (value) => crypto.createHash('sha256').update(String(value)).digest('hex');
+
+function generateOtp() {
+  return {
+    code: String(crypto.randomInt(0, 1_000_000)).padStart(6, '0'),
+    token: crypto.randomBytes(32).toString('hex')
+  };
+}
+
+/** Stores a fresh hashed code/token on `user[field]` and emails it. */
+async function issueOtp(user, field, buildEmail) {
+  const { code, token } = generateOtp();
+  user[field] = {
+    codeHash: sha256(code),
+    tokenHash: sha256(token),
+    expiresAt: new Date(Date.now() + OTP_TTL_MS),
+    sentAt: new Date(),
+    attempts: 0
+  };
+  await user.save();
+
+  const message = buildEmail({ name: user.name, code, token, email: user.email });
+  try {
+    const result = await sendMail({ to: user.email, ...message });
+    if (result?.skipped) {
+      console.warn(`[auth] No email provider configured. ${field} code for ${user.email}: ${code}`);
+      return { delivered: false };
+    }
+    return { delivered: true };
+  } catch (err) {
+    console.error(`[auth] Failed to send ${field} email to ${user.email}:`, err.message);
+    return { delivered: false };
+  }
+}
+
+function assertCooldown(otp) {
+  if (otp?.sentAt && Date.now() - new Date(otp.sentAt).getTime() < RESEND_COOLDOWN_MS) {
+    const wait = Math.ceil(
+      (RESEND_COOLDOWN_MS - (Date.now() - new Date(otp.sentAt).getTime())) / 1000
+    );
+    throw new AppError(`Please wait ${wait}s before requesting another code`, 429, 'RESEND_COOLDOWN');
+  }
+}
+
+/** Validates a submitted token or email+code against stored hashes. Mutates attempts. */
+async function consumeOtp(user, field, { token, code }) {
+  const otp = user[field];
+  if (!otp?.expiresAt || new Date(otp.expiresAt).getTime() < Date.now()) {
+    throw new AppError('This code has expired. Please request a new one.', 400, 'OTP_EXPIRED');
+  }
+  if (token) {
+    if (sha256(token) !== otp.tokenHash) {
+      throw new AppError('This verification link is invalid or has already been used.', 400, 'OTP_INVALID');
+    }
+    return;
+  }
+  if (otp.attempts >= MAX_CODE_ATTEMPTS) {
+    throw new AppError('Too many incorrect attempts. Please request a new code.', 429, 'OTP_LOCKED');
+  }
+  if (!code || sha256(code) !== otp.codeHash) {
+    user[field].attempts = (otp.attempts || 0) + 1;
+    await user.save();
+    throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
+  }
 }
 
 export async function signup(req, res, next) {
@@ -33,6 +108,7 @@ export async function signup(req, res, next) {
       throw new AppError('Email is already registered', 409, 'EMAIL_EXISTS');
     }
     const passwordHash = await bcrypt.hash(password, 10);
+    const needsVerification = env.requireEmailVerification;
     const user = await User.create({
       name,
       email: email.toLowerCase(),
@@ -42,12 +118,25 @@ export async function signup(req, res, next) {
       orgName,
       baseLocation: baseLocation || { type: 'Point', coordinates: [74.3587, 31.5204] },
       radiusKm: radiusKm || 5,
-      isVerified: role === 'donor'
+      isVerified: role === 'donor',
+      emailVerified: !needsVerification,
+      termsAcceptedAt: new Date()
     });
+
+    let verificationEmailSent = false;
+    if (needsVerification) {
+      const { delivered } = await issueOtp(user, 'emailVerification', buildVerificationEmail);
+      verificationEmailSent = delivered;
+    }
 
     const token = signToken(user);
     setTokenCookie(res, token);
-    res.status(201).json({ user: toSafeUser(user), token });
+    res.status(201).json({
+      user: toSafeUser(user),
+      token,
+      requiresVerification: needsVerification,
+      verificationEmailSent
+    });
   } catch (err) {
     next(err);
   }
@@ -66,7 +155,11 @@ export async function login(req, res, next) {
     }
     const token = signToken(user);
     setTokenCookie(res, token);
-    res.json({ user: toSafeUser(user), token });
+    res.json({
+      user: toSafeUser(user),
+      token,
+      requiresVerification: env.requireEmailVerification && user.emailVerified === false
+    });
   } catch (err) {
     next(err);
   }
@@ -74,6 +167,9 @@ export async function login(req, res, next) {
 
 export async function demoLogin(req, res, next) {
   try {
+    if (!env.allowDemoLogin) {
+      throw new AppError('Demo login is disabled', 403, 'DEMO_DISABLED');
+    }
     const requestedRole = String(req.body?.role || 'donor').toLowerCase();
     const emailByRole = {
       donor: 'nishat@shareplate.pk',
@@ -101,12 +197,18 @@ export async function demoLogin(req, res, next) {
 }
 
 export function logout(_req, res) {
-  res.clearCookie('sp_token');
+  res.clearCookie('sp_token', {
+    sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
+    secure: env.nodeEnv === 'production'
+  });
   res.json({ ok: true });
 }
 
 export function getMe(req, res) {
-  res.json({ user: toSafeUser(req.user) });
+  res.json({
+    user: toSafeUser(req.user),
+    requiresVerification: env.requireEmailVerification && req.user.emailVerified === false
+  });
 }
 
 export async function updateMe(req, res, next) {
@@ -118,6 +220,98 @@ export async function updateMe(req, res, next) {
       { new: true, runValidators: true }
     ).select('-passwordHash');
     res.json({ user });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** POST /auth/verify-email  { token } | { email, code } */
+export async function verifyEmail(req, res, next) {
+  try {
+    const { token, email, code } = req.body;
+    const user = await User.findOne({ email: String(email).toLowerCase() }).select(
+      '+emailVerification'
+    );
+    // Same message for unknown email / already verified to avoid account enumeration.
+    if (!user) {
+      throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
+    }
+    if (user.emailVerified !== false) {
+      const sessionToken = signToken(user);
+      setTokenCookie(res, sessionToken);
+      return res.json({ user: toSafeUser(user), token: sessionToken, alreadyVerified: true });
+    }
+
+    await consumeOtp(user, 'emailVerification', { token, code });
+
+    user.emailVerified = true;
+    user.emailVerification = undefined;
+    await user.save();
+
+    const sessionToken = signToken(user);
+    setTokenCookie(res, sessionToken);
+    res.json({ user: toSafeUser(user), token: sessionToken });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** POST /auth/resend-verification (authenticated, unverified) */
+export async function resendVerification(req, res, next) {
+  try {
+    const user = await User.findById(req.user._id).select('+emailVerification');
+    if (user.emailVerified !== false) {
+      return res.json({ ok: true, alreadyVerified: true });
+    }
+    assertCooldown(user.emailVerification);
+    const { delivered } = await issueOtp(user, 'emailVerification', buildVerificationEmail);
+    res.json({ ok: true, delivered, cooldownSeconds: RESEND_COOLDOWN_MS / 1000 });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** POST /auth/forgot-password  { email } — always answers 200 to prevent enumeration. */
+export async function forgotPassword(req, res, next) {
+  try {
+    const user = await User.findOne({ email: String(req.body.email).toLowerCase() }).select(
+      '+passwordReset'
+    );
+    if (user) {
+      try {
+        assertCooldown(user.passwordReset);
+        await issueOtp(user, 'passwordReset', buildPasswordResetEmail);
+      } catch (err) {
+        if (!(err instanceof AppError)) throw err;
+      }
+    }
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** POST /auth/reset-password  { email, token | code, password } */
+export async function resetPassword(req, res, next) {
+  try {
+    const { email, token, code, password } = req.body;
+    const user = await User.findOne({ email: String(email).toLowerCase() }).select(
+      '+passwordReset +emailVerification'
+    );
+    if (!user) {
+      throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
+    }
+    await consumeOtp(user, 'passwordReset', { token, code });
+
+    user.passwordHash = await bcrypt.hash(password, 10);
+    user.passwordReset = undefined;
+    // Proving control of the inbox also verifies the email address.
+    if (user.emailVerified === false) {
+      user.emailVerified = true;
+      user.emailVerification = undefined;
+    }
+    await user.save();
+    res.json({ ok: true });
   } catch (err) {
     next(err);
   }

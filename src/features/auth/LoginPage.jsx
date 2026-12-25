@@ -1,69 +1,64 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowRight, Bike, Check, Eye, EyeOff, Handshake, ShieldCheck, Utensils } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, LogIn } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { getApiErrorMessage } from '@/shared/api';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
-import { Field, Input, Select } from '@/shared/components/ui';
+import { Field, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
+import { DemoAccessPanel } from './DemoAccessPanel.jsx';
 
-const QUICK_ROLES = [
-  {
-    role: 'donor',
-    Icon: Utensils,
-    title: 'Donor Kitchen',
-    subtitle: 'Post & track meals',
-  },
-  {
-    role: 'receiver',
-    Icon: Handshake,
-    title: 'Receiver NGO',
-    subtitle: 'Browse feed & claims',
-  },
-  {
-    role: 'volunteer',
-    Icon: Bike,
-    title: 'Volunteer Hero',
-    subtitle: 'Rescue tasks & route',
-  },
-  {
-    role: 'admin',
-    Icon: ShieldCheck,
-    title: 'Admin Console',
-    subtitle: 'Platform moderation',
-  },
-];
+const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO === 'true';
 
 export default function LoginPage() {
-  const { loginAs } = useAuth();
+  const { loginWithApi, loginAs, currentUser, isEmailVerified, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-
-  const preRole = searchParams.get('role');
   const redirectTarget = searchParams.get('redirect');
-  const validRole = ['donor', 'receiver', 'volunteer', 'admin'].includes(preRole) ? preRole : 'donor';
 
-  const [role, setRole] = useState(validRole);
-  const [email, setEmail] = useState('usman@nishatbanquets.pk');
-  const [password, setPassword] = useState('••••••••');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
+  // Already signed in? Skip the form.
   useEffect(() => {
-    if (preRole && ['donor', 'receiver', 'volunteer', 'admin'].includes(preRole)) {
-      setRole(preRole);
-    }
-  }, [preRole]);
+    if (!currentUser) return;
+    navigate(
+      isEmailVerified
+        ? redirectTarget || ROLE_DASHBOARD_ROUTES[currentUser.role] || '/'
+        : '/verify-email',
+      { replace: true }
+    );
+  }, [currentUser, isEmailVerified, navigate, redirectTarget, ROLE_DASHBOARD_ROUTES]);
 
-  const handleLogin = (targetRole, customData = {}) => {
-    const { redirectPath } = loginAs(targetRole, customData);
-    toast(`Signed in as ${targetRole}`, 'success', 2500);
-    navigate(redirectTarget || redirectPath, { replace: true });
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setSubmitting(true);
+    try {
+      const { redirectPath, requiresVerification, user } = await loginWithApi(email.trim(), password);
+      if (requiresVerification || user.emailVerified === false) {
+        toast('Please verify your email to continue.', 'info', 3500);
+        navigate('/verify-email', { replace: true });
+        return;
+      }
+      toast(`Welcome back, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 2500);
+      navigate(redirectTarget || redirectPath, { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not sign you in. Check your email and password.'));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    handleLogin(role, email ? { email } : {});
+  const handleDemo = (targetRole) => {
+    const { redirectPath } = loginAs(targetRole);
+    toast(`Signed in as ${targetRole}`, 'success', 2500);
+    navigate(redirectTarget || redirectPath, { replace: true });
   };
 
   return (
@@ -90,20 +85,12 @@ export default function LoginPage() {
         </div>
       </div>
 
-      <form onSubmit={handleSubmit} className="sp-auth-form">
-        <Field label="Account role" htmlFor="login-role">
-          <Select
-            id="login-role"
-            name="role"
-            value={role}
-            onChange={(e) => setRole(e.target.value)}
-          >
-            <option value="donor">Donor Kitchen (Restaurant / Banquet)</option>
-            <option value="receiver">Receiver NGO (Shelter / Relief Org)</option>
-            <option value="volunteer">Volunteer Food Hero (Rider)</option>
-            <option value="admin">Platform Administrator</option>
-          </Select>
-        </Field>
+      <form onSubmit={handleSubmit} className="sp-auth-form" noValidate>
+        {error ? (
+          <div className="sp-auth-alert" role="alert">
+            {error}
+          </div>
+        ) : null}
 
         <Field label="Email address" htmlFor="login-email" required>
           <Input
@@ -120,12 +107,7 @@ export default function LoginPage() {
           />
         </Field>
 
-        <Field
-          label="Password"
-          htmlFor="login-password"
-          hint="Demo environment: any credentials or one-click role below will sign you in."
-          required
-        >
+        <Field label="Password" htmlFor="login-password" required>
           <div className="sp-input-wrap">
             <Input
               id="login-password"
@@ -133,6 +115,7 @@ export default function LoginPage() {
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               enterKeyHint="done"
+              placeholder="Your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               style={{ paddingInlineEnd: '42px' }}
@@ -150,53 +133,27 @@ export default function LoginPage() {
           </div>
         </Field>
 
+        <div className="sp-auth-row-end">
+          <Link to="/forgot-password" className="sp-auth-inline-link">
+            Forgot password?
+          </Link>
+        </div>
+
         <div className="sp-auth-submit-wrap">
           <HeritageButton
             type="submit"
             variant="primary"
             size="md"
             fullWidth
-            icon={<ArrowRight size={16} strokeWidth={1.9} />}
+            disabled={submitting || !email.trim() || !password}
+            icon={submitting ? <LogIn size={16} strokeWidth={1.9} /> : <ArrowRight size={16} strokeWidth={1.9} />}
           >
-            Sign in
+            {submitting ? 'Signing in…' : 'Sign in'}
           </HeritageButton>
         </div>
       </form>
 
-      <div className="sp-auth-divider" aria-hidden="true">
-        <span className="sp-auth-divider-line" />
-        <span className="sp-auth-divider-label">Instant demo access</span>
-        <span className="sp-auth-divider-line" />
-      </div>
-
-      <div className="sp-auth-role-grid">
-        {QUICK_ROLES.map((item) => {
-          const Icon = item.Icon;
-          const isSelected = role === item.role;
-          return (
-            <button
-              key={item.role}
-              type="button"
-              className="sp-role-card"
-              aria-pressed={isSelected}
-              onClick={() => handleLogin(item.role)}
-            >
-              <span className="sp-role-card-icon" aria-hidden="true">
-                <Icon size={16} strokeWidth={1.85} />
-              </span>
-              <span className="sp-role-card-copy">
-                <strong className="sp-role-card-title">{item.title}</strong>
-                <span className="sp-role-card-sub">{item.subtitle}</span>
-              </span>
-              {isSelected ? (
-                <span className="sp-role-card-check" aria-hidden="true">
-                  <Check size={12} strokeWidth={2.5} />
-                </span>
-              ) : null}
-            </button>
-          );
-        })}
-      </div>
+      {DEMO_ENABLED ? <DemoAccessPanel onSelect={handleDemo} /> : null}
 
       <p className="sp-auth-footer-note">
         New to SharePlate?{' '}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Building2, Check, Eye, EyeOff, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
 import { useAuth, useToast } from '@/shared/context';
+import { getApiErrorMessage } from '@/shared/api';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
@@ -11,7 +12,7 @@ import { HeritageButton } from '@/shared/components/heritage';
 const QUICK_AREAS = ['Gulberg III', 'Model Town', 'DHA Phase 5', 'Johar Town'];
 
 export default function SignupPage() {
-  const { signupWithApi, loginAs } = useAuth();
+  const { signupWithApi } = useAuth();
   const { toast } = useToast();
   const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const navigate = useNavigate();
@@ -26,6 +27,8 @@ export default function SignupPage() {
   const [areaQuery, setAreaQuery] = useState('Gulberg III');
   const [radiusKm, setRadiusKm] = useState(5);
   const [submitting, setSubmitting] = useState(false);
+  const [acceptTerms, setAcceptTerms] = useState(false);
+  const [error, setError] = useState('');
 
   const currentStep = name.trim() && email.trim() && password.length >= 6 ? 1 : 0;
 
@@ -55,7 +58,12 @@ export default function SignupPage() {
       toast('Enter your name, email, and a password of at least 6 characters.', 'danger', 3000);
       return;
     }
+    if (!acceptTerms) {
+      setError('Please accept the Terms of Service and Privacy Policy to continue.');
+      return;
+    }
 
+    setError('');
     setSubmitting(true);
     try {
       const payload = {
@@ -67,19 +75,18 @@ export default function SignupPage() {
         orgName: orgName.trim(),
         baseLocation: { type: 'Point', coordinates: [coords.lng, coords.lat] },
         radiusKm: Number(radiusKm) || 5,
+        acceptTerms: true,
       };
-      const { redirectPath } = await signupWithApi(payload);
-      toast('Account created. Welcome to SharePlate.', 'success', 3000);
-      navigate(redirectPath, { replace: true });
-    } catch {
-      const fallbackRole = role === 'volunteer' ? 'receiver' : 'donor';
-      const { redirectPath } = loginAs(fallbackRole, {
-        name: name.trim(),
-        email: email.trim(),
-        organization: orgName.trim() || name.trim(),
-      });
-      toast('Registered in local demo mode.', 'info', 3000);
-      navigate(redirectPath, { replace: true });
+      const { redirectPath, requiresVerification } = await signupWithApi(payload);
+      if (requiresVerification) {
+        toast('Account created. Check your inbox for a verification code.', 'success', 4000);
+        navigate('/verify-email', { replace: true });
+      } else {
+        toast('Account created. Welcome to SharePlate.', 'success', 3000);
+        navigate(redirectPath, { replace: true });
+      }
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Could not create your account. Please try again.'));
     } finally {
       setSubmitting(false);
     }
@@ -316,6 +323,31 @@ export default function SignupPage() {
         </div>
 
         <div className="sp-auth-submit-wrap">
+          <label className="sp-auth-terms">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+            />
+            <span>
+              I agree to the{' '}
+              <Link to="/terms" target="_blank" className="sp-auth-inline-link">
+                Terms of Service
+              </Link>{' '}
+              and{' '}
+              <Link to="/privacy" target="_blank" className="sp-auth-inline-link">
+                Privacy Policy
+              </Link>
+              .
+            </span>
+          </label>
+
+          {error ? (
+            <div className="sp-auth-alert" role="alert">
+              {error}
+            </div>
+          ) : null}
+
           <HeritageButton
             type="submit"
             variant="primary"

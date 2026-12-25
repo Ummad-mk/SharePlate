@@ -23,6 +23,7 @@ describe('Auth, Role Guards, Validation & Location Privacy', () => {
       name: 'Chef Usman',
       email: 'donor@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'donor',
       orgName: 'Nishat Banquet'
     });
@@ -34,6 +35,7 @@ describe('Auth, Role Guards, Validation & Location Privacy', () => {
       name: 'Fatima Begum',
       email: 'vol@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'volunteer',
       orgName: 'Edhi Shelter'
     });
@@ -52,6 +54,7 @@ describe('Auth, Role Guards, Validation & Location Privacy', () => {
       name: 'Chef Usman',
       email: 'donor2@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'donor'
     });
     const token = donorRes.body.token;

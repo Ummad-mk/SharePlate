@@ -11,6 +11,15 @@ export const authLimiter = rateLimit({
   message: { message: 'Too many auth requests, please try again later', code: 'RATE_LIMITED' }
 });
 
+export const otpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 20,
+  skip: skipInTest,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { message: 'Too many verification attempts, please try again later', code: 'RATE_LIMITED' }
+});
+
 export const claimLimiter = rateLimit({
   windowMs: 60 * 1000,
   max: 20,

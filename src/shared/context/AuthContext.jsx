@@ -72,21 +72,41 @@ export function AuthProvider({ children }) {
   }, []);
 
   const loginWithApi = useCallback(async (email, password) => {
-    const { user, token } = await authApi.login({ email, password });
+    const { user, token, requiresVerification } = await authApi.login({ email, password });
     if (token) setAuthToken(token);
     const normalized = normalizeUser(user);
     setCurrentUser(normalized);
     const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
-    return { user: normalized, redirectPath };
+    return { user: normalized, redirectPath, requiresVerification: Boolean(requiresVerification) };
   }, []);
 
   const signupWithApi = useCallback(async (payload) => {
-    const { user, token } = await authApi.signup(payload);
+    const { user, token, requiresVerification, verificationEmailSent } = await authApi.signup(payload);
     if (token) setAuthToken(token);
     const normalized = normalizeUser(user);
     setCurrentUser(normalized);
     const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
-    return { user: normalized, redirectPath };
+    return {
+      user: normalized,
+      redirectPath,
+      requiresVerification: Boolean(requiresVerification),
+      verificationEmailSent: Boolean(verificationEmailSent),
+    };
+  }, []);
+
+  const verifyEmail = useCallback(async (payload) => {
+    const { user } = await authApi.verifyEmail(payload);
+    const normalized = normalizeUser(user);
+    setCurrentUser(normalized);
+    return { user: normalized, redirectPath: ROLE_DASHBOARD_ROUTES[normalized.role] || '/' };
+  }, []);
+
+  const refreshUser = useCallback(async () => {
+    const { user } = await authApi.me();
+    if (!user) return null;
+    const normalized = normalizeUser(user);
+    setCurrentUser(normalized);
+    return normalized;
   }, []);
 
   const updateProfile = useCallback(
@@ -117,6 +137,10 @@ export function AuthProvider({ children }) {
         loginAs,
         loginWithApi,
         signupWithApi,
+        verifyEmail,
+        refreshUser,
+        resendVerification: authApi.resendVerification,
+        isEmailVerified: currentUser ? currentUser.emailVerified !== false : false,
         updateProfile,
         logout,
       }}

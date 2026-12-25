@@ -5,7 +5,8 @@ const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
 export const apiClient = axios.create({
   baseURL: API_BASE,
   withCredentials: true,
-  timeout: 8000
+  // Render's free tier can take ~50s to wake from sleep.
+  timeout: 45000
 });
 
 apiClient.interceptors.request.use((config) => {
@@ -15,6 +16,17 @@ apiClient.interceptors.request.use((config) => {
   }
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const code = error?.response?.data?.code;
+    if (code === 'EMAIL_NOT_VERIFIED' && !window.location.pathname.startsWith('/verify-email')) {
+      window.location.assign('/verify-email');
+    }
+    return Promise.reject(error);
+  }
+);
 
 export function setAuthToken(token) {
   if (token) {

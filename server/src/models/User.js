@@ -8,6 +8,17 @@ const geoPointSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const otpSchema = new mongoose.Schema(
+  {
+    codeHash: { type: String, default: '' },
+    tokenHash: { type: String, default: '' },
+    expiresAt: { type: Date, default: null },
+    sentAt: { type: Date, default: null },
+    attempts: { type: Number, default: 0 }
+  },
+  { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -17,6 +28,11 @@ const userSchema = new mongoose.Schema(
     phone: { type: String, trim: true, default: '' },
     orgName: { type: String, trim: true, default: '' },
     isVerified: { type: Boolean, default: false },
+    // Defaults to true so accounts created before email verification existed keep working.
+    emailVerified: { type: Boolean, default: true },
+    emailVerification: { type: otpSchema, select: false },
+    passwordReset: { type: otpSchema, select: false },
+    termsAcceptedAt: { type: Date, default: null },
     baseLocation: { type: geoPointSchema, default: () => ({ type: 'Point', coordinates: [74.3587, 31.5204] }) },
     radiusKm: { type: Number, default: 5, min: 1, max: 50 },
     preferences: {

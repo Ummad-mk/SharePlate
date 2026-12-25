@@ -23,7 +23,7 @@ describe('ProtectedRoute', () => {
           <Route
             path="/donor/dashboard"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <div>Donor Secret</div>
               </ProtectedRoute>
             }
@@ -49,7 +49,7 @@ describe('ProtectedRoute', () => {
           <Route
             path="/donor/dashboard"
             element={
-              <ProtectedRoute role="donor">
+              <ProtectedRoute allowedRoles={['donor']}>
                 <div>Donor Secret</div>
               </ProtectedRoute>
             }

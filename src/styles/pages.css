@@ -1,0 +1,492 @@
+/* ==========================================================================
+   Pages & states: verification, error pages, legal pages, skeleton loaders
+   ========================================================================== */
+
+/* ---------- Auth additions ---------- */
+.sp-auth-alert {
+  margin-top: var(--space-3);
+  padding: 0.65rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--action-danger-bg) 35%, transparent);
+  background: color-mix(in srgb, var(--action-danger-bg) 8%, var(--bg-surface));
+  color: var(--status-urgent-fg);
+  font-size: var(--font-size-sm);
+  line-height: 1.45;
+}
+
+.sp-auth-form > .sp-auth-alert:first-child {
+  margin-top: 0;
+}
+
+.sp-auth-row-end {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: calc(var(--space-2) * -1);
+}
+
+.sp-auth-terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  color: var(--text-default);
+  cursor: pointer;
+}
+
+.sp-auth-terms input {
+  margin-top: 0.2rem;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: var(--action-primary-bg);
+}
+
+/* ---------- Verification waiting screen ---------- */
+.sp-verify-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-3);
+}
+
+.sp-verify-state .sp-auth-subtitle {
+  max-width: 38ch;
+  margin-inline: auto;
+}
+
+.sp-verify-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  color: var(--action-primary-bg);
+  background: var(--bg-band-fresh);
+  border: 1px solid var(--border-subtle);
+}
+
+.sp-verify-icon--success {
+  color: var(--status-available);
+  background: var(--status-available-bg);
+}
+
+.sp-verify-pulse {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 2px solid var(--action-accent-bg);
+  opacity: 0;
+  animation: sp-verify-pulse 2.2s ease-out infinite;
+}
+
+@keyframes sp-verify-pulse {
+  0% { transform: scale(0.92); opacity: 0.55; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.sp-verify-code-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  text-align: start;
+}
+
+.sp-verify-code {
+  width: 100%;
+  padding: 0.7rem 0.5rem;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.85rem;
+  font-weight: 600;
+  letter-spacing: 0.55em;
+  padding-inline-start: calc(0.5rem + 0.55em);
+  color: var(--text-display);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.sp-verify-code::placeholder {
+  color: var(--border-subtle);
+}
+
+.sp-verify-code:focus {
+  outline: none;
+  border-color: var(--action-primary-bg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--action-primary-bg) 18%, transparent);
+}
+
+.sp-verify-code.is-error {
+  border-color: var(--action-danger-bg);
+}
+
+.sp-verify-waiting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.sp-verify-dots {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.sp-verify-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--action-accent-bg);
+  animation: sp-verify-dot 1.2s ease-in-out infinite;
+}
+
+.sp-verify-dots i:nth-child(2) { animation-delay: 0.15s; }
+.sp-verify-dots i:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes sp-verify-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+.sp-verify-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.sp-verify-actions .sp-btn span {
+  margin-inline-start: 0.35rem;
+}
+
+.sp-verify-tip {
+  margin: 0;
+}
+
+/* ---------- Error pages ---------- */
+.sp-error-page {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100dvh - var(--navbar-height) - 220px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 7vw, 5rem) 1.25rem;
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 0%, color-mix(in srgb, var(--action-primary-bg) 9%, transparent), transparent 70%),
+    var(--bg-canvas);
+}
+
+.sp-error-page--standalone {
+  min-height: 100dvh;
+}
+
+.sp-error-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.sp-error-art {
+  width: clamp(150px, 26vw, 210px);
+  height: auto;
+  color: var(--action-primary-bg);
+}
+
+.sp-error-code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 14vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  color: var(--text-display);
+}
+
+.sp-error-code span {
+  color: var(--action-accent-bg);
+}
+
+.sp-error-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.25rem);
+  font-weight: 400;
+  color: var(--text-strong);
+}
+
+.sp-error-text {
+  margin: 0;
+  max-width: 46ch;
+  color: var(--text-muted);
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+}
+
+.sp-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+}
+
+.sp-error-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  justify-content: center;
+  font-size: var(--font-size-sm);
+}
+
+.sp-error-links a {
+  color: var(--text-display);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sp-error-detail {
+  width: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-sunken);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-align: start;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 140px;
+  overflow: auto;
+}
+
+/* ---------- Legal pages (terms / privacy) ---------- */
+.sp-legal {
+  padding: clamp(2rem, 5vw, 4rem) 0 clamp(3rem, 6vw, 5rem);
+  background: var(--bg-canvas);
+}
+
+.sp-legal-head {
+  max-width: 760px;
+  margin-bottom: var(--space-8);
+}
+
+.sp-legal-head h1 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5vw, 3.25rem);
+  font-weight: 400;
+  color: var(--text-display);
+  line-height: 1.05;
+}
+
+.sp-legal-meta {
+  color: var(--text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.sp-legal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+@media (min-width: 960px) {
+  .sp-legal-layout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.sp-legal-toc {
+  position: sticky;
+  top: calc(var(--navbar-height) + 1rem);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 959px) {
+  .sp-legal-toc {
+    position: static;
+  }
+}
+
+.sp-legal-toc h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sp-legal-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.sp-legal-toc a {
+  display: block;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-sm);
+  color: var(--text-default);
+  text-decoration: none;
+}
+
+.sp-legal-toc a:hover {
+  background: var(--bg-sunken);
+  color: var(--text-display);
+}
+
+.sp-legal-body {
+  max-width: 760px;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.sp-legal-section {
+  scroll-margin-top: calc(var(--navbar-height) + 1.25rem);
+}
+
+.sp-legal-section + .sp-legal-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.sp-legal-section h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  font-weight: 400;
+  color: var(--text-display);
+}
+
+.sp-legal-section p,
+.sp-legal-section li {
+  color: var(--text-default);
+  line-height: 1.7;
+}
+
+.sp-legal-section p {
+  margin: 0 0 var(--space-3);
+}
+
+.sp-legal-section ul {
+  margin: 0 0 var(--space-3);
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.sp-legal-callout {
+  margin: 0 0 var(--space-6);
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  border: 1px solid color-mix(in srgb, var(--action-accent-bg) 30%, transparent);
+  background: var(--bg-band-warm);
+  color: var(--text-default);
+  font-size: var(--font-size-sm);
+  line-height: 1.6;
+}
+
+/* ---------- Skeleton loaders ---------- */
+.sp-skel-page {
+  padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.sp-skel-stack {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.sp-skel-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+}
+
+.sp-skel-stats {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.sp-skel-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+}
+
+.sp-skel-card--media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.sp-skel-card--media .sp-skel-body {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.sp-skel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.sp-skel-row > :last-child {
+  margin-inline-start: auto;
+}
+
+.sp-skeleton {
+  border-radius: var(--radius-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-verify-pulse,
+  .sp-verify-dots i {
+    animation: none;
+  }
+}
+
+/* ---------- Progressive images ---------- */
+.sp-img {
+  display: block;
+  max-width: 100%;
+  background: var(--bg-sunken);
+}
+
+img.sp-img-fade {
+  opacity: 0;
+  transition: opacity 280ms var(--ease-out, ease-out);
+}
+
+img.sp-img-fade.is-loaded {
+  opacity: 1;
+}

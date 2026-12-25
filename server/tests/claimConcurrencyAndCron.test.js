@@ -26,6 +26,7 @@ describe('Atomic Claiming, Concurrency, OTP Lockout & Cron Jobs', () => {
       name: 'Donor',
       email: 'd1@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'donor'
     });
 
@@ -64,6 +65,7 @@ describe('Atomic Claiming, Concurrency, OTP Lockout & Cron Jobs', () => {
             name: `Vol ${idx}`,
             email: `vol${idx}@shareplate.pk`,
             password: 'password123',
+      acceptTerms: true,
             role: 'volunteer'
           })
           .then((r) => r.body.token)
@@ -95,12 +97,14 @@ describe('Atomic Claiming, Concurrency, OTP Lockout & Cron Jobs', () => {
       name: 'Donor',
       email: 'd2@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'donor'
     });
     const vol = await request(app).post('/api/auth/signup').send({
       name: 'Vol',
       email: 'v2@shareplate.pk',
       password: 'password123',
+      acceptTerms: true,
       role: 'volunteer'
     });
 

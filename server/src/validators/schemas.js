@@ -13,8 +13,32 @@ export const signupSchema = z.object({
   phone: z.string().trim().max(30).optional().default(''),
   orgName: z.string().trim().max(120).optional().default(''),
   baseLocation: geoPoint.optional(),
-  radiusKm: z.number().min(1).max(50).optional().default(5)
+  radiusKm: z.number().min(1).max(50).optional().default(5),
+  acceptTerms: z.literal(true, {
+    errorMap: () => ({ message: 'You must accept the Terms of Service to create an account' })
+  })
 });
+
+export const verifyEmailSchema = z
+  .object({
+    email: z.string().trim().email(),
+    token: z.string().trim().min(16).max(128).optional(),
+    code: z.string().trim().regex(/^\d{6}$/, 'Code must be 6 digits').optional()
+  })
+  .refine((v) => v.token || v.code, { message: 'Provide the 6-digit code or the verification link token' });
+
+export const forgotPasswordSchema = z.object({
+  email: z.string().trim().email()
+});
+
+export const resetPasswordSchema = z
+  .object({
+    email: z.string().trim().email(),
+    token: z.string().trim().min(16).max(128).optional(),
+    code: z.string().trim().regex(/^\d{6}$/, 'Code must be 6 digits').optional(),
+    password: z.string().min(6).max(128)
+  })
+  .refine((v) => v.token || v.code, { message: 'Provide the 6-digit code or the reset link token' });
 
 export const loginSchema = z.object({
   email: z.string().trim().email(),

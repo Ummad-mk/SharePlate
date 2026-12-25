@@ -6,4 +6,5 @@
 @import '../shared/components/map/map.css';
 @import '../shared/layouts/layouts.css';
 @import './style.css';
+@import './pages.css';
 @import './motion.css';
