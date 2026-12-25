@@ -210,46 +210,17 @@ export function KhatamLoader({
                     </g>
                   ))}
 
-                  {/* Central jade inner medallion */}
-                  <circle cx="0" cy="0" r="56" fill="#125241" stroke="#D6B87A" strokeWidth="2.2" />
-                  <circle cx="0" cy="0" r="50.5" fill="none" stroke="#D6B87A" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="3.2 3.2" />
-
-                  {/* Decorative inner brass filigree ticks flanking bowl */}
-                  {[-36, 36].map((xPos) => (
-                    <g key={`leaf-${xPos}`} transform={`translate(${xPos} -4)`}>
-                      <circle cx="0" cy="-6" r="2.1" fill="#D6B87A" fillOpacity="0.88" />
-                      <ellipse cx={xPos < 0 ? 4 : -4} cy="4" rx="3" ry="1.5" transform={`rotate(${xPos < 0 ? 25 : -25})`} fill="#FBF9F5" fillOpacity="0.62" />
-                    </g>
-                  ))}
-
-                  {/* Brass Khatam diamond star above bowl */}
-                  <g className="sp-khatam-pulse" transform="translate(0 -20)">
-                    <polygon points="0,-10 6.4,0 0,10 -6.4,0" fill="#D6B87A" />
-                    <circle cx="0" cy="0" r="2.8" fill="#0B3B2E" />
-                  </g>
-
-                  {/* Twin porcelain leaves */}
-                  <path
-                    d="M0 -1 C0 -12 -11 -19 -21 -18 C-20.4 -7.5 -12 -1 0 -1 Z"
-                    fill="#FBF9F5"
-                    fillOpacity="0.95"
+                  {/* Central porcelain inner medallion with SharePlate interlocking star logo */}
+                  <circle cx="0" cy="0" r="56" fill="#FBF9F5" stroke="#D6B87A" strokeWidth="2.4" />
+                  <circle cx="0" cy="0" r="50.5" fill="none" stroke="#0B3B2E" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3.2 3.2" />
+                  <image
+                    href="/assets/shareplate_logo.png"
+                    x="-41"
+                    y="-41"
+                    width="82"
+                    height="82"
+                    preserveAspectRatio="xMidYMid meet"
                   />
-                  <path
-                    d="M0 -1 C0 -12 11 -19 21 -18 C20.4 -7.5 12 -1 0 -1 Z"
-                    fill="#FBF9F5"
-                    fillOpacity="0.95"
-                  />
-
-                  {/* SharePlate Terracotta Sharing Bowl */}
-                  <path
-                    d="M-29 4 H29 C27.8 22 15.5 32 0 32 C-15.5 32 -27.8 22 -29 4 Z"
-                    fill="#D14111"
-                    stroke="#FBF9F5"
-                    strokeWidth="2.4"
-                    strokeLinejoin="round"
-                  />
-                  <line x1="-24" y1="4" x2="24" y2="4" stroke="#FBF9F5" strokeWidth="2.8" strokeLinecap="round" />
-                  <line x1="-12" y1="36.5" x2="12" y2="36.5" stroke="#D6B87A" strokeWidth="2.8" strokeLinecap="round" />
                 </g>
               </>
             ) : (
@@ -332,34 +303,16 @@ export function KhatamLoader({
                     stroke="#D6B87A"
                     strokeWidth="2.5"
                   />
-                  <circle cx="0" cy="0" r="44" fill="#125241" stroke="#D6B87A" strokeWidth="1.5" />
-                  <circle cx="0" cy="0" r="39" fill="none" stroke="#D6B87A" strokeOpacity="0.55" strokeWidth="1" strokeDasharray="3 3" />
-
-                  <g className="sp-khatam-pulse" transform="translate(0 -14)">
-                    <polygon points="0,-7.5 4.8,0 0,7.5 -4.8,0" fill="#D6B87A" />
-                    <circle cx="0" cy="0" r="2.1" fill="#0B3B2E" />
-                  </g>
-
-                  <path
-                    d="M0 1 C0 -8 -9 -14 -17 -13 C-16.5 -4.5 -9.5 1 0 1 Z"
-                    fill="#FBF9F5"
-                    fillOpacity="0.95"
+                  <circle cx="0" cy="0" r="44" fill="#FBF9F5" stroke="#D6B87A" strokeWidth="1.8" />
+                  <circle cx="0" cy="0" r="39" fill="none" stroke="#0B3B2E" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 3" />
+                  <image
+                    href="/assets/shareplate_logo.png"
+                    x="-32"
+                    y="-32"
+                    width="64"
+                    height="64"
+                    preserveAspectRatio="xMidYMid meet"
                   />
-                  <path
-                    d="M0 1 C0 -8 9 -14 17 -13 C16.5 -4.5 9.5 1 0 1 Z"
-                    fill="#FBF9F5"
-                    fillOpacity="0.95"
-                  />
-
-                  <path
-                    d="M-23 5 H23 C22 19 12 27 0 27 C-12 27 -22 19 -23 5 Z"
-                    fill="#D14111"
-                    stroke="#FBF9F5"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  />
-                  <line x1="-19" y1="5" x2="19" y2="5" stroke="#FBF9F5" strokeWidth="2.4" strokeLinecap="round" />
-                  <line x1="-10" y1="30.5" x2="10" y2="30.5" stroke="#D6B87A" strokeWidth="2.4" strokeLinecap="round" />
                 </g>
 
                 <defs>
