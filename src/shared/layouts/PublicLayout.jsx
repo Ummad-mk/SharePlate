@@ -51,8 +51,8 @@ export default function PublicLayout({ children }) {
       <footer className={`site-footer sp-heritage-footer${isHome ? ' sp-heritage-footer--home' : ''}`}>
         <KashiFrieze className="sp-kashi-frieze--footer-home" />
         <div className="sp-footer-monuments" aria-hidden="true">
-          <img src="/assets/heritage/badshahi-mosque.png" alt="" className="sp-footer-mon sp-footer-mon--start" loading="lazy" />
-          <img src="/assets/heritage/lahore-fort.png" alt="" className="sp-footer-mon sp-footer-mon--end" loading="lazy" />
+          <img src="/assets/heritage/badshahi-mosque.png" alt="" className="sp-footer-mon sp-footer-mon--start" loading="lazy" decoding="async" />
+          <img src="/assets/heritage/lahore-fort.png" alt="" className="sp-footer-mon sp-footer-mon--end" loading="lazy" decoding="async" />
         </div>
         <div className="container sp-footer-inner">
           <div className="footer-grid">

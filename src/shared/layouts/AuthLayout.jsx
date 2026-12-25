@@ -43,7 +43,7 @@ export default function AuthLayout({
       <div className="sp-auth-split">
         <aside className="sp-auth-aside" aria-label="SharePlate Network Overview">
           <div className="sp-auth-aside-monument" aria-hidden="true">
-            <img src="/assets/heritage/badshahi-mosque.png" alt="" loading="lazy" />
+            <img src="/assets/heritage/badshahi-mosque.png" alt="" loading="lazy" decoding="async" />
           </div>
 
           <div className="sp-auth-aside-top">
