@@ -8,11 +8,12 @@ import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Button, Chip, Field, FilterBar, Input, Stepper } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
+import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
 
 const QUICK_AREAS = ['Gulberg III', 'Model Town', 'DHA Phase 5', 'Johar Town'];
 
 export default function SignupPage() {
-  const { signupWithApi } = useAuth();
+  const { signupWithApi, loginWithGoogle } = useAuth();
   const { toast } = useToast();
   const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const navigate = useNavigate();
@@ -49,6 +50,20 @@ export default function SignupPage() {
       toast(`Location set to ${res.displayName}`, 'info', 2500);
     } else {
       toast('Area not found in Lahore. Try Gulberg, DHA, or Model Town.', 'warning', 2500);
+    }
+  };
+
+  const handleGoogleCredential = async (idToken) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const { redirectPath, user } = await loginWithGoogle(idToken, role);
+      toast(`Welcome to SharePlate, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 3000);
+      navigate(redirectPath, { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Google sign-up failed.'));
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -359,6 +374,19 @@ export default function SignupPage() {
             {submitting ? 'Creating account...' : 'Create account'}
           </HeritageButton>
         </div>
+
+        <div className="sp-auth-divider" aria-hidden="true">
+          <span className="sp-auth-divider-line" />
+          <span className="sp-auth-divider-label">or continue with</span>
+          <span className="sp-auth-divider-line" />
+        </div>
+
+        <GoogleSignInButton
+          text="signup_with"
+          onCredential={handleGoogleCredential}
+          onError={(msg) => setError(msg)}
+          disabled={submitting}
+        />
 
         <p className="sp-auth-footer-note">
           Already have an account?{' '}

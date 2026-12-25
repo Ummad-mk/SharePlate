@@ -7,12 +7,13 @@ import { getApiErrorMessage } from '@/shared/api';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Field, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
+import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
 import { DemoAccessPanel } from './DemoAccessPanel.jsx';
 
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO === 'true';
 
 export default function LoginPage() {
-  const { loginWithApi, loginAs, currentUser, isEmailVerified, ROLE_DASHBOARD_ROUTES } = useAuth();
+  const { loginWithApi, loginWithGoogle, loginAs, currentUser, isEmailVerified, ROLE_DASHBOARD_ROUTES } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -50,6 +51,20 @@ export default function LoginPage() {
       navigate(redirectTarget || redirectPath, { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not sign you in. Check your email and password.'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleGoogleCredential = async (idToken) => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const { redirectPath, user } = await loginWithGoogle(idToken);
+      toast(`Welcome, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 2500);
+      navigate(redirectTarget || redirectPath, { replace: true });
+    } catch (err) {
+      setError(getApiErrorMessage(err, 'Google sign-in failed.'));
     } finally {
       setSubmitting(false);
     }
@@ -152,6 +167,19 @@ export default function LoginPage() {
           </HeritageButton>
         </div>
       </form>
+
+      <div className="sp-auth-divider" aria-hidden="true">
+        <span className="sp-auth-divider-line" />
+        <span className="sp-auth-divider-label">or continue with</span>
+        <span className="sp-auth-divider-line" />
+      </div>
+
+      <GoogleSignInButton
+        text="continue_with"
+        onCredential={handleGoogleCredential}
+        onError={(msg) => setError(msg)}
+        disabled={submitting}
+      />
 
       {DEMO_ENABLED ? <DemoAccessPanel onSelect={handleDemo} /> : null}
 

@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import { OAuth2Client } from 'google-auth-library';
 import { env } from '../config/env.js';
 import { sendMail } from '../config/mailer.js';
 import { User } from '../models/User.js';
@@ -163,7 +164,7 @@ export async function login(req, res, next) {
     if (!user) {
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
-    const valid = await bcrypt.compare(password, user.passwordHash);
+    const valid = user.passwordHash ? await bcrypt.compare(password, user.passwordHash) : false;
     if (!valid) {
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
@@ -175,6 +176,72 @@ export async function login(req, res, next) {
       token,
       requiresVerification: env.requireEmailVerification && user.emailVerified === false
     });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/** POST /auth/google  { idToken, role } */
+export async function googleLogin(req, res, next) {
+  try {
+    if (!env.googleClientId) {
+      throw new AppError('Google sign-in is not configured on the server yet.', 503, 'GOOGLE_NOT_CONFIGURED');
+    }
+    const { idToken, role } = req.body;
+    const oauthClient = new OAuth2Client(env.googleClientId);
+    let ticket;
+    try {
+      ticket = await oauthClient.verifyIdToken({
+        idToken,
+        audience: env.googleClientId
+      });
+    } catch {
+      throw new AppError('Invalid or expired Google credential.', 401, 'GOOGLE_INVALID');
+    }
+
+    const payload = ticket.getPayload();
+    if (!payload?.email || !payload.email_verified) {
+      throw new AppError('Google account email is not verified.', 401, 'GOOGLE_EMAIL_UNVERIFIED');
+    }
+
+    const email = payload.email.toLowerCase();
+    let user = await User.findOne({ email });
+    if (!user) {
+      const isAdminEmail = env.adminEmails.includes(email);
+      user = await User.create({
+        name: payload.name || email.split('@')[0],
+        email,
+        passwordHash: '',
+        authProvider: 'google',
+        googleId: payload.sub || '',
+        avatar: payload.picture || '',
+        role: isAdminEmail ? 'admin' : role || 'donor',
+        isVerified: isAdminEmail || role === 'donor',
+        emailVerified: true,
+        termsAcceptedAt: new Date()
+      });
+    } else {
+      let dirty = false;
+      if (!user.googleId && payload.sub) {
+        user.googleId = payload.sub;
+        dirty = true;
+      }
+      if (!user.avatar && payload.picture) {
+        user.avatar = payload.picture;
+        dirty = true;
+      }
+      if (user.emailVerified === false) {
+        user.emailVerified = true;
+        user.emailVerification = undefined;
+        dirty = true;
+      }
+      if (dirty) await user.save();
+    }
+
+    await promoteAdminIfAllowed(user);
+    const token = signToken(user);
+    setTokenCookie(res, token);
+    res.json({ user: toSafeUser(user), token, requiresVerification: false });
   } catch (err) {
     next(err);
   }

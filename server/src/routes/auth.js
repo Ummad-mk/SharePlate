@@ -3,6 +3,7 @@ import {
   demoLogin,
   forgotPassword,
   getMe,
+  googleLogin,
   login,
   logout,
   resendVerification,
@@ -15,6 +16,7 @@ import { authLimiter, otpLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import {
   forgotPasswordSchema,
+  googleAuthSchema,
   loginSchema,
   resetPasswordSchema,
   signupSchema,
@@ -25,6 +27,7 @@ const router = Router();
 
 router.post('/signup', authLimiter, validate(signupSchema), signup);
 router.post('/login', authLimiter, validate(loginSchema), login);
+router.post('/google', authLimiter, validate(googleAuthSchema), googleLogin);
 router.post('/demo-login', authLimiter, demoLogin);
 router.post('/logout', logout);
 router.get('/me', requireAuthAllowUnverified, getMe);

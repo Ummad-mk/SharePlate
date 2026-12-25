@@ -490,3 +490,51 @@ img.sp-img-fade {
 img.sp-img-fade.is-loaded {
   opacity: 1;
 }
+
+/* ---------- Google Sign-In ---------- */
+.sp-google-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-block: var(--space-2);
+}
+
+.sp-google-wrap.is-disabled {
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.sp-google-slot {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.sp-google-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 380px;
+  height: 42px;
+  padding: 0 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-strong);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  cursor: not-allowed;
+  opacity: 0.72;
+}
+
+.sp-google-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}

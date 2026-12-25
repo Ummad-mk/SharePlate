@@ -23,7 +23,10 @@ const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
-    passwordHash: { type: String, required: true },
+    passwordHash: { type: String, default: '' },
+    authProvider: { type: String, enum: ['local', 'google'], default: 'local' },
+    googleId: { type: String, default: '', index: true },
+    avatar: { type: String, default: '' },
     role: { type: String, enum: ['donor', 'volunteer', 'admin'], required: true, default: 'donor' },
     phone: { type: String, trim: true, default: '' },
     orgName: { type: String, trim: true, default: '' },

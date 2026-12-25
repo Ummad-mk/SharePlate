@@ -45,6 +45,11 @@ export const loginSchema = z.object({
   password: z.string().min(1)
 });
 
+export const googleAuthSchema = z.object({
+  idToken: z.string().min(20),
+  role: z.enum(['donor', 'volunteer']).optional().default('donor')
+});
+
 export const updateProfileSchema = z.object({
   name: z.string().trim().min(2).max(80).optional(),
   phone: z.string().trim().max(30).optional(),

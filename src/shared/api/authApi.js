@@ -11,6 +11,11 @@ export const authApi = {
     if (data?.token) setAuthToken(data.token);
     return data;
   },
+  async googleLogin(payload) {
+    const { data } = await apiClient.post('/auth/google', payload);
+    if (data?.token) setAuthToken(data.token);
+    return data;
+  },
   async demoLogin(role) {
     const { data } = await apiClient.post('/auth/demo-login', { role });
     if (data?.token) setAuthToken(data.token);

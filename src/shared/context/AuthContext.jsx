@@ -80,6 +80,15 @@ export function AuthProvider({ children }) {
     return { user: normalized, redirectPath, requiresVerification: Boolean(requiresVerification) };
   }, []);
 
+  const loginWithGoogle = useCallback(async (idToken, role) => {
+    const { user, token } = await authApi.googleLogin({ idToken, role });
+    if (token) setAuthToken(token);
+    const normalized = normalizeUser(user);
+    setCurrentUser(normalized);
+    const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
+    return { user: normalized, redirectPath };
+  }, []);
+
   const signupWithApi = useCallback(async (payload) => {
     const { user, token, requiresVerification, verificationEmailSent } = await authApi.signup(payload);
     if (token) setAuthToken(token);
@@ -136,6 +145,7 @@ export function AuthProvider({ children }) {
         ROLE_DASHBOARD_ROUTES,
         loginAs,
         loginWithApi,
+        loginWithGoogle,
         signupWithApi,
         verifyEmail,
         refreshUser,
