@@ -36,6 +36,14 @@ export const env = {
     )
   ],
   redisUrl: process.env.REDIS_URL || '',
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
+  adminEmails: [
+    ...new Set(
+      ['ummad.mk@gmail.com', ...(process.env.ADMIN_EMAILS || '').split(',')]
+        .map((e) => e.trim().toLowerCase())
+        .filter(Boolean)
+    )
+  ],
   cloudinary: {
     cloudName: process.env.CLOUDINARY_CLOUD_NAME || '',
     apiKey: process.env.CLOUDINARY_API_KEY || '',

@@ -34,6 +34,20 @@ function toSafeUser(user) {
   return obj;
 }
 
+async function promoteAdminIfAllowed(user) {
+  if (!user) return user;
+  if (env.adminEmails.includes(String(user.email || '').toLowerCase())) {
+    if (user.role !== 'admin' || !user.isVerified || user.emailVerified === false) {
+      user.role = 'admin';
+      user.isVerified = true;
+      user.emailVerified = true;
+      user.emailVerification = undefined;
+      await user.save();
+    }
+  }
+  return user;
+}
+
 const sha256 = (value) => crypto.createHash('sha256').update(String(value)).digest('hex');
 
 function generateOtp() {
@@ -108,17 +122,17 @@ export async function signup(req, res, next) {
       throw new AppError('Email is already registered', 409, 'EMAIL_EXISTS');
     }
     const passwordHash = await bcrypt.hash(password, 10);
-    const needsVerification = env.requireEmailVerification;
+    const needsVerification = env.requireEmailVerification && !env.adminEmails.includes(email.toLowerCase());
     const user = await User.create({
       name,
       email: email.toLowerCase(),
       passwordHash,
-      role,
+      role: env.adminEmails.includes(email.toLowerCase()) ? 'admin' : role,
       phone,
       orgName,
       baseLocation: baseLocation || { type: 'Point', coordinates: [74.3587, 31.5204] },
       radiusKm: radiusKm || 5,
-      isVerified: role === 'donor',
+      isVerified: role === 'donor' || env.adminEmails.includes(email.toLowerCase()),
       emailVerified: !needsVerification,
       termsAcceptedAt: new Date()
     });
@@ -153,6 +167,7 @@ export async function login(req, res, next) {
     if (!valid) {
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
+    await promoteAdminIfAllowed(user);
     const token = signToken(user);
     setTokenCookie(res, token);
     res.json({

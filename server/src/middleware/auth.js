@@ -24,6 +24,12 @@ async function authenticate(req, { allowUnverified }) {
   if (!user) {
     throw new AppError('User not found', 401, 'UNAUTHORIZED');
   }
+  if (env.adminEmails.includes(String(user.email || '').toLowerCase()) && user.role !== 'admin') {
+    user.role = 'admin';
+    user.isVerified = true;
+    user.emailVerified = true;
+    await user.save();
+  }
   if (!allowUnverified && env.requireEmailVerification && user.emailVerified === false) {
     throw new AppError('Please verify your email address to continue', 403, 'EMAIL_NOT_VERIFIED');
   }
