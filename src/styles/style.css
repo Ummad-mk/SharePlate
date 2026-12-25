@@ -2231,6 +2231,12 @@ dialog.modal::backdrop {
   }
 }
 
+.site-footer .brand-logo-img {
+  background: rgba(251, 249, 245, 0.95);
+  border-radius: 50%;
+  padding: 3px;
+}
+
 .site-footer .logo-text {
   color: #FFFFFF;
 }

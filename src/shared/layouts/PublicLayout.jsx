@@ -64,11 +64,11 @@ export default function PublicLayout({ children }) {
                 style={{ marginBottom: 'var(--space-sm)' }}
               >
                 <img
-                  src="/assets/shareplate_mark.svg"
+                  src="/assets/shareplate_logo.png"
                   alt=""
                   className="brand-logo-img"
-                  width="32"
-                  height="32"
+                  width="36"
+                  height="36"
                 />
                 <span className="logo-text">
                   Share<span>Plate</span>
