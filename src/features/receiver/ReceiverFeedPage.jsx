@@ -120,6 +120,8 @@ export default function ReceiverFeedPage() {
             </span>
             <input
               type="text"
+              inputMode="search"
+              enterKeyHint="search"
               className="form-control"
               placeholder="Search dish, banquet hall, or area"
               value={searchQuery}

@@ -4045,8 +4045,21 @@
   }
 
   /* Better mobile spacing on hero, surplus header, and testimonials */
+  .sp-editorial-hero,
+  .sp-heritage-backdrop {
+    overflow-x: clip;
+  }
+
   .sp-editorial-hero {
     padding-block: 1.75rem 2rem;
+  }
+
+  .sp-safety-actions {
+    margin-bottom: 1.5rem;
+  }
+
+  .sp-story-card {
+    min-height: auto;
   }
 
   .sp-editorial-hero-grid {

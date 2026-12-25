@@ -342,6 +342,15 @@ h2,
     transform var(--dur-instant) var(--ease-out-soft);
 }
 
+/* Ensure portal KPI cards never wait hidden on mobile viewports */
+@media (max-width: 768px) {
+  .kpi-grid > .kpi-card,
+  .sp-stat-grid > .sp-stat {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 /* 9. Reduced-Motion Accessibility Contract */
 @media (prefers-reduced-motion: reduce) {
   *,

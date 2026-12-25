@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { ProtectedRoute, ToastContainer } from '@/shared/components';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
@@ -82,9 +82,18 @@ function PageFallback() {
   return <PageSkeleton />;
 }
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
+      <ScrollToTop />
       <ToastContainer />
       <Suspense fallback={<PageFallback />}>
         <Routes>

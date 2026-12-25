@@ -2325,6 +2325,36 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   .navbar {
     height: var(--navbar-height);
     padding-inline: 0;
+    z-index: 1110;
+  }
+
+  .mobile-nav-backdrop {
+    z-index: 1090;
+  }
+
+  .mobile-nav-drawer {
+    z-index: 1100;
+    width: min(85vw, 320px);
+    max-width: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Keep mobile toasts below open drawer and clear of bottom nav bar */
+  .toast-container {
+    top: calc(var(--navbar-height) + 8px);
+    bottom: auto;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    z-index: 1050;
+  }
+
+  .toast-close-btn {
+    min-width: 40px;
+    min-height: 40px;
+    justify-content: center;
   }
 
   .nav-container {
@@ -2674,19 +2704,27 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 
   .btn-sm,
-  .sp-btn--sm {
-    min-height: 40px;
+  .sp-btn--sm,
+  .sp-tab,
+  select.form-control,
+  .sp-select {
+    min-height: 44px;
   }
 
   .filter-pill,
   .sp-chip {
-    min-height: 40px;
+    min-height: 44px;
   }
 
   .notification-bell-btn,
   .btn-icon.notification-bell-btn {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
+  }
+
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
   }
 
   /* Ensure mobile drawer shows user name/role and hides active underline pill bar */

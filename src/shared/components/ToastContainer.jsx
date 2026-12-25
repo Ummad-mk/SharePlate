@@ -31,6 +31,7 @@ export default function ToastContainer() {
             <div style={{ flex: 1 }}>{t.message}</div>
             <button
               type="button"
+              className="toast-close-btn"
               onClick={() => dismissToast(t.id)}
               style={{ color: 'var(--color-text-muted)', display: 'inline-flex', alignItems: 'center' }}
               aria-label="Close"
