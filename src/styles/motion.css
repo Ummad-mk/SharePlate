@@ -220,7 +220,129 @@ h2,
   }
 }
 
-/* 8. Reduced-Motion Accessibility Contract */
+/* 8. Heritage & Mobile Apple-Style Fluid Motion Additions */
+/* Tactile press response on heritage buttons, cards, and auth controls */
+.sp-hb,
+.sp-final-pill,
+.sp-ornate-card,
+.sp-hd-card,
+.sp-role-portal-card,
+.sp-how-card,
+.sp-story-arrow,
+.sp-role-card,
+.sp-auth-mode-tab {
+  transition:
+    transform var(--dur-instant) var(--ease-out-soft),
+    opacity var(--dur-quick) var(--ease-out-soft),
+    background-color var(--dur-quick) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-hb:active:not(:disabled),
+.sp-final-pill:active,
+.sp-story-arrow:active,
+.sp-role-card:active,
+.sp-auth-mode-tab:active {
+  transform: scale(0.965);
+}
+
+.sp-ornate-card:active,
+.sp-hd-card:active,
+.sp-role-portal-card:active,
+.sp-how-card:active {
+  transform: scale(0.985);
+}
+
+/* Soft staggered hero entrance (compositor-only, fast & critically damped) */
+.sp-editorial-h1 {
+  animation: itemReveal 380ms var(--ease-out-soft) both;
+}
+
+.sp-editorial-ctas {
+  animation: itemReveal 380ms var(--ease-out-soft) 60ms both;
+}
+
+.sp-editorial-hero .sp-dispatch-board {
+  animation: itemReveal 400ms var(--ease-out-soft) 110ms both;
+}
+
+.sp-editorial-hero .sp-stage-map-wrap {
+  animation: itemReveal 420ms var(--ease-out-soft) 160ms both;
+}
+
+/* Subtle staggered grid entrances for ecosystem, impact & surplus cards */
+.sp-trust-grid > .sp-ornate-card,
+.sp-impact-cartouche-grid > .sp-cartouche,
+.sp-surplus-grid > .sp-hd-card:nth-child(-n+4) {
+  animation: itemReveal var(--dur-standard) var(--ease-out-soft) both;
+}
+
+.sp-trust-grid > .sp-ornate-card:nth-child(2),
+.sp-impact-cartouche-grid > .sp-cartouche:nth-child(2),
+.sp-surplus-grid > .sp-hd-card:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.sp-trust-grid > .sp-ornate-card:nth-child(3),
+.sp-impact-cartouche-grid > .sp-cartouche:nth-child(3),
+.sp-surplus-grid > .sp-hd-card:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+.sp-trust-grid > .sp-ornate-card:nth-child(4),
+.sp-impact-cartouche-grid > .sp-cartouche:nth-child(4),
+.sp-surplus-grid > .sp-hd-card:nth-child(4) {
+  animation-delay: 135ms;
+}
+
+/* Calm breathing live indicator dots */
+@keyframes liveBreath {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+.sp-live-badge-dot,
+.sp-stage-map-pill-dot {
+  animation: liveBreath 2.2s var(--ease-out-soft) infinite;
+}
+
+/* Fluid mobile drawer slide & bottom tab active icon settle */
+.mobile-nav-drawer {
+  transition:
+    transform 320ms var(--ease-out-soft),
+    visibility 320ms var(--ease-out-soft);
+}
+
+.mobile-nav-backdrop {
+  transition:
+    opacity var(--dur-quick) var(--ease-out-soft),
+    visibility var(--dur-quick) var(--ease-out-soft);
+}
+
+.bottom-tab-bar .tab-item svg {
+  transition: transform var(--dur-quick) var(--ease-out-soft);
+}
+
+.bottom-tab-bar .tab-item.active svg {
+  transform: scale(1.08);
+}
+
+/* Smooth testimonial dot morph */
+.sp-story-dot {
+  transition:
+    width var(--dur-quick) var(--ease-out-soft),
+    background-color var(--dur-quick) var(--ease-out-soft),
+    transform var(--dur-instant) var(--ease-out-soft);
+}
+
+/* 9. Reduced-Motion Accessibility Contract */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
