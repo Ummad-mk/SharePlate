@@ -748,4 +748,57 @@
     min-height: 40px;
     padding-inline: 8px !important;
   }
+
+  /* Signup neighborhood picker: clean balanced header + symmetrical 2x2 chips */
+  .sp-auth-location-box {
+    padding: 0.85rem;
+  }
+
+  .sp-auth-location-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .sp-auth-location-head > div {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px !important;
+    width: 100%;
+  }
+
+  .sp-auth-location-head .sp-btn,
+  .sp-auth-location-head .sp-auth-inline-link {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+    border-radius: 8px;
+  }
+
+  .sp-auth-location-head .sp-auth-inline-link {
+    border: 1px solid var(--border-subtle) !important;
+    background: var(--bg-surface) !important;
+    text-decoration: none;
+  }
+
+  .sp-auth-location-box .sp-filter-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sp-auth-location-box .sp-chip {
+    width: 100%;
+    justify-content: center;
+    min-height: 40px;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+    font-size: 0.82rem;
+  }
+
+  .sp-auth-terms input {
+    width: 18px;
+    height: 18px;
+  }
 }
