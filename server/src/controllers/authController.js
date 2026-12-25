@@ -12,10 +12,25 @@ const OTP_TTL_MS = 30 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
 const MAX_CODE_ATTEMPTS = 5;
 
+const DUMMY_PASSWORD_HASH = bcrypt.hashSync('shareplate-dummy-timing-guard', 10);
+
 function signToken(user) {
-  return jwt.sign({ sub: user._id.toString(), role: user.role }, env.jwtSecret, {
-    expiresIn: '7d'
-  });
+  return jwt.sign(
+    {
+      sub: user._id.toString(),
+      role: user.role,
+      tokenVersion: user.tokenVersion ?? 0
+    },
+    env.jwtSecret,
+    { algorithm: 'HS256', expiresIn: '7d' }
+  );
+}
+
+function safeEqualHex(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length || a.length === 0) {
+    return false;
+  }
+  return crypto.timingSafeEqual(Buffer.from(a, 'utf8'), Buffer.from(b, 'utf8'));
 }
 
 function setTokenCookie(res, token) {
@@ -74,7 +89,9 @@ async function issueOtp(user, field, buildEmail) {
   try {
     const result = await sendMail({ to: user.email, ...message });
     if (result?.skipped) {
-      console.warn(`[auth] No email provider configured. ${field} code for ${user.email}: ${code}`);
+      if (env.nodeEnv !== 'production') {
+        console.warn(`[auth] No email provider configured. Skipped sending ${field} email to ${user.email}.`);
+      }
       return { delivered: false };
     }
     return { delivered: true };
@@ -93,24 +110,30 @@ function assertCooldown(otp) {
   }
 }
 
-/** Validates a submitted token or email+code against stored hashes. Mutates attempts. */
+/** Validates a submitted token or email+code against stored hashes atomically. */
 async function consumeOtp(user, field, { token, code }) {
   const otp = user[field];
   if (!otp?.expiresAt || new Date(otp.expiresAt).getTime() < Date.now()) {
     throw new AppError('This code has expired. Please request a new one.', 400, 'OTP_EXPIRED');
   }
   if (token) {
-    if (sha256(token) !== otp.tokenHash) {
+    if (!safeEqualHex(sha256(token), otp.tokenHash)) {
       throw new AppError('This verification link is invalid or has already been used.', 400, 'OTP_INVALID');
     }
     return;
   }
-  if (otp.attempts >= MAX_CODE_ATTEMPTS) {
+  if ((otp.attempts || 0) >= MAX_CODE_ATTEMPTS) {
     throw new AppError('Too many incorrect attempts. Please request a new code.', 429, 'OTP_LOCKED');
   }
-  if (!code || sha256(code) !== otp.codeHash) {
-    user[field].attempts = (otp.attempts || 0) + 1;
-    await user.save();
+  if (!code || !safeEqualHex(sha256(code), otp.codeHash)) {
+    const updated = await User.findOneAndUpdate(
+      { _id: user._id, [`${field}.attempts`]: { $lt: MAX_CODE_ATTEMPTS } },
+      { $inc: { [`${field}.attempts`]: 1 } },
+      { new: true }
+    );
+    if (!updated) {
+      throw new AppError('Too many incorrect attempts. Please request a new code.', 429, 'OTP_LOCKED');
+    }
     throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
   }
 }
@@ -123,17 +146,17 @@ export async function signup(req, res, next) {
       throw new AppError('Email is already registered', 409, 'EMAIL_EXISTS');
     }
     const passwordHash = await bcrypt.hash(password, 10);
-    const needsVerification = env.requireEmailVerification && !env.adminEmails.includes(email.toLowerCase());
+    const needsVerification = env.requireEmailVerification;
     const user = await User.create({
       name,
       email: email.toLowerCase(),
       passwordHash,
-      role: env.adminEmails.includes(email.toLowerCase()) ? 'admin' : role,
+      role,
       phone,
       orgName,
       baseLocation: baseLocation || { type: 'Point', coordinates: [74.3587, 31.5204] },
       radiusKm: radiusKm || 5,
-      isVerified: role === 'donor' || env.adminEmails.includes(email.toLowerCase()),
+      isVerified: role === 'donor',
       emailVerified: !needsVerification,
       termsAcceptedAt: new Date()
     });
@@ -161,14 +184,14 @@ export async function login(req, res, next) {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email: email.toLowerCase() });
-    if (!user) {
+    const hashToCompare = user?.passwordHash || DUMMY_PASSWORD_HASH;
+    const valid = await bcrypt.compare(password, hashToCompare);
+    if (!user || !user.passwordHash || !valid) {
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
-    const valid = user.passwordHash ? await bcrypt.compare(password, user.passwordHash) : false;
-    if (!valid) {
-      throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
+    if (user.emailVerified !== false) {
+      await promoteAdminIfAllowed(user);
     }
-    await promoteAdminIfAllowed(user);
     const token = signToken(user);
     setTokenCookie(res, token);
     res.json({
@@ -221,6 +244,9 @@ export async function googleLogin(req, res, next) {
         termsAcceptedAt: new Date()
       });
     } else {
+      if (user.googleId && payload.sub && user.googleId !== payload.sub) {
+        throw new AppError('Google account mismatch for this email.', 401, 'GOOGLE_MISMATCH');
+      }
       let dirty = false;
       if (!user.googleId && payload.sub) {
         user.googleId = payload.sub;
@@ -256,16 +282,14 @@ export async function demoLogin(req, res, next) {
     const emailByRole = {
       donor: 'nishat@shareplate.pk',
       receiver: 'edhi@shareplate.pk',
-      volunteer: 'hamza@shareplate.pk',
-      admin: 'admin@shareplate.pk'
+      volunteer: 'hamza@shareplate.pk'
     };
-    const dbRole = requestedRole === 'receiver' ? 'volunteer' : requestedRole;
-    const targetEmail = emailByRole[requestedRole] || emailByRole.donor;
-
-    let user = await User.findOne({ email: targetEmail });
-    if (!user) {
-      user = await User.findOne({ role: dbRole });
+    const targetEmail = emailByRole[requestedRole];
+    if (!targetEmail) {
+      throw new AppError('Demo login is not available for that role', 403, 'DEMO_ROLE_DISABLED');
     }
+
+    const user = await User.findOne({ email: targetEmail });
     if (!user) {
       throw new AppError('Demo account not found in database. Run server seed.', 404, 'NOT_FOUND');
     }
@@ -319,20 +343,25 @@ export async function verifyEmail(req, res, next) {
       throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
     }
     if (user.emailVerified !== false) {
-      const sessionToken = signToken(user);
-      setTokenCookie(res, sessionToken);
-      return res.json({ user: toSafeUser(user), token: sessionToken, alreadyVerified: true });
+      // Do NOT issue a session token without verifying credentials or an OTP.
+      throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
     }
 
     await consumeOtp(user, 'emailVerification', { token, code });
 
-    user.emailVerified = true;
-    user.emailVerification = undefined;
-    await user.save();
+    const verifiedUser = await User.findOneAndUpdate(
+      { _id: user._id, emailVerified: false },
+      { $set: { emailVerified: true }, $unset: { emailVerification: '' } },
+      { new: true }
+    );
+    if (!verifiedUser) {
+      throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
+    }
+    await promoteAdminIfAllowed(verifiedUser);
 
-    const sessionToken = signToken(user);
+    const sessionToken = signToken(verifiedUser);
     setTokenCookie(res, sessionToken);
-    res.json({ user: toSafeUser(user), token: sessionToken });
+    res.json({ user: toSafeUser(verifiedUser), token: sessionToken });
   } catch (err) {
     next(err);
   }
@@ -383,10 +412,18 @@ export async function resetPassword(req, res, next) {
     if (!user) {
       throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
     }
-    await consumeOtp(user, 'passwordReset', { token, code });
+    try {
+      await consumeOtp(user, 'passwordReset', { token, code });
+    } catch (err) {
+      if (err?.code === 'OTP_EXPIRED') {
+        throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
+      }
+      throw err;
+    }
 
     user.passwordHash = await bcrypt.hash(password, 10);
     user.passwordReset = undefined;
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     // Proving control of the inbox also verifies the email address.
     if (user.emailVerified === false) {
       user.emailVerified = true;

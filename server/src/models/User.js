@@ -35,6 +35,7 @@ const userSchema = new mongoose.Schema(
     emailVerified: { type: Boolean, default: true },
     emailVerification: { type: otpSchema, select: false },
     passwordReset: { type: otpSchema, select: false },
+    tokenVersion: { type: Number, default: 0 },
     termsAcceptedAt: { type: Date, default: null },
     baseLocation: { type: geoPointSchema, default: () => ({ type: 'Point', coordinates: [74.3587, 31.5204] }) },
     radiusKm: { type: Number, default: 5, min: 1, max: 50 },

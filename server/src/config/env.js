@@ -4,6 +4,11 @@ dotenv.config();
 
 const nodeEnv = process.env.NODE_ENV || 'development';
 const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
+const rawJwtSecret = process.env.JWT_SECRET || '';
+
+if (nodeEnv === 'production' && !rawJwtSecret) {
+  throw new Error('JWT_SECRET environment variable must be set in production.');
+}
 
 const mail = {
   resendApiKey: process.env.RESEND_API_KEY || '',
@@ -25,7 +30,7 @@ export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv,
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/shareplate',
-  jwtSecret: process.env.JWT_SECRET || 'dev_secret_change_in_production',
+  jwtSecret: rawJwtSecret || 'dev_secret_change_in_production',
   clientUrl,
   // Comma separated list of allowed browser origins (CLIENT_URL plus optional extras).
   corsOrigins: [
@@ -39,7 +44,8 @@ export const env = {
   googleClientId: process.env.GOOGLE_CLIENT_ID || '',
   adminEmails: [
     ...new Set(
-      ['ummad.mk@gmail.com', ...(process.env.ADMIN_EMAILS || '').split(',')]
+      (process.env.ADMIN_EMAILS || '')
+        .split(',')
         .map((e) => e.trim().toLowerCase())
         .filter(Boolean)
     )
@@ -63,9 +69,8 @@ export const env = {
    */
   requireEmailVerification:
     process.env.REQUIRE_EMAIL_VERIFICATION === 'true' ||
+    (nodeEnv === 'production' && process.env.REQUIRE_EMAIL_VERIFICATION !== 'false') ||
     (process.env.REQUIRE_EMAIL_VERIFICATION !== 'false' && mailConfigured),
   allowDemoLogin:
-    process.env.ALLOW_DEMO_LOGIN !== undefined
-      ? process.env.ALLOW_DEMO_LOGIN === 'true'
-      : nodeEnv !== 'production'
+    process.env.ALLOW_DEMO_LOGIN === 'true' && nodeEnv !== 'production'
 };

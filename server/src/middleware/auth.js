@@ -19,16 +19,13 @@ async function authenticate(req, { allowUnverified }) {
   if (!token) {
     throw new AppError('Authentication required', 401, 'UNAUTHORIZED');
   }
-  const payload = jwt.verify(token, env.jwtSecret);
+  const payload = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
   const user = await User.findById(payload.sub).select('-passwordHash');
   if (!user) {
     throw new AppError('User not found', 401, 'UNAUTHORIZED');
   }
-  if (env.adminEmails.includes(String(user.email || '').toLowerCase()) && user.role !== 'admin') {
-    user.role = 'admin';
-    user.isVerified = true;
-    user.emailVerified = true;
-    await user.save();
+  if ((payload.tokenVersion ?? 0) !== (user.tokenVersion ?? 0)) {
+    throw new AppError('Session has been revoked', 401, 'UNAUTHORIZED');
   }
   if (!allowUnverified && env.requireEmailVerification && user.emailVerified === false) {
     throw new AppError('Please verify your email address to continue', 403, 'EMAIL_NOT_VERIFIED');
@@ -61,9 +58,15 @@ export async function optionalAuth(req, _res, next) {
   try {
     const token = extractToken(req);
     if (!token) return next();
-    const payload = jwt.verify(token, env.jwtSecret);
+    const payload = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
     const user = await User.findById(payload.sub).select('-passwordHash');
-    if (user && !(env.requireEmailVerification && user.emailVerified === false)) req.user = user;
+    if (
+      user &&
+      (payload.tokenVersion ?? 0) === (user.tokenVersion ?? 0) &&
+      !(env.requireEmailVerification && user.emailVerified === false)
+    ) {
+      req.user = user;
+    }
   } catch {
     // ignore invalid optional token
   }
