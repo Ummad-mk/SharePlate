@@ -84,11 +84,27 @@ export default function MapView({
 
       const wrapper = document.createElement('div');
       wrapper.className = 'sp-map-popup';
-      wrapper.innerHTML = `
-        <img src="${item.photo}" alt="${item.title}" class="sp-map-popup-img">
-        <div class="sp-map-popup-title">${item.title}</div>
-        <div class="sp-map-popup-addr">${item.address}</div>
-      `;
+
+      if (
+        item.photo &&
+        (/^(https?:\/\/|\/)/i.test(item.photo) || /^data:image\/(jpeg|jpg|png|webp);base64,/i.test(item.photo))
+      ) {
+        const img = document.createElement('img');
+        img.src = item.photo;
+        img.alt = item.title || 'Donation';
+        img.className = 'sp-map-popup-img';
+        wrapper.appendChild(img);
+      }
+
+      const titleDiv = document.createElement('div');
+      titleDiv.className = 'sp-map-popup-title';
+      titleDiv.textContent = item.title || '';
+      wrapper.appendChild(titleDiv);
+
+      const addrDiv = document.createElement('div');
+      addrDiv.className = 'sp-map-popup-addr';
+      addrDiv.textContent = item.address || '';
+      wrapper.appendChild(addrDiv);
 
       const footer = document.createElement('div');
       footer.className = 'sp-map-popup-footer';
