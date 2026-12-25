@@ -2690,8 +2690,21 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 
   /* Ensure mobile drawer shows user name/role and hides active underline pill bar */
+  .mobile-nav-drawer {
+    overflow-x: hidden;
+  }
+
+  .mobile-nav-drawer .btn-block {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
   .sp-drawer-user .user-info-text {
     display: block;
+    min-width: 0;
   }
 
   .mobile-nav-drawer .nav-link.active::after {
