@@ -214,7 +214,7 @@ export function KhatamLoader({
                   <circle cx="0" cy="0" r="56" fill="#FBF9F5" stroke="#D6B87A" strokeWidth="2.4" />
                   <circle cx="0" cy="0" r="50.5" fill="none" stroke="#0B3B2E" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3.2 3.2" />
                   <image
-                    href="/assets/shareplate_logo.png"
+                    href="/assets/shareplate_logo.png?v=2"
                     x="-41"
                     y="-41"
                     width="82"
@@ -306,7 +306,7 @@ export function KhatamLoader({
                   <circle cx="0" cy="0" r="44" fill="#FBF9F5" stroke="#D6B87A" strokeWidth="1.8" />
                   <circle cx="0" cy="0" r="39" fill="none" stroke="#0B3B2E" strokeOpacity="0.22" strokeWidth="1" strokeDasharray="3 3" />
                   <image
-                    href="/assets/shareplate_logo.png"
+                    href="/assets/shareplate_logo.png?v=2"
                     x="-32"
                     y="-32"
                     width="64"

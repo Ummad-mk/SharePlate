@@ -64,7 +64,7 @@ export default function PublicLayout({ children }) {
                 style={{ marginBottom: 'var(--space-sm)' }}
               >
                 <img
-                  src="/assets/shareplate_logo.png"
+                  src="/assets/shareplate_logo.png?v=2"
                   alt=""
                   className="brand-logo-img"
                   width="36"

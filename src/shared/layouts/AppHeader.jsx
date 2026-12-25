@@ -76,7 +76,7 @@ export default function AppHeader({
         <div className="container nav-container">
           <Link to="/" className="brand-logo" aria-label="SharePlate Home">
             <img
-              src="/assets/shareplate_logo.png"
+              src="/assets/shareplate_logo.png?v=2"
               alt=""
               className="brand-logo-img"
               width="34"
