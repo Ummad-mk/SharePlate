@@ -351,7 +351,120 @@ h2,
   }
 }
 
-/* 9. Reduced-Motion Accessibility Contract */
+/* 9. Fluid Apple-Style Scroll Reveals, Media Depth & Interactive Micro-Motion */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 460ms var(--ease-out-soft),
+    transform 520ms var(--ease-out-soft);
+  will-change: transform, opacity;
+}
+
+[data-reveal='media'] {
+  transform: translate3d(0, 16px, 0) scale(0.985);
+}
+
+[data-reveal='fade'] {
+  transform: none;
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-reveal][data-delay='1'] { transition-delay: 55ms; }
+[data-reveal][data-delay='2'] { transition-delay: 110ms; }
+[data-reveal][data-delay='3'] { transition-delay: 165ms; }
+[data-reveal][data-delay='4'] { transition-delay: 220ms; }
+
+/* Above-the-fold hero glide (immediate, compositor-only) */
+.sp-hero-copy {
+  animation: itemReveal 440ms var(--ease-out-soft) both;
+}
+
+.sp-hero-media {
+  animation: mediaSettle 560ms var(--ease-out-soft) 90ms both;
+}
+
+@keyframes mediaSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Hover lift & gentle image zoom (fine pointer only so touch never sticks) */
+.sp-card-lift {
+  transition:
+    transform var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-standard) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-card-lift img {
+  transition: transform 520ms var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-card-lift:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .sp-card-lift:hover img {
+    transform: scale(1.035);
+  }
+
+  .sp-hero-media img {
+    transition: transform 640ms var(--ease-out-soft);
+  }
+
+  .sp-hero-media:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.sp-card-lift:active {
+  transform: scale(0.988);
+  transition-duration: var(--dur-instant);
+}
+
+/* Optical nav link underline glide */
+.nav-menu .nav-link {
+  position: relative;
+}
+
+.nav-menu .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.7;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--dur-quick) var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-menu .nav-link:hover::after {
+    transform: scaleX(0.6);
+  }
+}
+
+.nav-menu .nav-link.active::after {
+  transform: scaleX(1);
+}
+
+/* 10. Reduced-Motion Accessibility Contract */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -360,6 +473,11 @@ h2,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .sp-modal,

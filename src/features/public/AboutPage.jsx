@@ -5,6 +5,7 @@ import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
+import { useScrollReveal } from '@/shared/hooks/useScrollReveal.js';
 import {
   Button,
   Card,
@@ -63,6 +64,7 @@ export default function AboutPage() {
       'Learn how SharePlate connects Lahore kitchens, bakeries, and wedding halls with verified shelters and volunteer riders.',
     canonicalPath: '/about',
   });
+  useScrollReveal();
   const { impact } = useDonations();
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
@@ -79,7 +81,7 @@ export default function AboutPage() {
       <section className="section-wrapper sp-surface-band">
         <div className="container">
           <div className="grid-cols-2" style={{ alignItems: 'center', gap: '2rem' }}>
-            <div>
+            <div className="sp-hero-copy">
               <h1 className="sp-section-title" style={{ marginBottom: '0.75rem' }}>
                 Dignity in every morsel
               </h1>
@@ -96,7 +98,7 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
+            <div className="sp-hero-media" style={{ display: 'flex', justifyContent: 'center' }}>
               <MehrabImageFrame
                 src="/assets/hero-biryani-plate.webp"
                 alt="Freshly prepared biryani served on a traditional plate in Lahore"
@@ -112,14 +114,16 @@ export default function AboutPage() {
       <section className="section-wrapper">
         <div className="container">
           <div className="grid-cols-3">
-            {PILLARS.map(({ icon: Icon, title, body }) => (
-              <Card key={title} padding="lg">
-                <div className="sp-primary-icon">
-                  <Icon size={28} strokeWidth={1.6} aria-hidden="true" />
-                </div>
-                <h3 className="sp-card-h3">{title}</h3>
-                <p className="sp-muted-sm">{body}</p>
-              </Card>
+            {PILLARS.map(({ icon: Icon, title, body }, idx) => (
+              <div key={title} data-reveal="" data-delay={String(idx + 1)}>
+                <Card padding="lg" className="sp-card-lift">
+                  <div className="sp-primary-icon">
+                    <Icon size={28} strokeWidth={1.6} aria-hidden="true" />
+                  </div>
+                  <h3 className="sp-card-h3">{title}</h3>
+                  <p className="sp-muted-sm">{body}</p>
+                </Card>
+              </div>
             ))}
           </div>
         </div>
@@ -128,33 +132,37 @@ export default function AboutPage() {
       {/* Who We Connect (Image Cards) */}
       <section className="section-wrapper sp-sunken-band">
         <div className="container">
-          <SectionHeader
-            eyebrow="Our community"
-            title="Three roles, one shared table"
-            subtitle="Every rescue brings together kitchens, shelters, and local volunteers across Lahore."
-            align="center"
-          />
+          <div data-reveal="">
+            <SectionHeader
+              eyebrow="Our community"
+              title="Three roles, one shared table"
+              subtitle="Every rescue brings together kitchens, shelters, and local volunteers across Lahore."
+              align="center"
+            />
+          </div>
           <div className="grid-cols-3">
-            {COMMUNITY_CARDS.map(({ image, alt, title, body }) => (
-              <Card key={title} padding="md">
-                <div className="sp-mb-sm">
-                  <MehrabImageFrame
-                    src={image}
-                    alt={alt}
-                    width={360}
-                    height={230}
-                  />
-                </div>
-                <h3 className="sp-card-h3">{title}</h3>
-                <p className="sp-muted-sm">{body}</p>
-              </Card>
+            {COMMUNITY_CARDS.map(({ image, alt, title, body }, idx) => (
+              <div key={title} data-reveal="media" data-delay={String(idx + 1)}>
+                <Card padding="md" className="sp-card-lift">
+                  <div className="sp-mb-sm">
+                    <MehrabImageFrame
+                      src={image}
+                      alt={alt}
+                      width={360}
+                      height={230}
+                    />
+                  </div>
+                  <h3 className="sp-card-h3">{title}</h3>
+                  <p className="sp-muted-sm">{body}</p>
+                </Card>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Live Impact Snapshot */}
-      <section className="section-wrapper">
+      <section className="section-wrapper" data-reveal="">
         <div className="container">
           <StatGrid>
             <Stat
@@ -193,7 +201,7 @@ export default function AboutPage() {
       <section className="section-wrapper" id="contact">
         <div className="container">
           <div className="grid-cols-2" style={{ alignItems: 'start', gap: '2rem' }}>
-            <div>
+            <div data-reveal="">
               <SectionHeader
                 eyebrow="Get in touch"
                 title="Partner with us"
@@ -215,7 +223,8 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <Card padding="lg">
+            <div data-reveal="media" data-delay="1">
+              <Card padding="lg">
               <form onSubmit={handleSubmit}>
                 <Field label="Your full name" htmlFor="contact-name" required>
                   <Input
@@ -255,6 +264,7 @@ export default function AboutPage() {
                 </Button>
               </form>
             </Card>
+            </div>
           </div>
         </div>
       </section>
