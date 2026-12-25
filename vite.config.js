@@ -24,8 +24,6 @@ export default defineConfig({
         ]
       },
       includeAssets: [
-        'assets/shareplate_mark.svg',
-        'assets/shareplate_logo.svg',
         'assets/shareplate_logo.png',
         'assets/shareplate_logo.jpg',
         'assets/shareplate_logo.ico'
