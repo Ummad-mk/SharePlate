@@ -3,6 +3,8 @@ import { RecurringSchedule } from '../models/RecurringSchedule.js';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { validate } from '../middleware/validate.js';
+import { createScheduleSchema } from '../validators/schemas.js';
 
 const router = Router();
 
@@ -17,7 +19,7 @@ router.get('/mine', async (req, res, next) => {
   }
 });
 
-router.post('/', async (req, res, next) => {
+router.post('/', validate(createScheduleSchema), async (req, res, next) => {
   try {
     const {
       title,

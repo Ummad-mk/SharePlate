@@ -2,6 +2,8 @@ import { Router } from 'express';
 import { Notification } from '../models/Notification.js';
 import { User } from '../models/User.js';
 import { requireAuth } from '../middleware/auth.js';
+import { validate } from '../middleware/validate.js';
+import { pushSubscribeSchema } from '../validators/schemas.js';
 
 const router = Router();
 
@@ -25,17 +27,17 @@ router.patch('/read', requireAuth, async (req, res, next) => {
   }
 });
 
-router.post('/subscribe', requireAuth, async (req, res, next) => {
+router.post('/subscribe', requireAuth, validate(pushSubscribeSchema), async (req, res, next) => {
   try {
-    const subscription = req.body?.subscription || {};
+    const { subscription } = req.body;
     await User.findByIdAndUpdate(req.user._id, {
       $set: {
         pushEnabled: true,
         pushSubscription: {
-          endpoint: String(subscription.endpoint || ''),
+          endpoint: subscription.endpoint,
           keys: {
-            p256dh: String(subscription.keys?.p256dh || ''),
-            auth: String(subscription.keys?.auth || '')
+            p256dh: subscription.keys.p256dh,
+            auth: subscription.keys.auth
           }
         }
       }

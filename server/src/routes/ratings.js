@@ -16,6 +16,7 @@ router.post('/', requireAuth, validate(ratingSchema), async (req, res, next) => 
       throw new AppError('Ratings can only be submitted after pickup is confirmed', 409, 'NOT_PICKED_UP');
     }
 
+    if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
     const isClaimant = claim.claimantId.toString() === req.user._id.toString();
     const isDonor = claim.donationId.donorId.toString() === req.user._id.toString();
     if (!isClaimant && !isDonor) {

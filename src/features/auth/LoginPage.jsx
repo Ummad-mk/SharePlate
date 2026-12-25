@@ -17,7 +17,9 @@ export default function LoginPage() {
   const { toast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const redirectTarget = searchParams.get('redirect');
+  const rawRedirect = searchParams.get('redirect');
+  const redirectTarget =
+    rawRedirect && /^\/(?!\/|\\)/.test(rawRedirect) ? rawRedirect : null;
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

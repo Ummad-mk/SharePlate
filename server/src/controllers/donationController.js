@@ -165,7 +165,32 @@ export async function updateDonation(req, res, next) {
       throw new AppError('Cannot edit donation after claims exist', 409, 'HAS_CLAIMS');
     }
 
-    Object.assign(donation, req.body);
+    const allowedFields = [
+      'address',
+      'areaName',
+      'location',
+      'pickupWindowStart',
+      'pickupWindowEnd',
+      'allowPartial',
+      'minPortion',
+      'isWeddingSurplus'
+    ];
+    for (const field of allowedFields) {
+      if (req.body[field] !== undefined) {
+        donation[field] = req.body[field];
+      }
+    }
+    if (req.body.items !== undefined) {
+      donation.items = req.body.items.map((item) => ({
+        ...item,
+        remainingQty: item.totalQty,
+        status: 'available'
+      }));
+      donation.totalMealsEstimate = donation.items.reduce(
+        (sum, item) => sum + Math.round(item.totalQty * (item.mealsPerUnit || 1)),
+        0
+      );
+    }
     if (req.body.location?.coordinates) {
       donation.publicLocation = toPublicLocation(req.body.location.coordinates);
     }
@@ -235,6 +260,7 @@ export async function listMyDonations(req, res, next) {
     const donations = await Donation.find({ donorId: req.user._id }).sort({ createdAt: -1 });
     const donationIds = donations.map((d) => d._id);
     const claims = await Claim.find({ donationId: { $in: donationIds } })
+      .select('-pickupCode')
       .populate('claimantId', 'name orgName phone isVerified')
       .sort({ createdAt: -1 });
 

@@ -33,7 +33,7 @@ function layout({ title, intro, code, ctaLabel, ctaUrl, footer }) {
 export function buildVerificationEmail({ name, code, token, email }) {
   const url = `${env.clientUrl}/verify-email?token=${token}&email=${encodeURIComponent(email)}`;
   return {
-    subject: `Your SharePlate verification code: ${code}`,
+    subject: 'Your SharePlate verification code',
     text: `Hi ${name},\n\nWelcome to SharePlate! Your verification code is ${code}.\nOr verify instantly with this link: ${url}\n\nThis code expires in 30 minutes. If you did not create an account, you can ignore this email.`,
     html: layout({
       title: 'Verify your email address',
@@ -49,7 +49,7 @@ export function buildVerificationEmail({ name, code, token, email }) {
 export function buildPasswordResetEmail({ name, code, token, email }) {
   const url = `${env.clientUrl}/reset-password?token=${token}&email=${encodeURIComponent(email)}`;
   return {
-    subject: `Reset your SharePlate password (code ${code})`,
+    subject: 'Reset your SharePlate password',
     text: `Hi ${name},\n\nUse this code to reset your SharePlate password: ${code}\nOr open this link: ${url}\n\nThis code expires in 30 minutes. If you did not request a reset, you can ignore this email.`,
     html: layout({
       title: 'Reset your password',
