@@ -43,7 +43,10 @@ export default function PublicLayout({ children }) {
         }
       />
 
-      <main>{children}</main>
+      <a href="#main-content" className="sr-only">
+        Skip to main content
+      </a>
+      <main id="main-content">{children}</main>
 
       <footer className={`site-footer sp-heritage-footer${isHome ? ' sp-heritage-footer--home' : ''}`}>
         <KashiFrieze className={isHome ? 'sp-kashi-frieze--footer-home' : ''} />
@@ -57,11 +60,12 @@ export default function PublicLayout({ children }) {
               <Link
                 to="/"
                 className="brand-logo"
+                aria-label="SharePlate Home"
                 style={{ marginBottom: 'var(--space-sm)' }}
               >
                 <img
                   src="/assets/shareplate_mark.svg"
-                  alt="SharePlate"
+                  alt=""
                   className="brand-logo-img"
                   width="32"
                   height="32"
@@ -97,7 +101,7 @@ export default function PublicLayout({ children }) {
                 <li><Link to="/donor/dashboard">Donor kitchen</Link></li>
                 <li><Link to="/receiver/feed">Receiver NGO</Link></li>
                 <li><Link to="/volunteer/tasks">Volunteer rider</Link></li>
-                <li><Link to="/admin/dashboard">Admin console</Link></li>
+                <li><Link to="/login">Partner login</Link></li>
               </ul>
             </div>
 

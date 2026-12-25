@@ -3,11 +3,18 @@ import { Link } from 'react-router-dom';
 import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Card, SectionHeader, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
 import { CategoryDoughnutChart, MonthlyLineChart } from './components/ImpactCharts.jsx';
 
 export default function ImpactPage() {
+  usePageMeta({
+    title: 'Impact Metrics & CO2 Calculator | SharePlate Lahore',
+    description:
+      'Live meals rescued, landfill diversion, and annual CO2e emissions saved across Lahore on SharePlate.',
+    canonicalPath: '/impact',
+  });
   const { impact } = useDonations();
   const [portionsPerWeek, setPortionsPerWeek] = useState(50);
 
@@ -18,12 +25,12 @@ export default function ImpactPage() {
     <PublicLayout>
       <section className="section-wrapper sp-surface-band">
         <div className="container sp-narrow-center">
-          <SectionHeader
-            eyebrow="Audited environmental and social impact"
-            title="Numbers that feed families"
-            subtitle="Every plate shared creates measurable ripple effects. Transparent data updated in real time across our network."
-            align="center"
-          />
+          <h1 className="sp-section-title" style={{ marginBottom: '0.5rem' }}>
+            Numbers that feed families
+          </h1>
+          <p className="sp-muted-sm" style={{ maxWidth: '60ch', marginInline: 'auto' }}>
+            Every plate shared creates measurable ripple effects. Transparent data updated in real time across our network.
+          </p>
         </div>
       </section>
 

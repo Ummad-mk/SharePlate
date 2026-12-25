@@ -12,7 +12,8 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         cleanupOutdatedCaches: true,
-        navigateFallback: '/index.html'
+        navigateFallback: '/index.html',
+        navigateFallbackDenylist: [/^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/api\//]
       },
       includeAssets: ['assets/shareplate_logo.ico', 'assets/shareplate_logo.svg', 'assets/shareplate_logo.png'],
       manifest: {

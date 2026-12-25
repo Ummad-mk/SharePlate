@@ -20,6 +20,7 @@ import {
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar } from '@/shared/components/ui';
 import {
@@ -165,6 +166,12 @@ const ROLE_PATHWAYS = [
 ];
 
 export default function HomePage() {
+  usePageMeta({
+    title: 'SharePlate - Good food deserves a plate, not a bin',
+    description:
+      'SharePlate connects restaurants, wedding halls, and households across Lahore with surplus food to local NGOs, shelters, and volunteer food rescue heroes.',
+    canonicalPath: '/',
+  });
   const { donations, impact } = useDonations();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
@@ -267,11 +274,16 @@ export default function HomePage() {
 
             {/* Right Column: Layered Biryani Medallion + Active Dispatch + Map */}
             <div className="sp-hero-visual-stage">
-              <div className="sp-plate-medallion" aria-hidden="true">
-                <KashiMedallionRing />
+              <div className="sp-plate-medallion">
+                <div aria-hidden="true">
+                  <KashiMedallionRing />
+                </div>
                 <img
                   src={HERO_PLATE_IMAGE}
                   alt="Authentic Pakistani chicken dum biryani served with naan and raita"
+                  width="385"
+                  height="385"
+                  fetchPriority="high"
                 />
               </div>
 

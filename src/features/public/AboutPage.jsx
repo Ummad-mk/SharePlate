@@ -2,9 +2,16 @@ import { useState } from 'react';
 import { Globe, HeartHandshake, Zap } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Button, Card, Field, Input, SectionHeader, Textarea } from '@/shared/components/ui';
 
 export default function AboutPage() {
+  usePageMeta({
+    title: 'About SharePlate | Zero-Waste Food Rescue in Lahore',
+    description:
+      'Learn how SharePlate connects Lahore kitchens, bakeries, and wedding halls with verified shelters and volunteer riders.',
+    canonicalPath: '/about',
+  });
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
@@ -18,12 +25,12 @@ export default function AboutPage() {
     <PublicLayout>
       <section className="section-wrapper sp-surface-band">
         <div className="container sp-narrow-center">
-          <SectionHeader
-            eyebrow="Our vision"
-            title="Dignity in every morsel"
-            subtitle="We believe hunger is not a food scarcity problem; it is a logistics and compassion problem. SharePlate bridges that gap with code, community, and care."
-            align="center"
-          />
+          <h1 className="sp-section-title" style={{ marginBottom: '0.5rem' }}>
+            Dignity in every morsel
+          </h1>
+          <p className="sp-muted-sm" style={{ maxWidth: '60ch', marginInline: 'auto' }}>
+            We believe hunger is not a food scarcity problem; it is a logistics and compassion problem. SharePlate bridges that gap with code, community, and care.
+          </p>
         </div>
       </section>
 

@@ -1,9 +1,16 @@
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Card, SectionHeader } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
 
 export default function HowItWorksPage() {
+  usePageMeta({
+    title: 'How SharePlate Works | Lahore Food Rescue Pipeline',
+    description:
+      'See how donors post surplus food, shelters claim verified meals with a 4-digit OTP, and volunteer riders deliver in under 60 minutes.',
+    canonicalPath: '/how-it-works',
+  });
   return (
     <PublicLayout>
       <section className="section-wrapper sp-surface-band">

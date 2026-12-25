@@ -1,0 +1,15 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+Sitemap: https://shareplate.online/sitemap.xml

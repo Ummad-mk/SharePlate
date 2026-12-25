@@ -63,7 +63,7 @@ export function HeritageDonationCard({
           <span>{area}</span>
         </div>
 
-        <h4 className="sp-hd-title">{item.title}</h4>
+        <h3 className="sp-hd-title">{item.title}</h3>
 
         <div className="sp-hd-meta">
           <span className="sp-hd-meta-item">
