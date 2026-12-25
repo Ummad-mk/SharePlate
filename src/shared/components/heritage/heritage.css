@@ -3548,6 +3548,26 @@
   margin-inline: auto;
 }
 
+@media (min-width: 640px) {
+  .sp-impact-terracotta .container {
+    padding-inline: clamp(2.75rem, 6vw, 4rem);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .sp-impact-cartouche-grid {
+    gap: 1rem;
+  }
+
+  .sp-cartouche-bracket {
+    width: 18px;
+  }
+
+  .sp-cartouche-icon {
+    display: none;
+  }
+}
+
 .sp-cartouche-value {
   font-size: clamp(2.25rem, 3.8vw, 3.45rem);
   color: #F2C97D;
