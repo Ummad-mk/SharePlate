@@ -10,6 +10,12 @@
       ]
     },
     {
+      "source": "/assets/(shareplate_logo\\.(png|jpg|ico|svg)|shareplate_mark\\.svg)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
