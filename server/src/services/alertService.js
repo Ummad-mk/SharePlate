@@ -34,9 +34,6 @@ export async function notifyNearbyVolunteers(donation, io, radiusOverrideKm = nu
   const isUrgent = soonestBestBefore.getTime() - Date.now() <= 2 * 60 * 60 * 1000;
 
   for (const vol of volunteers) {
-    if (!radiusOverrideKm && vol.radiusKm && maxKm > vol.radiusKm) {
-      // Respect user's own radius unless escalation explicitly widens it
-    }
     if (isWithinQuietHours(vol.preferences?.quietHours)) continue;
     if (
       vol.preferences?.foodTypes?.length &&

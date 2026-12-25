@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, MapPin, Package, Utensils } from 'lucide-react';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { HeritageButton } from './HeritageButton.jsx';

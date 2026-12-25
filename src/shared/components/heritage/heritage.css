@@ -2524,40 +2524,6 @@
 }
 
 /* ==========================================================================
-   23. Reusable Page-Level Top Corner Arches (Public, Portal & Auth Layouts)
-   ========================================================================== */
-.sp-page-with-arches {
-  position: relative;
-  overflow-x: clip;
-}
-
-.sp-page-with-arches> :not(.sp-page-corner-arches) {
-  position: relative;
-  z-index: 1;
-}
-
-.sp-page-corner-arches {
-  position: absolute;
-  top: 0;
-  inset-inline: 0;
-  height: 240px;
-  pointer-events: none;
-  overflow: hidden;
-  mix-blend-mode: multiply;
-  z-index: 2;
-}
-
-.sp-page-corner-arches--sm .sp-mughal-spandrel {
-  width: clamp(92px, 10vw, 140px);
-  opacity: 0.25;
-}
-
-.sp-page-corner-arches--md .sp-mughal-spandrel {
-  width: clamp(130px, 15.5vw, 220px);
-  opacity: 0.35;
-}
-
-/* ==========================================================================
    24. Reusable Scalloped Mughal Cartouche Buttons (HeritageButton)
    ========================================================================== */
 .sp-hb {

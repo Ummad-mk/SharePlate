@@ -1,7 +1,6 @@
 import crypto from 'node:crypto';
 import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
-import { Notification } from '../models/Notification.js';
 import { Report } from '../models/Report.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { createAtomicClaim } from '../services/claimService.js';

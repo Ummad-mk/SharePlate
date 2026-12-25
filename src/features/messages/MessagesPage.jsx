@@ -3,7 +3,7 @@ import { Lock, MessageSquare, Send } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useSocket, useToast } from '@/shared/context';
 import { messagesApi } from '@/shared/api';
-import { Button, ChatBubble, Chip, FilterBar, Input, PageHeader, StatusPill } from '@/shared/components/ui';
+import { Button, ChatBubble, Chip, FilterBar, Input, StatusPill } from '@/shared/components/ui';
 
 const QUICK_REPLIES = [
   { key: 'on_way', label: 'On my way' },

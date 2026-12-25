@@ -32,10 +32,6 @@ router.post('/', validate(createScheduleSchema), async (req, res, next) => {
       pickupHour = 22
     } = req.body;
 
-    if (!title || String(title).trim().length < 3) {
-      throw new AppError('Schedule title must be at least 3 characters', 400, 'VALIDATION_ERROR');
-    }
-
     const schedule = await RecurringSchedule.create({
       donorId: req.user._id,
       title: String(title).trim(),

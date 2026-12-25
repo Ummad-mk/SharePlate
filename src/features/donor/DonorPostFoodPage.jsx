@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { Camera, Copy, MapPin, Navigation, Plus, Sparkles, Trash2 } from 'lucide-react';
+import { Camera, MapPin, Navigation, Plus, Sparkles, Trash2 } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { PageHeader, Stepper } from '@/shared/components/ui';
 import { useAuth, useDonations, useToast } from '@/shared/context';

@@ -1,7 +1,6 @@
 import cron from 'node-cron';
 import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
-import { Notification } from '../models/Notification.js';
 import { RecurringSchedule } from '../models/RecurringSchedule.js';
 import { toPublicLocation } from '../utils/geo.js';
 import { recomputeDonationStatus } from '../services/statusService.js';

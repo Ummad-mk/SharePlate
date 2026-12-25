@@ -30,5 +30,4 @@ export { HeritageDonationCard } from './HeritageDonationCard.jsx';
 export { MehrabImageFrame } from './MehrabImageFrame.jsx';
 export { MiniArch, MiniArchCorner, MiniArchSpandrel, buildMiniArchPath } from './MiniArch.jsx';
 export { ImpactCartouche } from './ImpactCartouche.jsx';
-export { PageCornerArches } from './PageCornerArches.jsx';
 export { HeritageButton, DonatePlateIcon, FindRosetteIcon } from './HeritageButton.jsx';
