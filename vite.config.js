@@ -13,7 +13,15 @@ export default defineConfig({
         skipWaiting: true,
         cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
-        navigateFallbackDenylist: [/^\/robots\.txt$/, /^\/sitemap\.xml$/, /^\/api\//]
+        navigateFallbackDenylist: [
+          /^\/robots\.txt$/,
+          /^\/sitemap\.xml$/,
+          /^\/api\//,
+          /^\/assets\//,
+          /^\/sw\.js$/,
+          /^\/registerSW\.js$/,
+          /^\/manifest\.webmanifest$/
+        ]
       },
       includeAssets: [
         'assets/shareplate_mark.svg',
