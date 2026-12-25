@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
 import { Notification } from '../models/Notification.js';
@@ -62,39 +63,79 @@ export async function confirmPickup(req, res, next) {
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     const donation = claim.donationId;
+    if (!donation) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
     if (
       donation.donorId.toString() !== req.user._id.toString() &&
       req.user.role !== 'admin'
     ) {
       throw new AppError('Only the donor can confirm pickup', 403, 'FORBIDDEN');
     }
-
-    if (claim.codeLockedUntil && claim.codeLockedUntil > new Date()) {
-      throw new AppError('Too many failed code attempts. Try again in 10 minutes.', 429, 'CODE_LOCKED');
+    if (!['claimed', 'collected'].includes(claim.status)) {
+      throw new AppError('Claim cannot be confirmed in its current state', 409, 'INVALID_STATE');
     }
 
-    if (req.body.code !== claim.pickupCode) {
-      claim.failedCodeAttempts = (claim.failedCodeAttempts || 0) + 1;
-      if (claim.failedCodeAttempts >= 5) {
-        claim.codeLockedUntil = new Date(Date.now() + 10 * 60 * 1000);
-      }
+    const now = new Date();
+    if (claim.codeLockedUntil && claim.codeLockedUntil > now) {
+      throw new AppError('Too many failed code attempts. Try again in 10 minutes.', 429, 'CODE_LOCKED');
+    }
+    if (claim.codeLockedUntil && claim.codeLockedUntil <= now) {
+      claim.failedCodeAttempts = 0;
+      claim.codeLockedUntil = null;
       await claim.save();
+    }
+
+    const submitted = Buffer.from(String(req.body.code || ''), 'utf8');
+    const expected = Buffer.from(String(claim.pickupCode || ''), 'utf8');
+    const codeMatches =
+      submitted.length === expected.length &&
+      expected.length > 0 &&
+      crypto.timingSafeEqual(submitted, expected);
+
+    if (!codeMatches) {
+      const updated = await Claim.findOneAndUpdate(
+        {
+          _id: claim._id,
+          status: { $in: ['claimed', 'collected'] },
+          $or: [{ codeLockedUntil: null }, { codeLockedUntil: { $lte: now } }]
+        },
+        { $inc: { failedCodeAttempts: 1 } },
+        { new: true }
+      );
+      if (!updated) {
+        throw new AppError('Too many failed code attempts. Try again in 10 minutes.', 429, 'CODE_LOCKED');
+      }
+      if (updated.failedCodeAttempts >= 5) {
+        await Claim.updateOne(
+          { _id: claim._id },
+          { $set: { codeLockedUntil: new Date(Date.now() + 10 * 60 * 1000) } }
+        );
+      }
       throw new AppError('Incorrect pickup code', 400, 'INVALID_CODE');
     }
 
-    claim.status = 'picked_up';
-    claim.confirmedAt = new Date();
-    claim.confirmedBy = 'donor';
-    claim.failedCodeAttempts = 0;
-    claim.codeLockedUntil = null;
-    await claim.save();
+    const confirmed = await Claim.findOneAndUpdate(
+      { _id: claim._id, status: { $in: ['claimed', 'collected'] } },
+      {
+        $set: {
+          status: 'picked_up',
+          confirmedAt: now,
+          confirmedBy: 'donor',
+          failedCodeAttempts: 0,
+          codeLockedUntil: null
+        }
+      },
+      { new: true }
+    );
+    if (!confirmed) {
+      throw new AppError('Claim cannot be confirmed in its current state', 409, 'INVALID_STATE');
+    }
 
     await recomputeDonationStatus(donation);
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+    if (io) io.to(`claim:${confirmed._id}`).emit('claim:updated', confirmed);
 
-    res.json({ claim });
+    res.json({ claim: confirmed });
   } catch (err) {
     next(err);
   }
@@ -102,17 +143,20 @@ export async function confirmPickup(req, res, next) {
 
 export async function cancelClaim(req, res, next) {
   try {
-    const claim = await Claim.findById(req.params.id);
-    if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
-    if (claim.claimantId.toString() !== req.user._id.toString()) {
+    const existing = await Claim.findById(req.params.id);
+    if (!existing) throw new AppError('Claim not found', 404, 'NOT_FOUND');
+    if (existing.claimantId.toString() !== req.user._id.toString()) {
       throw new AppError('Only the claimant can cancel this claim', 403, 'FORBIDDEN');
     }
-    if (!['claimed', 'collected'].includes(claim.status)) {
+
+    const claim = await Claim.findOneAndUpdate(
+      { _id: req.params.id, claimantId: req.user._id, status: { $in: ['claimed', 'collected'] } },
+      { $set: { status: 'cancelled' } },
+      { new: true }
+    );
+    if (!claim) {
       throw new AppError('Claim cannot be cancelled in its current state', 409, 'INVALID_STATE');
     }
-
-    claim.status = 'cancelled';
-    await claim.save();
 
     // Return claimed quantities back to donation items
     const incUpdate = {};
@@ -145,10 +189,14 @@ export async function reportClaim(req, res, next) {
     const claim = await Claim.findById(req.params.id).populate('donationId');
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
+    if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
     const isClaimant = claim.claimantId.toString() === req.user._id.toString();
     const isDonor = claim.donationId.donorId.toString() === req.user._id.toString();
     if (!isClaimant && !isDonor && req.user.role !== 'admin') {
       throw new AppError('Not allowed to report this claim', 403, 'FORBIDDEN');
+    }
+    if (['cancelled', 'timed_out'].includes(claim.status)) {
+      throw new AppError('Claim cannot be reported in its current state', 409, 'INVALID_STATE');
     }
 
     claim.status = 'disputed';
@@ -176,10 +224,14 @@ export async function recordHandoverProof(req, res, next) {
     const claim = await Claim.findById(req.params.id).populate('donationId');
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
+    if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
     const isClaimant = claim.claimantId.toString() === req.user._id.toString();
-    const isDonor = claim.donationId?.donorId?.toString() === req.user._id.toString();
+    const isDonor = claim.donationId.donorId.toString() === req.user._id.toString();
     if (!isClaimant && !isDonor && req.user.role !== 'admin') {
       throw new AppError('Not allowed to record handover for this claim', 403, 'FORBIDDEN');
+    }
+    if (!['claimed', 'collected'].includes(claim.status)) {
+      throw new AppError('Handover proof cannot be recorded in this state', 409, 'INVALID_STATE');
     }
 
     const tempC = req.body.tempC !== undefined && req.body.tempC !== '' ? Number(req.body.tempC) : null;

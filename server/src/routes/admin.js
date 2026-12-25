@@ -6,6 +6,8 @@ import { Report } from '../models/Report.js';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { validate } from '../middleware/validate.js';
+import { updateReportSchema } from '../validators/schemas.js';
 
 const router = Router();
 
@@ -62,13 +64,13 @@ router.get('/reports', async (_req, res, next) => {
   }
 });
 
-router.patch('/reports/:id', async (req, res, next) => {
+router.patch('/reports/:id', validate(updateReportSchema), async (req, res, next) => {
   try {
-    const { status = 'resolved', adminNote = '' } = req.body;
+    const { status, adminNote } = req.body;
     const report = await Report.findByIdAndUpdate(
       req.params.id,
       { $set: { status, adminNote } },
-      { new: true }
+      { new: true, runValidators: true }
     );
     if (!report) throw new AppError('Report not found', 404, 'NOT_FOUND');
     res.json({ report });

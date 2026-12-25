@@ -10,7 +10,7 @@ import {
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
 import { validate } from '../middleware/validate.js';
-import { confirmClaimSchema, reportSchema } from '../validators/schemas.js';
+import { confirmClaimSchema, handoverSchema, reportSchema } from '../validators/schemas.js';
 import messagesRoutes from './messages.js';
 import ratingsRoutes from './ratings.js';
 
@@ -21,7 +21,7 @@ router.post('/:id/collect', requireAuth, markCollected);
 router.post('/:id/confirm', requireAuth, validate(confirmClaimSchema), confirmPickup);
 router.post('/:id/cancel', requireAuth, cancelClaim);
 router.post('/:id/report', requireAuth, validate(reportSchema), reportClaim);
-router.post('/:id/handover', requireAuth, recordHandoverProof);
+router.post('/:id/handover', requireAuth, validate(handoverSchema), recordHandoverProof);
 router.use('/:id/messages', messagesRoutes);
 router.use('/:id/ratings', ratingsRoutes);
 
