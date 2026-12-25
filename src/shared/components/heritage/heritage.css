@@ -3174,8 +3174,8 @@
 /* --- B. Hero CTAs (.sp-editorial-ctas .sp-hb--hero) --- */
 .sp-editorial-ctas {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
   width: 100%;
   max-width: 420px;
 }
@@ -3197,36 +3197,41 @@
 
 @media (max-width: 420px) {
   .sp-editorial-ctas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
   }
 
   .sp-hb--hero {
     height: 46px;
     min-height: 46px;
-    white-space: normal;
+    white-space: nowrap;
   }
 
   .sp-hb--hero .sp-hb-cap--hero {
-    width: 24px;
+    width: 20px;
     height: 46px;
   }
 
   .sp-hb--hero .sp-hb-mid {
-    padding: 0 0.25rem;
+    padding: 0 0.15rem;
     height: 46px;
   }
 
+  .sp-hb--hero .sp-hb-content {
+    gap: 4px;
+  }
+
   .sp-hb--hero .sp-hb-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
   }
 
   .sp-hb--hero .sp-hb-label {
-    font-size: 0.95rem;
+    font-size: 0.85rem;
   }
 
   .sp-hb--hero .sp-hb-flourish {
-    width: 64px;
+    width: 54px;
     margin-top: 2px;
   }
 
@@ -3239,6 +3244,29 @@
     white-space: normal;
     text-align: center;
     line-height: 1.25;
+  }
+}
+
+@media (max-width: 350px) {
+  .sp-editorial-ctas {
+    gap: 6px;
+  }
+
+  .sp-hb--hero .sp-hb-cap--hero {
+    width: 16px;
+  }
+
+  .sp-hb--hero .sp-hb-icon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sp-hb--hero .sp-hb-label {
+    font-size: 0.78rem;
+  }
+
+  .sp-hb--hero .sp-hb-flourish {
+    width: 44px;
   }
 }
 
