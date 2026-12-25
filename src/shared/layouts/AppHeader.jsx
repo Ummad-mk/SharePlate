@@ -4,6 +4,7 @@ import { LogOut } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import NotificationBell from '@/shared/components/NotificationBell.jsx';
 import { Avatar, RoleBadge } from '@/shared/components/ui';
+import { prefetchRoute } from '@/app/routePrefetch.js';
 
 export default function AppHeader({
   mode = 'public',
@@ -95,6 +96,9 @@ export default function AppHeader({
               <NavLink
                 key={item.to}
                 to={item.to}
+                onMouseEnter={() => prefetchRoute(item.to)}
+                onFocus={() => prefetchRoute(item.to)}
+                onTouchStart={() => prefetchRoute(item.to)}
                 className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
               >
                 {item.label}
@@ -107,15 +111,30 @@ export default function AppHeader({
 
             {mode === 'public' ? (
               <>
-                <Link to={portalPath} className="btn btn-sm sp-nav-login-btn">
+                <Link
+                  to={portalPath}
+                  onMouseEnter={() => prefetchRoute(portalPath)}
+                  onFocus={() => prefetchRoute(portalPath)}
+                  className="btn btn-sm sp-nav-login-btn"
+                >
                   {currentUser ? 'My portal' : 'Log in'}
                 </Link>
                 {!currentUser ? (
-                  <Link to="/signup" className="btn btn-outline btn-sm">
+                  <Link
+                    to="/signup"
+                    onMouseEnter={() => prefetchRoute('/signup')}
+                    onFocus={() => prefetchRoute('/signup')}
+                    className="btn btn-outline btn-sm"
+                  >
                     Sign up
                   </Link>
                 ) : null}
-                <Link to="/donor/post-food" className="btn btn-primary btn-sm">
+                <Link
+                  to="/donor/post-food"
+                  onMouseEnter={() => prefetchRoute('/donor/post-food')}
+                  onFocus={() => prefetchRoute('/donor/post-food')}
+                  className="btn btn-primary btn-sm"
+                >
                   Donate food
                 </Link>
               </>
