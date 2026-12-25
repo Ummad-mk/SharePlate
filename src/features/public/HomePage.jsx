@@ -49,7 +49,7 @@ import {
   ThermalRiderIcon,
 } from '@/shared/components/heritage';
 
-const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.jpg';
+const HERO_PLATE_IMAGE = '/assets/hero-biryani-plate.webp';
 
 const TESTIMONIALS = [
   {
@@ -90,7 +90,7 @@ const HOW_STEPS = [
     num: '1',
     title: '1. Post surplus',
     desc: 'Donors snap a photo, enter quantity, and set a safe consumption window. Wedding mode schedules bulk late-night pickups.',
-    image: '/assets/heritage/how-step-1.jpg',
+    image: '/assets/heritage/how-step-1.webp',
     alt: 'Hands photographing Lahore banquet surplus trays under marigold garlands',
     floatTitle: 'Post Surplus:',
     floatSub: '120 Servings · Safe for 3 hrs',
@@ -101,7 +101,7 @@ const HOW_STEPS = [
     num: '2',
     title: '2. Instant match',
     desc: 'Nearby verified shelters receive alerts immediately and claim exact portion counts backed by transparent, real-time transaction matching.',
-    image: '/assets/heritage/how-step-2.jpg',
+    image: '/assets/heritage/how-step-2.webp',
     alt: 'Handshake match linked to a verified Lahore shelter house',
     floatTitle: 'Alert:',
     floatSub: '120 Servings · Claimed by Shelter #14',
@@ -112,7 +112,7 @@ const HOW_STEPS = [
     num: '3',
     title: '3. Volunteer rescue',
     desc: 'Local riders accept the dispatch chit, stream live GPS coordinates, and verify handover via 4-digit secure OTP.',
-    image: '/assets/heritage/how-step-3.jpg',
+    image: '/assets/heritage/how-step-3.webp',
     alt: 'Volunteer delivery rider passing Lahore Fort with insulated thermal food box',
     floatTitle: 'OTP: 4821',
     floatSub: 'Verified handover',
@@ -134,7 +134,7 @@ const ROLE_PATHWAYS = [
     title: 'Donate Surplus Food',
     desc: 'Restaurants, caterers, and households list surplus trays in under 60 seconds with ESG impact PDFs.',
     points: ['30-second batch posting', 'Wedding Mode scheduling', 'Smart shelter split matching'],
-    image: '/assets/heritage/role-donor.jpg',
+    image: '/assets/heritage/role-donor.webp',
     alt: 'Chef checking phone beside copper handis and surplus trays in Lahore kitchen',
     to: '/donor/post-food',
     cta: 'Post surplus food',
@@ -146,7 +146,7 @@ const ROLE_PATHWAYS = [
     title: 'Claim Verified Meals',
     desc: 'Orphanages, community kitchens, and welfare trusts browse live availability and reserve exact portions.',
     points: ['Zero cost to verified NGOs', '4-digit OTP handover chit', 'Temperature check proof'],
-    image: '/assets/heritage/role-shelter.jpg',
+    image: '/assets/heritage/role-shelter.webp',
     alt: 'Volunteers serving warm meals to community members in a Lahore sandstone courtyard',
     to: '/receiver/feed',
     cta: 'Browse live feed',
@@ -158,7 +158,7 @@ const ROLE_PATHWAYS = [
     title: 'Deliver Rescue Routes',
     desc: 'Students and local volunteers accept nearby pickup-to-shelter missions with live GPS sharing.',
     points: ['Night-shift dispatch view', 'Short 2–5 km Lahore hops', 'Verified rescue milestones'],
-    image: '/assets/heritage/role-rider.jpg',
+    image: '/assets/heritage/role-rider.webp',
     alt: 'Volunteer cyclist delivering food with insulated box toward Lahore Fort',
     to: '/volunteer/tasks',
     cta: 'View rescue tasks',
