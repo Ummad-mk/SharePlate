@@ -42,6 +42,7 @@ import {
   JaliDivider,
   KashiMedallionRing,
   MehrabImageFrame,
+  MiniArchCorner,
   MuhrSeal,
   OrnateTrustCard,
   SafetyApprovalStamp,
@@ -659,25 +660,7 @@ export default function HomePage() {
 
             <div className="sp-safety-card-ornate">
               {['tl', 'tr', 'bl', 'br'].map((corner) => (
-                <svg
-                  key={corner}
-                  className={`sp-safety-corner sp-safety-corner--${corner}`}
-                  viewBox="0 0 36 36"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path d="M3 22 C4 12 10 5 22 3" stroke="#C59A6B" strokeWidth="1" strokeLinecap="round" />
-                  <path d="M5 12 C9 9 13 9 16 12" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
-                  <path d="M12 5 C9 9 9 13 12 16" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
-                  <g transform="translate(8 8)">
-                    {[0, 60, 120, 180, 240, 300].map((deg) => (
-                      <ellipse key={deg} cx="0" cy="-2.7" rx="1.1" ry="2.1" transform={`rotate(${deg})`} fill="#C4562C" fillOpacity="0.6" />
-                    ))}
-                    <circle cx="0" cy="0" r="1.4" fill="#D59E4C" />
-                  </g>
-                  <circle cx="20" cy="5.5" r="1.1" fill="#C4562C" fillOpacity="0.55" />
-                  <circle cx="5.5" cy="20" r="1.1" fill="#C4562C" fillOpacity="0.55" />
-                </svg>
+                <MiniArchCorner key={corner} className="sp-safety-corner" corner={corner} />
               ))}
 
               <div className="sp-safety-item">
@@ -757,29 +740,7 @@ export default function HomePage() {
 
             <div className="sp-story-card">
               {['tl', 'tr', 'bl', 'br'].map((corner) => (
-                <svg
-                  key={corner}
-                  className={`sp-story-corner sp-story-corner--${corner}`}
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M3 40 C4 20 14 8 40 3"
-                    stroke="#C29C78"
-                    strokeWidth="1"
-                    strokeOpacity="0.65"
-                  />
-                  <path
-                    d="M8 22 C11 14 16 10 24 8"
-                    stroke="#C29C78"
-                    strokeWidth="0.9"
-                    strokeOpacity="0.55"
-                  />
-                  <circle cx="10" cy="10" r="3" fill="#C4562C" fillOpacity="0.5" />
-                  <circle cx="18" cy="6.5" r="1.4" fill="#C28A2E" fillOpacity="0.65" />
-                  <circle cx="6.5" cy="18" r="1.4" fill="#C28A2E" fillOpacity="0.65" />
-                </svg>
+                <MiniArchCorner key={corner} className="sp-story-corner" corner={corner} />
               ))}
 
               <div className="sp-story-viewport">

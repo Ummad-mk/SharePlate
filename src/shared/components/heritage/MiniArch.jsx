@@ -227,4 +227,51 @@ export function MiniArch({
   );
 }
 
+/**
+ * Compact decorative Mughal ogee mini-arch corner ornament used to frame
+ * heritage cards across auth, safety, and story views.
+ */
+export function MiniArchCorner({ className = '', corner = 'tl' }) {
+  const classes = [className, corner ? `${className}--${corner}` : '']
+    .filter(Boolean)
+    .join(' ');
+
+  return (
+    <svg
+      className={classes}
+      viewBox="0 0 36 36"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 24 V9 Q3 3 9 3 H24"
+        stroke="#C59A6B"
+        strokeWidth="1.05"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8.5 23 V15 C8.5 11.4 10.7 9.4 12.8 8.3 C14.5 7.4 15.6 6.8 16.5 5.4 C17.4 6.8 18.5 7.4 20.2 8.3 C22.3 9.4 24.5 11.4 24.5 15 V23"
+        stroke="#C4562C"
+        strokeOpacity="0.68"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11 23 V15.4 C11 12.7 12.5 11.1 14 10.3 C15.1 9.7 15.9 9.1 16.5 8.1 C17.1 9.1 17.9 9.7 19 10.3 C20.5 11.1 22 12.7 22 15.4 V23"
+        stroke="#D59E4C"
+        strokeOpacity="0.65"
+        strokeWidth="0.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M16.5 3.6 L17.9 5 L16.5 6.4 L15.1 5 Z"
+        fill="#D59E4C"
+        fillOpacity="0.85"
+      />
+    </svg>
+  );
+}
+
 export default MiniArch;

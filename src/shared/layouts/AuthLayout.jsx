@@ -1,34 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Clock, ShieldCheck, Users } from 'lucide-react';
+import { MiniArchCorner } from '@/shared/components/heritage';
 
 function AuthCardCorner({ corner }) {
-  return (
-    <svg
-      className={`sp-auth-card-corner sp-auth-card-corner--${corner}`}
-      viewBox="0 0 36 36"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M3 22 C4 12 10 5 22 3" stroke="#C59A6B" strokeWidth="1" strokeLinecap="round" />
-      <path d="M5 12 C9 9 13 9 16 12" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
-      <path d="M12 5 C9 9 9 13 12 16" stroke="#C59A6B" strokeWidth="0.85" strokeLinecap="round" />
-      <g transform="translate(8 8)">
-        {[0, 60, 120, 180, 240, 300].map((deg) => (
-          <ellipse
-            key={deg}
-            cx="0"
-            cy="-2.5"
-            rx="1.05"
-            ry="2"
-            transform={`rotate(${deg})`}
-            fill="#C4562C"
-            fillOpacity="0.6"
-          />
-        ))}
-        <circle cx="0" cy="0" r="1.3" fill="#D59E4C" />
-      </g>
-    </svg>
-  );
+  return <MiniArchCorner className="sp-auth-card-corner" corner={corner} />;
 }
 
 export default function AuthLayout({
