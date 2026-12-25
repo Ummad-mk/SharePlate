@@ -158,6 +158,7 @@ export default function ReceiverFeedPage() {
             <button
               type="button"
               className={`filter-pill${urgentOnly ? ' active' : ''}`}
+              aria-pressed={urgentOnly}
               onClick={() => setUrgentOnly((v) => !v)}
             >
               Urgent (&lt;2h)

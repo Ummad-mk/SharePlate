@@ -801,8 +801,10 @@ export default function HomePage() {
                 <button
                   key={tItem.name}
                   type="button"
+                  role="tab"
                   className={`sp-story-dot${slideIdx === idx ? ' active' : ''}`}
                   aria-label={`Show testimonial ${idx + 1}`}
+                  aria-selected={slideIdx === idx}
                   aria-current={slideIdx === idx ? 'true' : undefined}
                   onClick={() => setSlideIdx(idx)}
                 />

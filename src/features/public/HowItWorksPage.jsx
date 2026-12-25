@@ -8,12 +8,12 @@ export default function HowItWorksPage() {
     <PublicLayout>
       <section className="section-wrapper sp-surface-band">
         <div className="container sp-narrow-center">
-          <SectionHeader
-            eyebrow="Zero-waste architecture"
-            title="How SharePlate rescues food"
-            subtitle="Our hyper-local digital pipeline ensures surplus meals go from commercial kitchens and homes directly to families in under 60 minutes."
-            align="center"
-          />
+          <h1 className="sp-section-title" style={{ marginBottom: '0.5rem' }}>
+            How SharePlate rescues food
+          </h1>
+          <p className="sp-muted-sm" style={{ maxWidth: '60ch', marginInline: 'auto' }}>
+            Our hyper-local digital pipeline ensures surplus meals go from commercial kitchens and homes directly to families in under 60 minutes.
+          </p>
         </div>
       </section>
 

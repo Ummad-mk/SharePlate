@@ -339,17 +339,29 @@ export default function AdminDashboardPage() {
 
           {activeTab === 'users' ? (
             <div className="sp-mb-lg">
-              <Table columns={userColumns} rows={users} keyField="_id" />
+              {users.length === 0 ? (
+                <Card padding="md" className="sp-muted-sm text-center">
+                  No pending NGO or user verification requests right now.
+                </Card>
+              ) : (
+                <Table columns={userColumns} rows={users} keyField="_id" />
+              )}
             </div>
           ) : null}
 
           {activeTab === 'reports' ? (
             <div className="sp-mb-lg">
-              <Table
-                columns={reportColumns}
-                rows={adminReports}
-                keyField="_id"
-              />
+              {adminReports.length === 0 ? (
+                <Card padding="md" className="sp-muted-sm text-center">
+                  No open dispute reports. Everything is running smoothly.
+                </Card>
+              ) : (
+                <Table
+                  columns={reportColumns}
+                  rows={adminReports}
+                  keyField="_id"
+                />
+              )}
             </div>
           ) : null}
         </div>
