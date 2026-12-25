@@ -49,9 +49,11 @@ export async function listDonations(req, res, next) {
     }
 
     const donations = await Donation.find(filter)
+      .select('-address -location')
       .populate('donorId', 'name orgName isVerified')
       .sort({ createdAt: -1 })
-      .limit(50);
+      .limit(50)
+      .lean();
 
     res.json({ donations: donations.map(sanitizePublicDonation) });
   } catch (err) {
@@ -257,12 +259,13 @@ export async function cancelDonation(req, res, next) {
 
 export async function listMyDonations(req, res, next) {
   try {
-    const donations = await Donation.find({ donorId: req.user._id }).sort({ createdAt: -1 });
+    const donations = await Donation.find({ donorId: req.user._id }).sort({ createdAt: -1 }).lean();
     const donationIds = donations.map((d) => d._id);
     const claims = await Claim.find({ donationId: { $in: donationIds } })
       .select('-pickupCode')
       .populate('claimantId', 'name orgName phone isVerified')
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .lean();
 
     res.json({ donations, claims });
   } catch (err) {

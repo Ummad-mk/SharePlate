@@ -32,12 +32,19 @@ router.get('/leaderboard', cacheResponse(120, 'stats'), async (req, res, next) =
     const claimFilter = { status: 'picked_up' };
     if (since) claimFilter.confirmedAt = { $gte: since };
 
-    const claims = await Claim.find(claimFilter)
-      .populate('claimantId', 'name orgName nickname showOnLeaderboard role')
-      .populate('donationId', 'donorId items areaName');
+    const [claims, savedBadgesCount] = await Promise.all([
+      Claim.find(claimFilter)
+        .select('claimantId donationId lines confirmedBy confirmedAt claimedAt')
+        .populate('claimantId', 'name orgName nickname showOnLeaderboard role')
+        .populate('donationId', 'donorId items areaName')
+        .lean(),
+      Badge.countDocuments()
+    ]);
 
     const donorIds = [...new Set(claims.map((c) => c.donationId?.donorId?.toString()).filter(Boolean))];
-    const donors = await User.find({ _id: { $in: donorIds } }).select('name orgName nickname showOnLeaderboard');
+    const donors = await User.find({ _id: { $in: donorIds } })
+      .select('name orgName nickname showOnLeaderboard')
+      .lean();
     const donorMap = new Map(donors.map((d) => [d._id.toString(), d]));
 
     const volunteerStats = new Map();
@@ -101,8 +108,6 @@ router.get('/leaderboard', cacheResponse(120, 'stats'), async (req, res, next) =
         .sort((a, b) => b.meals - a.meals)
         .slice(0, 20);
 
-    const savedBadgesCount = await Badge.countDocuments();
-
     res.json({
       period,
       volunteers: formatList(volunteerStats),
@@ -128,8 +133,10 @@ router.get('/flow', cacheResponse(120, 'stats'), async (req, res, next) => {
     if (since) filter.confirmedAt = { $gte: since };
 
     const claims = await Claim.find(filter)
+      .select('donationId claimantId deliveredTo lines')
       .populate('donationId', 'areaName publicLocation items')
-      .populate('claimantId', 'orgName name baseLocation');
+      .populate('claimantId', 'orgName name baseLocation')
+      .lean();
 
     const flows = claims
       .filter((c) => c.donationId?.publicLocation?.coordinates)
@@ -172,7 +179,13 @@ router.get('/heatmap', cacheResponse(120, 'stats'), async (req, res, next) => {
 
     const donationFilter = {};
     if (since) donationFilter.createdAt = { $gte: since };
-    const donations = await Donation.find(donationFilter).select('areaName publicLocation totalMealsEstimate');
+    const claimFilter = { status: 'picked_up' };
+    if (since) claimFilter.confirmedAt = { $gte: since };
+
+    const [donations, claims] = await Promise.all([
+      Donation.find(donationFilter).select('areaName publicLocation totalMealsEstimate').lean(),
+      Claim.find(claimFilter).select('donationId lines').populate('donationId', 'areaName publicLocation').lean()
+    ]);
 
     const areas = new Map();
     for (const d of donations) {
@@ -184,9 +197,6 @@ router.get('/heatmap', cacheResponse(120, 'stats'), async (req, res, next) => {
       areas.set(key, entry);
     }
 
-    const claimFilter = { status: 'picked_up' };
-    if (since) claimFilter.confirmedAt = { $gte: since };
-    const claims = await Claim.find(claimFilter).populate('donationId', 'areaName publicLocation');
     for (const c of claims) {
       const key = c.donationId?.areaName;
       const coords = c.donationId?.publicLocation?.coordinates;
@@ -216,7 +226,7 @@ router.get('/heatmap', cacheResponse(120, 'stats'), async (req, res, next) => {
 router.get('/impact', cacheResponse(60, 'stats'), async (_req, res, next) => {
   try {
     const [confirmedClaims, activeDonations, volunteersCount, donorsCount] = await Promise.all([
-      Claim.find({ status: 'picked_up' }).populate('donationId', 'items'),
+      Claim.find({ status: 'picked_up' }).select('donationId lines').populate('donationId', 'items').lean(),
       Donation.countDocuments({ status: { $in: ['available', 'partially_claimed'] } }),
       User.countDocuments({ role: 'volunteer', isVerified: true }),
       User.countDocuments({ role: 'donor' })

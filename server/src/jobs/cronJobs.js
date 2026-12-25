@@ -74,13 +74,17 @@ export async function runMaintenanceTick(io) {
   const staleCollected = await Claim.find({
     status: 'collected',
     collectedAt: { $lt: twoHoursAgo }
-  });
+  })
+    .select('_id')
+    .lean();
 
-  for (const claim of staleCollected) {
-    claim.status = 'picked_up';
-    claim.confirmedAt = now;
-    claim.confirmedBy = 'auto';
-    await claim.save();
+  for (const stub of staleCollected) {
+    const claim = await Claim.findOneAndUpdate(
+      { _id: stub._id, status: 'collected' },
+      { $set: { status: 'picked_up', confirmedAt: now, confirmedBy: 'auto' } },
+      { new: true }
+    );
+    if (!claim) continue;
 
     const donation = await Donation.findById(claim.donationId);
     if (donation) await recomputeDonationStatus(donation, now);
@@ -99,10 +103,16 @@ export async function runMaintenanceTick(io) {
     status: { $in: ['available', 'partially_claimed'] },
     escalationStage: 0,
     createdAt: { $lt: fifteenMinsAgo }
-  });
-  for (const d of stage1) {
-    d.escalationStage = 1;
-    await d.save();
+  })
+    .select('_id')
+    .lean();
+  for (const stub of stage1) {
+    const d = await Donation.findOneAndUpdate(
+      { _id: stub._id, escalationStage: 0 },
+      { $set: { escalationStage: 1 } },
+      { new: true }
+    );
+    if (!d) continue;
     await notifyNearbyVolunteers(d, io, 6);
   }
 
@@ -110,10 +120,16 @@ export async function runMaintenanceTick(io) {
     status: { $in: ['available', 'partially_claimed'] },
     escalationStage: 1,
     createdAt: { $lt: thirtyMinsAgo }
-  });
-  for (const d of stage2) {
-    d.escalationStage = 2;
-    await d.save();
+  })
+    .select('_id')
+    .lean();
+  for (const stub of stage2) {
+    const d = await Donation.findOneAndUpdate(
+      { _id: stub._id, escalationStage: 1 },
+      { $set: { escalationStage: 2 } },
+      { new: true }
+    );
+    if (!d) continue;
     await notifyNearbyVolunteers(d, io, 10);
   }
 
@@ -133,34 +149,43 @@ export async function runMaintenanceTick(io) {
       const daysSince = (now.getTime() - new Date(sched.lastPublishedAt).getTime()) / (24 * 3600 * 1000);
       if (daysSince < 7) continue;
     }
-    const coords = sched.location?.coordinates || [74.3512, 31.5135];
+    const lockedSched = await RecurringSchedule.findOneAndUpdate(
+      {
+        _id: sched._id,
+        active: true,
+        $or: [{ lastPublishedAt: null }, { lastPublishedAt: { $lt: startOfDay } }]
+      },
+      { $set: { lastPublishedAt: now } },
+      { new: true }
+    );
+    if (!lockedSched) continue;
+
+    const coords = lockedSched.location?.coordinates || [74.3512, 31.5135];
     const bestBefore = new Date(now.getTime() + 4 * 3600 * 1000);
     const created = await Donation.create({
-      donorId: sched.donorId,
-      address: sched.address,
-      areaName: sched.areaName,
+      donorId: lockedSched.donorId,
+      address: lockedSched.address,
+      areaName: lockedSched.areaName,
       location: { type: 'Point', coordinates: coords },
       publicLocation: toPublicLocation(coords),
       pickupWindowStart: now,
       pickupWindowEnd: bestBefore,
       allowPartial: true,
       minPortion: 5,
-      totalMealsEstimate: sched.totalQty,
+      totalMealsEstimate: lockedSched.totalQty,
       items: [
         {
-          name: sched.title,
-          foodType: sched.foodType,
-          unit: sched.unit,
+          name: lockedSched.title,
+          foodType: lockedSched.foodType,
+          unit: lockedSched.unit,
           mealsPerUnit: 1,
-          totalQty: sched.totalQty,
-          remainingQty: sched.totalQty,
+          totalQty: lockedSched.totalQty,
+          remainingQty: lockedSched.totalQty,
           bestBefore,
           safetyChecks: { cooked: true, covered: true, storedProperly: true, noLeftoversFromPlates: true }
         }
       ]
     });
-    sched.lastPublishedAt = now;
-    await sched.save();
     if (io) {
       const pub = created.toObject();
       delete pub.address;
