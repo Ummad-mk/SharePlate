@@ -4,6 +4,7 @@ import { Donation } from '../models/Donation.js';
 import { User } from '../models/User.js';
 import { Badge } from '../models/Badge.js';
 import { cacheResponse } from '../middleware/cache.js';
+import { toPublicLocation } from '../utils/geo.js';
 
 const router = Router();
 
@@ -134,10 +135,13 @@ router.get('/flow', cacheResponse(120, 'stats'), async (req, res, next) => {
       .filter((c) => c.donationId?.publicLocation?.coordinates)
       .map((c) => {
         const fromCoords = c.donationId.publicLocation.coordinates; // [lng, lat]
-        const toCoords =
+        const rawTo =
           c.deliveredTo?.location?.coordinates ||
           c.claimantId?.baseLocation?.coordinates ||
           [74.298, 31.505];
+        const toCoords = c.deliveredTo?.location?.coordinates
+          ? rawTo
+          : toPublicLocation(rawTo).coordinates;
         const meals = c.lines.reduce((s, l) => s + l.qty, 0);
         return {
           id: c._id,

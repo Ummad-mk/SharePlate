@@ -76,7 +76,7 @@ router.post('/spam-check', requireAuth, requireRole('admin'), (req, res) => {
   });
 });
 
-router.post('/match-shelters', requireAuth, aiLimiter, async (req, res, next) => {
+router.post('/match-shelters', requireAuth, requireRole('donor', 'admin'), aiLimiter, async (req, res, next) => {
   try {
     const lat = Number(req.body?.lat ?? 31.5135);
     const lng = Number(req.body?.lng ?? 74.3512);

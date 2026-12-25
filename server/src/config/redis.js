@@ -6,6 +6,7 @@ import { env } from './env.js';
  * a process-local Map with TTLs so the app works the same in dev/tests.
  */
 const memory = new Map();
+const MAX_MEMORY_ENTRIES = 500;
 let client = null;
 let redisReady = false;
 
@@ -61,6 +62,10 @@ export async function cacheSet(key, value, ttlSeconds = 60) {
     }
   } catch {
     // fall through to memory
+  }
+  if (memory.size >= MAX_MEMORY_ENTRIES && !memory.has(key)) {
+    const oldestKey = memory.keys().next().value;
+    if (oldestKey !== undefined) memory.delete(oldestKey);
   }
   memory.set(key, { value, expires: Date.now() + ttlSeconds * 1000 });
 }

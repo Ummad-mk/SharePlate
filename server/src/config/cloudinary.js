@@ -21,7 +21,7 @@ export async function uploadImageBuffer(buffer, folder = 'shareplate') {
 
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder, resource_type: 'image' },
+      { folder, resource_type: 'image', allowed_formats: ['jpg', 'jpeg', 'png', 'webp'] },
       (err, result) => {
         if (err) return reject(err);
         resolve(result.secure_url);
