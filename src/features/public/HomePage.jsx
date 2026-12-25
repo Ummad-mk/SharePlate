@@ -309,6 +309,7 @@ export default function HomePage() {
                         alt={item.title}
                         className="sp-dispatch-thumb"
                         loading="lazy"
+                        decoding="async"
                       />
                       <div className="sp-dispatch-info">
                         <div className="sp-dispatch-title">{item.title}</div>
@@ -667,6 +668,7 @@ export default function HomePage() {
             alt=""
             className="sp-stories-monument"
             loading="lazy"
+            decoding="async"
           />
         </div>
 
