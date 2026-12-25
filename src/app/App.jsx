@@ -4,6 +4,7 @@ import { ProtectedRoute, ToastContainer } from '@/shared/components';
 import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
 import { KhatamLoader } from '@/shared/components/heritage';
 import { PageSkeleton } from '@/shared/components/ui';
+import ServerErrorPage from '@/features/errors/ServerErrorPage.jsx';
 
 /**
  * Wraps React.lazy so that stale chunk errors after a fresh deploy
@@ -47,7 +48,6 @@ const AboutPage = lazyWithRetry(() => import('@/features/public/AboutPage.jsx'))
 const TermsPage = lazyWithRetry(() => import('@/features/legal/TermsPage.jsx'));
 const PrivacyPage = lazyWithRetry(() => import('@/features/legal/PrivacyPage.jsx'));
 const NotFoundPage = lazyWithRetry(() => import('@/features/errors/NotFoundPage.jsx'));
-const ServerErrorPage = lazyWithRetry(() => import('@/features/errors/ServerErrorPage.jsx'));
 
 const LoginPage = lazyWithRetry(() => import('@/features/auth/LoginPage.jsx'));
 const SignupPage = lazyWithRetry(() => import('@/features/auth/SignupPage.jsx'));
