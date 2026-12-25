@@ -54,8 +54,22 @@ export function createApp() {
   app.use((req, _res, next) => {
     const isMutating = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
     const hasCookieAuth = Boolean(req.cookies?.sp_token) && !req.headers.authorization;
-    if (isMutating && hasCookieAuth && req.headers.origin && !isAllowedOrigin(req.headers.origin)) {
-      return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+    if (isMutating && hasCookieAuth) {
+      if (req.headers['sec-fetch-site'] === 'cross-site') {
+        return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+      }
+      if (req.headers.origin && !isAllowedOrigin(req.headers.origin)) {
+        return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+      }
+      if (!req.headers.origin && req.headers.referer) {
+        try {
+          if (!isAllowedOrigin(new URL(req.headers.referer).origin)) {
+            return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+          }
+        } catch {
+          return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+        }
+      }
     }
     next();
   });

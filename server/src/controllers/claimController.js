@@ -7,6 +7,12 @@ import { AppError } from '../middleware/errorHandler.js';
 import { createAtomicClaim } from '../services/claimService.js';
 import { recomputeDonationStatus } from '../services/statusService.js';
 
+function toPublicClaim(claim) {
+  const obj = claim?.toObject ? claim.toObject() : { ...claim };
+  delete obj.pickupCode;
+  return obj;
+}
+
 export async function createClaim(req, res, next) {
   try {
     const io = req.app.get('io');
@@ -49,9 +55,9 @@ export async function markCollected(req, res, next) {
     await claim.save();
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
 
-    res.json({ claim });
+    res.json({ claim: toPublicClaim(claim) });
   } catch (err) {
     next(err);
   }
@@ -79,9 +85,12 @@ export async function confirmPickup(req, res, next) {
       throw new AppError('Too many failed code attempts. Try again in 10 minutes.', 429, 'CODE_LOCKED');
     }
     if (claim.codeLockedUntil && claim.codeLockedUntil <= now) {
+      await Claim.updateOne(
+        { _id: claim._id, codeLockedUntil: { $lte: now } },
+        { $set: { failedCodeAttempts: 0, codeLockedUntil: null } }
+      );
       claim.failedCodeAttempts = 0;
       claim.codeLockedUntil = null;
-      await claim.save();
     }
 
     const submitted = Buffer.from(String(req.body.code || ''), 'utf8');
@@ -96,6 +105,7 @@ export async function confirmPickup(req, res, next) {
         {
           _id: claim._id,
           status: { $in: ['claimed', 'collected'] },
+          failedCodeAttempts: { $lt: 5 },
           $or: [{ codeLockedUntil: null }, { codeLockedUntil: { $lte: now } }]
         },
         { $inc: { failedCodeAttempts: 1 } },
@@ -106,7 +116,7 @@ export async function confirmPickup(req, res, next) {
       }
       if (updated.failedCodeAttempts >= 5) {
         await Claim.updateOne(
-          { _id: claim._id },
+          { _id: claim._id, failedCodeAttempts: { $gte: 5 } },
           { $set: { codeLockedUntil: new Date(Date.now() + 10 * 60 * 1000) } }
         );
       }
@@ -133,9 +143,9 @@ export async function confirmPickup(req, res, next) {
     await recomputeDonationStatus(donation);
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${confirmed._id}`).emit('claim:updated', confirmed);
+    if (io) io.to(`claim:${confirmed._id}`).emit('claim:updated', toPublicClaim(confirmed));
 
-    res.json({ claim: confirmed });
+    res.json({ claim: toPublicClaim(confirmed) });
   } catch (err) {
     next(err);
   }
@@ -167,18 +177,21 @@ export async function cancelClaim(req, res, next) {
     });
     await Donation.updateOne({ _id: claim.donationId }, { $inc: incUpdate }, { arrayFilters });
 
-    const donation = await recomputeDonationStatus(await Donation.findById(claim.donationId));
+    const existingDonation = await Donation.findById(claim.donationId);
+    const donation = existingDonation ? await recomputeDonationStatus(existingDonation) : null;
 
     const io = req.app.get('io');
     if (io) {
-      io.to(`claim:${claim._id}`).emit('claim:updated', claim);
-      const publicCopy = donation.toObject();
-      delete publicCopy.address;
-      delete publicCopy.location;
-      io.to('browse').emit('donation:updated', publicCopy);
+      io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
+      if (donation) {
+        const publicCopy = donation.toObject();
+        delete publicCopy.address;
+        delete publicCopy.location;
+        io.to('browse').emit('donation:updated', publicCopy);
+      }
     }
 
-    res.json({ claim, donation });
+    res.json({ claim: toPublicClaim(claim), donation });
   } catch (err) {
     next(err);
   }
@@ -211,9 +224,9 @@ export async function reportClaim(req, res, next) {
     });
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
 
-    res.status(201).json({ report, claim });
+    res.status(201).json({ report, claim: toPublicClaim(claim) });
   } catch (err) {
     next(err);
   }
@@ -234,7 +247,9 @@ export async function recordHandoverProof(req, res, next) {
       throw new AppError('Handover proof cannot be recorded in this state', 409, 'INVALID_STATE');
     }
 
-    const tempC = req.body.tempC !== undefined && req.body.tempC !== '' ? Number(req.body.tempC) : null;
+    const rawTemp = req.body.tempC;
+    const tempC =
+      rawTemp !== undefined && rawTemp !== null && rawTemp !== '' ? Number(rawTemp) : null;
     if (tempC !== null && (Number.isNaN(tempC) || tempC < -20 || tempC > 120)) {
       throw new AppError('Temperature must be between -20°C and 120°C', 400, 'VALIDATION_ERROR');
     }
@@ -250,9 +265,9 @@ export async function recordHandoverProof(req, res, next) {
     await claim.save();
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
 
-    res.json({ claim });
+    res.json({ claim: isClaimant ? claim : toPublicClaim(claim) });
   } catch (err) {
     next(err);
   }

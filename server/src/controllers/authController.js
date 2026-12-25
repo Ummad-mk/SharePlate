@@ -257,8 +257,12 @@ export async function googleLogin(req, res, next) {
         dirty = true;
       }
       if (user.emailVerified === false) {
+        // Prevent pre-registration account takeover: clear any attacker-set password and revoke prior JWTs.
+        user.passwordHash = '';
+        user.authProvider = 'google';
         user.emailVerified = true;
         user.emailVerification = undefined;
+        user.tokenVersion = (user.tokenVersion ?? 0) + 1;
         dirty = true;
       }
       if (dirty) await user.save();
@@ -302,7 +306,22 @@ export async function demoLogin(req, res, next) {
   }
 }
 
-export function logout(_req, res) {
+export async function logout(req, res) {
+  try {
+    const authHeader = req.headers.authorization;
+    const token =
+      authHeader && authHeader.startsWith('Bearer ')
+        ? authHeader.slice(7)
+        : req.cookies?.sp_token || null;
+    if (token) {
+      const payload = jwt.verify(token, env.jwtSecret, { algorithms: ['HS256'] });
+      if (payload?.sub) {
+        await User.updateOne({ _id: payload.sub }, { $inc: { tokenVersion: 1 } });
+      }
+    }
+  } catch {
+    // Always clear cookie even if token is expired/invalid.
+  }
   res.clearCookie('sp_token', {
     sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
     secure: env.nodeEnv === 'production'
@@ -421,15 +440,29 @@ export async function resetPassword(req, res, next) {
       throw err;
     }
 
-    user.passwordHash = await bcrypt.hash(password, 10);
-    user.passwordReset = undefined;
-    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
-    // Proving control of the inbox also verifies the email address.
-    if (user.emailVerified === false) {
-      user.emailVerified = true;
-      user.emailVerification = undefined;
+    const passwordHash = await bcrypt.hash(password, 10);
+    const updatedUser = await User.findOneAndUpdate(
+      {
+        _id: user._id,
+        'passwordReset.expiresAt': { $gt: new Date() },
+        ...(token
+          ? { 'passwordReset.tokenHash': sha256(token) }
+          : { 'passwordReset.codeHash': sha256(code) })
+      },
+      {
+        $set: { passwordHash, emailVerified: true },
+        $unset: { passwordReset: '', emailVerification: '' },
+        $inc: { tokenVersion: 1 }
+      },
+      { new: true }
+    );
+    if (!updatedUser) {
+      throw new AppError('That code is not correct. Check your email and try again.', 400, 'OTP_INVALID');
     }
-    await user.save();
+    res.clearCookie('sp_token', {
+      sameSite: env.nodeEnv === 'production' ? 'none' : 'lax',
+      secure: env.nodeEnv === 'production'
+    });
     res.json({ ok: true });
   } catch (err) {
     next(err);
