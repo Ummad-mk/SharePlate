@@ -1,11 +1,31 @@
 import { Router } from 'express';
+import { z } from 'zod';
 import { Dispatch } from '../models/Dispatch.js';
 import { requireAuth } from '../middleware/auth.js';
+import { requireRole } from '../middleware/requireRole.js';
+import { validate } from '../middleware/validate.js';
 import { AppError } from '../middleware/errorHandler.js';
 
 const router = Router();
 
-router.get('/', requireAuth, async (req, res, next) => {
+const ALLOWED_TRANSITIONS = {
+  assigned: ['in_transit', 'delivered'],
+  in_transit: ['delivered'],
+  delivered: []
+};
+
+const statusSchema = z.object({
+  status: z.enum(['assigned', 'in_transit', 'delivered'])
+});
+
+const locationSchema = z.object({
+  lat: z.number().finite().min(-90).max(90),
+  lng: z.number().finite().min(-180).max(180)
+});
+
+router.use(requireAuth, requireRole('volunteer', 'admin'));
+
+router.get('/', async (req, res, next) => {
   try {
     const dispatches = await Dispatch.find({
       $or: [{ status: 'open' }, { volunteerId: req.user._id }]
@@ -18,10 +38,10 @@ router.get('/', requireAuth, async (req, res, next) => {
   }
 });
 
-router.post('/:id/accept', requireAuth, async (req, res, next) => {
+router.post('/:id/accept', async (req, res, next) => {
   try {
-    const dispatch = await Dispatch.findByIdAndUpdate(
-      req.params.id,
+    const dispatch = await Dispatch.findOneAndUpdate(
+      { _id: req.params.id, status: 'open', volunteerId: null },
       {
         $set: {
           volunteerId: req.user._id,
@@ -31,10 +51,12 @@ router.post('/:id/accept', requireAuth, async (req, res, next) => {
       },
       { new: true }
     );
-    if (!dispatch) throw new AppError('Dispatch not found', 404, 'NOT_FOUND');
+    if (!dispatch) {
+      throw new AppError('Dispatch not found or already assigned', 409, 'DISPATCH_UNAVAILABLE');
+    }
 
     const io = req.app.get('io');
-    if (io) io.to('browse').emit('dispatch:updated', dispatch);
+    if (io) io.to(`user:${req.user._id}`).emit('dispatch:updated', dispatch);
 
     res.json({ dispatch });
   } catch (err) {
@@ -42,37 +64,45 @@ router.post('/:id/accept', requireAuth, async (req, res, next) => {
   }
 });
 
-router.patch('/:id/status', requireAuth, async (req, res, next) => {
+router.patch('/:id/status', validate(statusSchema), async (req, res, next) => {
   try {
     const { status } = req.body;
-    if (!['assigned', 'in_transit', 'delivered'].includes(status)) {
-      throw new AppError('Invalid dispatch status', 400, 'VALIDATION_ERROR');
+    const existing = await Dispatch.findById(req.params.id);
+    if (!existing) throw new AppError('Dispatch not found', 404, 'NOT_FOUND');
+
+    const isOwner = existing.volunteerId?.toString() === req.user._id.toString();
+    if (!isOwner && req.user.role !== 'admin') {
+      throw new AppError('Not allowed to update this dispatch', 403, 'FORBIDDEN');
     }
-    const dispatch = await Dispatch.findByIdAndUpdate(
-      req.params.id,
-      { $set: { status } },
-      { new: true }
-    );
-    if (!dispatch) throw new AppError('Dispatch not found', 404, 'NOT_FOUND');
+    const allowed = ALLOWED_TRANSITIONS[existing.status] || [];
+    if (status !== existing.status && !allowed.includes(status)) {
+      throw new AppError(`Cannot transition dispatch from ${existing.status} to ${status}`, 409, 'INVALID_TRANSITION');
+    }
+
+    existing.status = status;
+    await existing.save();
 
     const io = req.app.get('io');
-    if (io) io.to('browse').emit('dispatch:updated', dispatch);
+    if (io && existing.claimId) {
+      io.to(`claim:${existing.claimId}`).emit('dispatch:updated', existing);
+    }
 
-    res.json({ dispatch });
+    res.json({ dispatch: existing });
   } catch (err) {
     next(err);
   }
 });
 
-router.patch('/:id/location', requireAuth, async (req, res, next) => {
+router.patch('/:id/location', validate(locationSchema), async (req, res, next) => {
   try {
-    const lat = Number(req.body?.lat);
-    const lng = Number(req.body?.lng);
-    if (Number.isNaN(lat) || Number.isNaN(lng)) {
-      throw new AppError('Valid lat and lng are required', 400, 'VALIDATION_ERROR');
-    }
-    const dispatch = await Dispatch.findByIdAndUpdate(
-      req.params.id,
+    const { lat, lng } = req.body;
+    const filter =
+      req.user.role === 'admin'
+        ? { _id: req.params.id }
+        : { _id: req.params.id, volunteerId: req.user._id };
+
+    const dispatch = await Dispatch.findOneAndUpdate(
+      filter,
       {
         $set: {
           riderLocation: { lat, lng, updatedAt: new Date() }
@@ -80,11 +110,11 @@ router.patch('/:id/location', requireAuth, async (req, res, next) => {
       },
       { new: true }
     );
-    if (!dispatch) throw new AppError('Dispatch not found', 404, 'NOT_FOUND');
+    if (!dispatch) throw new AppError('Dispatch not found or not assigned to you', 404, 'NOT_FOUND');
 
     const io = req.app.get('io');
-    if (io) {
-      io.to('browse').emit('rider:location', {
+    if (io && dispatch.claimId) {
+      io.to(`claim:${dispatch.claimId}`).emit('rider:location', {
         dispatchId: dispatch._id.toString(),
         donationId: dispatch.donationId?.toString(),
         lat,

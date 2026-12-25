@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import mongoose from 'mongoose';
 import { Donation } from '../models/Donation.js';
 import { Claim } from '../models/Claim.js';
@@ -87,7 +88,7 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
     throw new AppError(detail, 409, 'INSUFFICIENT_QUANTITY');
   }
 
-  const pickupCode = Math.floor(1000 + Math.random() * 9000).toString();
+  const pickupCode = String(crypto.randomInt(1000, 10000));
   const sixtyMins = new Date(now.getTime() + 60 * 60 * 1000);
   const windowEnd = new Date(donation.pickupWindowEnd);
   const expiresAt = windowEnd < sixtyMins ? windowEnd : sixtyMins;
@@ -119,7 +120,7 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
       donationId: updatedDonation._id,
       claimId: claim._id,
       title: updatedDonation.items?.[0]?.name || 'Surplus Food Pickup',
-      pickupAddress: updatedDonation.address || updatedDonation.areaName,
+      pickupAddress: updatedDonation.areaName,
       dropoffAddress: claimant.orgName || claimant.name || 'Verified Shelter',
       status: 'open',
       safeUntil: updatedDonation.pickupWindowEnd
