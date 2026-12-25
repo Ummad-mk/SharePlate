@@ -10,6 +10,7 @@ export { BilingualStamp } from './BilingualStamp.jsx';
 export { MughalSpandrel } from './MughalSpandrel.jsx';
 export { LahoreMonumentWatermark } from './LahoreMonumentWatermark.jsx';
 export { HeritageBackdrop } from './HeritageBackdrop.jsx';
+export { FloralArches } from './FloralArches.jsx';
 export { KashiMedallionRing } from './KashiMedallionRing.jsx';
 export { OrnateTrustCard } from './OrnateTrustCard.jsx';
 export {

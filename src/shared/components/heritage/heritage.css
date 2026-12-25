@@ -432,6 +432,33 @@
   transform: scaleX(-1);
 }
 
+.sp-floral-arches {
+  position: absolute;
+  top: 0;
+  width: clamp(160px, 19vw, 250px);
+  height: auto;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.sp-floral-arches--start {
+  inset-inline-start: 0;
+}
+
+.sp-floral-arches--end {
+  inset-inline-end: 0;
+  transform: scaleX(-1);
+}
+
+@media (max-width: 768px) {
+  .sp-floral-arches {
+    width: clamp(110px, 28vw, 165px);
+    opacity: 0.36;
+  }
+}
+
 .sp-editorial-hero .sp-monument-watermark {
   filter: grayscale(1) invert(1) brightness(2.2) contrast(1.15) sepia(0.4) saturate(1.6);
   opacity: 0.4;
