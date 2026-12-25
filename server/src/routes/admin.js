@@ -8,6 +8,7 @@ import { requireRole } from '../middleware/requireRole.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { validate } from '../middleware/validate.js';
 import { updateReportSchema, verifyUserSchema } from '../validators/schemas.js';
+import { logSecurityEvent } from '../utils/auditLog.js';
 
 const router = Router();
 
@@ -31,6 +32,7 @@ router.patch('/users/:id/verify', validate(verifyUserSchema), async (req, res, n
       { returnDocument: 'after', runValidators: true }
     ).select('-passwordHash');
     if (!user) throw new AppError('User not found', 404, 'NOT_FOUND');
+    logSecurityEvent('admin.user_verify', req, { targetUserId: user._id.toString(), isVerified });
     res.json({ user });
   } catch (err) {
     next(err);
@@ -45,6 +47,7 @@ router.delete('/donations/:id', async (req, res, next) => {
 
     const io = req.app.get('io');
     if (io) io.to('browse').emit('donation:removed', { donationId: donation._id.toString() });
+    logSecurityEvent('admin.donation_delete', req, { donationId: donation._id.toString() });
 
     res.json({ ok: true });
   } catch (err) {
@@ -73,6 +76,7 @@ router.patch('/reports/:id', validate(updateReportSchema), async (req, res, next
       { returnDocument: 'after', runValidators: true }
     );
     if (!report) throw new AppError('Report not found', 404, 'NOT_FOUND');
+    logSecurityEvent('admin.report_update', req, { reportId: report._id.toString(), status });
     res.json({ report });
   } catch (err) {
     next(err);

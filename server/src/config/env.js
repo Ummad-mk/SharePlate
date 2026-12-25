@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -9,6 +10,8 @@ const rawJwtSecret = process.env.JWT_SECRET || '';
 if (nodeEnv === 'production' && !rawJwtSecret) {
   throw new Error('JWT_SECRET environment variable must be set in production.');
 }
+
+const fallbackJwtSecret = rawJwtSecret || crypto.randomBytes(32).toString('hex');
 
 const mail = {
   resendApiKey: process.env.RESEND_API_KEY || '',
@@ -30,7 +33,7 @@ export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv,
   mongoUri: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/shareplate',
-  jwtSecret: rawJwtSecret || 'dev_secret_change_in_production',
+  jwtSecret: fallbackJwtSecret,
   clientUrl,
   // Comma separated list of allowed browser origins (CLIENT_URL plus optional extras).
   corsOrigins: [

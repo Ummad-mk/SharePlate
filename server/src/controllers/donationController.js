@@ -219,20 +219,31 @@ export async function cancelDonation(req, res, next) {
       throw new AppError('Not allowed to cancel this donation', 403, 'FORBIDDEN');
     }
 
+    const prevStatus = donation.status;
     donation.status = 'cancelled';
     donation.cancelledAt = new Date();
     await donation.save();
 
-    const activeClaims = await Claim.find({
-      donationId: donation._id,
-      status: { $in: ['claimed', 'collected'] }
-    });
+    let activeClaims;
+    try {
+      activeClaims = await Claim.find({
+        donationId: donation._id,
+        status: { $in: ['claimed', 'collected'] }
+      });
+      await Claim.updateMany(
+        { donationId: donation._id, status: { $in: ['claimed', 'collected'] } },
+        { $set: { status: 'cancelled' } }
+      );
+    } catch (claimErr) {
+      donation.status = prevStatus;
+      donation.cancelledAt = null;
+      await donation.save().catch(() => {});
+      throw claimErr;
+    }
 
     const io = req.app.get('io');
     for (const claim of activeClaims) {
       claim.status = 'cancelled';
-      await claim.save();
-
       const notif = await Notification.create({
         userId: claim.claimantId,
         type: 'donation_cancelled',
@@ -242,8 +253,10 @@ export async function cancelDonation(req, res, next) {
       });
 
       if (io) {
+        const safeClaim = claim.toObject();
+        delete safeClaim.pickupCode;
         io.to(`user:${claim.claimantId}`).emit('notification:new', notif);
-        io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+        io.to(`claim:${claim._id}`).emit('claim:updated', safeClaim);
       }
     }
 

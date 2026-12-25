@@ -5,6 +5,7 @@ import { Report } from '../models/Report.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { createAtomicClaim } from '../services/claimService.js';
 import { recomputeDonationStatus } from '../services/statusService.js';
+import { logSecurityEvent } from '../utils/auditLog.js';
 
 function toPublicClaim(claim) {
   const obj = claim?.toObject ? claim.toObject() : { ...claim };
@@ -30,6 +31,7 @@ export async function createClaim(req, res, next) {
 export async function listMyClaims(req, res, next) {
   try {
     const claims = await Claim.find({ claimantId: req.user._id })
+      .select('+pickupCode')
       .populate('donationId')
       .sort({ createdAt: -1 });
     res.json({ claims });
@@ -66,7 +68,7 @@ export async function markCollected(req, res, next) {
 
 export async function confirmPickup(req, res, next) {
   try {
-    const claim = await Claim.findById(req.params.id).populate('donationId');
+    const claim = await Claim.findById(req.params.id).select('+pickupCode').populate('donationId');
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     const donation = claim.donationId;
@@ -120,6 +122,7 @@ export async function confirmPickup(req, res, next) {
           { _id: claim._id, failedCodeAttempts: { $gte: 5 } },
           { $set: { codeLockedUntil: new Date(Date.now() + 10 * 60 * 1000) } }
         );
+        logSecurityEvent('claim.pickup_code_locked', req, { claimId: claim._id.toString() });
       }
       throw new AppError('Incorrect pickup code', 400, 'INVALID_CODE');
     }
@@ -160,6 +163,7 @@ export async function cancelClaim(req, res, next) {
       throw new AppError('Only the claimant can cancel this claim', 403, 'FORBIDDEN');
     }
 
+    const previousStatus = existing.status;
     const claim = await Claim.findOneAndUpdate(
       { _id: req.params.id, claimantId: req.user._id, status: { $in: ['claimed', 'collected'] } },
       { $set: { status: 'cancelled' } },
@@ -169,14 +173,19 @@ export async function cancelClaim(req, res, next) {
       throw new AppError('Claim cannot be cancelled in its current state', 409, 'INVALID_STATE');
     }
 
-    // Return claimed quantities back to donation items
+    // Return claimed quantities back to donation items (roll back claim status on failure)
     const incUpdate = {};
     const arrayFilters = [];
     claim.lines.forEach((l, idx) => {
       incUpdate[`items.$[item${idx}].remainingQty`] = l.qty;
       arrayFilters.push({ [`item${idx}._id`]: l.itemId });
     });
-    await Donation.updateOne({ _id: claim.donationId }, { $inc: incUpdate }, { arrayFilters });
+    try {
+      await Donation.updateOne({ _id: claim.donationId }, { $inc: incUpdate }, { arrayFilters });
+    } catch (restoreErr) {
+      await Claim.updateOne({ _id: claim._id, status: 'cancelled' }, { $set: { status: previousStatus } }).catch(() => {});
+      throw restoreErr;
+    }
 
     const existingDonation = await Donation.findById(claim.donationId);
     const donation = existingDonation ? await recomputeDonationStatus(existingDonation) : null;
@@ -200,7 +209,7 @@ export async function cancelClaim(req, res, next) {
 
 export async function reportClaim(req, res, next) {
   try {
-    const claim = await Claim.findById(req.params.id).populate('donationId');
+    const claim = await Claim.findById(req.params.id).select('+pickupCode').populate('donationId');
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
@@ -235,7 +244,7 @@ export async function reportClaim(req, res, next) {
 
 export async function recordHandoverProof(req, res, next) {
   try {
-    const claim = await Claim.findById(req.params.id).populate('donationId');
+    const claim = await Claim.findById(req.params.id).select('+pickupCode').populate('donationId');
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');

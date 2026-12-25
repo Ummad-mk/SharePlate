@@ -21,7 +21,7 @@ const claimSchema = new mongoose.Schema(
       enum: ['claimed', 'collected', 'picked_up', 'timed_out', 'disputed', 'cancelled'],
       default: 'claimed'
     },
-    pickupCode: { type: String, required: true },
+    pickupCode: { type: String, required: true, select: false },
     failedCodeAttempts: { type: Number, default: 0 },
     codeLockedUntil: { type: Date, default: null },
     claimedAt: { type: Date, default: Date.now },

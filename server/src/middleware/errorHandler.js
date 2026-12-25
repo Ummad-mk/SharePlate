@@ -12,11 +12,12 @@ export function notFoundHandler(_req, res) {
 
 export function errorHandler(err, _req, res, _next) {
   if (err?.name === 'ZodError') {
-    const first = err.errors?.[0];
+    const issues = err.issues || err.errors || [];
+    const first = issues[0];
     return res.status(400).json({
       message: first ? `${first.path.join('.') || 'input'}: ${first.message}` : 'Validation error',
       code: 'VALIDATION_ERROR',
-      issues: err.errors
+      issues
     });
   }
 

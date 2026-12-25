@@ -17,6 +17,10 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
     throw new AppError('This donation is no longer available', 409, 'DONATION_UNAVAILABLE');
   }
 
+  if (donation.donorId.toString() === claimant._id.toString()) {
+    throw new AppError('You cannot claim your own donation', 400, 'SELF_CLAIM_NOT_ALLOWED');
+  }
+
   // Enforce one active claim per user per donation
   const existing = await Claim.findOne({
     donationId,
@@ -25,6 +29,15 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
   });
   if (existing) {
     throw new AppError('You already hold an active claim on this donation', 409, 'ACTIVE_CLAIM_EXISTS');
+  }
+
+  // Cap total concurrent active claims per claimant to prevent inventory griefing
+  const activeCount = await Claim.countDocuments({
+    claimantId: claimant._id,
+    status: { $in: ['claimed', 'collected'] }
+  });
+  if (activeCount >= 5) {
+    throw new AppError('You already have the maximum of 5 active claims. Complete or cancel one first.', 429, 'MAX_ACTIVE_CLAIMS');
   }
 
   // Validate partial / minPortion rules

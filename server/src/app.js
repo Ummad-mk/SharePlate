@@ -18,6 +18,7 @@ import dispatchRoutes from './routes/dispatches.js';
 import scheduleRoutes from './routes/schedules.js';
 import contactRoutes from './routes/contact.js';
 import { redisStatus } from './config/redis.js';
+import { logSecurityEvent } from './utils/auditLog.js';
 
 export function isAllowedOrigin(origin) {
   if (!origin) return true;
@@ -57,19 +58,27 @@ export function createApp() {
     const hasCookieAuth = Boolean(req.cookies?.sp_token) && !req.headers.authorization;
     if (isMutating && hasCookieAuth) {
       if (req.headers['sec-fetch-site'] === 'cross-site') {
+        logSecurityEvent('csrf.blocked', req, { reason: 'sec_fetch_site' });
         return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
       }
-      if (req.headers.origin && !isAllowedOrigin(req.headers.origin)) {
-        return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
-      }
-      if (!req.headers.origin && req.headers.referer) {
+      if (req.headers.origin) {
+        if (!isAllowedOrigin(req.headers.origin)) {
+          logSecurityEvent('csrf.blocked', req, { reason: 'origin_mismatch' });
+          return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
+        }
+      } else if (req.headers.referer) {
         try {
           if (!isAllowedOrigin(new URL(req.headers.referer).origin)) {
+            logSecurityEvent('csrf.blocked', req, { reason: 'referer_mismatch' });
             return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
           }
         } catch {
+          logSecurityEvent('csrf.blocked', req, { reason: 'invalid_referer' });
           return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
         }
+      } else {
+        logSecurityEvent('csrf.blocked', req, { reason: 'missing_origin_referer' });
+        return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
       }
     }
     next();

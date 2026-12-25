@@ -4,6 +4,7 @@ import { env } from '../config/env.js';
 import { sendMail } from '../config/mailer.js';
 import { contactLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
+import { redactEmail } from '../utils/auditLog.js';
 
 const router = Router();
 
@@ -33,7 +34,8 @@ router.post('/', contactLimiter, validate(contactSchema), async (req, res, next)
   try {
     const { name, email, message } = req.body;
     const to = getContactRecipient();
-    const subject = `SharePlate inquiry from ${name}`;
+    const safeName = String(name).replace(/[\r\n]+/g, ' ').trim();
+    const subject = `SharePlate inquiry from ${safeName}`;
     const text = `New partnership / contact inquiry on SharePlate\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
     const html = `
       <div style="font-family: system-ui, -apple-system, sans-serif; line-height: 1.5; color: #1c1917;">
@@ -47,7 +49,10 @@ router.post('/', contactLimiter, validate(contactSchema), async (req, res, next)
 
     const result = await sendMail({ to, subject, text, html });
     if (result?.skipped) {
-      console.info('[contact] Mail provider not configured; inquiry received:', { name, email, to });
+      console.info('[contact] Mail provider not configured; inquiry received:', {
+        email: redactEmail(email),
+        to: redactEmail(to)
+      });
     }
 
     return res.status(200).json({

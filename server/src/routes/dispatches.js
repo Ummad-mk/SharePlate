@@ -23,7 +23,12 @@ const locationSchema = z.object({
   lng: z.number().finite().min(-180).max(180)
 });
 
-router.use(requireAuth, requireRole('volunteer', 'admin'));
+router.use(requireAuth, requireRole('volunteer', 'admin'), (req, _res, next) => {
+  if (req.user.role !== 'admin' && !req.user.isVerified) {
+    return next(new AppError('Your volunteer account must be verified to access dispatches', 403, 'NOT_VERIFIED'));
+  }
+  next();
+});
 
 router.get('/', async (req, res, next) => {
   try {

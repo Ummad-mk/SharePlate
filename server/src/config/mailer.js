@@ -66,8 +66,9 @@ export const isMailConfigured = () => mail.configured;
  */
 export async function sendMail({ to, subject, text, html }) {
   if (!to) return { skipped: true };
-  if (mail.resendApiKey) return sendViaResend({ to, subject, text, html });
-  if (mail.brevoApiKey) return sendViaBrevo({ to, subject, text, html });
-  if (transporter) return transporter.sendMail({ from: mail.from, to, subject, text, html });
+  const safeSubject = String(subject || '').replace(/[\r\n]+/g, ' ').trim();
+  if (mail.resendApiKey) return sendViaResend({ to, subject: safeSubject, text, html });
+  if (mail.brevoApiKey) return sendViaBrevo({ to, subject: safeSubject, text, html });
+  if (transporter) return transporter.sendMail({ from: mail.from, to, subject: safeSubject, text, html });
   return { skipped: true };
 }

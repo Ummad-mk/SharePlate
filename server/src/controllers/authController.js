@@ -7,6 +7,41 @@ import { sendMail } from '../config/mailer.js';
 import { User } from '../models/User.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { buildPasswordResetEmail, buildVerificationEmail } from '../services/emailTemplates.js';
+import { logSecurityEvent, redactEmail } from '../utils/auditLog.js';
+
+const LOGIN_MAX_FAILURES = 10;
+const LOGIN_LOCK_MS = 15 * 60 * 1000;
+const failedLoginsByEmail = new Map();
+
+function checkEmailLoginLock(email) {
+  if (process.env.NODE_ENV === 'test') return;
+  const entry = failedLoginsByEmail.get(email);
+  if (!entry) return;
+  if (entry.lockedUntil && entry.lockedUntil > Date.now()) {
+    throw new AppError('Too many failed login attempts for this account. Please try again later.', 429, 'LOGIN_LOCKED');
+  }
+  if (entry.lockedUntil && entry.lockedUntil <= Date.now()) {
+    failedLoginsByEmail.delete(email);
+  }
+}
+
+function recordFailedLogin(email) {
+  if (process.env.NODE_ENV === 'test') return;
+  if (failedLoginsByEmail.size > 5000 && !failedLoginsByEmail.has(email)) {
+    const oldest = failedLoginsByEmail.keys().next().value;
+    if (oldest !== undefined) failedLoginsByEmail.delete(oldest);
+  }
+  const entry = failedLoginsByEmail.get(email) || { count: 0, lockedUntil: 0 };
+  entry.count += 1;
+  if (entry.count >= LOGIN_MAX_FAILURES) {
+    entry.lockedUntil = Date.now() + LOGIN_LOCK_MS;
+  }
+  failedLoginsByEmail.set(email, entry);
+}
+
+function clearFailedLogin(email) {
+  failedLoginsByEmail.delete(email);
+}
 
 const OTP_TTL_MS = 30 * 60 * 1000;
 const RESEND_COOLDOWN_MS = 60 * 1000;
@@ -90,13 +125,13 @@ async function issueOtp(user, field, buildEmail) {
     const result = await sendMail({ to: user.email, ...message });
     if (result?.skipped) {
       if (env.nodeEnv !== 'production') {
-        console.warn(`[auth] No email provider configured. Skipped sending ${field} email to ${user.email}.`);
+        console.warn(`[auth] No email provider configured. Skipped sending ${field} email to ${redactEmail(user.email)}.`);
       }
       return { delivered: false };
     }
     return { delivered: true };
   } catch (err) {
-    console.error(`[auth] Failed to send ${field} email to ${user.email}:`, err.message);
+    console.error(`[auth] Failed to send ${field} email to ${redactEmail(user.email)}:`, err.message);
     return { delivered: false };
   }
 }
@@ -182,13 +217,18 @@ export async function signup(req, res, next) {
 
 export async function login(req, res, next) {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email: email.toLowerCase() });
+    const normalizedEmail = String(req.body.email || '').toLowerCase();
+    checkEmailLoginLock(normalizedEmail);
+    const { password } = req.body;
+    const user = await User.findOne({ email: normalizedEmail });
     const hashToCompare = user?.passwordHash || DUMMY_PASSWORD_HASH;
     const valid = await bcrypt.compare(password, hashToCompare);
     if (!user || !user.passwordHash || !valid) {
+      recordFailedLogin(normalizedEmail);
+      logSecurityEvent('auth.login_failed', req, { email: redactEmail(normalizedEmail) });
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
+    clearFailedLogin(normalizedEmail);
     if (user.emailVerified !== false) {
       await promoteAdminIfAllowed(user);
     }
