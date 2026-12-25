@@ -3598,6 +3598,40 @@
   .sp-impact-corner-cap {
     display: none;
   }
+
+  .sp-impact-cartouche-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem 0.5rem;
+  }
+
+  .sp-cartouche {
+    min-height: 84px;
+    min-width: 0;
+  }
+
+  .sp-cartouche-bracket {
+    width: 14px;
+  }
+
+  .sp-cartouche-icon {
+    display: none;
+  }
+
+  .sp-cartouche-inner {
+    padding: 0.65rem 0.35rem;
+    gap: 0;
+    min-width: 0;
+  }
+
+  .sp-cartouche-value {
+    font-size: clamp(1.65rem, 6vw, 2.1rem);
+  }
+
+  .sp-cartouche-label {
+    font-size: 0.74rem;
+    white-space: normal;
+    line-height: 1.25;
+  }
 }
 
 /* --- F. Safety & Dignity Assurance --- */
