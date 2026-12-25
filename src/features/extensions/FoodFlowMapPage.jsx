@@ -45,13 +45,20 @@ export default function FoodFlowMapPage() {
 
     const colors = getMapPinColors();
     flows.forEach((f) => {
+      const popup = document.createElement('div');
+      const title = document.createElement('b');
+      title.textContent = `${f.fromArea} \u2192 ${f.toName}`;
+      popup.appendChild(title);
+      popup.appendChild(document.createElement('br'));
+      popup.appendChild(document.createTextNode(`${f.meals} meals rescued`));
+
       L.polyline([f.from, f.to], {
         color: colors.delivered,
         weight: Math.min(6, Math.max(2, Math.round(f.meals / 25))),
         opacity: 0.78,
         dashArray: '6, 6'
       })
-        .bindPopup(`<b>${f.fromArea} &rarr; ${f.toName}</b><br>${f.meals} meals rescued`)
+        .bindPopup(popup)
         .addTo(map);
 
       L.circleMarker(f.from, { radius: 6, color: colors.claimed, fillOpacity: 0.9 }).addTo(map);

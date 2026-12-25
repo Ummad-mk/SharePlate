@@ -40,7 +40,9 @@ export async function runMaintenanceTick(io) {
         delete pub.address;
         delete pub.location;
         io.to('browse').emit('donation:updated', pub);
-        io.to(`claim:${locked._id}`).emit('claim:updated', locked);
+        const safeLocked = locked.toObject();
+        delete safeLocked.pickupCode;
+        io.to(`claim:${locked._id}`).emit('claim:updated', safeLocked);
       }
       await notifyNearbyVolunteers(donation, io);
     }
@@ -82,7 +84,11 @@ export async function runMaintenanceTick(io) {
 
     const donation = await Donation.findById(claim.donationId);
     if (donation) await recomputeDonationStatus(donation, now);
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', claim);
+    if (io) {
+      const safeClaim = claim.toObject();
+      delete safeClaim.pickupCode;
+      io.to(`claim:${claim._id}`).emit('claim:updated', safeClaim);
+    }
   }
 
   // 4. Alert escalation at 15 min (6 km) and 30 min (10 km)

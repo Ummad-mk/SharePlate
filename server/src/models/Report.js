@@ -6,7 +6,7 @@ const reportSchema = new mongoose.Schema(
     messageId: { type: mongoose.Schema.Types.ObjectId, ref: 'Message', default: null },
     reporterId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
     reason: { type: String, required: true, trim: true, maxlength: 500 },
-    status: { type: String, enum: ['open', 'resolved'], default: 'open' },
+    status: { type: String, enum: ['open', 'reviewed', 'resolved', 'dismissed'], default: 'open' },
     adminNote: { type: String, trim: true, default: '' }
   },
   { timestamps: true }

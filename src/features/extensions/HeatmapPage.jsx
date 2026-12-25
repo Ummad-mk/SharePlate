@@ -56,6 +56,13 @@ export default function HeatmapPage() {
       const val = p[measure] ?? p.intensity ?? 0;
       if (val <= 0) return;
       const radius = Math.max(450, Math.min(1800, val * 4));
+      const popup = document.createElement('div');
+      const title = document.createElement('b');
+      title.textContent = p.areaName || '';
+      popup.appendChild(title);
+      popup.appendChild(document.createElement('br'));
+      popup.appendChild(document.createTextNode(`${measure}: ${val} meals`));
+
       L.circle([p.lat, p.lng], {
         radius,
         color,
@@ -63,7 +70,7 @@ export default function HeatmapPage() {
         fillOpacity: 0.35,
         weight: 1.5
       })
-        .bindPopup(`<b>${p.areaName}</b><br>${measure}: ${val} meals`)
+        .bindPopup(popup)
         .addTo(map);
     });
 
