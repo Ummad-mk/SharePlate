@@ -19,13 +19,21 @@ export function SocketProvider({ children }) {
     instance.on('connect', () => setConnected(true));
     instance.on('disconnect', () => setConnected(false));
 
-    // Only attempt connection if VITE_SOCKET_URL is explicitly configured or user has JWT
+    // Defer initial WebSocket connect until browser is idle so it never competes with LCP/first paint.
+    let cancelIdle = null;
     if (import.meta.env.VITE_SOCKET_URL || token) {
-      instance.connect();
+      if (typeof window.requestIdleCallback === 'function') {
+        const id = window.requestIdleCallback(() => instance.connect(), { timeout: 1500 });
+        cancelIdle = () => window.cancelIdleCallback?.(id);
+      } else {
+        const id = window.setTimeout(() => instance.connect(), 1000);
+        cancelIdle = () => window.clearTimeout(id);
+      }
     }
 
     setSocket(instance);
     return () => {
+      cancelIdle?.();
       instance.disconnect();
     };
   }, []);
