@@ -187,6 +187,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const timer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length);
     }, 7000);
     return () => clearInterval(timer);
