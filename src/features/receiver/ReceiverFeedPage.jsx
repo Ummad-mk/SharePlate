@@ -6,7 +6,7 @@ import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
-import { Chip, FilterBar, PageHeader, RoleBadge } from '@/shared/components/ui';
+import { Chip, FilterBar, PageHeader } from '@/shared/components/ui';
 
 const CATEGORIES = [
   { id: 'all', label: 'All Food' },
@@ -102,7 +102,6 @@ export default function ReceiverFeedPage() {
     <PortalLayout portal="receiver">
       <div className="container sp-page-pad">
         <PageHeader
-          eyebrow={<RoleBadge role="receiver" />}
           title="Live surplus food feed"
           subtitle="Food ready for immediate reservation. Free of cost for verified shelters."
           actions={

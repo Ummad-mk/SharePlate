@@ -1,7 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
-import { KashiFrieze, MuhrSeal } from '@/shared/components/heritage';
+import { KashiFrieze } from '@/shared/components/heritage';
 import AppHeader from './AppHeader.jsx';
 
 export default function PublicLayout({ children }) {
@@ -124,12 +124,6 @@ export default function PublicLayout({ children }) {
                 ? `© ${new Date().getFullYear()} SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.`
                 : '© 2026 SharePlate. SharePlate connects donors and shelters; recipients verify food on handover.'}
             </span>
-            <MuhrSeal
-              variant="brass"
-              size={16}
-              label="PFA Food Safety Aligned"
-              className={isHome ? 'sp-footer-muhr-home' : ''}
-            />
           </div>
         </div>
       </footer>

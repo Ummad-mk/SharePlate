@@ -21,14 +21,12 @@ import {
   ConfirmDialog,
   CountdownChip,
   PageHeader,
-  RoleBadge,
   Stat,
   StatGrid,
   StatusPill,
   Table,
   Tabs,
 } from '@/shared/components/ui';
-import { MuhrSeal } from '@/shared/components/heritage';
 
 const DEMO_USERS_LIST = [
   {
@@ -313,12 +311,6 @@ export default function AdminDashboardPage() {
     <PortalLayout portal="admin">
       <div className="container sp-page-pad">
         <PageHeader
-          eyebrow={
-            <span className="sp-inline-gap">
-              <RoleBadge role="admin" />
-              <MuhrSeal variant="jade" size={14} label="System Operational" />
-            </span>
-          }
           title="Platform operations console"
           subtitle="Supervising donor kitchens, verified recipient shelters, volunteer routes, and food safety compliance."
         />

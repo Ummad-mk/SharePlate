@@ -6,7 +6,7 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { downloadEsgCertificatePdf } from '@/shared/utils/pdfCertificate.js';
 import { Avatar, StatusPill } from '@/shared/components/ui';
-import { HashiyaCard, MuhrSeal } from '@/shared/components/heritage';
+import { HashiyaCard } from '@/shared/components/heritage';
 
 export default function DonorProfilePage() {
   const { currentUser, updateProfile } = useAuth();
@@ -151,9 +151,6 @@ export default function DonorProfilePage() {
         <HashiyaCard>
           <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
             <div>
-              <div className="sp-mb-xs">
-                <MuhrSeal variant="brass" size={16} label="Verified ESG Statement" />
-              </div>
               <h4 style={{ fontSize: 'var(--font-size-base)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <FileText size={16} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
                 Annual Food Donation Impact Certificate (FY 2025-26)

@@ -114,7 +114,7 @@ export function KhatamLoader({
   home = false,
   label = 'SharePlate',
   statusText = 'Loading food rescue feed...',
-  tagline = 'Community Food Rescue · PFA Aligned',
+  tagline = 'Community Food Rescue',
   progress,
   className = '',
 }) {

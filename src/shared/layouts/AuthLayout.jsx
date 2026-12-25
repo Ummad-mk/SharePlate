@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Clock, ShieldCheck, Users } from 'lucide-react';
-import { MuhrSeal } from '@/shared/components/heritage';
 
 function AuthCardCorner({ corner }) {
   return (
@@ -73,9 +72,6 @@ export default function AuthLayout({
           </div>
 
           <div className="sp-auth-aside-top">
-            <span className="sp-auth-aside-seal">
-              <MuhrSeal variant="brass" size={16} label="Lahore Food Rescue Network" />
-            </span>
             <h2 className="sp-auth-aside-title">{asideTitle}</h2>
             <p className="sp-auth-aside-sub">{asideSubtitle}</p>
 

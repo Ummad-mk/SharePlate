@@ -13,7 +13,6 @@ import {
   Modal,
   OTPDisplay,
   PageHeader,
-  RoleBadge,
   StatusPill,
   Textarea,
 } from '@/shared/components/ui';
@@ -95,7 +94,6 @@ export default function ReceiverClaimsPage() {
     <PortalLayout portal="receiver">
       <div className="container sp-page-pad">
         <PageHeader
-          eyebrow={<RoleBadge role="receiver" />}
           title="My food claims and OTPs"
           subtitle="Share the 4-digit OTP with your volunteer rider or donor upon meal handover."
           actions={

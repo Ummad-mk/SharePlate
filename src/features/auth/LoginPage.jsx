@@ -75,10 +75,6 @@ export default function LoginPage() {
       asideSubtitle="Sign in to post surplus batches, claim meals for your shelter, or coordinate a neighborhood pickup route."
     >
       <div className="sp-auth-head">
-        <span className="sp-auth-eyebrow">
-          <span className="sp-auth-eyebrow-dot" aria-hidden="true" />
-          <span>Community Portal &bull; PFA Aligned</span>
-        </span>
         <h1 className="sp-auth-title">Sign in to SharePlate</h1>
         <p className="sp-auth-subtitle">
           Access your kitchen, shelter, or rider portal across Lahore.

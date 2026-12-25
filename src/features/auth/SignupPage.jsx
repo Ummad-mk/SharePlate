@@ -94,10 +94,6 @@ export default function SignupPage() {
       asideSubtitle="Whether you run a banquet kitchen, manage a shelter, or ride after classes, setup takes less than two minutes."
     >
       <div className="sp-auth-head">
-        <span className="sp-auth-eyebrow">
-          <span className="sp-auth-eyebrow-dot" aria-hidden="true" />
-          <span>Join the Network &bull; 2-Min Setup</span>
-        </span>
         <h1 className="sp-auth-title">Join SharePlate</h1>
         <p className="sp-auth-subtitle">
           Register as a food donor or a verified shelter / rescue volunteer.

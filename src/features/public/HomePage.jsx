@@ -640,10 +640,6 @@ export default function HomePage() {
         <div className="container">
           <div className="sp-safety-heritage-grid">
             <div className="sp-safety-copy-col">
-              <span className="sp-safety-eyebrow-pill">
-                <span className="sp-safety-eyebrow-dot" aria-hidden="true" />
-                <span>Safety &amp; dignity first &mdash; PFA aligned</span>
-              </span>
               <h2 id="safety-heading" className="sp-safety-title">
                 Every handover is verified for freshness
               </h2>
@@ -651,10 +647,6 @@ export default function HomePage() {
                 Thermal-window rules, sealed packaging checks, temperature logging, and 4-digit OTP confirmation ensure shelters receive food with confidence.
               </p>
               <div className="sp-safety-actions">
-                <span className="sp-pfa-badge">
-                  <CheckCircle2 size={13} strokeWidth={2.2} aria-hidden="true" />
-                  <span>PFA SAFETY ALIGNED</span>
-                </span>
                 <span className="sp-safety-btn-wrap">
                   <Link to="/how-it-works" className="sp-safety-protocol-pill">
                     <FileText size={15} strokeWidth={1.85} aria-hidden="true" />

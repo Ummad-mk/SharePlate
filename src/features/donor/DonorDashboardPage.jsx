@@ -15,13 +15,12 @@ import {
   Input,
   Modal,
   PageHeader,
-  RoleBadge,
   Select,
   Stat,
   StatGrid,
   StatusPill,
 } from '@/shared/components/ui';
-import { JharokhaEmptyState, MuhrSeal } from '@/shared/components/heritage';
+import { JharokhaEmptyState } from '@/shared/components/heritage';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
@@ -96,12 +95,6 @@ export default function DonorDashboardPage() {
     <PortalLayout portal="donor">
       <div className="container sp-page-pad">
         <PageHeader
-          eyebrow={
-            <span className="sp-inline-gap">
-              <RoleBadge role="donor" />
-              <MuhrSeal variant="firoza" size={14} label="Verified PFA Certified" />
-            </span>
-          }
           title={orgName}
           subtitle="Your surplus food feeds shelter residents across Lahore every week."
           actions={
