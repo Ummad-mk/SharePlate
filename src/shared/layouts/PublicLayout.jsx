@@ -108,6 +108,8 @@ export default function PublicLayout({ children }) {
                 <li><Link to="/login">Sign in / Switch role</Link></li>
                 <li><Link to="/donor/post-food">Post surplus food</Link></li>
                 <li><Link to="/how-it-works">Safety protocols</Link></li>
+                <li><Link to="/terms">Terms of Service</Link></li>
+                <li><Link to="/privacy">Privacy Policy</Link></li>
               </ul>
             </div>
           </div>
