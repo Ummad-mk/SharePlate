@@ -34,5 +34,6 @@ const recurringScheduleSchema = new mongoose.Schema(
 );
 
 recurringScheduleSchema.index({ donorId: 1, active: 1 });
+recurringScheduleSchema.index({ active: 1, pickupHour: 1, lastPublishedAt: 1 });
 
 export const RecurringSchedule = mongoose.model('RecurringSchedule', recurringScheduleSchema);

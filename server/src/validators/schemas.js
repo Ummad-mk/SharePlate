@@ -109,28 +109,64 @@ const itemSchema = z.object({
   })
 });
 
-export const createDonationSchema = z.object({
-  address: z.string().trim().min(4).max(240),
-  areaName: z.string().trim().min(2).max(120),
-  location: geoPoint,
-  pickupWindowStart: validDateString,
-  pickupWindowEnd: validDateString,
-  allowPartial: z.boolean().optional().default(true),
-  minPortion: z.number().int().min(1).optional().default(1),
-  isWeddingSurplus: z.boolean().optional().default(false),
-  items: z.array(itemSchema).min(1).max(10)
+const futureDateString = validDateString.refine(
+  (val) => new Date(val).getTime() > Date.now(),
+  'Must be a future date'
+);
+
+export const createDonationSchema = z
+  .object({
+    address: z.string().trim().min(4).max(240),
+    areaName: z.string().trim().min(2).max(120),
+    location: geoPoint,
+    pickupWindowStart: validDateString,
+    pickupWindowEnd: validDateString,
+    allowPartial: z.boolean().optional().default(true),
+    minPortion: z.number().int().min(1).optional().default(1),
+    isWeddingSurplus: z.boolean().optional().default(false),
+    items: z
+      .array(itemSchema.extend({ bestBefore: futureDateString }))
+      .min(1)
+      .max(10)
+  })
+  .refine(
+    (data) => new Date(data.pickupWindowEnd).getTime() > new Date(data.pickupWindowStart).getTime(),
+    { message: 'pickupWindowEnd must be after pickupWindowStart', path: ['pickupWindowEnd'] }
+  );
+
+export const updateDonationSchema = z
+  .object({
+    address: z.string().trim().min(4).max(240).optional(),
+    areaName: z.string().trim().min(2).max(120).optional(),
+    location: geoPoint.optional(),
+    pickupWindowStart: validDateString.optional(),
+    pickupWindowEnd: validDateString.optional(),
+    allowPartial: z.boolean().optional(),
+    minPortion: z.number().int().min(1).optional(),
+    isWeddingSurplus: z.boolean().optional(),
+    items: z
+      .array(itemSchema.extend({ bestBefore: futureDateString }))
+      .min(1)
+      .max(10)
+      .optional()
+  })
+  .refine(
+    (data) =>
+      !data.pickupWindowStart ||
+      !data.pickupWindowEnd ||
+      new Date(data.pickupWindowEnd).getTime() > new Date(data.pickupWindowStart).getTime(),
+    { message: 'pickupWindowEnd must be after pickupWindowStart', path: ['pickupWindowEnd'] }
+  );
+
+export const matchSheltersSchema = z.object({
+  lat: z.number().finite().min(-90).max(90).optional().default(31.5135),
+  lng: z.number().finite().min(-180).max(180).optional().default(74.3512),
+  totalQty: z.number().int().min(1).max(10000).optional().default(30),
+  foodType: z.enum(['cooked', 'bakery', 'packaged', 'fruit_veg', 'drinks', 'other']).optional().default('cooked')
 });
 
-export const updateDonationSchema = z.object({
-  address: z.string().trim().min(4).max(240).optional(),
-  areaName: z.string().trim().min(2).max(120).optional(),
-  location: geoPoint.optional(),
-  pickupWindowStart: validDateString.optional(),
-  pickupWindowEnd: validDateString.optional(),
-  allowPartial: z.boolean().optional(),
-  minPortion: z.number().int().min(1).optional(),
-  isWeddingSurplus: z.boolean().optional(),
-  items: z.array(itemSchema).min(1).max(10).optional()
+export const verifyUserSchema = z.object({
+  isVerified: z.boolean().optional().default(true)
 });
 
 export const handoverSchema = z.object({

@@ -3,6 +3,8 @@ import rateLimit from 'express-rate-limit';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
+import { validate } from '../middleware/validate.js';
+import { matchSheltersSchema } from '../validators/schemas.js';
 import { User } from '../models/User.js';
 
 function haversineKm([lng1, lat1], [lng2, lat2]) {
@@ -76,12 +78,9 @@ router.post('/spam-check', requireAuth, requireRole('admin'), (req, res) => {
   });
 });
 
-router.post('/match-shelters', requireAuth, requireRole('donor', 'admin'), aiLimiter, async (req, res, next) => {
+router.post('/match-shelters', requireAuth, requireRole('donor', 'admin'), aiLimiter, validate(matchSheltersSchema), async (req, res, next) => {
   try {
-    const lat = Number(req.body?.lat ?? 31.5135);
-    const lng = Number(req.body?.lng ?? 74.3512);
-    const totalQty = Math.max(1, Number(req.body?.totalQty) || 30);
-    const foodType = String(req.body?.foodType || 'cooked');
+    const { lat, lng, totalQty, foodType } = req.body;
 
     const volunteers = await User.find({ role: 'volunteer', isVerified: true })
       .select('name orgName baseLocation radiusKm preferences')

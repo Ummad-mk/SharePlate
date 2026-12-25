@@ -45,8 +45,14 @@ const claimSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-claimSchema.index({ claimantId: 1 });
+claimSchema.index({ claimantId: 1, createdAt: -1 });
 claimSchema.index({ donationId: 1 });
+claimSchema.index(
+  { donationId: 1, claimantId: 1 },
+  { unique: true, partialFilterExpression: { status: { $in: ['claimed', 'collected'] } } }
+);
 claimSchema.index({ status: 1, expiresAt: 1 });
+claimSchema.index({ status: 1, confirmedAt: -1 });
+claimSchema.index({ status: 1, collectedAt: 1 });
 
 export const Claim = mongoose.model('Claim', claimSchema);

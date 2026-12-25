@@ -79,15 +79,28 @@ router.patch('/:id/status', validate(statusSchema), async (req, res, next) => {
       throw new AppError(`Cannot transition dispatch from ${existing.status} to ${status}`, 409, 'INVALID_TRANSITION');
     }
 
-    existing.status = status;
-    await existing.save();
-
-    const io = req.app.get('io');
-    if (io && existing.claimId) {
-      io.to(`claim:${existing.claimId}`).emit('dispatch:updated', existing);
+    const allowedFrom = Object.entries(ALLOWED_TRANSITIONS)
+      .filter(([from, targets]) => from === status || targets.includes(status))
+      .map(([from]) => from);
+    const updated = await Dispatch.findOneAndUpdate(
+      {
+        _id: req.params.id,
+        status: { $in: allowedFrom },
+        ...(req.user.role === 'admin' ? {} : { volunteerId: req.user._id })
+      },
+      { $set: { status } },
+      { new: true }
+    );
+    if (!updated) {
+      throw new AppError(`Cannot transition dispatch from ${existing.status} to ${status}`, 409, 'INVALID_TRANSITION');
     }
 
-    res.json({ dispatch: existing });
+    const io = req.app.get('io');
+    if (io && updated.claimId) {
+      io.to(`claim:${updated.claimId}`).emit('dispatch:updated', updated);
+    }
+
+    res.json({ dispatch: updated });
   } catch (err) {
     next(err);
   }
