@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { statsApi } from '@/shared/api';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';

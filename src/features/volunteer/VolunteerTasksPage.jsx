@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
 import { createMapPin, getMapPinColors } from '@/shared/components/map';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
