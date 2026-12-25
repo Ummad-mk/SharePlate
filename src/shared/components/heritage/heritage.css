@@ -3903,9 +3903,99 @@
     padding-block: 0.75rem 0.25rem;
   }
 
+  /* Community Ecosystem Strip: crisp 2x2 centered heritage tiles (no clipping) */
+  .sp-trust-band {
+    padding-block: 1rem;
+  }
+
+  .sp-trust-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .sp-ornate-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.45rem;
+    padding: 0.85rem 0.6rem;
+    height: 100%;
+    min-width: 0;
+  }
+
+  .sp-ornate-card__icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .sp-ornate-card__body {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .sp-ornate-card__title {
+    white-space: normal;
+    font-size: 0.82rem;
+    line-height: 1.25;
+  }
+
+  .sp-ornate-card__sub {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+    font-size: 0.71rem;
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+
+  .sp-ornate-corner {
+    width: 15px;
+    height: 15px;
+    opacity: 0.72;
+  }
+
+  /* Better mobile spacing on hero, surplus header, and testimonials */
+  .sp-editorial-hero {
+    padding-block: 1.75rem 2rem;
+  }
+
+  .sp-editorial-hero-grid {
+    gap: 1.75rem;
+  }
+
   .sp-surplus-band .sp-hb,
   .sp-surplus-header a.sp-hb {
     min-height: 44px;
+  }
+
+  .sp-story-card {
+    padding: 4px;
+  }
+
+  .sp-story-corner {
+    width: 28px;
+    height: 28px;
+  }
+
+  /* Compact 2-column footer links on phones (brand spans full width) */
+  .sp-heritage-footer--home .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 1rem;
+  }
+
+  .sp-heritage-footer--home .footer-grid > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .sp-heritage-footer--home .footer-links {
+    gap: 0;
+  }
+
+  /* Tactile active press feel on mobile interactive cards */
+  .sp-ornate-card:active,
+  .sp-hd-card:active,
+  .sp-hb:active:not(:disabled) {
+    transform: scale(0.985);
   }
 
   .sp-story-arrow {
@@ -3944,6 +4034,18 @@
 }
 
 @media (max-width: 420px) {
+  .sp-ornate-card {
+    padding: 0.72rem 0.5rem;
+  }
+
+  .sp-ornate-card__title {
+    font-size: 0.78rem;
+  }
+
+  .sp-ornate-card__sub {
+    font-size: 0.68rem;
+  }
+
   .sp-plate-medallion {
     width: min(240px, calc(100vw - 88px));
   }

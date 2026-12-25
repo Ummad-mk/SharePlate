@@ -2642,6 +2642,23 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
     max-width: none;
   }
 
+  /* Mobile tap polish & safe-area support */
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: rgba(184, 74, 38, 0.14);
+  }
+
+  .bottom-tab-bar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: calc(var(--bottom-nav-height, 64px) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .mobile-nav-drawer {
+    padding-bottom: calc(var(--space-lg, 1.5rem) + env(safe-area-inset-bottom, 0px));
+    overscroll-behavior: contain;
+  }
+
   /* Comfortable tap targets */
   .navbar .brand-logo {
     min-height: 44px;
