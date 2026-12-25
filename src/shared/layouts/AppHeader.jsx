@@ -14,7 +14,7 @@ export default function AppHeader({
   hideOnScroll = false,
 }) {
   const { currentUser, logout, ROLE_DASHBOARD_ROUTES } = useAuth();
-  const { isUrdu, toggleLang, t } = useLanguage();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const location = useLocation();
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -109,16 +109,6 @@ export default function AppHeader({
           </nav>
 
           <div className="nav-actions">
-            <button
-              type="button"
-              onClick={toggleLang}
-              className="btn btn-outline btn-sm sp-lang-toggle"
-              aria-label={t('lang.toggleLabel', 'Switch language')}
-              title={t('lang.toggleLabel', 'Switch language')}
-            >
-              {t('lang.toggleText', isUrdu ? 'EN' : 'اردو')}
-            </button>
-
             {currentUser ? <NotificationBell /> : null}
 
             {mode === 'public' ? (
