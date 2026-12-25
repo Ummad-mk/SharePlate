@@ -3857,12 +3857,42 @@
 
 /* --- I. Footer Mosaic Strip & Espresso Footer (.sp-heritage-footer--home) --- */
 .sp-kashi-frieze--footer-home {
-  height: 29px;
-  border-top: 1px solid #D8B468;
-  border-bottom: 1px solid #D8B468;
+  position: relative;
+  height: 52px;
+  border-top: 1px solid #C8B48A;
+  border-bottom: 1px solid #C8B48A;
+  background-color: #0A3529;
   background-repeat: repeat-x;
-  background-size: 48px 29px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='29' viewBox='0 0 48 29'%3E%3Crect width='48' height='29' fill='%23261410'/%3E%3Crect y='1.5' width='48' height='26' fill='%23FBF8F3'/%3E%3Crect x='0' y='2' width='12' height='25' fill='%2318468B'/%3E%3Crect x='12' y='2' width='12' height='25' fill='%230E6F73'/%3E%3Crect x='24' y='2' width='12' height='25' fill='%23A84227'/%3E%3Crect x='36' y='2' width='12' height='25' fill='%23B87D14'/%3E%3Cpolygon points='6,4 11,14.5 6,25 1,14.5' fill='none' stroke='%23F2C97D' stroke-width='0.9'/%3E%3Cpolygon points='6,9 8.5,14.5 6,20 3.5,14.5' fill='%23FBF8F3'/%3E%3Cpolygon points='18,4 23,14.5 18,25 13,14.5' fill='none' stroke='%23F2C97D' stroke-width='0.9'/%3E%3Cpolygon points='18,9 20.5,14.5 18,20 15.5,14.5' fill='%23FBF8F3'/%3E%3Cpolygon points='30,4 35,14.5 30,25 25,14.5' fill='none' stroke='%23F2C97D' stroke-width='0.9'/%3E%3Cpolygon points='30,9 32.5,14.5 30,20 27.5,14.5' fill='%23FBF8F3'/%3E%3Cpolygon points='42,4 47,14.5 42,25 37,14.5' fill='none' stroke='%23F2C97D' stroke-width='0.9'/%3E%3Cpolygon points='42,9 44.5,14.5 42,20 39.5,14.5' fill='%23FBF8F3'/%3E%3Cline x1='0' y1='1.5' x2='48' y2='1.5' stroke='%23D8B468' stroke-width='1.1'/%3E%3Cline x1='0' y1='27.5' x2='48' y2='27.5' stroke='%23D8B468' stroke-width='1.1'/%3E%3C/svg%3E");
+  background-position: center;
+  background-size: 112px 52px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='52' viewBox='0 0 112 52' fill='none'%3E%3Crect width='112' height='52' fill='%230A3529'/%3E%3C!-- Top micro guard band --%3E%3Cline x1='0' y1='1.2' x2='112' y2='1.2' stroke='%23EAE3D2' stroke-width='0.9' stroke-opacity='0.9'/%3E%3Cline x1='0' y1='9.6' x2='112' y2='9.6' stroke='%23EAE3D2' stroke-width='0.85' stroke-opacity='0.85'/%3E%3Cpath d='M7 5.4 L10 3 L13 5.4 L10 7.8 Z M21 5.4 L24 3 L27 5.4 L24 7.8 Z M35 5.4 L38 3 L41 5.4 L38 7.8 Z M49 5.4 L52 3 L55 5.4 L52 7.8 Z M63 5.4 L66 3 L69 5.4 L66 7.8 Z M77 5.4 L80 3 L83 5.4 L80 7.8 Z M91 5.4 L94 3 L97 5.4 L94 7.8 Z M105 5.4 L108 3 L111 5.4 L108 7.8 Z' stroke='%23B8CDBF' stroke-width='0.75'/%3E%3Cpath d='M3 5.4 h1 M17 5.4 h1 M31 5.4 h1 M45 5.4 h1 M59 5.4 h1 M73 5.4 h1 M87 5.4 h1 M101 5.4 h1' stroke='%23D6B87A' stroke-width='1.4' stroke-linecap='round'/%3E%3Ccircle cx='10' cy='5.4' r='0.9' fill='%23D6B87A'/%3E%3Ccircle cx='24' cy='5.4' r='0.9' fill='%23EAE3D2'/%3E%3Ccircle cx='38' cy='5.4' r='0.9' fill='%23D6B87A'/%3E%3Ccircle cx='52' cy='5.4' r='0.9' fill='%23EAE3D2'/%3E%3Ccircle cx='66' cy='5.4' r='0.9' fill='%23D6B87A'/%3E%3Ccircle cx='80' cy='5.4' r='0.9' fill='%23EAE3D2'/%3E%3Ccircle cx='94' cy='5.4' r='0.9' fill='%23D6B87A'/%3E%3Ccircle cx='108' cy='5.4' r='0.9' fill='%23EAE3D2'/%3E%3C!-- Arch 1: terracotta bowl + flame/dot --%3E%3Cpath d='M2 46.5 V26 C2 19.5 8 15 16 14 C22 13.2 26 11.4 28 10.6 C30 11.4 34 13.2 40 14 C48 15 54 19.5 54 26 V46.5 Z' fill='%230D4032' stroke='%23EAE3D2' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M5 46 V26.5 C5 21 10.5 17 17.5 16.2 C22.5 15.6 26.2 14 28 13.2 C29.8 14 33.5 15.6 38.5 16.2 C45.5 17 51 21 51 26.5 V46' stroke='%239EBBA8' stroke-width='0.7' stroke-opacity='0.85'/%3E%3C!-- Spandrel diamond accent --%3E%3Cpath d='M56 15.2 L58 17.8 L56 20.4 L54 17.8 Z' fill='%23C8A86B'/%3E%3Cpath d='M0 15.2 L2 17.8 L0 20.4 L-2 17.8 Z' fill='%23C8A86B'/%3E%3Cpath d='M112 15.2 L114 17.8 L112 20.4 L110 17.8 Z' fill='%23C8A86B'/%3E%3C!-- Miniature terracotta bowl / diya --%3E%3Cpath d='M28 21.5 C29.9 24.4 30.2 27 28 28.4 C25.8 27 26.1 24.4 28 21.5 Z' fill='%23F6D07C'/%3E%3Ccircle cx='28' cy='26.3' r='1.1' fill='%23FFF7E2'/%3E%3Cpath d='M17.5 32.8 H38.5 C38 37.8 33.6 40.6 28 40.6 C22.4 40.6 18 37.8 17.5 32.8 Z' fill='%23D15A2E' stroke='%23F3DFC1' stroke-width='0.95'/%3E%3Cpath d='M19.8 32.8 H36.2' stroke='%23FFF3DD' stroke-width='1.15' stroke-linecap='round'/%3E%3Cpath d='M23.2 40.8 H32.8' stroke='%23D8B468' stroke-width='1.4' stroke-linecap='round'/%3E%3C!-- Arch 2: 8-petal geometric rosette --%3E%3Cpath d='M58 46.5 V26 C58 19.5 64 15 72 14 C78 13.2 82 11.4 84 10.6 C86 11.4 90 13.2 96 14 C104 15 110 19.5 110 26 V46.5 Z' fill='%230D4032' stroke='%23EAE3D2' stroke-width='1.15' stroke-linejoin='round'/%3E%3Cpath d='M61 46 V26.5 C61 21 66.5 17 73.5 16.2 C78.5 15.6 82.2 14 84 13.2 C85.8 14 89.5 15.6 94.5 16.2 C101.5 17 107 21 107 26.5 V46' stroke='%239EBBA8' stroke-width='0.7' stroke-opacity='0.85'/%3E%3Cg transform='translate(84 29.8)'%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(45)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(90)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(135)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(180)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(225)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(270)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-6.4' rx='2' ry='4.6' transform='rotate(315)' fill='%23EAE3D2' fill-opacity='0.22' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='0' r='2.8' fill='%230A3529' stroke='%23D8B468' stroke-width='0.95'/%3E%3Ccircle cx='0' cy='0' r='1.1' fill='%23EAE3D2'/%3E%3C/g%3E%3C!-- Bottom guard band --%3E%3Cline x1='0' y1='46.6' x2='112' y2='46.6' stroke='%23EAE3D2' stroke-width='0.9' stroke-opacity='0.9'/%3E%3Cpath d='M0 49.3 H112' stroke='%23D6B87A' stroke-width='1.1' stroke-dasharray='2 5' stroke-linecap='round'/%3E%3Cline x1='0' y1='51.2' x2='112' y2='51.2' stroke='%23C8B48A' stroke-width='0.85'/%3E%3C/svg%3E");
+}
+
+.sp-kashi-frieze--footer-home::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 52px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='58' height='52' viewBox='0 0 58 52' fill='none'%3E%3Crect x='2' y='2' width='54' height='48' fill='%23093226'/%3E%3Cpath d='M29 4 L50 26 L29 48 L8 26 Z' fill='%230D4032' stroke='%23EAE3D2' stroke-width='1.15'/%3E%3Cpath d='M29 8.5 L45.5 26 L29 43.5 L12.5 26 Z' stroke='%23D6B87A' stroke-width='0.8' stroke-opacity='0.9'/%3E%3Cg transform='translate(29 26)'%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(45)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(90)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(135)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(180)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(225)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(270)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Cellipse cx='0' cy='-7.5' rx='2.2' ry='5.2' transform='rotate(315)' fill='%23EAE3D2' fill-opacity='0.28' stroke='%23EAE3D2' stroke-width='0.9'/%3E%3Ccircle cx='0' cy='0' r='3.1' fill='%230A3529' stroke='%23D6B87A' stroke-width='1'/%3E%3Ccircle cx='0' cy='0' r='1.35' fill='%23D15A2E'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (max-width: 640px) {
+  .sp-kashi-frieze--footer-home {
+    height: 38px;
+    background-size: 82px 38px;
+  }
+
+  .sp-kashi-frieze--footer-home::after {
+    width: 42px;
+    height: 38px;
+  }
 }
 
 .sp-heritage-footer--home {
