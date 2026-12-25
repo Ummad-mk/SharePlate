@@ -12,5 +12,12 @@ export { Table } from './Table.jsx';
 export { Stepper } from './Stepper.jsx';
 export { Avatar, StarRating } from './Avatar.jsx';
 export { Skeleton } from './Skeleton.jsx';
+export {
+  FeedSkeleton,
+  FoodCardSkeleton,
+  ListSkeleton,
+  PageSkeleton,
+  StatsSkeleton,
+} from './PageSkeleton.jsx';
 export { ChatBubble } from './ChatBubble.jsx';
 export { OTPDisplay } from './OTPDisplay.jsx';
