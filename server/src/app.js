@@ -16,14 +16,33 @@ import uploadRoutes from './routes/upload.js';
 import aiRoutes from './routes/ai.js';
 import dispatchRoutes from './routes/dispatches.js';
 import scheduleRoutes from './routes/schedules.js';
+import { redisStatus } from './config/redis.js';
 
 export function createApp() {
   const app = express();
 
+  // Render / Vercel sit behind a proxy; needed for correct client IPs in rate limiting.
+  app.set('trust proxy', 1);
+
   app.use(helmet());
   app.use(
     cors({
-      origin: env.clientUrl,
+      origin(origin, callback) {
+        // Allow non-browser clients (no Origin) and any configured front-end origin (+ www variant).
+        if (!origin) return callback(null, true);
+        const normalized = origin.replace(/\/$/, '');
+        const allowed = env.corsOrigins.some((o) => {
+          if (o === normalized) return true;
+          try {
+            const a = new URL(o);
+            const b = new URL(normalized);
+            return a.protocol === b.protocol && (a.host === b.host || `www.${a.host}` === b.host || a.host === `www.${b.host}`);
+          } catch {
+            return false;
+          }
+        });
+        return callback(null, allowed);
+      },
       credentials: true
     })
   );
@@ -32,7 +51,13 @@ export function createApp() {
   app.use(sanitizeInput);
 
   app.get('/api/health', (_req, res) => {
-    res.json({ ok: true, service: 'shareplate-server', timestamp: new Date().toISOString() });
+    res.json({
+      ok: true,
+      service: 'shareplate-server',
+      redis: redisStatus(),
+      emailVerification: env.requireEmailVerification,
+      timestamp: new Date().toISOString()
+    });
   });
 
   app.use('/api/auth', authRoutes);

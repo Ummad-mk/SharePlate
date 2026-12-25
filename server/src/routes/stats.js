@@ -3,6 +3,7 @@ import { Claim } from '../models/Claim.js';
 import { Donation } from '../models/Donation.js';
 import { User } from '../models/User.js';
 import { Badge } from '../models/Badge.js';
+import { cacheResponse } from '../middleware/cache.js';
 
 const router = Router();
 
@@ -17,7 +18,7 @@ export function computeBadgesForMetrics({ rescues, meals, avgPickupMins }) {
   return badges;
 }
 
-router.get('/leaderboard', async (req, res, next) => {
+router.get('/leaderboard', cacheResponse(120, 'stats'), async (req, res, next) => {
   try {
     const period = req.query.period || 'all';
     const since =
@@ -112,7 +113,7 @@ router.get('/leaderboard', async (req, res, next) => {
   }
 });
 
-router.get('/flow', async (req, res, next) => {
+router.get('/flow', cacheResponse(120, 'stats'), async (req, res, next) => {
   try {
     const period = req.query.period || 'month';
     const since =
@@ -154,7 +155,7 @@ router.get('/flow', async (req, res, next) => {
   }
 });
 
-router.get('/heatmap', async (req, res, next) => {
+router.get('/heatmap', cacheResponse(120, 'stats'), async (req, res, next) => {
   try {
     const period = req.query.period || 'month';
     const measure = req.query.measure || 'giving';
@@ -208,7 +209,7 @@ router.get('/heatmap', async (req, res, next) => {
   }
 });
 
-router.get('/impact', async (_req, res, next) => {
+router.get('/impact', cacheResponse(60, 'stats'), async (_req, res, next) => {
   try {
     const [confirmedClaims, activeDonations, volunteersCount, donorsCount] = await Promise.all([
       Claim.find({ status: 'picked_up' }).populate('donationId', 'items'),
