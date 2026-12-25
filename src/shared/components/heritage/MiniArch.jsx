@@ -228,8 +228,8 @@ export function MiniArch({
 }
 
 /**
- * Compact decorative Mughal ogee mini-arch corner ornament used to frame
- * heritage cards across auth, safety, and story views.
+ * Corner spandrel ornament matching MiniArch's exact 8-petal terracotta-peach
+ * rosette flower and symmetrical S-scroll vines across heritage cards.
  */
 export function MiniArchCorner({ className = '', corner = 'tl' }) {
   const classes = [className, corner ? `${className}--${corner}` : '']
@@ -239,37 +239,67 @@ export function MiniArchCorner({ className = '', corner = 'tl' }) {
   return (
     <svg
       className={classes}
-      viewBox="0 0 36 36"
+      viewBox="0 0 100 100"
       fill="none"
       aria-hidden="true"
     >
+      {/* Corner trefoil / fleur-de-lis leaf pointing diagonally to top-left */}
+      <path d="M21 21 C18 16 14 14 13 13 C14 14 16 18 21 21 Z" fill="#C9B7A0" />
       <path
-        d="M3 24 V9 Q3 3 9 3 H24"
-        stroke="#C59A6B"
-        strokeWidth="1.05"
+        d="M21 21 L12 12 C14.8 12.2 17.5 13 18.8 15 C19.5 13.8 21 12.8 22.8 13.2 C21.8 15.2 21.5 17.5 22.5 19.5 C20.8 20.5 19 20.8 17.5 21.8 C16.2 20.2 14 19.2 12 18.5 C14.2 18.2 16 19 17.2 19.5"
+        fill="#CBB9A2"
+        fillOpacity="0.9"
+      />
+      {/* Horizontal S-scroll vine flowing rightward */}
+      <path
+        d="M34 30 C41 34 48 31 50 24 C52 17 44 13 38 17 C33 20 35 26 40 25"
+        stroke="#C5B197"
+        strokeWidth="1.25"
         strokeLinecap="round"
       />
       <path
-        d="M8.5 23 V15 C8.5 11.4 10.7 9.4 12.8 8.3 C14.5 7.4 15.6 6.8 16.5 5.4 C17.4 6.8 18.5 7.4 20.2 8.3 C22.3 9.4 24.5 11.4 24.5 15 V23"
-        stroke="#C4562C"
-        strokeOpacity="0.68"
-        strokeWidth="1.15"
+        d="M50 24 C55 18 63 14 70 17 C76 20 75 27 69 27 C65 27 63 23 66 20"
+        stroke="#C5B197"
+        strokeWidth="1.2"
         strokeLinecap="round"
-        strokeLinejoin="round"
+      />
+      <path d="M72 19 C78 15 84 15 90 14 C85 18 81 21 75 22 C74 20.8 73 20 72 19 Z" fill="#CBB9A2" />
+      <path d="M44 16 C45 11 49 9 52 11 C49 13.5 47 15.5 44 16 Z" fill="#D6BCA6" />
+      <path d="M54 21 C57 25 56 29 53 31 C52 28 52 24 54 21 Z" fill="#D6BCA6" />
+      {/* Vertical S-scroll vine flowing downward */}
+      <path
+        d="M30 34 C34 41 31 48 24 50 C17 52 13 44 17 38 C20 33 26 35 25 40"
+        stroke="#C5B197"
+        strokeWidth="1.25"
+        strokeLinecap="round"
       />
       <path
-        d="M11 23 V15.4 C11 12.7 12.5 11.1 14 10.3 C15.1 9.7 15.9 9.1 16.5 8.1 C17.1 9.1 17.9 9.7 19 10.3 C20.5 11.1 22 12.7 22 15.4 V23"
-        stroke="#D59E4C"
-        strokeOpacity="0.65"
-        strokeWidth="0.8"
+        d="M24 50 C18 55 14 63 17 70 C20 76 27 75 27 69 C27 65 23 63 20 66"
+        stroke="#C5B197"
+        strokeWidth="1.2"
         strokeLinecap="round"
-        strokeLinejoin="round"
       />
-      <path
-        d="M16.5 3.6 L17.9 5 L16.5 6.4 L15.1 5 Z"
-        fill="#D59E4C"
-        fillOpacity="0.85"
-      />
+      <path d="M19 72 C15 78 15 84 14 90 C18 85 21 81 22 75 C20.8 74 20 73 19 72 Z" fill="#CBB9A2" />
+      <path d="M16 44 C11 45 9 49 11 52 C13.5 49 15.5 47 16 44 Z" fill="#D6BCA6" />
+      <path d="M21 54 C25 57 29 56 31 53 C28 52 24 52 21 54 Z" fill="#D6BCA6" />
+      <path d="M31 31 C34 34 36 37 37 40 C34 39 31 37 30 34 Z" fill="#CBB9A2" fillOpacity="0.88" />
+      {/* Central 8-petal terracotta-peach rosette flower */}
+      <g transform="translate(27 27)">
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
+          <ellipse
+            key={deg}
+            cx="0"
+            cy="-6"
+            rx="2.1"
+            ry="4"
+            transform={`rotate(${deg})`}
+            fill="#C97353"
+            fillOpacity="0.86"
+          />
+        ))}
+        <circle cx="0" cy="0" r="2.8" fill="#F8E7C8" />
+        <circle cx="0" cy="0" r="1.45" fill="#4E2A1A" />
+      </g>
     </svg>
   );
 }
