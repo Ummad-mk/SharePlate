@@ -4058,8 +4058,9 @@
     min-height: 44px;
   }
 
-  /* Built for every part of the rescue: left-to-right scroll-snap carousel on mobile */
-  .sp-roles-grid {
+  /* Built for every part of the rescue & How SharePlate works: left-to-right scroll-snap on mobile */
+  .sp-roles-grid,
+  .sp-how-grid {
     display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -4070,14 +4071,20 @@
     scrollbar-width: none;
   }
 
-  .sp-roles-grid::-webkit-scrollbar {
+  .sp-roles-grid::-webkit-scrollbar,
+  .sp-how-grid::-webkit-scrollbar {
     display: none;
   }
 
-  .sp-roles-grid > .sp-role-portal-card {
+  .sp-roles-grid > .sp-role-portal-card,
+  .sp-how-grid > .sp-how-step-wrap {
     flex: 0 0 82%;
     max-width: 310px;
     scroll-snap-align: start;
+  }
+
+  .sp-how-grid .sp-how-connector {
+    display: none;
   }
 
   /* Stories of Hope: full-width editorial card with thumb-zone arrows below */
