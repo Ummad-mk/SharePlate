@@ -2673,12 +2673,54 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
     min-height: 44px;
   }
 
-  .btn-sm {
-    min-height: 36px;
+  .btn-sm,
+  .sp-btn--sm {
+    min-height: 40px;
   }
 
-  .filter-pill {
-    min-height: 36px;
+  .filter-pill,
+  .sp-chip {
+    min-height: 40px;
+  }
+
+  .notification-bell-btn,
+  .btn-icon.notification-bell-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* Ensure mobile drawer shows user name/role and hides active underline pill bar */
+  .sp-drawer-user .user-info-text {
+    display: block;
+  }
+
+  .mobile-nav-drawer .nav-link.active::after {
+    display: none;
+  }
+
+  /* Keep multi-step tracker in one clean scrollable strip without broken wrap bar */
+  .stepper {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--space-sm);
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+
+  .stepper::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stepper::before,
+  .stepper-progress {
+    display: none;
+  }
+
+  .stepper .step-item {
+    flex: 0 0 auto;
+    min-width: 72px;
   }
 
   .site-footer a {

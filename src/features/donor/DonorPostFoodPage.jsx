@@ -517,7 +517,7 @@ export default function DonorPostFoodPage() {
                   type="text"
                   id="food-area"
                   className="form-control"
-                  style={{ flex: 1 }}
+                  style={{ flex: '1 1 200px', minWidth: 'min(100%, 200px)' }}
                   placeholder="Area name (e.g. Gulberg III)"
                   value={areaName}
                   onChange={(e) => setAreaName(e.target.value)}

@@ -54,7 +54,6 @@ export default function PortalLayout({ portal = 'donor', children }) {
   const { currentUser } = useAuth();
   const activePortal = portal || currentUser?.role || 'donor';
   const navItems = PORTAL_MENUS[activePortal] || PORTAL_MENUS.donor;
-  const isAdmin = currentUser?.role === 'admin';
 
   useEffect(() => {
     document.body.classList.add('dashboard-body');
@@ -62,32 +61,10 @@ export default function PortalLayout({ portal = 'donor', children }) {
   }, []);
 
   const drawerFooter = (
-    <>
-      {isAdmin ? (
-        <>
-          <Link to="/donor/dashboard" className="nav-link sp-drawer-link">
-            <Utensils size={16} strokeWidth={1.6} />
-            <span>Donor Portal</span>
-          </Link>
-          <Link to="/receiver/feed" className="nav-link sp-drawer-link">
-            <Package size={16} strokeWidth={1.6} />
-            <span>Receiver Feed</span>
-          </Link>
-          <Link to="/volunteer/tasks" className="nav-link sp-drawer-link">
-            <Bike size={16} strokeWidth={1.6} />
-            <span>Volunteer Portal</span>
-          </Link>
-          <Link to="/admin/dashboard" className="nav-link sp-drawer-link">
-            <ShieldCheck size={16} strokeWidth={1.6} />
-            <span>Admin Console</span>
-          </Link>
-        </>
-      ) : null}
-      <Link to="/" className="nav-link sp-drawer-link">
-        <Home size={16} strokeWidth={1.6} />
-        <span>Public Home</span>
-      </Link>
-    </>
+    <Link to="/" className="nav-link sp-drawer-link">
+      <Home size={16} strokeWidth={1.6} />
+      <span>Public Home</span>
+    </Link>
   );
 
   return (

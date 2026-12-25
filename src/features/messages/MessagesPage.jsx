@@ -122,7 +122,9 @@ export default function MessagesPage() {
     setInputText('');
   };
 
-  const portal = currentUser?.role === 'donor' ? 'donor' : currentUser?.role === 'admin' ? 'admin' : 'receiver';
+  const portal = ['donor', 'receiver', 'volunteer', 'admin'].includes(currentUser?.role)
+    ? currentUser.role
+    : 'receiver';
   const activeMessages = messagesByClaim[selectedClaimId] || [];
 
   return (
@@ -200,7 +202,9 @@ export default function MessagesPage() {
             <div className="sp-stack-sm" style={{ flex: 1, overflowY: 'auto', marginBottom: 'var(--space-md)', maxHeight: '260px' }}>
               {activeMessages.length === 0 ? (
                 <div className="sp-muted-xs text-center" style={{ marginTop: '2rem' }}>
-                  No messages yet. Send a quick reply below.
+                  {selectedClaim
+                    ? 'No messages yet. Send a quick reply below.'
+                    : 'Select a conversation to view messages.'}
                 </div>
               ) : (
                 activeMessages.map((m) => (
