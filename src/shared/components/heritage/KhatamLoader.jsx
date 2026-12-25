@@ -1,90 +1,5 @@
 import { useEffect, useState } from 'react';
-
-function LoaderCornerScroll({ corner, ornate = false }) {
-  if (ornate) {
-    return (
-      <svg
-        className={`sp-loader-corner sp-loader-corner--home sp-loader-corner--${corner}`}
-        viewBox="0 0 110 110"
-        fill="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M6 92 C6 58 20 30 50 14 C64 7 78 6 92 6"
-          stroke="#B58D53"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-        <path
-          d="M14 68 C16 42 32 24 68 14"
-          stroke="#B58D53"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-        />
-        <path
-          d="M24 24 C16 30 14 40 20 46 C26 52 35 44 31 35 C27 26 35 21 46 25 C40 15 31 15 24 24 Z"
-          fill="#D4B07A"
-          fillOpacity="0.48"
-          stroke="#A87E45"
-          strokeWidth="0.95"
-        />
-        <path
-          d="M8 10 C13 6 19 6 22 11 C18 16 12 16 8 10 Z"
-          fill="#C9A26B"
-          fillOpacity="0.62"
-          stroke="#A87E45"
-          strokeWidth="0.8"
-        />
-        <path
-          d="M36 16 C42 10 52 10 56 16 C50 20 42 20 36 16 Z M16 36 C10 42 10 52 16 56 C20 50 20 42 16 36 Z"
-          fill="#D4B07A"
-          fillOpacity="0.45"
-          stroke="#A87E45"
-          strokeWidth="0.75"
-        />
-        <circle cx="52" cy="22" r="2.2" fill="#BD4A25" fillOpacity="0.58" />
-        <circle cx="22" cy="52" r="2.2" fill="#BD4A25" fillOpacity="0.58" />
-        <circle cx="30" cy="30" r="2.4" fill="#F2C97D" stroke="#A87E45" strokeWidth="0.7" />
-      </svg>
-    );
-  }
-
-  return (
-    <svg
-      className={`sp-loader-corner sp-loader-corner--${corner}`}
-      viewBox="0 0 80 80"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M4 58 C6 36 16 20 34 10 C42 6 50 5 58 4"
-        stroke="#B89668"
-        strokeWidth="1.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M12 42 C14 28 24 18 42 12"
-        stroke="#B89668"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
-      <path
-        d="M18 18 C12 22 10 29 14 33 C18 37 25 32 23 26 C21 20 26 16 32 18 C28 11 22 10 18 18 Z"
-        fill="#C9A878"
-        fillOpacity="0.45"
-        stroke="#B89668"
-        strokeWidth="0.9"
-      />
-      <path
-        d="M8 10 C11 6 15 6 17 10 C14 13 10 13 8 10 Z"
-        fill="#C9A878"
-        fillOpacity="0.55"
-      />
-      <circle cx="38" cy="18" r="2" fill="#C4562C" fillOpacity="0.55" />
-      <circle cx="18" cy="38" r="2" fill="#C4562C" fillOpacity="0.55" />
-    </svg>
-  );
-}
+import { MiniArchCorner } from './MiniArch.jsx';
 
 function LoaderTaglineSprig({ side }) {
   return (
@@ -131,6 +46,7 @@ export function KhatamLoader({
   const pct = progress != null ? progress : autoProgress;
   const outerPetals = Array.from({ length: 16 }, (_, i) => i * 22.5);
   const innerPetals = Array.from({ length: 12 }, (_, i) => i * 30);
+  const dialTicks = Array.from({ length: 32 }, (_, i) => i * 11.25);
 
   return (
     <div
@@ -142,12 +58,12 @@ export function KhatamLoader({
     >
       {fullScreen ? (
         <>
-          {/* Double-line outer golden frame + 4 corner scrolls */}
+          {/* Double-line outer frame + 4 ornate Mughal MiniArchCorner ornaments */}
           <div className="sp-loader-frame" aria-hidden="true">
-            <LoaderCornerScroll corner="tl" ornate={home} />
-            <LoaderCornerScroll corner="tr" ornate={home} />
-            <LoaderCornerScroll corner="bl" ornate={home} />
-            <LoaderCornerScroll corner="br" ornate={home} />
+            <MiniArchCorner corner="tl" className="sp-loader-mini-arch" />
+            <MiniArchCorner corner="tr" className="sp-loader-mini-arch" />
+            <MiniArchCorner corner="bl" className="sp-loader-mini-arch" />
+            <MiniArchCorner corner="br" className="sp-loader-mini-arch" />
           </div>
 
           {/* Seamless Lahore monument horizon etchings */}
@@ -231,16 +147,37 @@ export function KhatamLoader({
                   ))}
                 </g>
 
-                {/* Highlighted crimson-and-gold double inner ring */}
-                <g className="sp-khatam-spin-ccw" style={{ transformOrigin: '190px 190px' }}>
-                  <circle cx="190" cy="190" r="126" stroke="#D8A756" strokeWidth="2.5" strokeOpacity="0.55" />
-                  <circle cx="190" cy="190" r="118" stroke="url(#sp-loader-crimson-ring)" strokeWidth="8" strokeOpacity="0.85" />
-                  <circle cx="190" cy="190" r="112" stroke="url(#sp-loader-gold-sheen)" strokeWidth="1.8" />
-                  <circle cx="242" cy="96" r="4" fill="#FFF7DF" fillOpacity="0.85" />
-                  <circle cx="96" cy="242" r="3.5" fill="#FFF7DF" fillOpacity="0.75" />
+                {/* Subtle radial filigree dial ring */}
+                <g opacity="0.52">
+                  <circle cx="190" cy="190" r="136" stroke="#B58D53" strokeWidth="0.7" strokeDasharray="1.5 4" />
+                  {dialTicks.map((deg) => (
+                    <line
+                      key={`dt-${deg}`}
+                      x1="190"
+                      y1="52"
+                      x2="190"
+                      y2={deg % 45 === 0 ? '44' : '48'}
+                      stroke={deg % 45 === 0 ? '#D14111' : '#B58D53'}
+                      strokeWidth={deg % 45 === 0 ? '1.2' : '0.8'}
+                      strokeLinecap="round"
+                      transform={`rotate(${deg} 190 190)`}
+                    />
+                  ))}
                 </g>
 
-                {/* Upright Central 8-point cobalt star (~188px span) with floral inlay */}
+                {/* Highlighted pine-brass-persimmon double inner ring */}
+                <g className="sp-khatam-spin-ccw" style={{ transformOrigin: '190px 190px' }}>
+                  <circle cx="190" cy="190" r="126" stroke="#D6B87A" strokeWidth="2.5" strokeOpacity="0.6" />
+                  <circle cx="190" cy="190" r="118" stroke="url(#sp-loader-crimson-ring)" strokeWidth="8" strokeOpacity="0.88" />
+                  <circle cx="190" cy="190" r="111" stroke="url(#sp-loader-gold-sheen)" strokeWidth="1.6" />
+                  <circle cx="190" cy="190" r="105" stroke="#0B3B2E" strokeWidth="0.8" strokeOpacity="0.28" strokeDasharray="2 5" />
+                  <circle cx="242" cy="96" r="4" fill="#FFF7DF" fillOpacity="0.9" />
+                  <circle cx="96" cy="242" r="3.5" fill="#FFF7DF" fillOpacity="0.8" />
+                  <circle cx="268" cy="190" r="2.2" fill="#D14111" fillOpacity="0.7" />
+                  <circle cx="112" cy="190" r="2.2" fill="#D14111" fillOpacity="0.7" />
+                </g>
+
+                {/* Upright Central 8-point Botanical Pine Star (~188px span) with SharePlate Mark */}
                 <g transform="translate(190 190)">
                   <rect
                     x="-66.5"
@@ -248,8 +185,8 @@ export function KhatamLoader({
                     width="133"
                     height="133"
                     rx="7"
-                    fill="#193F70"
-                    stroke="#D9A74A"
+                    fill="#0B3B2E"
+                    stroke="#D6B87A"
                     strokeWidth="2.8"
                   />
                   <rect
@@ -259,50 +196,60 @@ export function KhatamLoader({
                     height="133"
                     rx="7"
                     transform="rotate(45)"
-                    fill="#193F70"
-                    stroke="#D9A74A"
+                    fill="#0B3B2E"
+                    stroke="#D6B87A"
                     strokeWidth="2.8"
                   />
-                  {/* Star corner rust flowers inside cobalt band */}
+                  {/* Star corner persimmon florets & brass beads inside pine band */}
                   {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
                     <g key={`sf-${deg}`} transform={`rotate(${deg}) translate(0 -74)`}>
-                      <circle cx="0" cy="0" r="5" fill="#BD4A25" stroke="#F2C97D" strokeWidth="0.7" />
-                      <circle cx="0" cy="0" r="1.8" fill="#FBF8F3" />
-                      <circle cx="-11" cy="8" r="1.6" fill="#F2C97D" fillOpacity="0.85" />
-                      <circle cx="11" cy="8" r="1.6" fill="#F2C97D" fillOpacity="0.85" />
+                      <circle cx="0" cy="0" r="5" fill="#D14111" stroke="#F2C97D" strokeWidth="0.8" />
+                      <circle cx="0" cy="0" r="1.8" fill="#FBF9F5" />
+                      <circle cx="-11" cy="8" r="1.6" fill="#D6B87A" fillOpacity="0.9" />
+                      <circle cx="11" cy="8" r="1.6" fill="#D6B87A" fillOpacity="0.9" />
                     </g>
                   ))}
 
-                  {/* Central ivory disk */}
-                  <circle cx="0" cy="0" r="56" fill="#FBF8F3" stroke="#BD4A25" strokeWidth="2.4" />
-                  <circle cx="0" cy="0" r="50.5" fill="none" stroke="#193F70" strokeWidth="1" strokeDasharray="3.2 3.2" />
+                  {/* Central jade inner medallion */}
+                  <circle cx="0" cy="0" r="56" fill="#125241" stroke="#D6B87A" strokeWidth="2.2" />
+                  <circle cx="0" cy="0" r="50.5" fill="none" stroke="#D6B87A" strokeOpacity="0.6" strokeWidth="1" strokeDasharray="3.2 3.2" />
 
-                  {/* Decorative inner terracotta-gold floral sprigs flanking bowl */}
-                  {[-33, 33].map((xPos) => (
+                  {/* Decorative inner brass filigree ticks flanking bowl */}
+                  {[-36, 36].map((xPos) => (
                     <g key={`leaf-${xPos}`} transform={`translate(${xPos} -4)`}>
-                      <circle cx="0" cy="-6" r="2.2" fill="#BD4A25" fillOpacity="0.82" />
-                      <ellipse cx={xPos < 0 ? 4 : -4} cy="4" rx="3" ry="1.5" transform={`rotate(${xPos < 0 ? 25 : -25})`} fill="#2A6E74" fillOpacity="0.75" />
+                      <circle cx="0" cy="-6" r="2.1" fill="#D6B87A" fillOpacity="0.88" />
+                      <ellipse cx={xPos < 0 ? 4 : -4} cy="4" rx="3" ry="1.5" transform={`rotate(${xPos < 0 ? 25 : -25})`} fill="#FBF9F5" fillOpacity="0.62" />
                     </g>
                   ))}
 
-                  {/* Golden 8-point star above bowl */}
-                  <g className="sp-khatam-pulse" transform="translate(0 -18)">
-                    <path
-                      d="M0 -11 L2.8 -2.8 L11 0 L2.8 2.8 L0 11 L-2.8 2.8 L-11 0 L-2.8 -2.8 Z"
-                      fill="#D6A142"
-                    />
-                    <circle cx="0" cy="0" r="2.4" fill="#FFFDF8" />
+                  {/* Brass Khatam diamond star above bowl */}
+                  <g className="sp-khatam-pulse" transform="translate(0 -20)">
+                    <polygon points="0,-10 6.4,0 0,10 -6.4,0" fill="#D6B87A" />
+                    <circle cx="0" cy="0" r="2.8" fill="#0B3B2E" />
                   </g>
 
-                  {/* Upright Cobalt Sharing Bowl */}
+                  {/* Twin porcelain leaves */}
                   <path
-                    d="M-26 4 H26 C24.5 22 14 32 0 32 C-14 32 -24.5 22 -26 4 Z"
-                    fill="#193F70"
-                    stroke="#143158"
-                    strokeWidth="1.4"
+                    d="M0 -1 C0 -12 -11 -19 -21 -18 C-20.4 -7.5 -12 -1 0 -1 Z"
+                    fill="#FBF9F5"
+                    fillOpacity="0.95"
                   />
-                  <ellipse cx="0" cy="4" rx="26" ry="5.5" fill="#D59D40" stroke="#9D6C1E" strokeWidth="1" />
-                  <ellipse cx="0" cy="4" rx="20.5" ry="3.3" fill="#FBF8F3" />
+                  <path
+                    d="M0 -1 C0 -12 11 -19 21 -18 C20.4 -7.5 12 -1 0 -1 Z"
+                    fill="#FBF9F5"
+                    fillOpacity="0.95"
+                  />
+
+                  {/* SharePlate Terracotta Sharing Bowl */}
+                  <path
+                    d="M-29 4 H29 C27.8 22 15.5 32 0 32 C-15.5 32 -27.8 22 -29 4 Z"
+                    fill="#D14111"
+                    stroke="#FBF9F5"
+                    strokeWidth="2.4"
+                    strokeLinejoin="round"
+                  />
+                  <line x1="-24" y1="4" x2="24" y2="4" stroke="#FBF9F5" strokeWidth="2.8" strokeLinecap="round" />
+                  <line x1="-12" y1="36.5" x2="12" y2="36.5" stroke="#D6B87A" strokeWidth="2.8" strokeLinecap="round" />
                 </g>
               </>
             ) : (
