@@ -12,3 +12,6 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Local raw logo source folder (optimized outputs live in public/assets/)
+assests/
