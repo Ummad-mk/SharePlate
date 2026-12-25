@@ -3386,6 +3386,43 @@
   height: clamp(64px, 7.5vw, 105px);
 }
 
+.sp-loader-mini-arch {
+  position: absolute;
+  width: clamp(58px, 6.8vw, 88px);
+  height: clamp(58px, 6.8vw, 88px);
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+.sp-khatam-loader--home .sp-loader-mini-arch {
+  width: clamp(72px, 8.2vw, 112px);
+  height: clamp(72px, 8.2vw, 112px);
+  opacity: 0.96;
+}
+
+.sp-loader-mini-arch--tl {
+  top: 2px;
+  inset-inline-start: 2px;
+}
+
+.sp-loader-mini-arch--tr {
+  top: 2px;
+  inset-inline-end: 2px;
+  transform: scaleX(-1);
+}
+
+.sp-loader-mini-arch--bl {
+  bottom: 2px;
+  inset-inline-start: 2px;
+  transform: scaleY(-1);
+}
+
+.sp-loader-mini-arch--br {
+  bottom: 2px;
+  inset-inline-end: 2px;
+  transform: scale(-1);
+}
+
 .sp-khatam-loader--home .sp-loader-monuments {
   inset-inline: clamp(10px, 2vw, 20px);
   bottom: clamp(10px, 2vw, 20px);
@@ -3457,12 +3494,37 @@
 
 .sp-khatam-loader--home .sp-loader-bar-track {
   height: 12px;
-  background: #E2F1F0;
-  border: 1px solid #CBB28A;
+  background: #E6F0EC;
+  border: 1px solid #C8B48A;
+  box-shadow: inset 0 1px 2px rgba(11, 59, 46, 0.08);
 }
 
 .sp-khatam-loader--home .sp-loader-bar-fill {
-  background: linear-gradient(90deg, #9A6024 0%, #D49A42 62%, #F3D999 100%);
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0B3B2E 0%, #16604B 48%, #D6B87A 84%, #D14111 100%);
+}
+
+.sp-khatam-loader--home .sp-loader-bar-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    transparent 100%
+  );
+  animation: sp-loader-sheen 1.6s ease-in-out infinite;
+}
+
+@keyframes sp-loader-sheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
 }
 
 /* --- E. Impact Band 4-Edge Frieze & Clean Cartouches --- */
