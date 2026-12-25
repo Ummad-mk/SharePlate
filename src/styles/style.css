@@ -871,7 +871,7 @@ dialog.modal::backdrop {
 
 .nav-link:hover {
   color: var(--text-display);
-  background: color-mix(in srgb, var(--action-primary-bg) 7%, transparent);
+  background: transparent;
   transform: translateY(-1px);
 }
 
