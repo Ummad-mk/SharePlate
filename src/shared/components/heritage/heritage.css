@@ -4058,6 +4058,28 @@
     min-height: 44px;
   }
 
+  /* Built for every part of the rescue: left-to-right scroll-snap carousel on mobile */
+  .sp-roles-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.9rem;
+    margin-inline: calc(-1 * var(--space-sm, 0.75rem));
+    padding: 0.25rem var(--space-sm, 0.75rem) 1rem;
+    scrollbar-width: none;
+  }
+
+  .sp-roles-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sp-roles-grid > .sp-role-portal-card {
+    flex: 0 0 82%;
+    max-width: 310px;
+    scroll-snap-align: start;
+  }
+
   /* Stories of Hope: full-width editorial card with thumb-zone arrows below */
   .sp-stories-carousel-shell {
     flex-wrap: wrap;
