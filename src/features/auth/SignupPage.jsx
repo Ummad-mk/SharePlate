@@ -6,7 +6,7 @@ import { getApiErrorMessage } from '@/shared/api';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { geocodeLahoreArea } from '@/shared/utils/geocode.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
-import { Button, Chip, Field, FilterBar, Input, Stepper } from '@/shared/components/ui';
+import { Button, Chip, Field, FilterBar, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
 import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
 
@@ -29,6 +29,7 @@ export default function SignupPage() {
   const [radiusKm, setRadiusKm] = useState(5);
   const [submitting, setSubmitting] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
+  const [showLocationDetails, setShowLocationDetails] = useState(false);
   const [error, setError] = useState('');
 
   const currentStep = name.trim() && email.trim() && password.length >= 6 ? 1 : 0;
@@ -129,16 +130,6 @@ export default function SignupPage() {
             Create account
           </span>
         </div>
-      </div>
-
-      <div className="sp-auth-stepper-wrap">
-        <Stepper
-          steps={[
-            { id: 'account', label: 'Role & account' },
-            { id: 'location', label: 'Neighborhood & radius' },
-          ]}
-          currentStep={currentStep}
-        />
       </div>
 
       <form onSubmit={handleSubmit} className="sp-auth-form">
@@ -277,21 +268,31 @@ export default function SignupPage() {
           <div className="sp-auth-location-head">
             <span className="sp-auth-location-title">
               <MapPin size={15} strokeWidth={1.9} aria-hidden="true" />
-              <span>Base neighborhood &amp; alert radius</span>
+              <span>Neighborhood ({areaQuery})</span>
             </span>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleUseLocation}
-              loading={locating}
-            >
-              <Navigation size={13} strokeWidth={1.7} />
-              <span>{locating ? 'Locating...' : 'Use my location'}</span>
-            </Button>
+            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={handleUseLocation}
+                loading={locating}
+              >
+                <Navigation size={13} strokeWidth={1.7} />
+                <span>{locating ? 'Locating...' : 'GPS'}</span>
+              </Button>
+              <button
+                type="button"
+                className="sp-auth-inline-link"
+                style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: '0.8rem' }}
+                onClick={() => setShowLocationDetails((v) => !v)}
+              >
+                {showLocationDetails ? 'Hide' : 'More'}
+              </button>
+            </div>
           </div>
 
-          <FilterBar className="sp-mb-sm">
+          <FilterBar>
             {QUICK_AREAS.map((area) => (
               <Chip
                 key={area}
@@ -303,38 +304,42 @@ export default function SignupPage() {
             ))}
           </FilterBar>
 
-          <div className="sp-auth-area-search">
-            <Input
-              type="text"
-              aria-label="Search Lahore neighborhood"
-              enterKeyHint="search"
-              placeholder="Search Lahore neighborhood (e.g. Gulberg, DHA)"
-              value={areaQuery}
-              onChange={(e) => setAreaQuery(e.target.value)}
-            />
-            <Button type="button" variant="outline" size="sm" onClick={() => handleAreaLookup(areaQuery)}>
-              <MapPin size={13} strokeWidth={1.7} />
-              <span>Set</span>
-            </Button>
-          </div>
+          {showLocationDetails ? (
+            <div style={{ marginTop: 'var(--space-2)' }}>
+              <div className="sp-auth-area-search">
+                <Input
+                  type="text"
+                  aria-label="Search Lahore neighborhood"
+                  enterKeyHint="search"
+                  placeholder="Search Lahore neighborhood (e.g. Gulberg, DHA)"
+                  value={areaQuery}
+                  onChange={(e) => setAreaQuery(e.target.value)}
+                />
+                <Button type="button" variant="outline" size="sm" onClick={() => handleAreaLookup(areaQuery)}>
+                  <MapPin size={13} strokeWidth={1.7} />
+                  <span>Set</span>
+                </Button>
+              </div>
 
-          <div className="sp-auth-coords-row">
-            <span className="sp-muted-xs tabular-nums">
-              Coords: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
-            </span>
-            <label className="sp-auth-radius-label">
-              <span>Radius:</span>
-              <strong className="sp-auth-radius-val">{radiusKm} km</strong>
-              <input
-                type="range"
-                min="1"
-                max="15"
-                value={radiusKm}
-                onChange={(e) => setRadiusKm(Number(e.target.value))}
-                className="sp-auth-radius-slider"
-              />
-            </label>
-          </div>
+              <div className="sp-auth-coords-row">
+                <span className="sp-muted-xs tabular-nums">
+                  Coords: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
+                </span>
+                <label className="sp-auth-radius-label">
+                  <span>Radius:</span>
+                  <strong className="sp-auth-radius-val">{radiusKm} km</strong>
+                  <input
+                    type="range"
+                    min="1"
+                    max="15"
+                    value={radiusKm}
+                    onChange={(e) => setRadiusKm(Number(e.target.value))}
+                    className="sp-auth-radius-slider"
+                  />
+                </label>
+              </div>
+            </div>
+          ) : null}
         </div>
 
         <div className="sp-auth-submit-wrap">

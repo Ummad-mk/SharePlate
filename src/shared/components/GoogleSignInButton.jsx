@@ -95,14 +95,10 @@ export function GoogleSignInButton({
           type="button"
           className="sp-google-fallback"
           disabled
-          title="Set VITE_GOOGLE_CLIENT_ID and GOOGLE_CLIENT_ID to enable Google Sign-In"
         >
           <GoogleMark />
           <span>Continue with Google</span>
         </button>
-        <p className="sp-google-hint">
-          Google Sign-In activates once <code>VITE_GOOGLE_CLIENT_ID</code> is set.
-        </p>
       </div>
     );
   }
