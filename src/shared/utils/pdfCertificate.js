@@ -83,11 +83,18 @@ export function downloadEsgCertificatePdf(params) {
   const blob = new Blob([pdfString], { type: 'application/pdf' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  const slug = String(params.orgName || 'shareplate-donor')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-');
+  const slug =
+    String(params.orgName || 'shareplate-donor')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'shareplate-donor';
   a.href = url;
   a.download = `${slug}-esg-impact-certificate.pdf`;
+  a.rel = 'noopener';
+  a.style.display = 'none';
+  document.body.appendChild(a);
   a.click();
-  URL.revokeObjectURL(url);
+  a.remove();
+  // Defer revocation so mobile browsers and Firefox finish reading the Blob asynchronously.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
