@@ -4202,7 +4202,7 @@
     inset: -16px -10px;
   }
 
-  /* Closing CTA ("Ready to rescue your first meal?"): balanced 2 + 1 mobile grid */
+  /* Closing CTA ("Ready to rescue your first meal?"): balanced 1 + 2 mobile grid */
   .sp-final-cta-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -4213,6 +4213,7 @@
   }
 
   .sp-final-btn-started {
+    grid-column: 1 / -1;
     height: 44px !important;
     min-height: 44px;
     min-width: 0;
@@ -4231,7 +4232,7 @@
   }
 
   .sp-final-btn-started .sp-hb-label {
-    font-size: 0.84rem;
+    font-size: 0.88rem;
     font-weight: 600;
   }
 
@@ -4240,12 +4241,8 @@
     min-height: 44px;
     min-width: 0;
     width: 100%;
-    padding: 0 12px !important;
-    font-size: 0.84rem;
-  }
-
-  .sp-final-pill--outline {
-    grid-column: 1 / -1;
+    padding: 0 10px !important;
+    font-size: 0.8rem;
   }
 
   .sp-final-eyebrow {
