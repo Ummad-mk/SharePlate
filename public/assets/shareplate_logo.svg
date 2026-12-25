@@ -1,7 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40" fill="none" aria-hidden="true">
-  <polygon points="58.79,43.10 43.10,58.79 20.90,58.79 5.21,43.10 5.21,20.90 20.90,5.21 43.10,5.21 58.79,20.90" fill="#18468B" stroke="#B87D14" stroke-width="2.5" stroke-linejoin="miter"/>
-  <polygon points="52.5,40.5 40.5,52.5 23.5,52.5 11.5,40.5 11.5,23.5 23.5,11.5 40.5,11.5 52.5,23.5" stroke="#F7F3EA" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="3 2.5"/>
-  <path d="M19 34C19 41.18 24.82 47 32 47C39.18 47 45 41.18 45 34H19Z" fill="#E8A838"/>
-  <rect x="28" y="19" width="8" height="8" transform="rotate(45 32 23)" fill="#F7F3EA"/>
-  <circle cx="32" cy="23" r="1.8" fill="#0E6F73"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" width="264" height="64" fill="none" role="img" aria-label="SharePlate">
+  <!-- Octagonal Mughal Muhr Emblem -->
+  <g>
+    <polygon
+      points="44.2,4.5 59.5,19.8 59.5,44.2 44.2,59.5 19.8,59.5 4.5,44.2 4.5,19.8 19.8,4.5"
+      fill="#0B3B2E"
+      stroke="#D6B87A"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <polygon
+      points="42.1,9.5 54.5,21.9 54.5,42.1 42.1,54.5 21.9,54.5 9.5,42.1 9.5,21.9 21.9,9.5"
+      fill="#125241"
+      stroke="#D6B87A"
+      stroke-opacity="0.55"
+      stroke-width="0.9"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M32 29 C32 23.2 26.8 19.5 21.5 20 C21.8 25.2 26 29 32 29 Z"
+      fill="#FBF9F5"
+      fill-opacity="0.94"
+    />
+    <path
+      d="M32 29 C32 23.2 37.2 19.5 42.5 20 C42.2 25.2 38 29 32 29 Z"
+      fill="#FBF9F5"
+      fill-opacity="0.94"
+    />
+    <polygon points="32,13.8 34.7,17.8 32,21.8 29.3,17.8" fill="#D6B87A" />
+    <circle cx="32" cy="17.8" r="1.2" fill="#0B3B2E" />
+    <path
+      d="M15.5 32.5 H48.5 C47.7 41.6 40.8 47.4 32 47.4 C23.2 47.4 16.3 41.6 15.5 32.5 Z"
+      fill="#D14111"
+      stroke="#FBF9F5"
+      stroke-width="1.6"
+      stroke-linejoin="round"
+    />
+    <line x1="18.2" y1="32.5" x2="45.8" y2="32.5" stroke="#FBF9F5" stroke-width="2" stroke-linecap="round" />
+    <line x1="24.5" y1="49.2" x2="39.5" y2="49.2" stroke="#D6B87A" stroke-width="2" stroke-linecap="round" />
+  </g>
+  <!-- Editorial Wordmark -->
+  <text
+    x="76"
+    y="42"
+    font-family="'Instrument Serif', Georgia, serif"
+    font-size="38"
+    letter-spacing="-0.6"
+    fill="#0B3B2E"
+  >Share<tspan fill="#D14111">Plate</tspan></text>
 </svg>
