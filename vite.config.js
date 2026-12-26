@@ -8,24 +8,25 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false,
       workbox: {
         clientsClaim: true,
         skipWaiting: true,
         cleanupOutdatedCaches: true,
-        navigateFallback: '/index.html',
-        navigateFallbackDenylist: [
-          /^\/robots\.txt$/,
-          /^\/sitemap\.xml$/,
-          /^\/feed\.xml$/,
-          /^\/llms\.txt$/,
-          /^\/llms-full\.txt$/,
-          /^\/bd6195022dd24dc87c5c15c2961cb712\.txt$/,
-          /^\/\.well-known\//,
-          /^\/api\//,
-          /^\/assets\//,
-          /^\/sw\.js$/,
-          /^\/registerSW\.js$/,
-          /^\/manifest\.webmanifest$/
+        navigateFallback: null,
+        runtimeCaching: [
+          {
+            urlPattern: ({ request }) => request.mode === 'navigate',
+            handler: 'NetworkFirst',
+            options: {
+              cacheName: 'sp-pages-cache',
+              networkTimeoutSeconds: 3,
+              expiration: {
+                maxEntries: 20,
+                maxAgeSeconds: 24 * 60 * 60
+              }
+            }
+          }
         ]
       },
       includeAssets: [

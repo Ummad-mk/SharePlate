@@ -25,6 +25,22 @@ window.addEventListener('load', () => {
   } catch {
     // ignore storage access errors
   }
+
+  // Register SW without HTTP cache and reload once when an updated SW takes control.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && !reloaded) {
+        reloaded = true;
+        window.location.reload();
+      }
+    });
+    navigator.serviceWorker
+      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+      .then((reg) => reg.update().catch(() => {}))
+      .catch(() => {});
+  }
 });
 
 createRoot(document.getElementById('root')).render(
