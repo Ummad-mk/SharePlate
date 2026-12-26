@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { User } from '../models/User.js';
 import { Donation } from '../models/Donation.js';
 import { Claim } from '../models/Claim.js';
+import { Dispatch } from '../models/Dispatch.js';
 import { Report } from '../models/Report.js';
 import { requireAuth } from '../middleware/auth.js';
 import { requireRole } from '../middleware/requireRole.js';
@@ -43,7 +44,13 @@ router.delete('/donations/:id', async (req, res, next) => {
   try {
     const donation = await Donation.findByIdAndDelete(req.params.id);
     if (!donation) throw new AppError('Donation not found', 404, 'NOT_FOUND');
-    await Claim.deleteMany({ donationId: donation._id });
+    const claims = await Claim.find({ donationId: donation._id }).select('_id').lean();
+    const claimIds = claims.map((c) => c._id);
+    await Promise.all([
+      Claim.deleteMany({ donationId: donation._id }),
+      Dispatch.deleteMany({ donationId: donation._id }),
+      claimIds.length ? Report.deleteMany({ claimId: { $in: claimIds } }) : Promise.resolve()
+    ]);
 
     const io = req.app.get('io');
     if (io) io.to('browse').emit('donation:removed', { donationId: donation._id.toString() });

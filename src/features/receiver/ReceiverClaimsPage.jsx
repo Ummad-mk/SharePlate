@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Camera, Check, MapPin, Package, Thermometer, Truck } from 'lucide-react';
+import { Camera, Check, MapPin, Package, Thermometer, Truck, X } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
@@ -24,8 +24,24 @@ import {
 } from '@/shared/components/heritage';
 
 export default function ReceiverClaimsPage() {
-  const { claims, donations, updateClaim } = useDonations();
+  const { claims, donations, updateClaim, refreshData } = useDonations();
   const { toast } = useToast();
+  const [cancellingId, setCancellingId] = useState(null);
+
+  const handleCancelClaim = async (claim) => {
+    const id = claim._id || claim.claimId;
+    if (!id) return;
+    setCancellingId(id);
+    try {
+      await claimsApi.cancel(id);
+      toast('Claim cancelled and food returned to the live feed.', 'info', 3000);
+      await refreshData?.();
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to cancel claim.', 'danger');
+    } finally {
+      setCancellingId(null);
+    }
+  };
 
   const [handoverTarget, setHandoverTarget] = useState(null);
   const [tempC, setTempC] = useState('64');
@@ -117,16 +133,23 @@ export default function ReceiverClaimsPage() {
             />
           ) : (
             enrichedClaims.map((claim) => {
-              const received = /received|collected|picked_up/i.test(claim.status || '');
+              const statusLower = String(claim.status || '').toLowerCase();
+              const isCompleted = /picked_up|delivered|completed/.test(statusLower);
+              const isCancelled = /cancelled|timed_out|expired/.test(statusLower);
+              const isCollected = /collected|received/.test(statusLower);
+              const handoverDone = isCompleted || isCollected;
+              const secsLeft = claim.expiresAt
+                ? Math.max(0, Math.round((new Date(claim.expiresAt).getTime() - Date.now()) / 1000))
+                : undefined;
               return (
                 <DispatchChit
                   key={claim.claimId}
                   id={`CLM · ${String(claim.claimId).slice(-8).toUpperCase()}`}
-                  status={received ? 'delivered' : 'claimed'}
+                  status={isCompleted ? 'delivered' : isCancelled ? 'expired' : 'claimed'}
                   headerRight={
                     <div className="sp-inline-gap">
                       <BilingualStamp area={claim.address?.split(',')[0] || 'Lahore'} />
-                      {received ? <MuhrSeal variant="jade" label="Verified" size={14} /> : null}
+                      {isCompleted ? <MuhrSeal variant="jade" label="Verified" size={14} /> : null}
                     </div>
                   }
                   footer={
@@ -137,9 +160,21 @@ export default function ReceiverClaimsPage() {
                           hour: '2-digit',
                           minute: '2-digit',
                         })}
+                        {isCollected && !isCompleted ? ' · Awaiting donor OTP confirmation' : ''}
                       </div>
 
                       <div className="sp-inline-gap">
+                        {!isCompleted && !isCancelled ? (
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={cancellingId === (claim._id || claim.claimId)}
+                            onClick={() => handleCancelClaim(claim)}
+                          >
+                            <X size={14} strokeWidth={1.6} />
+                            <span>{cancellingId === (claim._id || claim.claimId) ? 'Cancelling...' : 'Cancel'}</span>
+                          </Button>
+                        ) : null}
                         <Link
                           to={`/donations/${claim.donationId}`}
                           className="btn btn-outline btn-sm"
@@ -150,11 +185,19 @@ export default function ReceiverClaimsPage() {
                         <Button
                           variant="green"
                           size="sm"
-                          disabled={received}
+                          disabled={handoverDone || isCancelled}
                           onClick={() => setHandoverTarget(claim)}
                         >
                           <Check size={14} strokeWidth={1.8} />
-                          <span>{received ? 'Handover verified' : 'Confirm handover'}</span>
+                          <span>
+                            {isCompleted
+                              ? 'Completed'
+                              : isCollected
+                                ? 'Awaiting donor OTP'
+                                : isCancelled
+                                  ? 'Closed'
+                                  : 'Confirm handover'}
+                          </span>
                         </Button>
                       </div>
                     </div>
@@ -164,8 +207,8 @@ export default function ReceiverClaimsPage() {
                     <div>
                       <div className="sp-inline-gap sp-mb-xs">
                         <StatusPill
-                          status={received ? 'delivered' : 'claimed'}
-                          label={claim.status}
+                          status={isCompleted ? 'delivered' : isCancelled ? 'expired' : 'claimed'}
+                          label={isCollected && !isCompleted ? 'Collected (Pending OTP)' : claim.status}
                         />
                         {typeof claim.handoverTempC === 'number' ? (
                           <StatusPill
@@ -190,10 +233,10 @@ export default function ReceiverClaimsPage() {
                     </div>
 
                     <OTPDisplay
-                      code={claim.otpCode || '4928'}
+                      code={claim.otpCode || '----'}
                       label="Verification OTP"
-                      secondsRemaining={received ? undefined : 1200}
-                      totalSeconds={1800}
+                      secondsRemaining={isCompleted || isCancelled ? undefined : secsLeft}
+                      totalSeconds={3600}
                     />
                   </div>
                 </DispatchChit>

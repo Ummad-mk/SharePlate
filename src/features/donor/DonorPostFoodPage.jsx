@@ -20,6 +20,13 @@ const CATEGORY_TYPE_MAP = {
   Dairy: 'other'
 };
 
+const EXPIRY_WINDOW_PRESETS = [
+  { id: '1-2h', label: '1–2 hrs', hours: 2 },
+  { id: '2-4h', label: '2–4 hrs', hours: 4 },
+  { id: '4-8h', label: '4–8 hrs', hours: 8 },
+  { id: '8-24h', label: '8–24 hrs', hours: 24 }
+];
+
 function toLocalInputIso(hoursFromNow) {
   const target = new Date(Date.now() + hoursFromNow * 60 * 60 * 1000);
   return new Date(target.getTime() - target.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
@@ -44,6 +51,7 @@ export default function DonorPostFoodPage() {
   const [minPortion, setMinPortion] = useState(5);
   const [extraItems, setExtraItems] = useState([]);
   const [safeUntil, setSafeUntil] = useState(() => toLocalInputIso(4));
+  const [pickupStart, setPickupStart] = useState(() => toLocalInputIso(0));
   const [activeHourPreset, setActiveHourPreset] = useState(4);
   const [areaName, setAreaName] = useState('Gulberg III');
   const [address, setAddress] = useState('Nishat Banquet & Royal Hall, MM Alam Road, Gulberg III, Lahore');
@@ -189,6 +197,8 @@ export default function DonorPostFoodPage() {
       nextErrors.safeUntil = 'Please select when this food must be consumed by.';
     } else if (new Date(safeUntil).getTime() <= Date.now()) {
       nextErrors.safeUntil = 'Safe-until time must be in the future.';
+    } else if (pickupStart && new Date(safeUntil).getTime() <= new Date(pickupStart).getTime()) {
+      nextErrors.safeUntil = 'Expiry window end must be after pickup start time.';
     }
     if (!safetyCert) {
       nextErrors.safetyCert = 'You must certify food safety and hygienic preparation.';
@@ -236,12 +246,13 @@ export default function DonorPostFoodPage() {
         minPortion: Number(minPortion) || 1,
         items,
         safeUntil: new Date(safeUntil).toISOString(),
+        pickupWindowStart: pickupStart ? new Date(pickupStart).toISOString() : new Date().toISOString(),
+        pickupWindowEnd: new Date(safeUntil).toISOString(),
         isWeddingSurplus: isWedding,
         foodSafetyVerified: true,
         notes: notes.trim(),
         lat: coords.lat,
         lng: coords.lng,
-        distance: `${(0.5 + Math.random() * 3.5).toFixed(1)} km`,
         donor: {
           name: currentUser?.organization || currentUser?.name || 'Community Donor',
           type: isWedding ? 'Wedding Hall / Caterer' : 'Restaurant / Donor',
@@ -482,33 +493,55 @@ export default function DonorPostFoodPage() {
 
             <div className="form-group">
               <label className="form-label" htmlFor="safe-until-input">
-                Must Be Consumed By (Safe Until) <span className="required">*</span>
+                Approximate Expiry Window (Safe Until) <span className="required">*</span>
               </label>
-              <input
-                type="datetime-local"
-                id="safe-until-input"
-                className={`form-control${errors.safeUntil ? ' is-invalid' : ''}`}
-                value={safeUntil}
-                onChange={(e) => {
-                  setSafeUntil(e.target.value);
-                  setActiveHourPreset(null);
-                }}
-                required
-              />
-              <div style={{ display: 'flex', gap: '6px', marginTop: '6px', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '6px', marginBottom: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '11px', color: 'var(--color-text-muted)', alignSelf: 'center' }}>
-                  Quick presets:
+                  Expires in:
                 </span>
-                {[2, 4, 8, 24].map((hrs) => (
+                {EXPIRY_WINDOW_PRESETS.map((preset) => (
                   <button
-                    key={hrs}
+                    key={preset.id}
                     type="button"
-                    className={`btn btn-outline btn-sm${activeHourPreset === hrs ? ' btn-green' : ''}`}
-                    onClick={() => handleQuickHours(hrs)}
+                    className={`btn btn-outline btn-sm${activeHourPreset === preset.hours ? ' btn-green' : ''}`}
+                    onClick={() => handleQuickHours(preset.hours)}
                   >
-                    +{hrs} Hours
+                    {preset.label}
                   </button>
                 ))}
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '8px' }}>
+                <div>
+                  <label className="form-label" htmlFor="pickup-start-input" style={{ fontSize: '11px', marginBottom: '2px' }}>
+                    Pickup Available From
+                  </label>
+                  <input
+                    type="datetime-local"
+                    id="pickup-start-input"
+                    className="form-control"
+                    value={pickupStart}
+                    onChange={(e) => setPickupStart(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <label className="form-label" htmlFor="safe-until-input" style={{ fontSize: '11px', marginBottom: '2px' }}>
+                    Safe Until / Window Ends
+                  </label>
+                  <input
+                    type="datetime-local"
+                    id="safe-until-input"
+                    className={`form-control${errors.safeUntil ? ' is-invalid' : ''}`}
+                    value={safeUntil}
+                    onChange={(e) => {
+                      setSafeUntil(e.target.value);
+                      setActiveHourPreset(null);
+                    }}
+                    required
+                  />
+                </div>
+              </div>
+              <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginTop: '4px' }}>
+                Food automatically expires and leaves the live feed once this window ends.
               </div>
               {errors.safeUntil && <span className="form-error-msg visible">{errors.safeUntil}</span>}
             </div>

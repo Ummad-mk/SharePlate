@@ -16,6 +16,9 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
   if (['cancelled', 'expired', 'completed'].includes(donation.status)) {
     throw new AppError('This donation is no longer available', 409, 'DONATION_UNAVAILABLE');
   }
+  if (donation.pickupWindowEnd && new Date(donation.pickupWindowEnd) <= now) {
+    throw new AppError('This donation pickup window has ended', 409, 'PICKUP_WINDOW_ENDED');
+  }
 
   if (donation.donorId.toString() === claimant._id.toString()) {
     throw new AppError('You cannot claim your own donation', 400, 'SELF_CLAIM_NOT_ALLOWED');

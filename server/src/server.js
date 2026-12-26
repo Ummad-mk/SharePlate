@@ -3,7 +3,7 @@ import { env } from './config/env.js';
 import { connectDB } from './config/db.js';
 import { createApp } from './app.js';
 import { initSockets } from './sockets/index.js';
-import { startCronJobs } from './jobs/cronJobs.js';
+import { startCronJobs, runMaintenanceTick } from './jobs/cronJobs.js';
 
 async function start() {
   await connectDB();
@@ -11,6 +11,10 @@ async function start() {
   const server = http.createServer(app);
   const io = initSockets(server, app);
   startCronJobs(io);
+  // Catch up any expired items, timed-out claims, or due schedules missed during sleep/restart.
+  runMaintenanceTick(io).catch((err) => {
+    console.warn('[server] Initial maintenance catch-up failed:', err?.message || err);
+  });
 
   server.listen(env.port, () => {
     console.log(`[server] SharePlate API + Socket.io listening on http://localhost:${env.port}`);

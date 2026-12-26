@@ -131,17 +131,18 @@ export default function VolunteerTasksPage() {
     e.preventDefault();
     const code = otpInput.trim();
     const issuedOtps = claims.map((c) => String(c.otpCode));
+    const hasRealClaims = issuedOtps.some((c) => /^\d{4}$/.test(c));
 
-    if (/^\d{4}$/.test(code) && (code === '4928' || issuedOtps.includes(code))) {
+    if (/^\d{4}$/.test(code) && (issuedOtps.includes(code) || (!hasRealClaims && code === '4928'))) {
       setOtpModalOpen(false);
       setOtpInput('');
       setMissionCompleted(true);
       if (activeTask?.taskId) {
         updateTaskStatus(activeTask.taskId, 'delivered');
       }
-      toast('Mission completed. Meals handed over to Edhi Foundation Shelter Home.', 'success', 4000);
+      toast('Mission completed. Meals handed over to recipient.', 'success', 4000);
     } else {
-      toast('Invalid code. Check with shelter supervisor (Demo: 4928)', 'danger', 3000);
+      toast('Invalid 4-digit OTP. Please ask the recipient for the handover code.', 'danger', 3000);
     }
   };
 

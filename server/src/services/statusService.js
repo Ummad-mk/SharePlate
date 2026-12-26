@@ -18,8 +18,12 @@ export async function recomputeDonationStatus(donation, now = new Date()) {
     return donation;
   }
 
+  const windowEnded = Boolean(donation.pickupWindowEnd && new Date(donation.pickupWindowEnd) <= now);
   for (const item of donation.items) {
     item.status = deriveItemStatus(item, now);
+    if (windowEnded && item.status === 'available') {
+      item.status = 'expired';
+    }
   }
 
   const allExpired = donation.items.every((i) => i.status === 'expired');

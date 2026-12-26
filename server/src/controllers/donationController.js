@@ -1,5 +1,6 @@
 import { Donation } from '../models/Donation.js';
 import { Claim } from '../models/Claim.js';
+import { Dispatch } from '../models/Dispatch.js';
 import { Notification } from '../models/Notification.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { toPublicLocation } from '../utils/geo.js';
@@ -234,6 +235,10 @@ export async function cancelDonation(req, res, next) {
       });
       await Claim.updateMany(
         { donationId: donation._id, status: { $in: ['claimed', 'collected'] } },
+        { $set: { status: 'cancelled' } }
+      );
+      await Dispatch.updateMany(
+        { donationId: donation._id, status: { $in: ['open', 'assigned', 'en_route'] } },
         { $set: { status: 'cancelled' } }
       );
     } catch (claimErr) {

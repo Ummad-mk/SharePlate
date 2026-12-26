@@ -47,11 +47,13 @@ export async function runMaintenanceTick(io) {
     }
   }
 
-  // 2. Item expiry: items with bestBefore < now become expired
+  // 2. Item expiry: items with bestBefore < now or donations past pickupWindowEnd become expired
   const donationsWithExpiredItems = await Donation.find({
     status: { $in: ['available', 'partially_claimed', 'fully_claimed'] },
-    'items.bestBefore': { $lt: now },
-    'items.status': { $ne: 'expired' }
+    $or: [
+      { 'items.bestBefore': { $lt: now }, 'items.status': { $ne: 'expired' } },
+      { pickupWindowEnd: { $lt: now } }
+    ]
   });
 
   for (const donation of donationsWithExpiredItems) {

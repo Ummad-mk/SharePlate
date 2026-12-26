@@ -79,17 +79,23 @@ export default function DonorDashboardPage() {
     }
   };
 
-  const orgName = currentUser?.organization || 'Nishat Banquets';
+  const orgName = currentUser?.organization || 'Your Kitchen';
+  const currentUserId = currentUser?.id || currentUser?._id;
   const ownDonations = donations.filter(
     (d) =>
-      !currentUser?.id ||
-      d.donor?.id === currentUser.id ||
-      d.donor?.name === orgName ||
-      d.donorId === currentUser.id
+      !currentUserId ||
+      d.donor?.id === currentUserId ||
+      d.donorId === currentUserId ||
+      d.donorId?._id === currentUserId ||
+      (orgName !== 'Your Kitchen' && d.donor?.name === orgName)
   );
-  const displayDonations = ownDonations.length > 0 ? ownDonations : donations;
-  const showingSample = ownDonations.length === 0 && donations.length > 0;
-  const activeCount = displayDonations.filter((d) => d.status === 'available').length;
+  const displayDonations = ownDonations;
+  const showingSample = false;
+  const activeCount = displayDonations.filter((d) => d.status === 'available' || d.status === 'partially_claimed').length;
+  const totalMealsShared = displayDonations.reduce((sum, d) => {
+    const qty = typeof d.totalMealsEstimate === 'number' ? d.totalMealsEstimate : parseInt(d.quantity, 10) || 0;
+    return sum + qty;
+  }, 0);
 
   return (
     <PortalLayout portal="donor">
@@ -129,9 +135,8 @@ export default function DonorDashboardPage() {
           <Stat
             icon={<Utensils size={20} strokeWidth={1.6} />}
             tone="haldi"
-            value="850"
+            value={String(totalMealsShared)}
             label="Meals shared to date"
-            demo
           />
           <Stat
             icon={<Package size={20} strokeWidth={1.6} />}

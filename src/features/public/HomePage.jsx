@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
@@ -173,6 +174,7 @@ export default function HomePage() {
       'SharePlate connects restaurants, wedding halls, and households across Lahore with surplus food to local NGOs, shelters, and volunteer food rescue heroes.',
     canonicalPath: '/',
   });
+  const { currentUser } = useAuth();
   const { donations, impact } = useDonations();
   const { t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
@@ -392,7 +394,11 @@ export default function HomePage() {
               </div>
             ) : (
               availableDonations.map((item) => (
-                <HeritageDonationCard key={item.id} item={item} claimTo="/login" />
+                <HeritageDonationCard
+                  key={item.id}
+                  item={item}
+                  claimTo={currentUser ? `/receiver/feed?highlight=${item.id}` : '/login'}
+                />
               ))
             )}
           </div>

@@ -110,7 +110,13 @@ export default function DonorTrackPage() {
 
   const handleReportSubmit = (e) => {
     e.preventDefault();
-    saveReport({ donationId: donation?.id || donationId, reason: reportType, desc: reportDesc });
+    const activeClaim = donationClaims[0];
+    saveReport({
+      donationId: donation?.id || donationId,
+      claimId: activeClaim?._id || activeClaim?.claimId,
+      reason: reportType,
+      desc: reportDesc
+    });
     setReportOpen(false);
     setReportDesc('');
     toast('Report received. An auditor has been notified.', 'warning', 4000);

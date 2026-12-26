@@ -104,32 +104,38 @@ export default function AdminDashboardPage() {
     toast('Platform demo state restored to initial baseline.', 'info', 3000);
   };
 
-  const handleSeedDonation = () => {
-    const sample = addDonation({
-      title: '50 Fresh Biryani Packs & Salads',
-      category: 'Cooked Meals',
-      type: 'cooked',
-      quantity: '50 servings',
-      servingsEstimate: 50,
-      donor: {
-        name: 'Nishat Banquet & Royal Hall',
-        type: 'Wedding Hall',
-        rating: 4.95,
-        verified: true,
-        pfa: 'PFA-LHR-2024-9128',
-      },
-      address: 'MM Alam Road, Gulberg III, Lahore',
-      city: 'Lahore',
-      lat: 31.5135 + (Math.random() - 0.5) * 0.01,
-      lng: 74.3512 + (Math.random() - 0.5) * 0.01,
-      distance: '1.4 km',
-      safeUntil: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(),
-      foodSafetyVerified: true,
-      dietary: ['Halal', 'Insulated Sealed'],
-      photo:
-        'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
-    });
-    toast(`Created new surplus listing: "${sample.title}"`, 'success', 3000);
+  const handleSeedDonation = async () => {
+    try {
+      const sample = await addDonation({
+        title: '50 Fresh Biryani Packs & Salads',
+        category: 'Cooked Meals',
+        type: 'cooked',
+        quantity: '50 servings',
+        servingsEstimate: 50,
+        donor: {
+          name: 'Nishat Banquet & Royal Hall',
+          type: 'Wedding Hall',
+          rating: 4.95,
+          verified: true,
+          pfa: 'PFA-LHR-2024-9128',
+        },
+        address: 'MM Alam Road, Gulberg III, Lahore',
+        city: 'Lahore',
+        lat: 31.5135 + (Math.random() - 0.5) * 0.01,
+        lng: 74.3512 + (Math.random() - 0.5) * 0.01,
+        distance: '1.4 km',
+        safeUntil: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(),
+        pickupWindowStart: new Date().toISOString(),
+        pickupWindowEnd: new Date(Date.now() + 4 * 60 * 60 * 1000).toISOString(),
+        foodSafetyVerified: true,
+        dietary: ['Halal', 'Insulated Sealed'],
+        photo:
+          'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80',
+      });
+      toast(`Created new surplus listing: "${sample?.title || '50 Fresh Biryani Packs & Salads'}"`, 'success', 3000);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Could not create sample donation.', 'danger', 3500);
+    }
   };
 
   const handleExportAudit = () => {

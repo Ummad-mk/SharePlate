@@ -45,15 +45,20 @@ export default function NotificationsPage() {
         await Notification.requestPermission();
       }
 
-      let subscription = {};
+      let subscription = null;
       if ('serviceWorker' in navigator) {
         try {
           const reg = await navigator.serviceWorker.ready;
           const existing = await reg.pushManager?.getSubscription();
           if (existing) subscription = existing.toJSON();
         } catch {
-          // proceed with preference flag in MongoDB
+          // ignore SW read errors
         }
+      }
+
+      if (!subscription?.endpoint) {
+        toast('Browser push is not configured on this device yet. In-app alerts remain active.', 'info', 3500);
+        return;
       }
 
       await notificationsApi.subscribePush(subscription);

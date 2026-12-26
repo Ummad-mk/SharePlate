@@ -57,10 +57,12 @@ export default function NotificationBell() {
             </div>
           ) : (
             notifications.slice(0, 6).map((n) => (
-              <div key={n.id} className={`notification-item${n.unread ? ' unread' : ''}`}>
+              <div key={n.id || n._id} className={`notification-item${n.unread ? ' unread' : ''}`}>
                 <div className="notification-title">{n.title}</div>
                 <div className="notification-msg">{n.message}</div>
-                <div className="notification-time">{n.time}</div>
+                <div className="notification-time">
+                  {n.time || (n.createdAt ? new Date(n.createdAt).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')}
+                </div>
               </div>
             ))
           )}

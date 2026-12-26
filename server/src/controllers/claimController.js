@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import { Claim } from '../models/Claim.js';
+import { Dispatch } from '../models/Dispatch.js';
 import { Donation } from '../models/Donation.js';
 import { Report } from '../models/Report.js';
 import { AppError } from '../middleware/errorHandler.js';
@@ -58,7 +59,11 @@ export async function markCollected(req, res, next) {
     }
 
     const io = req.app.get('io');
-    if (io) io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
+    if (io) {
+      const publicClaim = toPublicClaim(claim);
+      io.to(`claim:${claim._id}`).emit('claim:updated', publicClaim);
+      io.to(`user:${claim.claimantId}`).emit('claim:updated', publicClaim);
+    }
 
     res.json({ claim: toPublicClaim(claim) });
   } catch (err) {
@@ -146,8 +151,17 @@ export async function confirmPickup(req, res, next) {
 
     await recomputeDonationStatus(donation);
 
+    await Dispatch.updateMany(
+      { claimId: confirmed._id, status: { $in: ['open', 'assigned', 'en_route'] } },
+      { $set: { status: 'delivered' } }
+    ).catch(() => {});
+
     const io = req.app.get('io');
-    if (io) io.to(`claim:${confirmed._id}`).emit('claim:updated', toPublicClaim(confirmed));
+    if (io) {
+      const publicClaim = toPublicClaim(confirmed);
+      io.to(`claim:${confirmed._id}`).emit('claim:updated', publicClaim);
+      io.to(`user:${confirmed.claimantId}`).emit('claim:updated', publicClaim);
+    }
 
     res.json({ claim: toPublicClaim(confirmed) });
   } catch (err) {
@@ -190,9 +204,16 @@ export async function cancelClaim(req, res, next) {
     const existingDonation = await Donation.findById(claim.donationId);
     const donation = existingDonation ? await recomputeDonationStatus(existingDonation) : null;
 
+    await Dispatch.updateMany(
+      { claimId: claim._id, status: { $in: ['open', 'assigned', 'en_route'] } },
+      { $set: { status: 'cancelled' } }
+    ).catch(() => {});
+
     const io = req.app.get('io');
     if (io) {
-      io.to(`claim:${claim._id}`).emit('claim:updated', toPublicClaim(claim));
+      const publicClaim = toPublicClaim(claim);
+      io.to(`claim:${claim._id}`).emit('claim:updated', publicClaim);
+      io.to(`user:${claim.claimantId}`).emit('claim:updated', publicClaim);
       if (donation) {
         const publicCopy = donation.toObject();
         delete publicCopy.address;

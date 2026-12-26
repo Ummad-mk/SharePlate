@@ -16,6 +16,19 @@ const DonationsContext = createContext(null);
 const DEFAULT_PHOTO =
   'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80';
 
+const LAHORE_CENTER = { lat: 31.5204, lng: 74.3587 };
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const R = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 const FOOD_TYPE_LABELS = {
   cooked: 'Cooked Meals',
   bakery: 'Bakery & Bread',
@@ -51,7 +64,9 @@ function normalizeDonation(d) {
     safeUntil: d.safeUntil || primary?.bestBefore || d.pickupWindowEnd || new Date(Date.now() + 3 * 3600000).toISOString(),
     address: d.address || (d.areaName ? `${d.areaName}, Lahore` : 'Lahore'),
     photo: d.photo || primary?.photoUrl || DEFAULT_PHOTO,
-    distance: d.distance || '',
+    distance:
+      d.distance ||
+      `${Math.max(0.2, haversineKm(LAHORE_CENTER.lat, LAHORE_CENTER.lng, lat, lng)).toFixed(1)} km`,
     donor:
       d.donor ||
       (d.donorId && typeof d.donorId === 'object'

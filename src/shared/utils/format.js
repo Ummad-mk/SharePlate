@@ -15,13 +15,29 @@ export function formatCountdown(untilIso) {
 export function getStatusBadge(status) {
   switch (status) {
     case 'claimed':
-      return { badgeClass: 'badge-saffron', badgeLabel: 'Claimed (Preparing)' };
+    case 'partially_claimed':
+      return {
+        badgeClass: 'badge-saffron',
+        badgeLabel: status === 'partially_claimed' ? 'Partially Claimed' : 'Claimed (Preparing)'
+      };
+    case 'fully_claimed':
+      return { badgeClass: 'badge-saffron', badgeLabel: 'Fully Claimed' };
     case 'assigned':
       return { badgeClass: 'badge-primary', badgeLabel: 'Volunteer En Route' };
+    case 'collected':
     case 'picked_up':
-      return { badgeClass: 'badge-primary', badgeLabel: 'In Transit' };
+      return {
+        badgeClass: 'badge-primary',
+        badgeLabel: status === 'collected' ? 'Collected (Pending OTP)' : 'Picked Up'
+      };
     case 'delivered':
+    case 'completed':
       return { badgeClass: 'badge-safe', badgeLabel: 'Delivered & Saved' };
+    case 'expired':
+    case 'timed_out':
+      return { badgeClass: 'badge-urgent', badgeLabel: status === 'timed_out' ? 'Claim Timed Out' : 'Expired' };
+    case 'cancelled':
+      return { badgeClass: 'badge-urgent', badgeLabel: 'Cancelled' };
     default:
       return { badgeClass: 'badge-safe', badgeLabel: 'Available Now' };
   }
