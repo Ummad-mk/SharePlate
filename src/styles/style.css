@@ -89,7 +89,7 @@ h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--text-display, var(--color-text-main));
   line-height: 1.15;
-  font-weight: 400;
+  font-weight: 700;
   font-synthesis-weight: none;
   letter-spacing: -0.025em;
 }
@@ -2291,14 +2291,14 @@ dialog.modal::backdrop {
 }
 
 html[lang="ur"] body {
-  font-family: 'Noto Sans Arabic', 'IBM Plex Sans', sans-serif;
+  font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
 }
 
 html[lang="ur"] .sp-editorial-h1,
 html[lang="ur"] h1,
 html[lang="ur"] h2,
 html[lang="ur"] h3 {
-  font-family: 'Noto Sans Arabic', 'IBM Plex Sans', sans-serif;
+  font-family: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
   line-height: 1.45;
   letter-spacing: 0;
 }
