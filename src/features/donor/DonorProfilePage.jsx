@@ -75,7 +75,7 @@ export default function DonorProfilePage() {
             <div className="sp-inline-wrap sp-mt-md">
               <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Award size={12} /> Gold donor</span>} />
               <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 850+ meals saved</span>} />
-              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><Star size={12} /> 4.95 PFA rating</span>} />
+              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><Star size={12} /> 4.95 donor rating</span>} />
             </div>
           </div>
         </div>

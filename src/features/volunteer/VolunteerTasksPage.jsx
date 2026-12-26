@@ -417,7 +417,7 @@ export default function VolunteerTasksPage() {
                   </div>
 
                   <div className="flex-between">
-                    <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Verified PFA Donor</span>
+                    <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Verified Donor</span>
                     <button
                       type="button"
                       className="btn btn-primary btn-sm"

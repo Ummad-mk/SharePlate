@@ -66,7 +66,7 @@ const TESTIMONIALS = [
   },
   {
     quote:
-      'Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and PFA-aligned verification.',
+      'Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and verified handover checks.',
     name: 'Fatima Begum',
     role: 'Administrator, Edhi Foundation Shelter',
     badge: '890+ Meals Received',
@@ -175,7 +175,7 @@ export default function HomePage() {
     canonicalPath: '/',
   });
   const { currentUser } = useAuth();
-  const { donations, impact } = useDonations();
+  const { donations, impact, loading: donationsLoading } = useDonations();
   const { t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
@@ -375,7 +375,7 @@ export default function HomePage() {
                 Surplus available right now
               </h2>
               <div className="sp-surplus-meta-row">
-                <span>Real-time surplus food feed across Lahore &middot; PFA Verified &middot; Handled with care</span>
+                <span>Real-time surplus food feed across Lahore &middot; Safety Checked &middot; Handled with care</span>
                 <span className="sp-live-badge">
                   <span className="sp-live-badge-dot" aria-hidden="true" />
                   LIVE
@@ -388,9 +388,32 @@ export default function HomePage() {
           </div>
 
           <div className="sp-surplus-grid" role="region" aria-label="Available Surplus Food">
-            {availableDonations.length === 0 ? (
-              <div className="sp-muted-sm" style={{ padding: 'var(--space-md)' }}>
-                No surplus food currently posted. Check back in a few minutes.
+            {donationsLoading && availableDonations.length === 0 ? (
+              Array.from({ length: 4 }).map((_, i) => (
+                <div key={i} className="sp-surplus-skeleton" aria-hidden="true" />
+              ))
+            ) : availableDonations.length === 0 ? (
+              <div className="sp-surplus-empty">
+                {['tl', 'tr', 'bl', 'br'].map((corner) => (
+                  <MiniArchCorner key={corner} className="sp-surplus-empty-corner" corner={corner} />
+                ))}
+                <div className="sp-surplus-empty-icon" aria-hidden="true">
+                  <Utensils size={24} strokeWidth={1.7} />
+                </div>
+                <h3 className="sp-surplus-empty-title">
+                  No surplus food posted right now
+                </h3>
+                <p className="sp-surplus-empty-desc">
+                  Fresh listings from Lahore kitchens, bakeries, and event halls appear here live as soon as they are shared.
+                </p>
+                <div className="sp-surplus-empty-actions">
+                  <HeritageButton to="/donor/post-food" variant="primary" size="sm">
+                    Post surplus food
+                  </HeritageButton>
+                  <HeritageButton to="/signup?role=receiver" variant="outline" size="sm">
+                    Get shelter alerts
+                  </HeritageButton>
+                </div>
               </div>
             ) : (
               availableDonations.map((item) => (

@@ -25,14 +25,14 @@ describe('Heritage UI Motifs', () => {
         id="SP-LHR-01"
         status="in_transit"
         headerRight={<BilingualStamp area="Gulberg III" />}
-        footer={<MuhrSeal label="PFA Verified" />}
+        footer={<MuhrSeal label="Verified Handover" />}
       >
         <span>40 servings</span>
       </DispatchChit>
     );
     expect(screen.getByText('SP-LHR-01')).toBeInTheDocument();
     expect(screen.getByText('Gulberg III')).toBeInTheDocument();
-    expect(screen.getByText('PFA Verified')).toBeInTheDocument();
+    expect(screen.getByText('Verified Handover')).toBeInTheDocument();
   });
 
   it('renders structural motifs without errors', () => {

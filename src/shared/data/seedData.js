@@ -13,7 +13,7 @@ export const DEFAULT_USERS = {
     role: 'donor',
     avatar: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=200&q=80',
     verified: true,
-    badges: ['PFA A-Grade Certified', 'Lahore Food Hero', 'Gold Donor']
+    badges: ['Verified Food Donor', 'Lahore Food Hero', 'Gold Donor']
   },
   receiver: {
     name: 'Fatima Begum & Team',

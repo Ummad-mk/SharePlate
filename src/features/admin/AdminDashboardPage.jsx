@@ -245,7 +245,7 @@ export default function AdminDashboardPage() {
       render: (d) => (
         <div>
           <div>{d.donor?.name || 'Local kitchen'}</div>
-          <StatusPill status="claimed" label="Verified PFA" showDot={false} />
+          <StatusPill status="claimed" label="Verified donor" showDot={false} />
         </div>
       ),
     },

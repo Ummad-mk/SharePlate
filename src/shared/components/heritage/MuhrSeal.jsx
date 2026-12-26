@@ -3,7 +3,7 @@ import React from 'react';
 export function MuhrSeal({
   size = 18,
   variant = 'lapis',
-  label = 'PFA Verified',
+  label = 'Verified Handover',
   className = '',
 }) {
   return (

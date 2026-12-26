@@ -1200,6 +1200,121 @@
   }
 }
 
+.sp-surplus-empty {
+  grid-column: 1 / -1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+  padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem);
+  background: #FBF9F5;
+  border: 1px solid #DDD2C0;
+  border-radius: 16px;
+  box-shadow: 0 6px 24px rgba(11, 59, 46, 0.05);
+}
+
+.sp-surplus-empty-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  pointer-events: none;
+  opacity: 0.78;
+}
+
+.sp-surplus-empty-corner--tl {
+  top: 8px;
+  inset-inline-start: 8px;
+}
+
+.sp-surplus-empty-corner--tr {
+  top: 8px;
+  inset-inline-end: 8px;
+  transform: scaleX(-1);
+}
+
+.sp-surplus-empty-corner--bl {
+  bottom: 8px;
+  inset-inline-start: 8px;
+  transform: scaleY(-1);
+}
+
+.sp-surplus-empty-corner--br {
+  bottom: 8px;
+  inset-inline-end: 8px;
+  transform: scale(-1);
+}
+
+.sp-surplus-empty-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #E8F1EE;
+  color: #0B3B2E;
+  border: 1px solid #C8DDD6;
+  margin-bottom: 0.25rem;
+}
+
+.sp-surplus-empty-title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 500;
+  color: #0B3B2E;
+  line-height: 1.25;
+}
+
+.sp-surplus-empty-desc {
+  margin: 0;
+  max-width: 50ch;
+  font-size: 0.925rem;
+  line-height: 1.55;
+  color: #4A5D57;
+}
+
+.sp-surplus-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.6rem;
+}
+
+.sp-surplus-skeleton {
+  height: 290px;
+  border-radius: 14px;
+  border: 1px solid rgba(11, 59, 46, 0.08);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.55) 25%, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0.55) 75%);
+  background-size: 200% 100%;
+  animation: spSurplusShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes spSurplusShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-surplus-skeleton {
+    animation: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sp-surplus-empty-actions {
+    width: 100%;
+  }
+
+  .sp-surplus-empty-actions .sp-hb {
+    flex: 1 1 auto;
+  }
+}
+
 .sp-hd-card {
   position: relative;
   display: flex;

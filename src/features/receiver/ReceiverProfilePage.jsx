@@ -67,7 +67,7 @@ export default function ReceiverProfilePage() {
             <div className="sp-inline-wrap sp-mt-md">
               <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Users size={12} /> {capacity} residents capacity</span>} />
               <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 3,450 meals received</span>} />
-              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><ShieldCheck size={12} /> PFA inspected pantry</span>} />
+              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><ShieldCheck size={12} /> Safety-checked pantry</span>} />
             </div>
           </div>
         </div>
