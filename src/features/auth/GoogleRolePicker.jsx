@@ -1,13 +1,14 @@
 import { useState } from 'react';
-import { Building2, Check, Utensils } from 'lucide-react';
+import { Bike, Building2, Check, Utensils } from 'lucide-react';
 import { HeritageButton } from '@/shared/components/heritage';
 
 /**
  * Shown after Google authentication when the user does not have an account yet
- * and has not explicitly chosen a role (Food Donor vs. Volunteer / NGO).
+ * and has not explicitly chosen a role (Food Donor, NGO/Shelter, or Volunteer Rider).
  */
 export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
-  const [selectedRole, setSelectedRole] = useState('');
+  const [accountType, setAccountType] = useState('');
+  const backendRole = accountType === 'donor' ? 'donor' : accountType ? 'volunteer' : '';
 
   return (
     <div className="sp-auth-role-step" role="region" aria-label="Choose your account type">
@@ -21,12 +22,12 @@ export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
         </p>
       </div>
 
-      <div className="sp-auth-role-grid" style={{ marginBottom: 'var(--space-4)' }}>
+      <div className="sp-auth-role-grid sp-auth-role-grid--3" style={{ marginBottom: 'var(--space-4)' }}>
         <button
           type="button"
           className="sp-role-card"
-          aria-pressed={selectedRole === 'donor'}
-          onClick={() => setSelectedRole('donor')}
+          aria-pressed={accountType === 'donor'}
+          onClick={() => setAccountType('donor')}
           disabled={submitting}
         >
           <span className="sp-role-card-icon" aria-hidden="true">
@@ -34,9 +35,9 @@ export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
           </span>
           <span className="sp-role-card-copy">
             <strong className="sp-role-card-title">Food Donor</strong>
-            <span className="sp-role-card-sub">Kitchens, halls &amp; bakeries</span>
+            <span className="sp-role-card-sub">Kitchens &amp; halls</span>
           </span>
-          {selectedRole === 'donor' ? (
+          {accountType === 'donor' ? (
             <span className="sp-role-card-check" aria-hidden="true">
               <Check size={12} strokeWidth={2.5} />
             </span>
@@ -46,18 +47,39 @@ export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
         <button
           type="button"
           className="sp-role-card"
-          aria-pressed={selectedRole === 'volunteer'}
-          onClick={() => setSelectedRole('volunteer')}
+          aria-pressed={accountType === 'shelter'}
+          onClick={() => setAccountType('shelter')}
           disabled={submitting}
         >
           <span className="sp-role-card-icon" aria-hidden="true">
             <Building2 size={16} strokeWidth={1.85} />
           </span>
           <span className="sp-role-card-copy">
-            <strong className="sp-role-card-title">Volunteer / NGO</strong>
-            <span className="sp-role-card-sub">Shelters &amp; rescue riders</span>
+            <strong className="sp-role-card-title">NGO / Shelter</strong>
+            <span className="sp-role-card-sub">Claim free meals</span>
           </span>
-          {selectedRole === 'volunteer' ? (
+          {accountType === 'shelter' ? (
+            <span className="sp-role-card-check" aria-hidden="true">
+              <Check size={12} strokeWidth={2.5} />
+            </span>
+          ) : null}
+        </button>
+
+        <button
+          type="button"
+          className="sp-role-card"
+          aria-pressed={accountType === 'rider'}
+          onClick={() => setAccountType('rider')}
+          disabled={submitting}
+        >
+          <span className="sp-role-card-icon" aria-hidden="true">
+            <Bike size={16} strokeWidth={1.85} />
+          </span>
+          <span className="sp-role-card-copy">
+            <strong className="sp-role-card-title">Volunteer Rider</strong>
+            <span className="sp-role-card-sub">Pick up &amp; deliver</span>
+          </span>
+          {accountType === 'rider' ? (
             <span className="sp-role-card-check" aria-hidden="true">
               <Check size={12} strokeWidth={2.5} />
             </span>
@@ -70,16 +92,18 @@ export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
         variant="primary"
         size="md"
         fullWidth
-        disabled={!selectedRole || submitting}
-        onClick={() => onConfirm(selectedRole)}
+        disabled={!backendRole || submitting}
+        onClick={() => onConfirm(backendRole)}
       >
         {submitting
           ? 'Creating account...'
-          : selectedRole === 'donor'
+          : accountType === 'donor'
             ? 'Continue as Food Donor'
-            : selectedRole === 'volunteer'
-              ? 'Continue as Volunteer / NGO'
-              : 'Select a role to continue'}
+            : accountType === 'shelter'
+              ? 'Continue as NGO / Shelter'
+              : accountType === 'rider'
+                ? 'Continue as Volunteer Rider'
+                : 'Select a role to continue'}
       </HeritageButton>
 
       <div style={{ marginTop: 'var(--space-3)', textAlign: 'center' }}>

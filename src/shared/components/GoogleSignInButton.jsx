@@ -4,6 +4,9 @@ import { getApiErrorMessage } from '@/shared/api';
 const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
 const GSI_SCRIPT_ID = 'google-gsi-client';
 
+let gsiInitialized = false;
+let activeHandlers = { onCredential: null, onError: null };
+
 function loadGoogleScript() {
   return new Promise((resolve, reject) => {
     if (window.google?.accounts?.id) return resolve();
@@ -24,6 +27,25 @@ function loadGoogleScript() {
   });
 }
 
+function ensureGsiInitialized() {
+  if (gsiInitialized || !window.google?.accounts?.id) return;
+  window.google.accounts.id.initialize({
+    client_id: GOOGLE_CLIENT_ID,
+    callback: async (response) => {
+      if (!response?.credential) {
+        activeHandlers.onError?.('Google did not return a valid credential.');
+        return;
+      }
+      try {
+        await activeHandlers.onCredential?.(response.credential);
+      } catch (err) {
+        activeHandlers.onError?.(getApiErrorMessage(err, 'Google sign-in failed. Please try again.'));
+      }
+    },
+  });
+  gsiInitialized = true;
+}
+
 function GoogleMark() {
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -37,7 +59,8 @@ function GoogleMark() {
 
 /**
  * Renders Google Identity Services "Continue with Google" button.
- * Requires VITE_GOOGLE_CLIENT_ID in Vercel and GOOGLE_CLIENT_ID on Render.
+ * Initializes GIS once per session and routes credentials through refs so
+ * typing in parent forms never reloads the iframe.
  */
 export function GoogleSignInButton({
   text = 'continue_with',
@@ -46,7 +69,17 @@ export function GoogleSignInButton({
   disabled = false,
 }) {
   const containerRef = useRef(null);
+  const onCredentialRef = useRef(onCredential);
+  const onErrorRef = useRef(onError);
   const [ready, setReady] = useState(false);
+
+  onCredentialRef.current = onCredential;
+  onErrorRef.current = onError;
+
+  useEffect(() => {
+    activeHandlers.onCredential = (cred) => onCredentialRef.current?.(cred);
+    activeHandlers.onError = (msg) => onErrorRef.current?.(msg);
+  });
 
   useEffect(() => {
     if (!GOOGLE_CLIENT_ID) return undefined;
@@ -55,20 +88,7 @@ export function GoogleSignInButton({
     loadGoogleScript()
       .then(() => {
         if (cancelled || !window.google?.accounts?.id || !containerRef.current) return;
-        window.google.accounts.id.initialize({
-          client_id: GOOGLE_CLIENT_ID,
-          callback: async (response) => {
-            if (!response?.credential) {
-              onError?.('Google did not return a valid credential.');
-              return;
-            }
-            try {
-              await onCredential?.(response.credential);
-            } catch (err) {
-              onError?.(getApiErrorMessage(err, 'Google sign-in failed. Please try again.'));
-            }
-          },
-        });
+        ensureGsiInitialized();
         containerRef.current.innerHTML = '';
         const maxWidth = containerRef.current.parentElement?.clientWidth || 340;
         try {
@@ -85,13 +105,13 @@ export function GoogleSignInButton({
         }
       })
       .catch(() => {
-        if (!cancelled) onError?.('Could not load Google sign-in. Check your connection.');
+        if (!cancelled) onErrorRef.current?.('Could not load Google sign-in. Check your connection.');
       });
 
     return () => {
       cancelled = true;
     };
-  }, [text, onCredential, onError]);
+  }, [text]);
 
   if (!GOOGLE_CLIENT_ID) {
     return (

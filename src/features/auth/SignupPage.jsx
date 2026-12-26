@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Building2, Check, Eye, EyeOff, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Bike, Building2, Check, Eye, EyeOff, MapPin, Navigation, UserPlus, Utensils } from 'lucide-react';
 import { useAuth, useToast } from '@/shared/context';
 import { getApiErrorMessage } from '@/shared/api';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
@@ -25,9 +25,25 @@ export default function SignupPage() {
   const { toast } = useToast();
   const { coords, setCoords, loading: locating, locate } = useGeolocation();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawRedirect = searchParams.get('redirect');
+  const redirectTarget =
+    rawRedirect && /^\/(?!\/|\\)/.test(rawRedirect) ? rawRedirect : null;
+  const rawRole = (searchParams.get('role') || '').toLowerCase();
+  const initialAccountType =
+    rawRole === 'donor' || redirectTarget?.startsWith('/donor')
+      ? 'donor'
+      : rawRole === 'receiver' || rawRole === 'shelter' || rawRole === 'ngo' || redirectTarget?.startsWith('/receiver')
+        ? 'shelter'
+        : 'rider';
+  const roleExplicitlyProvided = Boolean(rawRole) || Boolean(redirectTarget);
+  const loginTo = redirectTarget
+    ? `/login?redirect=${encodeURIComponent(redirectTarget)}`
+    : '/login';
 
-  const [role, setRole] = useState('volunteer');
-  const [rolePicked, setRolePicked] = useState(false);
+  const [accountType, setAccountType] = useState(initialAccountType);
+  const role = accountType === 'donor' ? 'donor' : 'volunteer';
+  const [rolePicked, setRolePicked] = useState(roleExplicitlyProvided);
   const [pendingGoogle, setPendingGoogle] = useState(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -36,6 +52,9 @@ export default function SignupPage() {
   const [phone, setPhone] = useState('');
   const [orgName, setOrgName] = useState('');
   const [areaQuery, setAreaQuery] = useState('Gulberg III');
+  const [resolvedArea, setResolvedArea] = useState('Gulberg III');
+  const [coordsConfirmed, setCoordsConfirmed] = useState(true);
+  const [locationError, setLocationError] = useState('');
   const [radiusKm, setRadiusKm] = useState(5);
   const [submitting, setSubmitting] = useState(false);
   const [acceptTerms, setAcceptTerms] = useState(false);
@@ -45,23 +64,41 @@ export default function SignupPage() {
   const currentStep = name.trim() && email.trim() && password.length >= 8 ? 1 : 0;
 
   const handleUseLocation = async () => {
+    setLocationError('');
     const pos = await locate();
     if (pos) {
+      setResolvedArea('GPS location');
+      setAreaQuery('GPS location');
+      setCoordsConfirmed(true);
       toast('Base location updated from GPS.', 'success', 2500);
     } else {
+      setLocationError('Location permission denied. Search and confirm your Lahore neighborhood below.');
       toast('Location denied. Search your neighborhood below.', 'warning', 3000);
     }
   };
 
   const handleAreaLookup = async (query = areaQuery) => {
+    const clean = (query || '').trim();
     setAreaQuery(query);
-    const res = await geocodeLahoreArea(query);
+    if (!clean) {
+      setCoordsConfirmed(false);
+      setLocationError('Enter a Lahore neighborhood (e.g. Gulberg III, Model Town, DHA, or Johar Town).');
+      return;
+    }
+    setLocationError('');
+    const res = await geocodeLahoreArea(clean);
     if (res) {
       setCoords({ lat: res.lat, lng: res.lng });
-      const shortLabel = query.trim() || res.displayName.split(',')[0];
+      const shortLabel = clean || res.displayName.split(',')[0];
+      setResolvedArea(shortLabel);
+      setCoordsConfirmed(true);
       toast(`Location set to ${shortLabel}`, 'info', 2500);
     } else {
-      toast('Area not found in Lahore. Try Gulberg, DHA, or Model Town.', 'warning', 2500);
+      setCoordsConfirmed(false);
+      setLocationError(
+        `Could not find "${clean}" in Lahore. Choose a quick neighborhood chip or enter a valid Lahore area.`
+      );
+      toast('Area not found in Lahore. Try Gulberg, DHA, or Model Town.', 'warning', 3000);
     }
   };
 
@@ -78,7 +115,7 @@ export default function SignupPage() {
       setPendingGoogle(null);
       const { redirectPath, user } = result;
       toast(`Welcome to SharePlate, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 3000);
-      navigate(redirectPath, { replace: true });
+      navigate(redirectTarget || redirectPath, { replace: true });
     } catch (err) {
       setError(getApiErrorMessage(err, 'Google sign-up failed.'));
     } finally {
@@ -90,6 +127,14 @@ export default function SignupPage() {
     e.preventDefault();
     if (!name.trim() || !email.trim() || password.length < 8) {
       toast('Enter your name, email, and a password of at least 8 characters.', 'danger', 3000);
+      return;
+    }
+    if (!coordsConfirmed) {
+      setShowLocationDetails(true);
+      setLocationError(
+        locationError || 'Please select or verify a valid Lahore neighborhood before creating your account.'
+      );
+      setError('Please confirm a valid Lahore neighborhood to continue.');
       return;
     }
     if (!acceptTerms) {
@@ -117,7 +162,7 @@ export default function SignupPage() {
         navigate('/verify-email', { replace: true });
       } else {
         toast('Account created. Welcome to SharePlate.', 'success', 3000);
-        navigate(redirectPath, { replace: true });
+        navigate(redirectTarget || redirectPath, { replace: true });
       }
     } catch (err) {
       setError(getApiErrorMessage(err, 'Could not create your account. Please try again.'));
@@ -128,7 +173,7 @@ export default function SignupPage() {
 
   return (
     <AuthLayout
-      backTo="/login"
+      backTo={loginTo}
       backLabel="Sign in"
       maxWidth="590px"
       asideTitle="Turn evening surplus into neighborhood nourishment."
@@ -137,11 +182,11 @@ export default function SignupPage() {
       <div className="sp-auth-head">
         <h1 className="sp-auth-title">Join SharePlate</h1>
         <p className="sp-auth-subtitle">
-          Register as a food donor or a verified shelter / rescue volunteer.
+          Register as a food donor, NGO/shelter, or volunteer rescue rider.
         </p>
 
         <div className="sp-auth-mode-tabs" role="navigation" aria-label="Authentication mode">
-          <Link to="/login" className="sp-auth-mode-tab">
+          <Link to={loginTo} className="sp-auth-mode-tab">
             Sign in
           </Link>
           <span className="sp-auth-mode-tab is-active" aria-current="page">
@@ -155,7 +200,7 @@ export default function SignupPage() {
           profile={pendingGoogle.profile}
           submitting={submitting}
           onConfirm={(selectedRole) => {
-            setRole(selectedRole);
+            setAccountType(selectedRole === 'donor' ? 'donor' : 'shelter');
             setRolePicked(true);
             handleGoogleCredential(pendingGoogle.idToken, selectedRole);
           }}
@@ -167,13 +212,13 @@ export default function SignupPage() {
       ) : (
       <form onSubmit={handleSubmit} className="sp-auth-form">
         <Field label="I want to join as">
-          <div className="sp-auth-role-grid">
+          <div className="sp-auth-role-grid sp-auth-role-grid--3">
             <button
               type="button"
               className="sp-role-card"
-              aria-pressed={role === 'donor'}
+              aria-pressed={accountType === 'donor'}
               onClick={() => {
-                setRole('donor');
+                setAccountType('donor');
                 setRolePicked(true);
               }}
             >
@@ -182,9 +227,9 @@ export default function SignupPage() {
               </span>
               <span className="sp-role-card-copy">
                 <strong className="sp-role-card-title">Food Donor</strong>
-                <span className="sp-role-card-sub">Kitchens, halls &amp; bakeries</span>
+                <span className="sp-role-card-sub">Kitchens &amp; halls</span>
               </span>
-              {role === 'donor' ? (
+              {accountType === 'donor' ? (
                 <span className="sp-role-card-check" aria-hidden="true">
                   <Check size={12} strokeWidth={2.5} />
                 </span>
@@ -194,9 +239,9 @@ export default function SignupPage() {
             <button
               type="button"
               className="sp-role-card"
-              aria-pressed={role === 'volunteer'}
+              aria-pressed={accountType === 'shelter'}
               onClick={() => {
-                setRole('volunteer');
+                setAccountType('shelter');
                 setRolePicked(true);
               }}
             >
@@ -204,16 +249,44 @@ export default function SignupPage() {
                 <Building2 size={16} strokeWidth={1.85} />
               </span>
               <span className="sp-role-card-copy">
-                <strong className="sp-role-card-title">Volunteer / NGO</strong>
-                <span className="sp-role-card-sub">Shelters &amp; rescue riders</span>
+                <strong className="sp-role-card-title">NGO / Shelter</strong>
+                <span className="sp-role-card-sub">Claim free meals</span>
               </span>
-              {role === 'volunteer' ? (
+              {accountType === 'shelter' ? (
+                <span className="sp-role-card-check" aria-hidden="true">
+                  <Check size={12} strokeWidth={2.5} />
+                </span>
+              ) : null}
+            </button>
+
+            <button
+              type="button"
+              className="sp-role-card"
+              aria-pressed={accountType === 'rider'}
+              onClick={() => {
+                setAccountType('rider');
+                setRolePicked(true);
+              }}
+            >
+              <span className="sp-role-card-icon" aria-hidden="true">
+                <Bike size={16} strokeWidth={1.85} />
+              </span>
+              <span className="sp-role-card-copy">
+                <strong className="sp-role-card-title">Volunteer Rider</strong>
+                <span className="sp-role-card-sub">Pick up &amp; deliver</span>
+              </span>
+              {accountType === 'rider' ? (
                 <span className="sp-role-card-check" aria-hidden="true">
                   <Check size={12} strokeWidth={2.5} />
                 </span>
               ) : null}
             </button>
           </div>
+          {accountType !== 'donor' ? (
+            <p className="sp-muted-xs" style={{ marginTop: '6px' }}>
+              NGOs and volunteer riders share the Rescue Portal after admin verification — you can claim meals or accept deliveries anytime.
+            </p>
+          ) : null}
         </Field>
 
         <div className="sp-auth-two-col">
@@ -245,7 +318,13 @@ export default function SignupPage() {
         </div>
 
         <Field
-          label={role === 'donor' ? 'Kitchen / Organization name' : 'Shelter / NGO name (optional)'}
+          label={
+            accountType === 'donor'
+              ? 'Kitchen / Organization name'
+              : accountType === 'shelter'
+                ? 'Shelter / NGO name'
+                : 'Group / University (optional)'
+          }
           htmlFor="signup-org"
         >
           <Input
@@ -254,7 +333,13 @@ export default function SignupPage() {
             type="text"
             autoComplete="organization"
             enterKeyHint="next"
-            placeholder={role === 'donor' ? 'e.g. Nishat Banquets' : 'e.g. Edhi Foundation'}
+            placeholder={
+              accountType === 'donor'
+                ? 'e.g. Nishat Banquets'
+                : accountType === 'shelter'
+                  ? 'e.g. Edhi Foundation'
+                  : 'e.g. UET Lahore'
+            }
             value={orgName}
             onChange={(e) => setOrgName(e.target.value)}
           />
@@ -307,7 +392,9 @@ export default function SignupPage() {
           <div className="sp-auth-location-head">
             <span className="sp-auth-location-title">
               <MapPin size={15} strokeWidth={1.9} aria-hidden="true" />
-              <span>Neighborhood ({areaQuery})</span>
+              <span>
+                Neighborhood ({coordsConfirmed ? resolvedArea : 'Unverified'})
+              </span>
             </span>
             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
               <Button
@@ -335,7 +422,7 @@ export default function SignupPage() {
             {QUICK_AREAS.map((area) => (
               <Chip
                 key={area}
-                active={areaQuery === area}
+                active={coordsConfirmed && resolvedArea === area}
                 onClick={() => handleAreaLookup(area)}
               >
                 {area}
@@ -349,16 +436,37 @@ export default function SignupPage() {
                 <Input
                   type="text"
                   aria-label="Search Lahore neighborhood"
+                  aria-invalid={Boolean(locationError)}
                   enterKeyHint="search"
                   placeholder="Search Lahore neighborhood (e.g. Gulberg, DHA)"
                   value={areaQuery}
-                  onChange={(e) => setAreaQuery(e.target.value)}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setAreaQuery(next);
+                    setLocationError('');
+                    if (next.trim().toLowerCase() !== resolvedArea.toLowerCase()) {
+                      setCoordsConfirmed(false);
+                    } else {
+                      setCoordsConfirmed(true);
+                    }
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleAreaLookup(areaQuery);
+                    }
+                  }}
                 />
                 <Button type="button" variant="outline" size="sm" onClick={() => handleAreaLookup(areaQuery)}>
                   <MapPin size={13} strokeWidth={1.7} />
                   <span>Set</span>
                 </Button>
               </div>
+              {locationError ? (
+                <div className="sp-auth-alert" role="alert" style={{ marginTop: '8px' }}>
+                  {locationError}
+                </div>
+              ) : null}
 
               <div className="sp-auth-coords-row">
                 <span className="sp-muted-xs tabular-nums">

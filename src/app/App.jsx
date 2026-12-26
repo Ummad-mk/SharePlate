@@ -109,15 +109,13 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
   return (
     <ErrorBoundary>
       <ScrollToTop />
       <ToastContainer />
       <NetworkStatusBanner />
       <Suspense fallback={<PageFallback />}>
-        <div key={pathname} className="sp-route-enter">
-          <Routes>
+        <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/impact" element={<ImpactPage />} />
@@ -238,8 +236,7 @@ export default function App() {
 
           <Route path="/error" element={<ServerErrorPage />} />
           <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </div>
+        </Routes>
       </Suspense>
     </ErrorBoundary>
   );

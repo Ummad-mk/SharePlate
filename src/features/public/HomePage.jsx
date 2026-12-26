@@ -61,7 +61,7 @@ const TESTIMONIALS = [
       'At the end of every grand wedding, the heartbreak used to be throwing out 60 to 80 untouched buffet dishes. With SharePlate\'s wedding mode, volunteers arrive before midnight and feed 120 children nearby.',
     name: 'Mian Tariq Rahman',
     role: 'General Manager, Nishat Banquet Complex',
-    badge: '1,240+ Meals Shared',
+    badge: 'Partner Kitchen · Illustrative',
     hub: 'Verified Donor · Gulberg III Hub',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
@@ -71,7 +71,7 @@ const TESTIMONIALS = [
       'Our shelter houses 45 elders and 30 children. SharePlate provides consistent nutritious, freshly cooked meals with total dignity and verified handover checks.',
     name: 'Fatima Begum',
     role: 'Administrator, Edhi Foundation Shelter',
-    badge: '890+ Meals Received',
+    badge: 'Partner Shelter · Illustrative',
     hub: 'Verified Shelter · Model Town Hub',
     avatar:
       'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
@@ -81,7 +81,7 @@ const TESTIMONIALS = [
       'I deliver on my motorbike after evening classes at UET Lahore. Doing two food rescues a night takes less than an hour and warms dozens of homes.',
     name: 'Hamza Malik',
     role: 'Volunteer Rescuer, UET Lahore',
-    badge: '240+ Meals Rescued',
+    badge: 'Volunteer Rider · Illustrative',
     hub: 'Verified Rider · Mughalpura & Walled City Hub',
     avatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
@@ -190,7 +190,8 @@ export default function HomePage() {
     partnerNGOs: 0,
   });
   const impactRef = useRef(null);
-  const animatedRef = useRef(false);
+  const inViewRef = useRef(false);
+  const animatedSigRef = useRef('');
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -202,44 +203,58 @@ export default function HomePage() {
 
   useEffect(() => {
     const el = impactRef.current;
-    if (!el) return;
+    if (!el) return undefined;
+
+    const targets = {
+      mealsSaved: impact.mealsSaved ?? 0,
+      kgDiverted: impact.kgDiverted ?? 0,
+      activeDonors: impact.activeDonors ?? 0,
+      partnerNGOs: impact.partnerNGOs ?? 0,
+    };
+    const sig = `${targets.mealsSaved}:${targets.kgDiverted}:${targets.activeDonors}:${targets.partnerNGOs}`;
+    let rafId = null;
 
     const animate = () => {
-      const duration = 1600;
+      if (animatedSigRef.current === sig) return;
+      animatedSigRef.current = sig;
+      const duration = 1200;
       const start = performance.now();
-      const targets = {
-        mealsSaved: impact.mealsSaved ?? 0,
-        kgDiverted: impact.kgDiverted ?? 0,
-        activeDonors: impact.activeDonors ?? 0,
-        partnerNGOs: impact.partnerNGOs ?? 0,
-      };
 
       const step = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
         setCounts({
-          mealsSaved: Math.floor(eased * targets.mealsSaved),
-          kgDiverted: Math.floor(eased * targets.kgDiverted),
-          activeDonors: Math.floor(eased * targets.activeDonors),
-          partnerNGOs: Math.floor(eased * targets.partnerNGOs),
+          mealsSaved: Math.round(eased * targets.mealsSaved),
+          kgDiverted: Math.round(eased * targets.kgDiverted),
+          activeDonors: Math.round(eased * targets.activeDonors),
+          partnerNGOs: Math.round(eased * targets.partnerNGOs),
         });
-        if (progress < 1) requestAnimationFrame(step);
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        }
       };
 
-      requestAnimationFrame(step);
+      rafId = requestAnimationFrame(step);
     };
+
+    if (inViewRef.current) {
+      animate();
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !animatedRef.current) {
-          animatedRef.current = true;
+        if (entries[0]?.isIntersecting) {
+          inViewRef.current = true;
           animate();
         }
       },
       { threshold: 0.25 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [impact]);
 
   return (
@@ -615,7 +630,7 @@ export default function HomePage() {
             />
             <ImpactCartouche
               value={counts.partnerNGOs.toLocaleString()}
-              label="Verified partner NGOs"
+              label="Verified NGOs & riders"
               leftIcon={<ImpactArchwayIcon size={18} />}
               rightIcon={<Handshake size={16} strokeWidth={1.6} color="#F2C97D" />}
             />
@@ -712,7 +727,7 @@ export default function HomePage() {
               Stories of hope
             </h2>
             <p className="sp-how-subtitle">
-              Real moments of dignity, kindness, and nourishment across our Lahore network.
+              Illustrative pilot stories showing how donors, shelters, and riders collaborate across Lahore.
             </p>
           </div>
 

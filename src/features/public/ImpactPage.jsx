@@ -78,8 +78,8 @@ export default function ImpactPage() {
             <Stat
               icon={<Handshake size={20} strokeWidth={1.6} />}
               tone="indigo"
-              value={`${impact.partnerNGOs || 0} NGOs`}
-              label="Active partner shelters"
+              value={`${impact.partnerNGOs || 0}`}
+              label="Verified NGOs & riders"
             />
           </StatGrid>
 

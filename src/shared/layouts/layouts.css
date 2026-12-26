@@ -518,6 +518,12 @@
   }
 }
 
+@media (min-width: 560px) {
+  .sp-auth-role-grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 .sp-role-card {
   position: relative;
   display: flex;

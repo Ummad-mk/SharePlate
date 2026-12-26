@@ -28,6 +28,20 @@ export default function LoginPage() {
   const rawRedirect = searchParams.get('redirect');
   const redirectTarget =
     rawRedirect && /^\/(?!\/|\\)/.test(rawRedirect) ? rawRedirect : null;
+  const rawRoleParam = searchParams.get('role');
+  const inferredRole =
+    rawRoleParam ||
+    (redirectTarget?.startsWith('/donor')
+      ? 'donor'
+      : redirectTarget?.startsWith('/receiver')
+        ? 'receiver'
+        : redirectTarget?.startsWith('/volunteer')
+          ? 'volunteer'
+          : null);
+  const signupParams = new URLSearchParams();
+  if (redirectTarget) signupParams.set('redirect', redirectTarget);
+  if (inferredRole) signupParams.set('role', inferredRole);
+  const signupTo = signupParams.toString() ? `/signup?${signupParams.toString()}` : '/signup';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -121,7 +135,7 @@ export default function LoginPage() {
           <span className="sp-auth-mode-tab is-active" aria-current="page">
             Sign in
           </span>
-          <Link to="/signup" className="sp-auth-mode-tab">
+          <Link to={signupTo} className="sp-auth-mode-tab">
             Create account
           </Link>
         </div>
@@ -226,7 +240,7 @@ export default function LoginPage() {
 
       <p className="sp-auth-footer-note">
         New to SharePlate?{' '}
-        <Link to="/signup" className="sp-auth-inline-link">
+        <Link to={signupTo} className="sp-auth-inline-link">
           Create an account
         </Link>
       </p>

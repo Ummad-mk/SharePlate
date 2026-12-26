@@ -48,7 +48,7 @@ export default function PublicLayout({ children }) {
       <a href="#main-content" className="sr-only">
         Skip to main content
       </a>
-      <main id="main-content">{children}</main>
+      <main id="main-content" key={pathname} className="sp-route-enter">{children}</main>
 
       <footer className={`site-footer sp-heritage-footer${isHome ? ' sp-heritage-footer--home' : ''}`}>
         <KashiFrieze className="sp-kashi-frieze--footer-home" />
