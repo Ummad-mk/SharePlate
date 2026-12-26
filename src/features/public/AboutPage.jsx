@@ -104,11 +104,11 @@ export default function AboutPage() {
                 Hunger is not a scarcity problem—it is a logistics and compassion problem. SharePlate connects Lahore’s restaurants, bakeries, and wedding halls with verified shelters and volunteer riders in minutes.
               </p>
               <div className="sp-inline-wrap sp-mt-md">
-                <Link to="/signup">
-                  <Button variant="primary">Join SharePlate</Button>
+                <Link to="/signup" className="sp-btn sp-btn--primary sp-btn--md">
+                  Join SharePlate
                 </Link>
-                <Link to="/how-it-works">
-                  <Button variant="outline">How it works</Button>
+                <Link to="/how-it-works" className="sp-btn sp-btn--outline sp-btn--md">
+                  How it works
                 </Link>
               </div>
             </div>

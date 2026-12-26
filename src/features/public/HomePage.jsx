@@ -61,7 +61,7 @@ const TESTIMONIALS = [
     badge: '1,240+ Meals Shared',
     hub: 'Verified Donor · Gulberg III Hub',
     avatar:
-      'https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=150&q=80',
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
   },
   {
     quote:

@@ -11,7 +11,7 @@ const CATEGORY_DATA = [
   { label: 'Cooked banquet meals', pct: 48, color: '#0E6B4B' },
   { label: 'Bakery and bread', pct: 22, color: '#D97706' },
   { label: 'Fresh farm produce', pct: 18, color: '#C2410C' },
-  { label: 'Packaged goods', pct: 12, color: '#2563EB' },
+  { label: 'Packaged goods', pct: 12, color: '#3D7A6E' },
 ];
 
 export function MonthlyLineChart() {

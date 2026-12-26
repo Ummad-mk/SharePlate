@@ -68,9 +68,13 @@ export default function ImpactPage() {
               <div className="flex-between sp-mb-md">
                 <h3 className="sp-chart-heading">
                   <TrendingUp size={18} strokeWidth={1.6} aria-hidden="true" />
-                  <span>Monthly meals rescued (2026)</span>
+                  <span>{impact.mealsSaved > 0 ? 'Monthly meals rescued (2026)' : 'Projected monthly meals (sample)'}</span>
                 </h3>
-                <StatusPill status="available" label="+34% MoM" showDot={false} />
+                <StatusPill
+                  status="available"
+                  label={impact.mealsSaved > 0 ? '+34% MoM' : 'Sample projection'}
+                  showDot={false}
+                />
               </div>
               <MonthlyLineChart />
             </Card>
@@ -79,7 +83,7 @@ export default function ImpactPage() {
               <div className="flex-between sp-mb-md">
                 <h3 className="sp-chart-heading">
                   <PieChart size={18} strokeWidth={1.6} aria-hidden="true" />
-                  <span>Surplus breakdown by type</span>
+                  <span>{impact.mealsSaved > 0 ? 'Surplus breakdown by type' : 'Typical surplus mix (sample)'}</span>
                 </h3>
                 <StatusPill status="delivered" label="By weight" showDot={false} />
               </div>

@@ -55,7 +55,8 @@ export default function SignupPage() {
     const res = await geocodeLahoreArea(query);
     if (res) {
       setCoords({ lat: res.lat, lng: res.lng });
-      toast(`Location set to ${res.displayName}`, 'info', 2500);
+      const shortLabel = query.trim() || res.displayName.split(',')[0];
+      toast(`Location set to ${shortLabel}`, 'info', 2500);
     } else {
       toast('Area not found in Lahore. Try Gulberg, DHA, or Model Town.', 'warning', 2500);
     }
@@ -354,6 +355,8 @@ export default function SignupPage() {
             <input
               type="checkbox"
               checked={acceptTerms}
+              required
+              aria-required="true"
               onChange={(e) => setAcceptTerms(e.target.checked)}
             />
             <span>

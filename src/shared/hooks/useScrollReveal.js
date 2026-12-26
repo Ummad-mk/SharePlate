@@ -3,7 +3,8 @@ import { useEffect } from 'react';
 /**
  * Lightweight IntersectionObserver hook that reveals elements with `[data-reveal]`
  * inside the document using Apple-style critically damped motion.
- * Immediately reveals everything if reduced motion is preferred or IO is unavailable.
+ * Immediately reveals visible/above-fold elements and falls back quickly so
+ * no card or section can ever remain stuck invisible.
  */
 export function useScrollReveal() {
   useEffect(() => {
@@ -19,6 +20,17 @@ export function useScrollReveal() {
       return undefined;
     }
 
+    const vh = window.innerHeight || 800;
+    nodes.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 1.05) {
+        el.classList.add('is-revealed');
+      }
+    });
+
+    const pending = nodes.filter((el) => !el.classList.contains('is-revealed'));
+    if (pending.length === 0) return undefined;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -28,11 +40,21 @@ export function useScrollReveal() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' }
     );
 
-    nodes.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    pending.forEach((el) => observer.observe(el));
+
+    // Safety net: ensure nothing stays hidden after navigation/layout shifts
+    const fallbackTimer = window.setTimeout(() => {
+      pending.forEach((el) => el.classList.add('is-revealed'));
+      observer.disconnect();
+    }, 600);
+
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 }
 

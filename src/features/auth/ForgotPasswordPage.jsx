@@ -2,11 +2,18 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MailCheck, Send } from 'lucide-react';
 import { authApi, getApiErrorMessage } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Field, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
 
 export default function ForgotPasswordPage() {
+  usePageMeta({
+    title: 'Forgot Password | SharePlate Lahore',
+    description: 'Request a one-time reset code to regain access to your SharePlate account.',
+    canonicalPath: '/forgot-password',
+    noIndex: true,
+  });
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -14,10 +21,19 @@ export default function ForgotPasswordPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const cleanEmail = email.trim();
+    if (!cleanEmail) {
+      setError('Please enter your email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     setError('');
     setSubmitting(true);
     try {
-      await authApi.forgotPassword(email.trim());
+      await authApi.forgotPassword(cleanEmail);
       setSent(true);
     } catch (err) {
       setError(getApiErrorMessage(err));
@@ -52,6 +68,11 @@ export default function ForgotPasswordPage() {
               Enter reset code
             </Link>
           </div>
+          <p className="sp-auth-footer-note">
+            <Link to="/login" className="sp-auth-inline-link">
+              Back to sign in
+            </Link>
+          </p>
         </div>
       ) : (
         <>

@@ -47,10 +47,19 @@ export default function LoginPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const cleanEmail = email.trim();
+    if (!cleanEmail || !password) {
+      setError('Please enter both your email address and password.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
     setError('');
     setSubmitting(true);
     try {
-      const { redirectPath, requiresVerification, user } = await loginWithApi(email.trim(), password);
+      const { redirectPath, requiresVerification, user } = await loginWithApi(cleanEmail, password);
       if (requiresVerification || user.emailVerified === false) {
         toast('Please verify your email to continue.', 'info', 3500);
         navigate('/verify-email', { replace: true });
@@ -59,7 +68,8 @@ export default function LoginPage() {
       toast(`Welcome back, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 2500);
       navigate(redirectTarget || redirectPath, { replace: true });
     } catch (err) {
-      setError(getApiErrorMessage(err, 'Could not sign you in. Check your email and password.'));
+      const raw = getApiErrorMessage(err, 'Could not sign you in. Check your email and password.');
+      setError(String(raw).replace(/^email:\s*/i, ''));
     } finally {
       setSubmitting(false);
     }
