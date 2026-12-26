@@ -856,7 +856,6 @@ export default function HomePage() {
             <svg width="16" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
               <path d="M16 7 C11 2 6 2 3 6 C2 8 4 11 7 10 C9 9 8 6 5 7" stroke="#A65E38" strokeWidth="1" strokeLinecap="round" />
             </svg>
-            <span className="sp-final-eyebrow-dot" aria-hidden="true" />
             <span>Join the Lahore food rescue movement</span>
             <svg width="16" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true" style={{ transform: 'scaleX(-1)' }}>
               <path d="M16 7 C11 2 6 2 3 6 C2 8 4 11 7 10 C9 9 8 6 5 7" stroke="#A65E38" strokeWidth="1" strokeLinecap="round" />
