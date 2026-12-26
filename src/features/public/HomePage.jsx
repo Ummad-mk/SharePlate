@@ -827,10 +827,10 @@ export default function HomePage() {
               size="md"
               icon={<Map size={16} strokeWidth={1.7} />}
             >
-              Open full interactive map
+              Open map
             </HeritageButton>
             <HeritageButton to="/flow-map" variant="outline" size="md">
-              View food flow corridors
+              Food flow map
             </HeritageButton>
           </div>
         </div>
