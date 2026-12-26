@@ -464,7 +464,184 @@ h2,
   transform: scaleX(1);
 }
 
-/* 10. Reduced-Motion Accessibility Contract */
+/* 10. Fluid Route Transitions, Heritage Hover Depth & Micro-Interactions */
+@keyframes routeSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.sp-route-enter {
+  animation: routeSettle 260ms var(--ease-out-soft) both;
+}
+
+/* Hero cartouche buttons: tactile hover lift & instant pointer-down press */
+.sp-hb--hero {
+  transition:
+    transform var(--dur-instant) var(--ease-out-soft),
+    filter var(--dur-quick) var(--ease-out-soft),
+    opacity var(--dur-quick) var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-hb--hero:hover:not(:disabled) {
+    transform: translate3d(0, -1.5px, 0);
+  }
+}
+
+.sp-hb--hero:active:not(:disabled) {
+  transform: scale(0.965);
+  transition-duration: 90ms;
+}
+
+/* Smooth glass chrome top edge & scroll separation */
+.navbar {
+  border-bottom-color: color-mix(in srgb, var(--border-subtle, #DDD2C0) 70%, transparent);
+  transition:
+    background-color var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-standard) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft);
+}
+
+/* Smooth hover lift & optical image zoom across heritage cards (fine pointer only) */
+.sp-hd-card,
+.sp-how-card,
+.sp-role-portal-card,
+.sp-ornate-card,
+.sp-cartouche,
+.sp-surplus-empty,
+.sp-dispatch-row {
+  transition:
+    transform var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-standard) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft),
+    background-color var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-hd-card img,
+.sp-how-card img,
+.sp-role-portal-card img,
+.sp-dispatch-row img {
+  transition: transform 520ms var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-hd-card:hover,
+  .sp-how-card:hover,
+  .sp-role-portal-card:hover,
+  .sp-ornate-card:hover,
+  .sp-surplus-empty:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .sp-cartouche:hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .sp-dispatch-row:hover {
+    transform: translate3d(2px, 0, 0);
+  }
+
+  .sp-hd-card:hover img,
+  .sp-how-card:hover img,
+  .sp-role-portal-card:hover img,
+  .sp-dispatch-row:hover img {
+    transform: scale(1.035);
+  }
+
+  .sp-story-arrow:hover {
+    transform: scale(1.06);
+  }
+
+  .sp-story-dot:hover:not(.active) {
+    transform: scale(1.2);
+  }
+}
+
+.sp-dispatch-row:active {
+  transform: scale(0.988);
+  transition-duration: 90ms;
+}
+
+/* Smoother testimonial slide glide */
+.sp-story-track {
+  transition: transform 520ms var(--ease-out-soft);
+}
+
+.sp-story-arrow {
+  transition:
+    transform var(--dur-instant) var(--ease-out-soft),
+    background-color var(--dur-quick) var(--ease-out-soft),
+    border-color var(--dur-quick) var(--ease-out-soft),
+    color var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-story-arrow:active {
+  transform: scale(0.92);
+}
+
+/* Gentle entrance for empty surplus state card */
+.sp-surplus-empty {
+  animation: itemReveal 400ms var(--ease-out-soft) both;
+}
+
+/* Smooth focus transitions on form controls & range sliders */
+input,
+select,
+textarea {
+  transition:
+    border-color var(--dur-quick) var(--ease-out-soft),
+    box-shadow var(--dur-quick) var(--ease-out-soft),
+    background-color var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-calc-slider::-webkit-slider-thumb {
+  transition: transform var(--dur-instant) var(--ease-out-soft), box-shadow var(--dur-quick) var(--ease-out-soft);
+}
+
+.sp-calc-slider:active::-webkit-slider-thumb {
+  transform: scale(1.16);
+}
+
+/* Momentum scrolling for horizontal mobile card carousels */
+@media (max-width: 959px) {
+  .sp-roles-grid,
+  .sp-how-grid {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Smooth Jali divider & timeline pills */
+.sp-how-timeline-pill {
+  transition: transform var(--dur-quick) var(--ease-out-soft), box-shadow var(--dur-quick) var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-how-timeline-pill:hover {
+    transform: translate3d(0, -1px, 0);
+  }
+}
+
+/* Smooth button icon slide on hover (subtle directional hint) */
+.sp-hb svg,
+.btn svg {
+  transition: transform var(--dur-quick) var(--ease-out-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-hb:hover .sp-hb-icon svg {
+    transform: scale(1.06);
+  }
+}
+
+/* 11. Reduced-Motion Accessibility Contract */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -480,9 +657,11 @@ h2,
     transform: none !important;
   }
 
+  .sp-route-enter,
   .sp-modal,
   .modal-backdrop.open .modal.open,
   .mobile-nav-drawer {
+    animation: none !important;
     transform: none !important;
   }
 }

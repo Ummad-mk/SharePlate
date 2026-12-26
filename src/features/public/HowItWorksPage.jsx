@@ -1,6 +1,7 @@
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
+import { useScrollReveal } from '@/shared/hooks/useScrollReveal.js';
 import { Card, SectionHeader } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
 
@@ -92,6 +93,7 @@ export default function HowItWorksPage() {
     jsonLd: HOW_IT_WORKS_SCHEMA,
     jsonLdId: 'sp-faq-jsonld',
   });
+  useScrollReveal();
 
   return (
     <PublicLayout>
@@ -109,7 +111,7 @@ export default function HowItWorksPage() {
       <section className="section-wrapper">
         <div className="container">
           <h2 className="sr-only">Three-step rescue process</h2>
-          <div className="grid-cols-3">
+          <div className="grid-cols-3" data-reveal="">
             <Card padding="lg">
               <div className="sp-primary-icon"><Utensils size={28} strokeWidth={1.6} aria-hidden="true" /></div>
               <h3 className="sp-card-h3">1. Donors post</h3>
@@ -164,7 +166,7 @@ export default function HowItWorksPage() {
             subtitle="Food dignity means serving meals you would gladly feed your own family."
           />
 
-          <div className="grid-cols-2" style={{ alignItems: 'center' }}>
+          <div className="grid-cols-2" style={{ alignItems: 'center' }} data-reveal="">
             <div className="sp-stack-md">
               <div>
                 <h3 className="sp-chart-heading sp-mb-xs">
@@ -201,7 +203,7 @@ export default function HowItWorksPage() {
               <div className="flex-between sp-mb-sm">
                 <h3 className="sp-card-h3" style={{ margin: 0 }}>Safety verification protocol</h3>
               </div>
-              <div className="sp-stack-sm">
+              <div className="sp-stack-sm" data-reveal="">
                 <div className="sp-safety-row">
                   <Check size={16} strokeWidth={1.8} className="sp-safety-icon" />
                   <div><strong>Smell, visual and texture check:</strong> Confirmed fresh before listing.</div>
@@ -228,7 +230,7 @@ export default function HowItWorksPage() {
         <div className="container sp-narrow-faq">
           <SectionHeader eyebrow="Common inquiries" title="Frequently asked questions" />
 
-          <div className="sp-stack-sm">
+          <div className="sp-stack-sm" data-reveal="">
             {FAQS.map((item) => (
               <Card key={item.q} padding="lg">
                 <h3 className="sp-card-h3-primary">{item.q}</h3>

@@ -4,6 +4,7 @@ import { Handshake, Leaf, PieChart, Scale, TrendingUp, Utensils } from 'lucide-r
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
+import { useScrollReveal } from '@/shared/hooks/useScrollReveal.js';
 import { Card, SectionHeader, Stat, StatGrid, StatusPill } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
 import { CategoryDoughnutChart, MonthlyLineChart } from './components/ImpactCharts.jsx';
@@ -34,6 +35,7 @@ export default function ImpactPage() {
     },
   });
   const { impact } = useDonations();
+  useScrollReveal();
   const [portionsPerWeek, setPortionsPerWeek] = useState(50);
 
   const annualMeals = portionsPerWeek * 52;
@@ -81,7 +83,7 @@ export default function ImpactPage() {
             />
           </StatGrid>
 
-          <div className="grid-cols-2 sp-mt-xl">
+          <div className="grid-cols-2 sp-mt-xl" data-reveal="media">
             <Card padding="lg">
               <div className="flex-between sp-mb-md">
                 <h3 className="sp-chart-heading">
@@ -111,9 +113,10 @@ export default function ImpactPage() {
 
           <JaliDivider />
 
-          <Card padding="lg">
-            <SectionHeader
-              eyebrow="Calculate your potential"
+          <div data-reveal="media" data-delay="1">
+            <Card padding="lg">
+              <SectionHeader
+                eyebrow="Calculate your potential"
               title="Are you a food business?"
               subtitle="See how much landfill waste and greenhouse gas emissions your kitchen could eliminate this year."
               align="center"
@@ -158,7 +161,8 @@ export default function ImpactPage() {
                 </Link>
               </div>
             </div>
-          </Card>
+            </Card>
+          </div>
         </div>
       </section>
     </PublicLayout>

@@ -23,6 +23,7 @@ import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
+import { useScrollReveal } from '@/shared/hooks/useScrollReveal.js';
 import { formatCountdown } from '@/shared/utils/format.js';
 import { Avatar } from '@/shared/components/ui';
 import {
@@ -174,6 +175,7 @@ export default function HomePage() {
       'SharePlate connects restaurants, wedding halls, and households across Lahore with surplus food to local NGOs, shelters, and volunteer food rescue heroes.',
     canonicalPath: '/',
   });
+  useScrollReveal();
   const { currentUser } = useAuth();
   const { donations, impact, loading: donationsLoading } = useDonations();
   const { t } = useLanguage();
@@ -369,7 +371,7 @@ export default function HomePage() {
       {/* 3. Live Availability Strip — Mehrab-Arched Heritage Cards */}
       <section className="sp-surplus-section" aria-labelledby="strip-heading">
         <div className="container">
-          <div className="sp-surplus-header">
+          <div className="sp-surplus-header" data-reveal="">
             <div>
               <h2 id="strip-heading" className="sp-surplus-title">
                 Surplus available right now
@@ -435,7 +437,7 @@ export default function HomePage() {
       {/* 4. How SharePlate Works — Illustrated 3-Step Heritage Pipeline */}
       <section className="sp-how-section" aria-labelledby="how-heading">
         <div className="container">
-          <div className="sp-how-header">
+          <div className="sp-how-header" data-reveal="">
             <h2 id="how-heading" className="sp-how-title">
               How SharePlate works
             </h2>
@@ -479,7 +481,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="sp-how-timeline" aria-hidden="true">
+          <div className="sp-how-timeline" aria-hidden="true" data-reveal="fade" data-delay="1">
             <span className="sp-how-timeline-pill">Step 1</span>
             <span className="sp-how-timeline-line" />
             <span className="sp-how-timeline-flower">&#10048;</span>
@@ -496,7 +498,7 @@ export default function HomePage() {
       {/* 5. Built for Every Role — Reusable Mehrab-Arched Portal Cards */}
       <section className="sp-roles-section" aria-labelledby="roles-heading">
         <div className="container">
-          <div className="sp-how-header">
+          <div className="sp-how-header" data-reveal="">
             <h2 id="roles-heading" className="sp-how-title">
               Built for every part of the rescue
             </h2>
@@ -582,7 +584,7 @@ export default function HomePage() {
         <span className="sp-impact-corner-cap sp-impact-corner-cap--br" aria-hidden="true" />
 
         <div className="container sp-impact-content">
-          <div className="sp-impact-header">
+          <div className="sp-impact-header" data-reveal="">
             <h2 id="impact-heading" className="sp-impact-title">
               Measurable community impact
             </h2>
@@ -623,7 +625,7 @@ export default function HomePage() {
       {/* 7. Safety & Dignity Assurance */}
       <section className="sp-safety-bricks" aria-labelledby="safety-heading">
         <div className="container">
-          <div className="sp-safety-heritage-grid">
+          <div className="sp-safety-heritage-grid" data-reveal="">
             <div className="sp-safety-copy-col">
               <h2 id="safety-heading" className="sp-safety-title">
                 Every handover is verified for freshness
@@ -704,7 +706,7 @@ export default function HomePage() {
         </div>
 
         <div className="container">
-          <div className="sp-stories-header">
+          <div className="sp-stories-header" data-reveal="">
             <h2 id="stories-heading" className="sp-how-title">
               Stories of hope
             </h2>
@@ -713,7 +715,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="sp-stories-carousel-shell">
+          <div className="sp-stories-carousel-shell" data-reveal="media" data-delay="1">
             <button
               type="button"
               className="sp-story-arrow sp-story-arrow--prev"
@@ -805,7 +807,7 @@ export default function HomePage() {
       {/* 9. Map Preview & CTA */}
       <section className="section-wrapper sp-sunken-band" aria-labelledby="map-preview-heading">
         <div className="container">
-          <div className="sp-how-header">
+          <div className="sp-how-header" data-reveal="">
             <h2 id="map-preview-heading" className="sp-how-title">
               Active food pins near you
             </h2>
