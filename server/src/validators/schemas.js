@@ -31,7 +31,16 @@ export const signupSchema = z.object({
   role: z.enum(['donor', 'volunteer']).default('donor'),
   phone: z.string().trim().max(30).optional().default(''),
   orgName: z.string().trim().max(120).optional().default(''),
-  baseLocation: geoPoint.optional(),
+  baseLocation: geoPoint
+    .refine(
+      (pt) =>
+        Number.isFinite(pt.coordinates[0]) &&
+        Number.isFinite(pt.coordinates[1]) &&
+        !(pt.coordinates[0] === 0 && pt.coordinates[1] === 0),
+      'Please provide valid verified coordinates'
+    )
+    .optional(),
+  locationVerified: z.boolean().optional(),
   radiusKm: z.number().min(1).max(50).optional().default(5),
   acceptTerms: z.literal(true, {
     errorMap: () => ({ message: 'You must accept the Terms of Service to create an account' })

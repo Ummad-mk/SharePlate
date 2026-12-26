@@ -95,7 +95,7 @@ export default function AuthLayout({
               deliver untouched banquet trays to 120 children nearby.&rdquo;
             </p>
             <footer className="sp-auth-quote-author">
-              &mdash; Mian Tariq Rahman, Nishat Banquet Complex
+              &mdash; Mian Tariq Rahman, Nishat Banquet Complex &middot; Illustrative pilot story
             </footer>
           </blockquote>
         </aside>

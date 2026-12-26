@@ -94,6 +94,8 @@ export default function SignupPage() {
       setCoordsConfirmed(true);
       toast(`Location set to ${shortLabel}`, 'info', 2500);
     } else {
+      setCoords({ lat: NaN, lng: NaN });
+      setResolvedArea('');
       setCoordsConfirmed(false);
       setLocationError(
         `Could not find "${clean}" in Lahore. Choose a quick neighborhood chip or enter a valid Lahore area.`
@@ -129,7 +131,11 @@ export default function SignupPage() {
       toast('Enter your name, email, and a password of at least 8 characters.', 'danger', 3000);
       return;
     }
-    if (!coordsConfirmed) {
+    if (
+      !coordsConfirmed ||
+      !Number.isFinite(coords?.lat) ||
+      !Number.isFinite(coords?.lng)
+    ) {
       setShowLocationDetails(true);
       setLocationError(
         locationError || 'Please select or verify a valid Lahore neighborhood before creating your account.'
@@ -153,6 +159,7 @@ export default function SignupPage() {
         phone: phone.trim(),
         orgName: orgName.trim(),
         baseLocation: { type: 'Point', coordinates: [coords.lng, coords.lat] },
+        locationVerified: true,
         radiusKm: Number(radiusKm) || 5,
         acceptTerms: true,
       };
@@ -470,7 +477,9 @@ export default function SignupPage() {
 
               <div className="sp-auth-coords-row">
                 <span className="sp-muted-xs tabular-nums">
-                  Coords: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)}
+                  {coordsConfirmed && Number.isFinite(coords?.lat) && Number.isFinite(coords?.lng)
+                    ? `Coords: ${coords.lat.toFixed(4)}, ${coords.lng.toFixed(4)}`
+                    : 'Coords: Not verified yet'}
                 </span>
                 <label className="sp-auth-radius-label">
                   <span>Radius:</span>
@@ -544,7 +553,7 @@ export default function SignupPage() {
 
         <p className="sp-auth-footer-note">
           Already have an account?{' '}
-          <Link to="/login" className="sp-auth-inline-link">
+          <Link to={loginTo} className="sp-auth-inline-link">
             Sign in
           </Link>
         </p>

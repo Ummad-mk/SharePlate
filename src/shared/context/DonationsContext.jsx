@@ -117,6 +117,7 @@ export function DonationsProvider({ children }) {
     activeDonors: 0,
     partnerNGOs: 0,
   });
+  const [impactLoaded, setImpactLoaded] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const refreshData = useCallback(async () => {
@@ -141,6 +142,7 @@ export function DonationsProvider({ children }) {
           partnerNGOs: d.volunteers ?? 0,
         });
       }
+      setImpactLoaded(true);
 
       const token =
         typeof localStorage !== 'undefined' ? localStorage.getItem('shareplate_jwt_v1') : null;
@@ -497,6 +499,7 @@ export function DonationsProvider({ children }) {
         tasks,
         notifications,
         impact,
+        impactLoaded,
         reports,
         loading,
         refreshData,

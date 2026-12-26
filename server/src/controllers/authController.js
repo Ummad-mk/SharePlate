@@ -175,7 +175,10 @@ async function consumeOtp(user, field, { token, code }) {
 
 export async function signup(req, res, next) {
   try {
-    const { name, email, password, role, phone, orgName, baseLocation, radiusKm } = req.body;
+    const { name, email, password, role, phone, orgName, baseLocation, locationVerified, radiusKm } = req.body;
+    if (locationVerified === false) {
+      throw new AppError('Please verify a valid neighborhood location before signing up.', 400, 'INVALID_LOCATION');
+    }
     const existing = await User.findOne({ email: email.toLowerCase() });
     if (existing) {
       throw new AppError('Email is already registered', 409, 'EMAIL_EXISTS');

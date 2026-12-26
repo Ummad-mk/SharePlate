@@ -467,11 +467,9 @@ h2,
 /* 10. Fluid Route Transitions, Heritage Hover Depth & Micro-Interactions */
 @keyframes routeSettle {
   from {
-    opacity: 0.92;
-    transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 6px, 0);
   }
   to {
-    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 }

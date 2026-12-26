@@ -178,7 +178,7 @@ export default function HomePage() {
   });
   useScrollReveal();
   const { currentUser } = useAuth();
-  const { donations, impact, loading: donationsLoading } = useDonations();
+  const { donations, impact, impactLoaded, loading: donationsLoading } = useDonations();
   const { t } = useLanguage();
   const availableDonations = donations.filter((d) => d.status === 'available');
 
@@ -611,25 +611,25 @@ export default function HomePage() {
 
           <div className="sp-impact-cartouche-grid">
             <ImpactCartouche
-              value={counts.mealsSaved.toLocaleString()}
+              value={impactLoaded ? counts.mealsSaved.toLocaleString() : '—'}
               label="Warm meals shared"
               leftIcon={<ImpactBowlIcon size={18} />}
               rightIcon={<ImpactWheatIcon size={18} />}
             />
             <ImpactCartouche
-              value={`${counts.kgDiverted.toLocaleString()} kg`}
+              value={impactLoaded ? `${counts.kgDiverted.toLocaleString()} kg` : '—'}
               label="Surplus food diverted"
               leftIcon={<ImpactWeightIcon size={18} />}
               rightIcon={<ImpactScalesIcon size={18} />}
             />
             <ImpactCartouche
-              value={counts.activeDonors.toLocaleString()}
+              value={impactLoaded ? counts.activeDonors.toLocaleString() : '—'}
               label="Active donor kitchens"
               leftIcon={<ImpactBuildingIcon size={18} />}
               rightIcon={<ImpactCounterIcon size={18} />}
             />
             <ImpactCartouche
-              value={counts.partnerNGOs.toLocaleString()}
+              value={impactLoaded ? counts.partnerNGOs.toLocaleString() : '—'}
               label="Verified NGOs & riders"
               leftIcon={<ImpactArchwayIcon size={18} />}
               rightIcon={<Handshake size={16} strokeWidth={1.6} color="#F2C97D" />}
