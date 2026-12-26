@@ -316,6 +316,16 @@ function run() {
     );
     html = replaceMeta(
       html,
+      /<link\s+rel="alternate"\s+hreflang="en-PK"\s+href="[^"]*"\s*\/>/,
+      `<link rel="alternate" hreflang="en-PK" href="${canonicalUrl}" />`
+    );
+    html = replaceMeta(
+      html,
+      /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/>/,
+      `<link rel="alternate" hreflang="x-default" href="${canonicalUrl}" />`
+    );
+    html = replaceMeta(
+      html,
       /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/,
       `<meta property="og:title" content="${safeTitle}" />`
     );
@@ -369,7 +379,29 @@ function run() {
       ],
     };
 
+    const webPageSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${canonicalUrl}#webpage`,
+      url: canonicalUrl,
+      name: page.title,
+      description: page.description,
+      inLanguage: 'en-PK',
+      dateModified: '2026-12-26',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      ...(page.route === '/how-it-works'
+        ? {
+            speakable: {
+              '@type': 'SpeakableSpecification',
+              cssSelector: ['h1', 'h2', 'h3'],
+            },
+          }
+        : {}),
+    };
+
     const extraScripts = [
+      `<script id="sp-webpage-jsonld" type="application/ld+json">${JSON.stringify(webPageSchema)}</script>`,
       `<script id="sp-breadcrumb-jsonld" type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`,
       page.jsonLd
         ? `<script id="sp-prerender-jsonld" type="application/ld+json">${JSON.stringify(page.jsonLd)}</script>`

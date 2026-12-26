@@ -97,10 +97,10 @@ export default function PublicLayout({ children }) {
             <div className="footer-col">
               <h4>Portals</h4>
               <ul className="footer-links">
-                <li><Link to="/donor/dashboard">Donor kitchen</Link></li>
-                <li><Link to="/receiver/feed">Receiver NGO</Link></li>
-                <li><Link to="/volunteer/tasks">Volunteer rider</Link></li>
-                <li><Link to="/login">Partner login</Link></li>
+                <li><Link to="/donor/dashboard" rel="nofollow">Donor kitchen</Link></li>
+                <li><Link to="/receiver/feed" rel="nofollow">Receiver NGO</Link></li>
+                <li><Link to="/volunteer/tasks" rel="nofollow">Volunteer rider</Link></li>
+                <li><Link to="/login" rel="nofollow">Partner login</Link></li>
               </ul>
             </div>
 
@@ -108,11 +108,13 @@ export default function PublicLayout({ children }) {
               <h4>Organization</h4>
               <ul className="footer-links">
                 <li><Link to="/about">About us</Link></li>
-                <li><Link to="/login">Sign in / Switch role</Link></li>
-                <li><Link to="/donor/post-food">Post surplus food</Link></li>
+                <li><Link to="/login" rel="nofollow">Sign in / Switch role</Link></li>
+                <li><Link to="/donor/post-food" rel="nofollow">Post surplus food</Link></li>
                 <li><Link to="/how-it-works">Safety protocols</Link></li>
                 <li><Link to="/terms">Terms of Service</Link></li>
                 <li><Link to="/privacy">Privacy Policy</Link></li>
+                <li><a href="/llms.txt">AI Guide (llms.txt)</a></li>
+                <li><a href="/feed.xml">RSS Feed</a></li>
               </ul>
             </div>
           </div>
@@ -125,9 +127,7 @@ export default function PublicLayout({ children }) {
 
           <div className="footer-bottom sp-footer-bottom">
             <span>
-              {isHome
-                ? `© ${new Date().getFullYear()} SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.`
-                : '© 2026 SharePlate. SharePlate connects donors and shelters; recipients verify food on handover.'}
+              &copy; {new Date().getFullYear()} SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.
             </span>
           </div>
         </div>

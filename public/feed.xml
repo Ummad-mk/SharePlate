@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>SharePlate Lahore — Surplus Food Rescue</title>
+    <link>https://shareplate.online/</link>
+    <description>Surplus food rescue guides, food safety standards, live Lahore impact metrics, and neighborhood rescue maps from SharePlate.</description>
+    <language>en-pk</language>
+    <lastBuildDate>Sat, 26 Dec 2026 13:00:00 +0000</lastBuildDate>
+    <atom:link href="https://shareplate.online/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How SharePlate Rescues Surplus Food in Lahore (Step-by-Step &amp; Safety FAQ)</title>
+      <link>https://shareplate.online/how-it-works</link>
+      <guid isPermaLink="true">https://shareplate.online/how-it-works</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Three-step hyper-local rescue pipeline connecting Lahore restaurants, wedding halls, and households with verified shelters and volunteer riders in under 60 minutes, backed by the two-hour thermal rule and 4-digit OTP verification.</description>
+    </item>
+    <item>
+      <title>Live Impact Metrics &amp; CO2 Calculator — SharePlate Lahore</title>
+      <link>https://shareplate.online/impact</link>
+      <guid isPermaLink="true">https://shareplate.online/impact</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Real-time anonymized counts of meals rescued, kilograms of food diverted from Lahore landfills, estimated CO2e prevented, and an interactive sustainability calculator for food businesses.</description>
+    </item>
+    <item>
+      <title>About SharePlate Lahore — Zero-Waste Food Rescue Network</title>
+      <link>https://shareplate.online/about</link>
+      <guid isPermaLink="true">https://shareplate.online/about</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>SharePlate's mission, community pillars across donors, shelters, and volunteer riders, and partnership contact in Gulberg III, Lahore.</description>
+    </item>
+    <item>
+      <title>SharePlate Lahore Community Leaderboard</title>
+      <link>https://shareplate.online/leaderboard</link>
+      <guid isPermaLink="true">https://shareplate.online/leaderboard</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Top volunteer food rescue heroes and partner donor kitchens in Lahore ranked by meals rescued and confirmed handovers.</description>
+    </item>
+    <item>
+      <title>Lahore Food Flow Map &amp; Rescue Corridors</title>
+      <link>https://shareplate.online/flow-map</link>
+      <guid isPermaLink="true">https://shareplate.online/flow-map</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Interactive map of neighborhood-to-shelter surplus food rescue corridors across Lahore.</description>
+    </item>
+    <item>
+      <title>Lahore Surplus &amp; Need Heatmap</title>
+      <link>https://shareplate.online/heatmap</link>
+      <guid isPermaLink="true">https://shareplate.online/heatmap</guid>
+      <pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+      <description>Privacy-preserving neighborhood-aggregated view of food giving, receiving, and rescue gaps across Lahore.</description>
+    </item>
+  </channel>
+</rss>

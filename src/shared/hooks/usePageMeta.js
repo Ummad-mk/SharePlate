@@ -63,6 +63,20 @@ export function usePageMeta({
     }
     canonical.setAttribute('href', canonicalUrl);
 
+    if (!noIndex) {
+      ['en-PK', 'x-default'].forEach((hreflang) => {
+        const selector = `link[rel="alternate"][hreflang="${hreflang}"]`;
+        let altLink = document.head.querySelector(selector);
+        if (!altLink) {
+          altLink = document.createElement('link');
+          altLink.setAttribute('rel', 'alternate');
+          altLink.setAttribute('hreflang', hreflang);
+          document.head.appendChild(altLink);
+        }
+        altLink.setAttribute('href', canonicalUrl);
+      });
+    }
+
     setMeta('meta[name="robots"]', {
       name: 'robots',
       content: noIndex
