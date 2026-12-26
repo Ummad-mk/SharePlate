@@ -5,6 +5,7 @@ import { ErrorBoundary } from '@/shared/components/ErrorBoundary.jsx';
 import { KhatamLoader } from '@/shared/components/heritage';
 import { PageSkeleton } from '@/shared/components/ui';
 import ServerErrorPage from '@/features/errors/ServerErrorPage.jsx';
+import HomePage from '@/features/public/HomePage.jsx';
 
 /**
  * Wraps React.lazy so that stale chunk errors after a fresh deploy
@@ -28,20 +29,19 @@ function lazyWithRetry(importer) {
         err?.name === 'ChunkLoadError';
 
       const reloadKey = 'sp_chunk_reload_once';
-      if (isChunkError && typeof sessionStorage !== 'undefined' && !sessionStorage.getItem(reloadKey)) {
-        sessionStorage.setItem(reloadKey, '1');
-        window.location.reload();
-        return new Promise(() => {});
-      }
-      if (typeof sessionStorage !== 'undefined') {
-        sessionStorage.removeItem(reloadKey);
+      if (isChunkError && typeof sessionStorage !== 'undefined') {
+        const lastAttempt = Number(sessionStorage.getItem(reloadKey) || '0');
+        if (!lastAttempt || Date.now() - lastAttempt > 10000) {
+          sessionStorage.setItem(reloadKey, String(Date.now()));
+          window.location.reload();
+          return new Promise(() => {});
+        }
       }
       throw err;
     })
   );
 }
 
-const HomePage = lazyWithRetry(() => import('@/features/public/HomePage.jsx'));
 const HowItWorksPage = lazyWithRetry(() => import('@/features/public/HowItWorksPage.jsx'));
 const ImpactPage = lazyWithRetry(() => import('@/features/public/ImpactPage.jsx'));
 const AboutPage = lazyWithRetry(() => import('@/features/public/AboutPage.jsx'));

@@ -33,13 +33,15 @@ export function KhatamLoader({
   progress,
   className = '',
 }) {
-  const [autoProgress, setAutoProgress] = useState(18);
+  const [autoProgress, setAutoProgress] = useState(35);
 
   useEffect(() => {
     if (progress != null) return undefined;
     const timer = setInterval(() => {
-      setAutoProgress((prev) => (prev >= 92 ? 92 : prev + Math.max(2, Math.round((95 - prev) * 0.14))));
-    }, 180);
+      setAutoProgress((prev) =>
+        prev >= 96 ? 96 : Math.min(96, prev + Math.max(4, Math.round((98 - prev) * 0.28)))
+      );
+    }, 85);
     return () => clearInterval(timer);
   }, [progress]);
 
