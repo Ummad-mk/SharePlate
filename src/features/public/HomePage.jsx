@@ -30,6 +30,7 @@ import {
   BakeryLoafIcon,
   DonatePlateIcon,
   FindRosetteIcon,
+  FloralRosette,
   HeritageBackdrop,
   HeritageButton,
   HeritageDonationCard,
@@ -840,15 +841,7 @@ export default function HomePage() {
         <div className="container sp-final-cta-inner">
           <div className="sp-final-divider" aria-hidden="true">
             <span className="sp-final-divider-line sp-final-divider-line--start" />
-            <svg className="sp-final-divider-rosette" width="28" height="28" viewBox="0 0 32 32" fill="none">
-              <g transform="translate(16 16)">
-                {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-                  <path key={deg} d="M0 -13 C2.2 -9 2.4 -5 0 -2.6 C-2.4 -5 -2.2 -9 0 -13 Z" transform={`rotate(${deg})`} fill="#D8A756" stroke="#8C4820" strokeWidth="0.6" />
-                ))}
-                <circle cx="0" cy="0" r="4.2" fill="#F8E4BA" stroke="#B84A26" strokeWidth="0.9" />
-                <circle cx="0" cy="0" r="1.8" fill="#BD4A25" />
-              </g>
-            </svg>
+            <FloralRosette size={28} className="sp-final-divider-rosette" />
             <span className="sp-final-divider-line sp-final-divider-line--end" />
           </div>
 
