@@ -413,7 +413,7 @@ function run() {
     html = html.replace('</head>', `    ${extraScripts}\n  </head>`);
     html = html.replace(
       /<div id="root">[\s\S]*?<\/div>/,
-      `<div id="root">${page.bodyHtml}\n    </div>`
+      `<div id="root">\n      <noscript>${page.bodyHtml}\n      </noscript>\n    </div>`
     );
 
     const outDir = path.join(DIST_DIR, page.route.slice(1));

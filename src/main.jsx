@@ -19,22 +19,20 @@ window.addEventListener('vite:preloadError', (event) => {
   }
 });
 
-// Clear the reload cooldown guard after a healthy boot and keep SW updated silently
-// (never force-reload the user mid-refresh on controllerchange).
-window.addEventListener('load', () => {
-  try {
-    sessionStorage.removeItem(CHUNK_RELOAD_KEY);
-  } catch {
-    // ignore storage access errors
-  }
+// Clear the reload cooldown guard after a healthy boot and keep SW updated immediately
+// so normal reloads never stay stuck on a stale deploy.
+try {
+  sessionStorage.removeItem(CHUNK_RELOAD_KEY);
+} catch {
+  // ignore storage access errors
+}
 
-  if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-    navigator.serviceWorker
-      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
-      .then((reg) => reg.update().catch(() => {}))
-      .catch(() => {});
-  }
-});
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  navigator.serviceWorker
+    .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+    .then((reg) => reg.update().catch(() => {}))
+    .catch(() => {});
+}
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

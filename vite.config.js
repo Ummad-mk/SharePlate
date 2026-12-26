@@ -13,6 +13,8 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         cleanupOutdatedCaches: true,
+        globPatterns: ['**/*.{js,css,ico}'],
+        globIgnores: ['**/*.html'],
         navigateFallback: null,
         runtimeCaching: [
           {
