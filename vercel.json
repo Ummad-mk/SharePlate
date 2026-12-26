@@ -2,7 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|feed\\.xml|llms\\.txt|llms-full\\.txt|bd6195022dd24dc87c5c15c2961cb712\\.txt|\\.well-known/|manifest\\.webmanifest|sw\\.js|registerSW\\.js).*)", "destination": "/index.html" }
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {

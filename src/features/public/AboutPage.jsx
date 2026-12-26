@@ -142,8 +142,8 @@ export default function AboutPage() {
       <section className="section-wrapper">
         <div className="container">
           <div className="grid-cols-3">
-            {PILLARS.map(({ icon: Icon, title, body }, idx) => (
-              <div key={title} data-reveal="" data-delay={String(idx + 1)}>
+            {PILLARS.map(({ icon: Icon, title, body }) => (
+              <div key={title}>
                 <Card padding="lg" className="sp-card-lift">
                   <div className="sp-primary-icon">
                     <Icon size={28} strokeWidth={1.6} aria-hidden="true" />
