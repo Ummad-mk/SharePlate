@@ -1,25 +1,45 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useCountdown } from '@/shared/hooks/useCountdown.js';
-import { claimsApi } from '@/shared/api';
+import { claimsApi, donationsApi } from '@/shared/api';
 import ClaimBoxModal from './components/ClaimBoxModal.jsx';
 
 export default function DonationDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { donations, claims, claimDonation } = useDonations();
+  const { donations, claims, claimDonation, refreshData } = useDonations();
   const { currentUser } = useAuth();
   const { toast } = useToast();
   const [claimOpen, setClaimOpen] = useState(false);
+  const [fetchedDonation, setFetchedDonation] = useState(null);
+  const [hasPrivateAccess, setHasPrivateAccess] = useState(false);
+  const [loadingDetail, setLoadingDetail] = useState(false);
 
-  const donation = useMemo(
+  const contextDonation = useMemo(
     () => donations.find((d) => (d._id || d.id) === id),
     [donations, id]
   );
+
+  useEffect(() => {
+    if (!id) return;
+    setLoadingDetail(true);
+    donationsApi
+      .getById(id)
+      .then((res) => {
+        if (res?.donation) {
+          setFetchedDonation(res.donation);
+          setHasPrivateAccess(Boolean(res.hasPrivateAccess));
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoadingDetail(false));
+  }, [id, currentUser?._id]);
+
+  const donation = fetchedDonation || contextDonation;
 
   // Normalize single-item legacy donations into items[] shape for uniform rendering
   const items = useMemo(() => {
@@ -43,13 +63,27 @@ export default function DonationDetailPage() {
   const soonest = items[0]?.bestBefore || donation?.safeUntil;
   const countdown = useCountdown(soonest);
 
+  const currentUserId = currentUser?._id || currentUser?.id;
+  const donationOwnerId = (donation?.donorId?._id || donation?.donorId || '').toString();
+  const isOwner = Boolean(currentUserId && donationOwnerId && donationOwnerId === currentUserId);
+
   const hasActiveClaim = useMemo(() => {
     if (!donation) return false;
-    return claims.some((c) => c.donationId === (donation._id || donation.id));
+    return claims.some((c) => (c.donationId?._id || c.donationId) === (donation._id || donation.id));
   }, [claims, donation]);
 
   const canSeeExactAddress =
-    hasActiveClaim || currentUser?.role === 'admin' || currentUser?.role === 'donor';
+    hasPrivateAccess || hasActiveClaim || currentUser?.role === 'admin' || isOwner;
+
+  if (loadingDetail && !donation) {
+    return (
+      <PublicLayout>
+        <div className="container" style={{ paddingBlock: 'var(--space-3xl)', textAlign: 'center' }}>
+          <p style={{ color: 'var(--color-text-secondary)' }}>Loading listing details…</p>
+        </div>
+      </PublicLayout>
+    );
+  }
 
   if (!donation) {
     return (
@@ -82,6 +116,7 @@ export default function DonationDetailPage() {
       if (localStorage.getItem('shareplate_jwt_v1') && donation._id) {
         const res = await claimsApi.create(donation._id, lines);
         toast(`Claimed. Verification OTP: ${res.claim.pickupCode}`, 'success', 4500);
+        refreshData?.();
       } else {
         const res = await claimDonation(
           donation._id || donation.id,
@@ -195,14 +230,33 @@ export default function DonationDetailPage() {
                   <span>Open in Google Maps</span>
                 </a>
               )}
-              <button
-                type="button"
-                className="btn btn-primary btn-md"
-                onClick={() => setClaimOpen(true)}
-                disabled={items.every((i) => (i.remainingQty ?? 0) <= 0)}
-              >
-                Claim Items
-              </button>
+              {!isOwner && (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-md"
+                  onClick={() => {
+                    if (!currentUser) {
+                      toast('Please log in to message the donor.', 'warning');
+                      navigate('/login');
+                      return;
+                    }
+                    navigate(`/messages?tab=item&donationId=${donation._id || donation.id}`);
+                  }}
+                >
+                  <MessageSquare size={15} strokeWidth={1.6} />
+                  <span>Message Donor</span>
+                </button>
+              )}
+              {!isOwner && (
+                <button
+                  type="button"
+                  className="btn btn-primary btn-md"
+                  onClick={() => setClaimOpen(true)}
+                  disabled={items.every((i) => (i.remainingQty ?? 0) <= 0)}
+                >
+                  Claim Items
+                </button>
+              )}
             </div>
           </div>
         </div>

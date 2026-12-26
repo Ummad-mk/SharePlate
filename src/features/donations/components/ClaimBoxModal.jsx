@@ -35,11 +35,34 @@ export default function ClaimBoxModal({ donation, items, onClose, onConfirm }) {
       className="modal-backdrop open"
       role="dialog"
       aria-modal="true"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(15, 23, 42, 0.55)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 2000,
+        padding: 'var(--space-md)'
+      }}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal open" style={{ display: 'block', position: 'relative', maxWidth: '520px' }}>
+      <div
+        className="modal open"
+        style={{
+          display: 'block',
+          position: 'relative',
+          maxWidth: '520px',
+          width: '100%',
+          background: 'var(--color-surface, #ffffff)',
+          borderRadius: 'var(--radius-xl, 16px)',
+          border: '1px solid var(--color-border, #e2e8f0)',
+          boxShadow: '0 24px 48px rgba(15, 23, 42, 0.22)',
+          overflow: 'hidden'
+        }}
+      >
         <div className="modal-header">
           <h3 className="modal-title">Claim Surplus Items</h3>
           <button type="button" className="btn-icon" aria-label="Close modal" onClick={onClose}>

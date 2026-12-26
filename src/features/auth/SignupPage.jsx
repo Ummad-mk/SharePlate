@@ -39,7 +39,7 @@ export default function SignupPage() {
   const [showLocationDetails, setShowLocationDetails] = useState(false);
   const [error, setError] = useState('');
 
-  const currentStep = name.trim() && email.trim() && password.length >= 6 ? 1 : 0;
+  const currentStep = name.trim() && email.trim() && password.length >= 8 ? 1 : 0;
 
   const handleUseLocation = async () => {
     const pos = await locate();
@@ -77,8 +77,8 @@ export default function SignupPage() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || password.length < 6) {
-      toast('Enter your name, email, and a password of at least 6 characters.', 'danger', 3000);
+    if (!name.trim() || !email.trim() || password.length < 8) {
+      toast('Enter your name, email, and a password of at least 8 characters.', 'danger', 3000);
       return;
     }
     if (!acceptTerms) {
@@ -250,9 +250,9 @@ export default function SignupPage() {
                 name="new-password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="new-password"
-                minLength={6}
+                minLength={8}
                 enterKeyHint="done"
-                placeholder="Min 6 characters"
+                placeholder="Min 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 style={{ paddingInlineEnd: '42px' }}

@@ -22,7 +22,7 @@ export default function FoodCard({
   }, [donation.safeUntil]);
 
   const { badgeClass, badgeLabel } = getStatusBadge(donation.status);
-  const isAvailable = donation.status === 'available';
+  const isAvailable = donation.status === 'available' || donation.status === 'partially_claimed';
 
   return (
     <article

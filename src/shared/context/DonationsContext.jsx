@@ -34,11 +34,11 @@ function normalizeDonation(d) {
   const coords = d.location?.coordinates || d.publicLocation?.coordinates;
   const lat = d.lat ?? (Array.isArray(coords) ? coords[1] : 31.5204);
   const lng = d.lng ?? (Array.isArray(coords) ? coords[0] : 74.3587);
+  const remainingQtySum = Array.isArray(d.items) && d.items.length > 0
+    ? d.items.reduce((s, it) => s + (it.remainingQty ?? it.totalQty ?? 0), 0)
+    : null;
   const totalQty =
-    d.totalMealsEstimate ||
-    (Array.isArray(d.items)
-      ? d.items.reduce((s, it) => s + (it.remainingQty ?? it.totalQty ?? 0), 0)
-      : 25);
+    remainingQtySum !== null ? remainingQtySum : d.totalMealsEstimate || 25;
 
   return {
     ...d,
@@ -139,7 +139,9 @@ export function DonationsProvider({ children }) {
           backendRole === 'volunteer' || backendRole === 'receiver' || backendRole === 'admin'
             ? claimsApi.mine()
             : Promise.resolve(null),
-          dispatchesApi.list(),
+          backendRole === 'admin' || (backendRole === 'volunteer' && currentUser.isVerified)
+            ? dispatchesApi.list()
+            : Promise.resolve(null),
           notificationsApi.list(),
           backendRole === 'admin' ? adminApi.listReports() : Promise.resolve(null),
         ]);

@@ -3,9 +3,11 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Map, Search, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import FoodCard from '@/shared/components/FoodCard.jsx';
+import ClaimBoxModal from '@/features/donations/components/ClaimBoxModal.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { claimsApi } from '@/shared/api';
 import { Chip, FilterBar, PageHeader } from '@/shared/components/ui';
 
 const CATEGORIES = [
@@ -18,7 +20,7 @@ const CATEGORIES = [
 ];
 
 export default function ReceiverFeedPage() {
-  const { donations, claimDonation } = useDonations();
+  const { donations, claimDonation, refreshData } = useDonations();
   const { currentUser } = useAuth();
   const { toast } = useToast();
   const [searchParams] = useSearchParams();
@@ -31,8 +33,6 @@ export default function ReceiverFeedPage() {
   const [urgentOnly, setUrgentOnly] = useState(false);
 
   const [selectedDonation, setSelectedDonation] = useState(null);
-  const [beneficiaryCount, setBeneficiaryCount] = useState(45);
-  const [specialNotes, setSpecialNotes] = useState('');
 
   const gridRef = useRef(null);
 
@@ -83,16 +83,39 @@ export default function ReceiverFeedPage() {
     }
   }, [highlightId, filteredDonations]);
 
-  const handleConfirmClaim = async () => {
-    if (!selectedDonation) return;
-    const receiverName = currentUser?.organization || 'Community Hope Shelter';
-    try {
-      const claim = await claimDonation(selectedDonation.id, receiverName);
-      setSelectedDonation(null);
-      setSpecialNotes('');
-      if (claim) {
-        toast(`Food reserved. Verification OTP: ${claim.otpCode}`, 'success', 4500);
+  const normalizeItems = (donation) => {
+    if (!donation) return [];
+    if (Array.isArray(donation.items) && donation.items.length > 0) return donation.items;
+    const qtyNum = parseInt(donation.quantity, 10) || donation.servingsEstimate || 25;
+    return [
+      {
+        id: `${donation.id}-item-0`,
+        name: donation.title,
+        foodType: donation.category || 'Cooked Meals',
+        unit: 'servings',
+        totalQty: qtyNum,
+        remainingQty: donation.status === 'available' ? qtyNum : 0,
+        bestBefore: donation.safeUntil,
+        photoUrl: donation.photo
       }
+    ];
+  };
+
+  const handleConfirmClaim = async (lines) => {
+    if (!selectedDonation) return;
+    const receiverName = currentUser?.organization || currentUser?.orgName || currentUser?.name || 'Community Hope Shelter';
+    try {
+      if (localStorage.getItem('shareplate_jwt_v1') && selectedDonation._id) {
+        const res = await claimsApi.create(selectedDonation._id, lines);
+        toast(`Food reserved. Verification OTP: ${res.claim.pickupCode}`, 'success', 4500);
+        refreshData?.();
+      } else {
+        const claim = await claimDonation(selectedDonation.id, receiverName);
+        if (claim) {
+          toast(`Food reserved. Verification OTP: ${claim.otpCode}`, 'success', 4500);
+        }
+      }
+      setSelectedDonation(null);
     } catch (err) {
       toast(err?.response?.data?.message || 'Unable to reserve food. Please try again.', 'danger', 3500);
     }
@@ -204,8 +227,7 @@ export default function ReceiverFeedPage() {
                 key={item.id}
                 donation={item}
                 showClaimBtn
-                showTrackBtn={item.status !== 'available'}
-                trackUrl="/donor/track"
+                showTrackBtn={false}
                 onClaim={(d) => setSelectedDonation(d)}
               />
             ))
@@ -213,110 +235,14 @@ export default function ReceiverFeedPage() {
         </div>
       </div>
 
-      {/* Claim Confirmation Modal */}
+      {/* Partial / Full Claim Modal */}
       {selectedDonation && (
-        <div
-          className="modal-backdrop open"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="claim-modal-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setSelectedDonation(null);
-          }}
-        >
-          <div className="modal open" style={{ display: 'block', position: 'relative' }}>
-            <div className="modal-header">
-              <h3 className="modal-title" id="claim-modal-title">
-                Confirm Food Reservation
-              </h3>
-              <button
-                type="button"
-                className="btn-icon"
-                aria-label="Close modal"
-                onClick={() => setSelectedDonation(null)}
-              >
-                &times;
-              </button>
-            </div>
-            <div className="modal-body">
-              <div style={{ display: 'flex', gap: 'var(--space-md)', marginBottom: 'var(--space-md)' }}>
-                <img
-                  src={selectedDonation.photo}
-                  alt={selectedDonation.title}
-                  style={{ width: '90px', height: '80px', objectFit: 'cover', borderRadius: 'var(--radius-md)' }}
-                />
-                <div>
-                  <h4 style={{ fontSize: 'var(--font-size-base)', marginBottom: '2px' }}>
-                    {selectedDonation.title}
-                  </h4>
-                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-saffron-dark)', fontWeight: 700 }}>
-                    {selectedDonation.quantity}
-                  </div>
-                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
-                    {selectedDonation.address}
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  background: 'var(--color-bg-alt)',
-                  padding: 'var(--space-md)',
-                  borderRadius: 'var(--radius-md)',
-                  fontSize: 'var(--font-size-xs)',
-                  color: 'var(--color-text-secondary)',
-                  marginBottom: 'var(--space-md)'
-                }}
-              >
-                <strong style={{ color: 'var(--color-text-main)', display: 'block', marginBottom: '4px' }}>
-                  Delivery Arrangement:
-                </strong>
-                Upon claiming, this rescue will be broadcast to local community volunteers for transport, or your shelter team may elect self-pickup.
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="claim-beneficiary-count">
-                  Beneficiary Servings Required
-                </label>
-                <input
-                  type="number"
-                  id="claim-beneficiary-count"
-                  className="form-control"
-                  value={beneficiaryCount}
-                  min={1}
-                  max={200}
-                  onChange={(e) => setBeneficiaryCount(Number(e.target.value))}
-                />
-              </div>
-
-              <div className="form-group">
-                <label className="form-label" htmlFor="claim-special-notes">
-                  Special Instructions for Deliverer
-                </label>
-                <input
-                  type="text"
-                  id="claim-special-notes"
-                  className="form-control"
-                  placeholder="e.g. Ring bell at Main Gate, our kitchen staff is on standby."
-                  value={specialNotes}
-                  onChange={(e) => setSpecialNotes(e.target.value)}
-                />
-              </div>
-            </div>
-            <div className="modal-footer">
-              <button
-                type="button"
-                className="btn btn-outline btn-sm"
-                onClick={() => setSelectedDonation(null)}
-              >
-                Cancel
-              </button>
-              <button type="button" className="btn btn-primary btn-sm" onClick={handleConfirmClaim}>
-                Confirm &amp; Reserve Food &rarr;
-              </button>
-            </div>
-          </div>
-        </div>
+        <ClaimBoxModal
+          donation={selectedDonation}
+          items={normalizeItems(selectedDonation)}
+          onClose={() => setSelectedDonation(null)}
+          onConfirm={handleConfirmClaim}
+        />
       )}
     </PortalLayout>
   );

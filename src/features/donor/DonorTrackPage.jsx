@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, CheckCircle2, Phone, Star } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, MessageSquare, Phone, Star } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
+import { chatApi, claimsApi } from '@/shared/api';
 import { formatCountdown } from '@/shared/utils/format.js';
 
 const STEPS = [
@@ -35,6 +36,54 @@ export default function DonorTrackPage() {
   const [reportOpen, setReportOpen] = useState(false);
   const [reportType, setReportType] = useState('volunteer_delay');
   const [reportDesc, setReportDesc] = useState('');
+  const [donationClaims, setDonationClaims] = useState([]);
+  const [otpInputs, setOtpInputs] = useState({});
+  const [confirmingId, setConfirmingId] = useState(null);
+
+  const loadClaims = useCallback(async () => {
+    if (!localStorage.getItem('shareplate_jwt_v1')) return;
+    try {
+      const { claimThreads } = await chatApi.listThreads();
+      const targetId = donation?._id || donation?.id || donationId;
+      const matches = (claimThreads || []).filter(
+        (c) => String(c.donationId?._id || c.donationId) === String(targetId)
+      );
+      setDonationClaims(matches);
+    } catch {
+      // keep existing
+    }
+  }, [donation?._id, donation?.id, donationId]);
+
+  useEffect(() => {
+    loadClaims();
+  }, [loadClaims]);
+
+  const activeStep = useMemo(() => {
+    if (donationClaims.some((c) => c.status === 'picked_up')) return 'delivered';
+    if (donationClaims.some((c) => c.status === 'collected')) return 'picked_up';
+    if (donationClaims.some((c) => c.status === 'claimed')) return 'claimed';
+    if (step === 'partially_claimed' || step === 'fully_claimed') return 'claimed';
+    return step;
+  }, [donationClaims, step]);
+
+  const handleConfirmOtp = async (claimId) => {
+    const code = String(otpInputs[claimId] || '').trim();
+    if (!/^\d{4}$/.test(code)) {
+      toast('Enter the 4-digit pickup OTP from the receiver.', 'warning', 3000);
+      return;
+    }
+    setConfirmingId(claimId);
+    try {
+      await claimsApi.confirm(claimId, code);
+      toast('Pickup confirmed with OTP! Handover completed.', 'success', 4000);
+      setOtpInputs((prev) => ({ ...prev, [claimId]: '' }));
+      loadClaims();
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Invalid OTP code. Please double check.', 'danger', 3500);
+    } finally {
+      setConfirmingId(null);
+    }
+  };
 
   useEffect(() => {
     if (donation?.status) setStep(donation.status);
@@ -48,7 +97,7 @@ export default function DonorTrackPage() {
     return () => clearInterval(timer);
   }, [donation?.safeUntil]);
 
-  const currentIdx = Math.max(0, STEPS.findIndex((s) => s.key === step));
+  const currentIdx = Math.max(0, STEPS.findIndex((s) => s.key === activeStep));
   const progressPct = (currentIdx / (STEPS.length - 1)) * 100;
 
   const handleSimStep = (nextStep) => {
@@ -81,8 +130,8 @@ export default function DonorTrackPage() {
         <div className="card" style={{ padding: 'var(--space-xl)' }}>
           <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)', marginBottom: 'var(--space-lg)' }}>
             <div>
-              <span className={`badge ${step === 'delivered' ? 'badge-safe' : 'badge-primary'}`} style={{ marginBottom: '6px' }}>
-                {STATUS_LABELS[step] || step}
+              <span className={`badge ${activeStep === 'delivered' ? 'badge-safe' : 'badge-primary'}`} style={{ marginBottom: '6px' }}>
+                {STATUS_LABELS[activeStep] || step}
               </span>
               <h1 style={{ fontSize: 'var(--font-size-xl)' }}>
                 {donation ? donation.title : 'Surplus Food Rescue'}
@@ -162,23 +211,96 @@ export default function DonorTrackPage() {
             </div>
           </div>
 
-          <div style={{ marginTop: 'var(--space-lg)', paddingTop: 'var(--space-md)', borderTop: '1px dashed var(--color-border)' }}>
-            <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 500, color: 'var(--color-text-muted)', marginBottom: 'var(--space-xs)' }}>
-              Demo Simulation Controls (Advance delivery stages)
+          {donationClaims.length > 0 && (
+            <div style={{ marginTop: 'var(--space-lg)', paddingTop: 'var(--space-md)', borderTop: '1px solid var(--color-border)' }}>
+              <h2 style={{ fontSize: 'var(--font-size-md)', marginBottom: 'var(--space-sm)' }}>
+                Claims &amp; OTP Handover ({donationClaims.length})
+              </h2>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-sm)' }}>
+                {donationClaims.map((c) => {
+                  const cid = c._id || c.claimId;
+                  const isDone = c.status === 'picked_up';
+                  return (
+                    <div
+                      key={cid}
+                      className="flex-between"
+                      style={{
+                        padding: 'var(--space-md)',
+                        border: '1px solid var(--color-border)',
+                        borderRadius: 'var(--radius-md)',
+                        background: 'var(--color-bg-alt)',
+                        flexWrap: 'wrap',
+                        gap: 'var(--space-sm)'
+                      }}
+                    >
+                      <div>
+                        <strong style={{ fontSize: 'var(--font-size-sm)' }}>
+                          {c.receiverName || 'Verified Receiver'}
+                        </strong>
+                        <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+                          Status: <span className="badge badge-primary">{c.status}</span>
+                        </div>
+                      </div>
+                      <div className="flex-center" style={{ gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
+                        <Link to="/messages?tab=claim" className="btn btn-outline btn-sm">
+                          <MessageSquare size={13} strokeWidth={1.6} />
+                          <span>Chat</span>
+                        </Link>
+                        {!isDone && (
+                          <>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              maxLength={4}
+                              placeholder="4-digit OTP"
+                              aria-label="4-digit pickup OTP"
+                              className="form-control tabular-nums"
+                              style={{ width: '110px', textAlign: 'center', padding: '0.35rem 0.5rem' }}
+                              value={otpInputs[cid] || ''}
+                              onChange={(e) =>
+                                setOtpInputs((prev) => ({
+                                  ...prev,
+                                  [cid]: e.target.value.replace(/\D/g, '').slice(0, 4)
+                                }))
+                              }
+                            />
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              disabled={confirmingId === cid}
+                              onClick={() => handleConfirmOtp(cid)}
+                            >
+                              {confirmingId === cid ? 'Verifying…' : 'Confirm Pickup'}
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
-            <div className="flex-center" style={{ gap: 'var(--space-xs)', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
-              {STEPS.map((s) => (
-                <button
-                  key={s.key}
-                  type="button"
-                  className={`btn btn-outline btn-sm sim-step-btn${step === s.key ? ' btn-green' : ''}`}
-                  onClick={() => handleSimStep(s.key)}
-                >
-                  {s.num}. {s.label}
-                </button>
-              ))}
+          )}
+
+          {import.meta.env.DEV && (
+            <div style={{ marginTop: 'var(--space-lg)', paddingTop: 'var(--space-md)', borderTop: '1px dashed var(--color-border)' }}>
+              <div style={{ fontSize: 'var(--font-size-xs)', fontWeight: 500, color: 'var(--color-text-muted)', marginBottom: 'var(--space-xs)' }}>
+                Demo Simulation Controls (Advance delivery stages)
+              </div>
+              <div className="flex-center" style={{ gap: 'var(--space-xs)', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
+                {STEPS.map((s) => (
+                  <button
+                    key={s.key}
+                    type="button"
+                    className={`btn btn-outline btn-sm sim-step-btn${step === s.key ? ' btn-green' : ''}`}
+                    onClick={() => handleSimStep(s.key)}
+                  >
+                    {s.num}. {s.label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           {step === 'delivered' && (
             <div

@@ -142,9 +142,11 @@ export async function createDonation(req, res, next) {
       io.to('browse').emit('donation:new', sanitizePublicDonation(donation));
     }
 
-    notifyNearbyVolunteers(donation, io).catch((err) =>
-      console.error('[alerts] failed to notify volunteers:', err.message)
-    );
+    try {
+      await notifyNearbyVolunteers(donation, io);
+    } catch (err) {
+      console.error('[alerts] failed to notify volunteers:', err.message);
+    }
 
     res.status(201).json({ donation: donation.toObject() });
   } catch (err) {

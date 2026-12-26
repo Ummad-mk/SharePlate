@@ -45,11 +45,14 @@ export async function notifyNearbyVolunteers(donation, io, radiusOverrideKm = nu
       continue;
     }
 
+    const primaryItem = donation.items?.[0]?.name;
     const notif = await Notification.create({
       userId: vol._id,
       type: isUrgent ? 'urgent_donation' : 'new_donation',
       title: isUrgent ? 'Urgent Surplus Near You' : 'New Surplus Available',
-      message: `${donation.totalMealsEstimate} meals available in ${donation.areaName}.`,
+      message: primaryItem
+        ? `${primaryItem} (${donation.totalMealsEstimate} meals) available in ${donation.areaName}.`
+        : `${donation.totalMealsEstimate} meals available in ${donation.areaName}.`,
       link: `/donations/${donation._id}`
     });
 

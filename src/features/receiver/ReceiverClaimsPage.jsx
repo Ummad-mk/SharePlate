@@ -141,11 +141,11 @@ export default function ReceiverClaimsPage() {
 
                       <div className="sp-inline-gap">
                         <Link
-                          to={`/donor/track?id=${claim.donationId}`}
+                          to={`/donations/${claim.donationId}`}
                           className="btn btn-outline btn-sm"
                         >
                           <Truck size={14} strokeWidth={1.6} />
-                          <span>Track dispatch</span>
+                          <span>View listing</span>
                         </Link>
                         <Button
                           variant="green"
@@ -181,8 +181,9 @@ export default function ReceiverClaimsPage() {
                         ) : null}
                       </div>
                       <h3 className="sp-card-h3">{claim.title}</h3>
-                      <div className="sp-inline-gap-xs sp-muted-xs">
-                        <span>Donor: <strong>{claim.donor}</strong> &middot;</span>
+                      <div className="sp-inline-gap-xs sp-muted-xs" style={{ gap: '6px', flexWrap: 'wrap' }}>
+                        <span>Area: <strong>{claim.donor}</strong></span>
+                        <span aria-hidden="true">&middot;</span>
                         <MapPin size={12} strokeWidth={1.6} />
                         <span>{claim.address}</span>
                       </div>

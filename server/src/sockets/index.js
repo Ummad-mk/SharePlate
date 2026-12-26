@@ -1,8 +1,10 @@
 import { Server } from 'socket.io';
 import jwt from 'jsonwebtoken';
+import mongoose from 'mongoose';
 import { env } from '../config/env.js';
 import { isAllowedOrigin } from '../app.js';
 import { Claim } from '../models/Claim.js';
+import { Donation } from '../models/Donation.js';
 import { User } from '../models/User.js';
 
 export function initSockets(httpServer, app) {
@@ -42,6 +44,7 @@ export function initSockets(httpServer, app) {
     socket.join('browse');
     if (socket.userId) {
       socket.join(`user:${socket.userId}`);
+      socket.join('chat:general');
     }
 
     socket.on('join:claim', async (claimId) => {
@@ -51,12 +54,30 @@ export function initSockets(httpServer, app) {
         if (!claim) return;
         const isParticipant =
           claim.claimantId.toString() === socket.userId ||
-          claim.donationId?.donorId?.toString() === socket.userId;
+          claim.donationId?.donorId?.toString() === socket.userId ||
+          socket.userRole === 'admin';
         if (isParticipant) {
           socket.join(`claim:${claimId}`);
         }
       } catch {
         // ignore invalid claimId
+      }
+    });
+
+    socket.on('join:item', async ({ donationId, peerId } = {}) => {
+      if (!socket.userId || !donationId || !mongoose.Types.ObjectId.isValid(donationId)) return;
+      try {
+        const donation = await Donation.findById(donationId).select('donorId');
+        if (!donation) return;
+        const donorId = donation.donorId.toString();
+        const isDonor = donorId === socket.userId;
+        const resolvedPeerId = isDonor ? String(peerId || '') : socket.userId;
+        if (!resolvedPeerId || !mongoose.Types.ObjectId.isValid(resolvedPeerId)) return;
+        if (isDonor || resolvedPeerId === socket.userId) {
+          socket.join(`item:${donationId}:${donorId}:${resolvedPeerId}`);
+        }
+      } catch {
+        // ignore invalid donationId
       }
     });
   });

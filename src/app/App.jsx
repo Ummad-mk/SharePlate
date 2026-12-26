@@ -82,10 +82,28 @@ function PageFallback() {
   return <PageSkeleton />;
 }
 
+const ROUTE_TITLES = {
+  '/donor/dashboard': 'Donor Dashboard | SharePlate Lahore',
+  '/donor/post-food': 'Post Surplus Food | SharePlate Lahore',
+  '/donor/track': 'Track Donation | SharePlate Lahore',
+  '/donor/profile': 'Donor Profile | SharePlate Lahore',
+  '/receiver/feed': 'Live Surplus Feed | SharePlate Lahore',
+  '/receiver/map': 'Surplus Food Map | SharePlate Lahore',
+  '/receiver/claims': 'My Claims | SharePlate Lahore',
+  '/receiver/profile': 'Profile | SharePlate Lahore',
+  '/volunteer/tasks': 'Volunteer Tasks | SharePlate Lahore',
+  '/admin/dashboard': 'Admin Dashboard | SharePlate Lahore',
+  '/messages': 'Messages | SharePlate Lahore',
+  '/notifications': 'Notifications | SharePlate Lahore',
+};
+
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    if (ROUTE_TITLES[pathname]) {
+      document.title = ROUTE_TITLES[pathname];
+    }
   }, [pathname]);
   return null;
 }
@@ -168,7 +186,7 @@ export default function App() {
           <Route
             path="/receiver/feed"
             element={
-              <ProtectedRoute allowedRoles={['receiver']}>
+              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
                 <ReceiverFeedPage />
               </ProtectedRoute>
             }
@@ -176,7 +194,7 @@ export default function App() {
           <Route
             path="/receiver/map"
             element={
-              <ProtectedRoute allowedRoles={['receiver']}>
+              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
                 <ReceiverMapPage />
               </ProtectedRoute>
             }
@@ -184,7 +202,7 @@ export default function App() {
           <Route
             path="/receiver/claims"
             element={
-              <ProtectedRoute allowedRoles={['receiver']}>
+              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
                 <ReceiverClaimsPage />
               </ProtectedRoute>
             }
@@ -192,7 +210,7 @@ export default function App() {
           <Route
             path="/receiver/profile"
             element={
-              <ProtectedRoute allowedRoles={['receiver']}>
+              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
                 <ReceiverProfilePage />
               </ProtectedRoute>
             }

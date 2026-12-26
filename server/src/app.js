@@ -17,6 +17,7 @@ import aiRoutes from './routes/ai.js';
 import dispatchRoutes from './routes/dispatches.js';
 import scheduleRoutes from './routes/schedules.js';
 import contactRoutes from './routes/contact.js';
+import chatRoutes from './routes/chat.js';
 import { redisStatus } from './config/redis.js';
 import { logSecurityEvent } from './utils/auditLog.js';
 
@@ -107,6 +108,7 @@ export function createApp() {
   app.use('/api/dispatches', dispatchRoutes);
   app.use('/api/schedules', scheduleRoutes);
   app.use('/api/contact', contactRoutes);
+  app.use('/api/chat', chatRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -1,15 +1,19 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { io } from 'socket.io-client';
+import { useAuth } from './AuthContext.jsx';
 
 const SocketContext = createContext(null);
 const SOCKET_URL = import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000';
 
 export function SocketProvider({ children }) {
+  const { currentUser } = useAuth();
   const [socket, setSocket] = useState(null);
   const [connected, setConnected] = useState(false);
+  const userId = currentUser?._id || currentUser?.id || null;
 
   useEffect(() => {
-    const token = localStorage.getItem('shareplate_jwt_v1');
+    const token =
+      typeof localStorage !== 'undefined' ? localStorage.getItem('shareplate_jwt_v1') : null;
     const instance = io(SOCKET_URL, {
       autoConnect: false,
       transports: ['websocket', 'polling'],
@@ -19,9 +23,11 @@ export function SocketProvider({ children }) {
     instance.on('connect', () => setConnected(true));
     instance.on('disconnect', () => setConnected(false));
 
-    // Defer initial WebSocket connect until browser is idle so it never competes with LCP/first paint.
+    // Connect immediately when authenticated; defer anonymous browse socket so LCP is unaffected.
     let cancelIdle = null;
-    if (import.meta.env.VITE_SOCKET_URL || token) {
+    if (token) {
+      instance.connect();
+    } else if (import.meta.env.VITE_SOCKET_URL) {
       if (typeof window.requestIdleCallback === 'function') {
         const id = window.requestIdleCallback(() => instance.connect(), { timeout: 1500 });
         cancelIdle = () => window.cancelIdleCallback?.(id);
@@ -35,8 +41,9 @@ export function SocketProvider({ children }) {
     return () => {
       cancelIdle?.();
       instance.disconnect();
+      setConnected(false);
     };
-  }, []);
+  }, [userId]);
 
   return (
     <SocketContext.Provider value={{ socket, connected }}>

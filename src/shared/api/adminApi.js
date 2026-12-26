@@ -11,6 +11,32 @@ export const messagesApi = {
   }
 };
 
+export const chatApi = {
+  async listThreads() {
+    const { data } = await apiClient.get('/chat/threads');
+    return data;
+  },
+  async listGeneral() {
+    const { data } = await apiClient.get('/chat/general');
+    return data;
+  },
+  async sendGeneral(text, quickReplyKey = '') {
+    const { data } = await apiClient.post('/chat/general', { text, quickReplyKey });
+    return data;
+  },
+  async listItemMessages(donationId, peerId = '') {
+    const params = peerId ? { peerId } : {};
+    const { data } = await apiClient.get(`/chat/items/${donationId}`, { params });
+    return data;
+  },
+  async sendItemMessage(donationId, text, { peerId = '', quickReplyKey = '' } = {}) {
+    const payload = { text, quickReplyKey };
+    if (peerId) payload.peerId = peerId;
+    const { data } = await apiClient.post(`/chat/items/${donationId}`, payload);
+    return data;
+  }
+};
+
 export const notificationsApi = {
   async list() {
     const { data } = await apiClient.get('/notifications');

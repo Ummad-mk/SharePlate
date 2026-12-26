@@ -221,6 +221,12 @@ export const messageSchema = z.object({
   quickReplyKey: z.string().trim().max(40).optional().default('')
 });
 
+export const itemMessageSchema = z.object({
+  text: z.string().trim().min(1).max(500),
+  quickReplyKey: z.string().trim().max(40).optional().default(''),
+  peerId: z.string().trim().min(8).max(64).optional().default('')
+});
+
 export const ratingSchema = z.object({
   stars: z.number().int().min(1).max(5),
   comment: z.string().trim().max(500).optional().default('')
