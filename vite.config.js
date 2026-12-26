@@ -16,6 +16,9 @@ export default defineConfig({
         navigateFallbackDenylist: [
           /^\/robots\.txt$/,
           /^\/sitemap\.xml$/,
+          /^\/llms\.txt$/,
+          /^\/llms-full\.txt$/,
+          /^\/bd6195022dd24dc87c5c15c2961cb712\.txt$/,
           /^\/api\//,
           /^\/assets\//,
           /^\/sw\.js$/,

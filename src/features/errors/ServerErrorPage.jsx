@@ -1,8 +1,15 @@
 import { Link } from 'react-router-dom';
 import { Home, RefreshCw } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 
 export function ServerErrorPage({ standalone = false, error = null, onRetry }) {
+  usePageMeta({
+    title: 'Server Error (500) | SharePlate',
+    description: 'An unexpected error occurred while loading this SharePlate page.',
+    canonicalPath: '/error',
+    noIndex: true,
+  });
   const showDetail = import.meta.env.DEV && error?.message;
 
   const content = (

@@ -1,0 +1,30 @@
+# SharePlate
+
+> SharePlate is a hyper-local surplus food rescue platform in Lahore, Pakistan that connects restaurants, wedding halls, bakeries, and households with verified NGOs, shelters, and volunteer riders in real time — free of charge for charitable receivers.
+
+SharePlate helps prevent freshly prepared surplus food from going to landfills by coordinating pickups in under 60 minutes (average 45 minutes), backed by a two-hour thermal safety window, PFA-aligned hygiene checklists, live GPS tracking, and a 4-digit OTP handover verification code.
+
+- Canonical website: https://shareplate.online
+- Primary city: Lahore, Punjab, Pakistan (31.5204° N, 74.3587° E)
+- Operating hours: Daily rescues 8:00 AM – 2:00 AM PKT
+- Cost for shelters and NGOs: 100% free
+- Contact: hello@shareplate.online
+- Extended LLM reference: https://shareplate.online/llms-full.txt
+
+## Core Pages
+
+- [Home](https://shareplate.online/): Live surplus food availability across Lahore, how SharePlate works, role pathways, safety assurances, and community stories.
+- [How It Works](https://shareplate.online/how-it-works): Step-by-step rescue pipeline (Donors post, Receivers claim, Volunteers deliver), food safety standards, two-hour thermal rule, and FAQs.
+- [Impact & CO2 Calculator](https://shareplate.online/impact): Real-time meals rescued, kg of food diverted from landfill, CO2e emissions prevented, partner NGO counts, and business sustainability calculator.
+- [About SharePlate](https://shareplate.online/about): Mission, core pillars, Lahore community roles, and partnership contact form.
+
+## Public Community Data & Maps
+
+- [Community Leaderboard](https://shareplate.online/leaderboard): Top volunteer food rescue heroes and partner donor kitchens in Lahore by meals rescued and confirmed handovers.
+- [Food Flow Map](https://shareplate.online/flow-map): Interactive map of surplus food rescue corridors connecting donor neighborhoods to verified shelters across Lahore.
+- [Surplus & Need Heatmap](https://shareplate.online/heatmap): Privacy-preserving, neighborhood-aggregated view of food giving, receiving, and rescue gaps across Lahore.
+
+## Policies
+
+- [Terms of Service](https://shareplate.online/terms): Account verification, food safety duties, OTP handover rules, and disclaimers.
+- [Privacy Policy](https://shareplate.online/privacy): Data collection, neighborhood-level location privacy, and deletion requests.

@@ -12,6 +12,10 @@ export default function FoodFlowMapPage() {
     title: 'Food Flow Map | SharePlate Lahore',
     description: 'Explore surplus food rescue corridors connecting Lahore kitchens and shelters.',
     canonicalPath: '/flow-map',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Food Flow Map', path: '/flow-map' },
+    ],
   });
   const [period, setPeriod] = useState('month');
   const [flows, setFlows] = useState([]);

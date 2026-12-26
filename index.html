@@ -6,19 +6,33 @@
     <title>SharePlate - Good food deserves a plate, not a bin</title>
     <meta
       name="description"
-      content="SharePlate connects restaurants, wedding halls, and households across Lahore with surplus food to local NGOs, shelters, and volunteer food rescue heroes."
+      content="SharePlate connects restaurants, wedding halls, bakeries, and households across Lahore with surplus food to verified NGOs, shelters, and volunteer riders in under 60 minutes."
     />
+    <meta name="author" content="SharePlate Lahore" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="theme-color" content="#0B3B2E" />
+    <meta name="geo.region" content="PK-PB" />
+    <meta name="geo.placename" content="Lahore" />
+    <meta name="geo.position" content="31.5204;74.3587" />
+    <meta name="ICBM" content="31.5204, 74.3587" />
     <link rel="canonical" href="https://shareplate.online/" />
+    <link rel="alternate" type="text/plain" href="https://shareplate.online/llms.txt" title="SharePlate LLM Summary" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="SharePlate" />
     <meta property="og:locale" content="en_PK" />
     <meta property="og:title" content="SharePlate - Good food deserves a plate, not a bin" />
     <meta
       property="og:description"
-      content="SharePlate connects restaurants, wedding halls, and households across Lahore with surplus food to local NGOs, shelters, and volunteer food rescue heroes."
+      content="SharePlate connects restaurants, wedding halls, bakeries, and households across Lahore with surplus food to verified NGOs, shelters, and volunteer riders in under 60 minutes."
     />
     <meta property="og:url" content="https://shareplate.online/" />
     <meta property="og:image" content="https://shareplate.online/assets/hero-biryani-plate.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Freshly prepared biryani representing dignified surplus food rescue in Lahore on SharePlate" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SharePlate - Good food deserves a plate, not a bin" />
     <meta
@@ -26,6 +40,7 @@
       content="Connecting surplus food across Lahore with verified shelters and volunteer riders in real time."
     />
     <meta name="twitter:image" content="https://shareplate.online/assets/hero-biryani-plate.jpg" />
+    <meta name="twitter:image:alt" content="SharePlate Lahore surplus food rescue network" />
     <link
       rel="preload"
       as="image"
@@ -40,16 +55,110 @@
         "@graph": [
           {
             "@type": ["Organization", "NGO"],
+            "@id": "https://shareplate.online/#organization",
             "name": "SharePlate",
+            "alternateName": "SharePlate Lahore",
             "url": "https://shareplate.online",
-            "logo": "https://shareplate.online/assets/shareplate_logo.png?v=2",
-            "description": "Surplus food rescue network connecting restaurants, wedding halls, and households in Lahore with verified shelters and volunteer riders.",
-            "areaServed": { "@type": "City", "name": "Lahore" }
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://shareplate.online/assets/shareplate_logo.png?v=2"
+            },
+            "image": "https://shareplate.online/assets/hero-biryani-plate.jpg",
+            "description": "Surplus food rescue network connecting restaurants, wedding halls, bakeries, and households in Lahore with verified shelters and volunteer riders — 100% free for charitable receivers.",
+            "email": "hello@shareplate.online",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Gulberg III",
+              "addressLocality": "Lahore",
+              "addressRegion": "Punjab",
+              "addressCountry": "PK"
+            },
+            "geo": {
+              "@type": "GeoCoordinates",
+              "latitude": 31.5204,
+              "longitude": 74.3587
+            },
+            "areaServed": {
+              "@type": "City",
+              "name": "Lahore",
+              "containedInPlace": {
+                "@type": "Country",
+                "name": "Pakistan"
+              }
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "partnerships",
+              "email": "hello@shareplate.online",
+              "areaServed": "PK",
+              "availableLanguage": ["en", "ur"]
+            },
+            "knowsAbout": [
+              "Surplus food rescue",
+              "Food waste reduction",
+              "Lahore food charity",
+              "Wedding food donation",
+              "Punjab Food Authority hygiene guidelines",
+              "Community shelter logistics"
+            ]
           },
           {
             "@type": "WebSite",
+            "@id": "https://shareplate.online/#website",
             "name": "SharePlate",
-            "url": "https://shareplate.online"
+            "url": "https://shareplate.online",
+            "inLanguage": "en-PK",
+            "publisher": {
+              "@id": "https://shareplate.online/#organization"
+            }
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://shareplate.online/#app",
+            "name": "SharePlate Lahore Food Rescue",
+            "url": "https://shareplate.online",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Web, iOS, Android (PWA)",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "PKR",
+              "description": "Free for verified NGOs, shelters, donors, and volunteer riders."
+            },
+            "provider": {
+              "@id": "https://shareplate.online/#organization"
+            }
+          },
+          {
+            "@type": "Service",
+            "name": "Surplus Food Rescue & Dispatch in Lahore",
+            "serviceType": "Food rescue coordination",
+            "provider": {
+              "@id": "https://shareplate.online/#organization"
+            },
+            "areaServed": [
+              { "@type": "Place", "name": "Gulberg III, Lahore" },
+              { "@type": "Place", "name": "Model Town, Lahore" },
+              { "@type": "Place", "name": "DHA, Lahore" },
+              { "@type": "Place", "name": "Johar Town, Lahore" },
+              { "@type": "Place", "name": "Mughalpura, Lahore" },
+              { "@type": "Place", "name": "Walled City, Lahore" }
+            ],
+            "hoursAvailable": {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ],
+              "opens": "08:00",
+              "closes": "02:00"
+            },
+            "isAccessibleForFree": true
           }
         ]
       }
@@ -69,7 +178,31 @@
     <link rel="apple-touch-icon" href="/assets/shareplate_logo.png?v=2" />
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>SharePlate — Good food deserves a plate, not a bin.</h1>
+        <p>
+          SharePlate connects restaurants, wedding halls, bakeries, and households across Lahore with surplus food to verified NGOs, shelters, and volunteer riders in under 60 minutes — 100% free for charitable receivers.
+        </p>
+        <h2>How SharePlate Works</h2>
+        <ol>
+          <li><strong>Post surplus food:</strong> Donors snap a photo, enter portion counts, and set a safe thermal consumption window. Wedding Mode schedules bulk late-night pickups.</li>
+          <li><strong>Instant shelter match:</strong> Nearby verified shelters receive real-time alerts and claim exact portion counts at zero cost.</li>
+          <li><strong>Volunteer rescue:</strong> Local riders deliver with insulated thermal bags, live GPS coordinates, and 4-digit OTP handover verification.</li>
+        </ol>
+        <p>Operating daily across Gulberg III, Model Town, DHA, Johar Town, Mughalpura, and the Walled City in Lahore from 8:00 AM to 2:00 AM PKT.</p>
+        <nav aria-label="SharePlate pages">
+          <a href="/how-it-works">How It Works &amp; Safety</a> |
+          <a href="/impact">Impact Metrics &amp; CO2 Calculator</a> |
+          <a href="/about">About SharePlate</a> |
+          <a href="/leaderboard">Community Leaderboard</a> |
+          <a href="/flow-map">Food Flow Map</a> |
+          <a href="/heatmap">Lahore Rescue Heatmap</a> |
+          <a href="/terms">Terms of Service</a> |
+          <a href="/privacy">Privacy Policy</a>
+        </nav>
+      </main>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

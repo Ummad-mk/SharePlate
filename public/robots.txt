@@ -1,4 +1,157 @@
+# SharePlate robots.txt — https://shareplate.online
+# Search engines and AI answer engines are welcome on all public pages.
+# Machine-readable summaries for LLMs:
+#   https://shareplate.online/llms.txt
+#   https://shareplate.online/llms-full.txt
+
 User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /error
+
+# OpenAI Search & Retrieval Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Anthropic / Claude Crawlers
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Perplexity Crawler
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Google AI / Extended
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Apple Intelligence / Search
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /donor/
+Disallow: /receiver/
+Disallow: /volunteer/
+Disallow: /messages
+Disallow: /notifications
+Disallow: /login
+Disallow: /signup
+Disallow: /verify-email
+Disallow: /forgot-password
+Disallow: /reset-password
+
+# Meta External Agent
+User-agent: meta-externalagent
 Allow: /
 Disallow: /admin/
 Disallow: /donor/

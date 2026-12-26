@@ -3,11 +3,18 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Eye, EyeOff, KeyRound } from 'lucide-react';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { authApi, getApiErrorMessage } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Field, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
 
 export default function ResetPasswordPage() {
+  usePageMeta({
+    title: 'Reset Password | SharePlate Lahore',
+    description: 'Set a new password for your SharePlate account.',
+    canonicalPath: '/reset-password',
+    noIndex: true,
+  });
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const { toast } = useToast();

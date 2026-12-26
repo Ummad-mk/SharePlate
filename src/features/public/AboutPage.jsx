@@ -62,8 +62,21 @@ export default function AboutPage() {
   usePageMeta({
     title: 'About SharePlate | Zero-Waste Food Rescue in Lahore',
     description:
-      'Learn how SharePlate connects Lahore kitchens, bakeries, and wedding halls with verified shelters and volunteer riders.',
+      'Learn how SharePlate connects Lahore kitchens, bakeries, and wedding halls with verified shelters and volunteer riders — daily rescues 8:00 AM to 2:00 AM PKT.',
     canonicalPath: '/about',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'About', path: '/about' },
+    ],
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'AboutPage',
+      name: 'About SharePlate Lahore',
+      url: 'https://shareplate.online/about',
+      description:
+        'Mission, community pillars, and partnership contact for SharePlate surplus food rescue in Lahore, Pakistan.',
+      mainEntity: { '@id': 'https://shareplate.online/#organization' },
+    },
   });
   useScrollReveal();
   const { impact } = useDonations();

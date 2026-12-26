@@ -10,6 +10,10 @@ export default function LeaderboardPage() {
     title: 'Community Leaderboard | SharePlate Lahore',
     description: 'Top volunteer food rescue heroes and partner kitchens across Lahore.',
     canonicalPath: '/leaderboard',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Leaderboard', path: '/leaderboard' },
+    ],
   });
   const [period, setPeriod] = useState('all');
   const [board, setBoard] = useState({ volunteers: [], donors: [] });

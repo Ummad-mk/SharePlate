@@ -12,6 +12,10 @@ export default function HeatmapPage() {
     title: 'Lahore Food Rescue Heatmap | SharePlate',
     description: 'Neighborhood-level giving and food rescue density across Lahore.',
     canonicalPath: '/heatmap',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Heatmap', path: '/heatmap' },
+    ],
   });
   const [measure, setMeasure] = useState('giving');
   const [period, setPeriod] = useState('month');

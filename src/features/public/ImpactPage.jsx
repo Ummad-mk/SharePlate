@@ -14,6 +14,24 @@ export default function ImpactPage() {
     description:
       'Live meals rescued, landfill diversion, and annual CO2e emissions saved across Lahore on SharePlate.',
     canonicalPath: '/impact',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Impact', path: '/impact' },
+    ],
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'SharePlate Lahore Food Rescue Impact Metrics',
+      description:
+        'Real-time anonymized counts of surplus meals rescued, kilograms of food diverted from landfill, estimated CO2e prevented, and active partner NGOs across Lahore.',
+      url: 'https://shareplate.online/impact',
+      creator: { '@id': 'https://shareplate.online/#organization' },
+      spatialCoverage: {
+        '@type': 'Place',
+        name: 'Lahore, Punjab, Pakistan',
+      },
+      isAccessibleForFree: true,
+    },
   });
   const { impact } = useDonations();
   const [portionsPerWeek, setPortionsPerWeek] = useState(50);

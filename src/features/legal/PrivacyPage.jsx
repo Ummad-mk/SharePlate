@@ -8,6 +8,10 @@ export default function PrivacyPage() {
     description:
       'How SharePlate protects donor, shelter, and volunteer privacy and approximates pickup locations across Lahore.',
     canonicalPath: '/privacy',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Privacy Policy', path: '/privacy' },
+    ],
   });
   return (
     <PublicLayout>

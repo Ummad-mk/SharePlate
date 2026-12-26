@@ -1,63 +1,97 @@
 import { Bike, Check, Package, ShieldCheck, Smartphone, Thermometer, Utensils } from 'lucide-react';
-import { useEffect } from 'react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { Card, SectionHeader } from '@/shared/components/ui';
 import { JaliDivider } from '@/shared/components/heritage';
 
-const FAQ_SCHEMA = {
+const FAQS = [
+  {
+    q: 'Is there any charge for NGOs or shelters?',
+    a: 'No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.',
+  },
+  {
+    q: 'How does wedding mode work?',
+    a: 'Wedding and event hosts can pre-schedule a surplus window days ahead. Our dispatcher reserves dedicated volunteer teams to arrive at 11:30 PM with clean insulated containers.',
+  },
+  {
+    q: 'Can individual households donate single meals?',
+    a: 'Yes. Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.',
+  },
+  {
+    q: 'What areas of Lahore does SharePlate cover?',
+    a: 'SharePlate operates across Lahore including Gulberg III, Model Town, DHA, Johar Town, Mughalpura, and the Walled City, with daily rescues from 8:00 AM to 2:00 AM PKT.',
+  },
+  {
+    q: 'What food safety rules does SharePlate follow?',
+    a: 'SharePlate enforces a two-hour thermal window (above 60°C hot hold or below 5°C cold), requires sealed food-grade containers, prohibits plate leftovers, labels allergens, and verifies every handover with a 4-digit OTP code.',
+  },
+  {
+    q: 'How do I volunteer as a food rescue rider in Lahore?',
+    a: 'Sign up for a free volunteer account, choose your Lahore neighborhood, and accept nearby 2 to 5 km rescue routes using an insulated thermal bag with live GPS sharing.',
+  },
+];
+
+const HOW_IT_WORKS_SCHEMA = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: [
+  '@graph': [
     {
-      '@type': 'Question',
-      name: 'Is there any charge for NGOs or shelters?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.',
-      },
+      '@type': 'HowTo',
+      name: 'How to Rescue Surplus Food in Lahore with SharePlate',
+      description:
+        'A three-step hyper-local workflow connecting surplus food donors in Lahore with verified shelters and volunteer riders in under 60 minutes.',
+      totalTime: 'PT45M',
+      supply: [
+        { '@type': 'HowToSupply', name: 'Clean food-grade airtight containers or sealed foil trays' },
+        { '@type': 'HowToSupply', name: 'Sanitized insulated thermal delivery bag' },
+      ],
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Donors post surplus food',
+          text: 'Restaurants, wedding halls, bakeries, or households snap a photo, enter portion quantity, log preparation time, and set a safe consumption window in under 60 seconds.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Verified shelters claim meals',
+          text: 'Registered NGOs, orphanages, and community pantries receive real-time alerts and claim exact portion counts matching their capacity at zero cost.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Volunteer riders deliver and verify',
+          text: 'Vetted local volunteers pick up the food in insulated bags, share live GPS coordinates, and complete handover using a 4-digit OTP verification code.',
+        },
+      ],
     },
     {
-      '@type': 'Question',
-      name: 'How does wedding mode work?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Wedding and event hosts can pre-schedule a surplus window days ahead. Our dispatcher reserves dedicated volunteer teams to arrive at 11:30 PM with clean insulated containers.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can individual households donate single meals?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.',
-      },
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.a,
+        },
+      })),
     },
   ],
 };
 
 export default function HowItWorksPage() {
   usePageMeta({
-    title: 'How SharePlate Works | Lahore Food Rescue Pipeline',
+    title: 'How SharePlate Works & Food Safety FAQ | Lahore Food Rescue',
     description:
-      'See how donors post surplus food, shelters claim verified meals with a 4-digit OTP, and volunteer riders deliver in under 45 minutes.',
+      'Learn how SharePlate rescues surplus food in Lahore in under 60 minutes: 2-hour thermal rule, Wedding Mode, 4-digit OTP handover, and FAQs for donors, shelters, and volunteers.',
     canonicalPath: '/how-it-works',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'How It Works', path: '/how-it-works' },
+    ],
+    jsonLd: HOW_IT_WORKS_SCHEMA,
+    jsonLdId: 'sp-faq-jsonld',
   });
-
-  useEffect(() => {
-    const id = 'sp-faq-jsonld';
-    let script = document.getElementById(id);
-    if (!script) {
-      script = document.createElement('script');
-      script.id = id;
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(FAQ_SCHEMA);
-    return () => {
-      script.remove();
-    };
-  }, []);
 
   return (
     <PublicLayout>
@@ -195,26 +229,12 @@ export default function HowItWorksPage() {
           <SectionHeader eyebrow="Common inquiries" title="Frequently asked questions" />
 
           <div className="sp-stack-sm">
-            <Card padding="lg">
-              <h3 className="sp-card-h3-primary">Is there any charge for NGOs or shelters?</h3>
-              <p className="sp-muted-sm">
-                No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.
-              </p>
-            </Card>
-
-            <Card padding="lg">
-              <h3 className="sp-card-h3-primary">How does wedding mode work?</h3>
-              <p className="sp-muted-sm">
-                Wedding and event hosts can pre-schedule a surplus window days ahead. Our dispatcher reserves dedicated volunteer teams to arrive at 11:30 PM with clean insulated containers.
-              </p>
-            </Card>
-
-            <Card padding="lg">
-              <h3 className="sp-card-h3-primary">Can individual households donate single meals?</h3>
-              <p className="sp-muted-sm">
-                Yes. Even 2 to 4 portions of clean home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.
-              </p>
-            </Card>
+            {FAQS.map((item) => (
+              <Card key={item.q} padding="lg">
+                <h3 className="sp-card-h3-primary">{item.q}</h3>
+                <p className="sp-muted-sm">{item.a}</p>
+              </Card>
+            ))}
           </div>
         </div>
       </section>

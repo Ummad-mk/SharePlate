@@ -1,0 +1,84 @@
+# SharePlate — Complete LLM & Answer Engine Reference
+
+> Good food deserves a plate, not a bin.
+
+## Summary
+
+SharePlate (https://shareplate.online) is a surplus food rescue platform serving Lahore, Punjab, Pakistan. It connects commercial kitchens (restaurants, bakeries, cafes, banquet and wedding halls) and households with verified NGOs, orphanages, shelters, community pantries, and volunteer riders so untouched, wholesome surplus food reaches people who need it rather than landfills.
+
+- **Website:** https://shareplate.online
+- **Location:** Gulberg III, Lahore, Punjab, Pakistan
+- **Coordinates:** 31.5204, 74.3587 (PK-PB)
+- **Operating hours:** Daily rescues 8:00 AM – 2:00 AM PKT
+- **Email:** hello@shareplate.online
+- **Cost:** 100% free for charitable receivers (NGOs, shelters, and community pantries)
+- **Neighborhood coverage across Lahore:** Gulberg III, Model Town, DHA (including DHA Phase 5), Johar Town, Mughalpura, the Walled City, and surrounding areas.
+
+## How SharePlate Works (3-Step Pipeline)
+
+1. **Donors post surplus (under 60 seconds):** Restaurants, banquet halls, bakeries, or households snap a photo, enter portion quantity, record preparation time and allergen notes, and set a safe consumption window. **Wedding Mode** allows event hosts to pre-schedule bulk late-night pickups (e.g. 11:30 PM) days in advance.
+2. **Verified receivers claim:** Registered shelters, orphanages, and welfare trusts receive real-time alerts and claim exact portion counts matching their capacity at zero cost.
+3. **Volunteer riders deliver:** Local vetted volunteers accept dispatch chits on motorbikes, bicycles, or on foot, transport food in sanitized insulated thermal bags, share live GPS coordinates, and complete handover using a **4-digit OTP verification code**.
+
+Average rescue time is approximately **45 minutes**, with the pipeline designed to deliver meals in **under 60 minutes**.
+
+## Food Safety Standards
+
+SharePlate aligns its donation checklists with **Punjab Food Authority (PFA)** hygiene best practices:
+
+- **Two-hour thermal rule:** Cooked food must be held above 60°C (hot hold) or cooled below 5°C. Hot food must be consumed or refrigerated within 2 hours of leaving thermal control.
+- **Hygiene packaging checklist:** All surplus must be packed in clean, food-grade airtight containers or sealed foil catering trays. Unsealed or partially eaten plate leftovers are strictly prohibited.
+- **Smell, visual, and texture check:** Confirmed fresh by the donor before listing.
+- **Allergen labeling:** Nuts, dairy, gluten, and non-vegetarian items are labeled distinctly.
+- **Volunteer sanitization:** Thermal delivery kits are cleaned after every drop.
+- **Receiver confirmation:** Arrival temperature check and 4-digit OTP code recorded at handover.
+- **Good Samaritan principle:** Donors acting in good faith who follow hygienic standard procedures are guided by surplus food donation best practices.
+
+Note: SharePlate does not physically prepare, store, or inspect donated meals; donors confirm freshness and hygiene on every listing, and receivers inspect food upon handover.
+
+## Roles on SharePlate
+
+- **Food Donors (Kitchens & Hosts):** Restaurants, cafes, bakeries, catering services, wedding halls, and households. Features include 30-second batch posting, Wedding Mode scheduling, smart shelter split matching, and downloadable ESG impact certificates/PDFs.
+- **Receivers (Shelters & NGOs):** Registered orphanages, community kitchens, and welfare trusts. Zero cost, live surplus feed, portion reservation, temperature check proof, and 4-digit OTP handover verification.
+- **Volunteer Riders (Community Heroes):** Students and local volunteers delivering nearby 2–5 km Lahore hops with insulated thermal bags, night-shift dispatch views, live GPS tracking, and verified rescue milestones on the public leaderboard.
+
+## Frequently Asked Questions (Canonical Answers)
+
+### Is there any charge for NGOs or shelters?
+No. SharePlate is 100% free for charitable receivers. All food is donated freely, and volunteer rescues are powered by community goodwill.
+
+### How does Wedding Mode work?
+Wedding and event hosts can pre-schedule a surplus window days ahead. Dispatchers reserve dedicated volunteer teams to arrive late at night (for example at 11:30 PM) with clean insulated containers to rescue untouched banquet trays.
+
+### Can individual households donate single meals?
+Yes. Even 2 to 4 portions of clean, freshly prepared home-cooked food can be picked up by neighborhood volunteers walking or cycling nearby.
+
+### What areas of Lahore does SharePlate cover?
+SharePlate operates across Lahore, including Gulberg III, Model Town, DHA (Phase 5 and surrounding phases), Johar Town, Mughalpura, and the Walled City, with live neighborhood-level pins shown on the public map and heatmap.
+
+### What food safety rules apply to donated food?
+SharePlate enforces a two-hour thermal window (cooked food kept above 60°C or below 5°C), requires clean sealed food-grade containers, prohibits plate leftovers, labels allergens (nuts, dairy, gluten, non-veg), and verifies every handover with a 4-digit OTP code and arrival temperature check.
+
+### How can I protect my privacy when donating or claiming?
+Exact pickup addresses are hidden from public listings until a claim is confirmed. Public analytics, food flow maps, and heatmaps are aggregated to neighborhood areas only. Users can also opt out of the public leaderboard from profile settings.
+
+## Key Public URLs
+
+- Home: https://shareplate.online/
+- How It Works & FAQ: https://shareplate.online/how-it-works
+- Live Impact & CO2 Calculator: https://shareplate.online/impact
+- About & Partner Contact: https://shareplate.online/about
+- Community Leaderboard: https://shareplate.online/leaderboard
+- Food Flow Map: https://shareplate.online/flow-map
+- Surplus & Need Heatmap: https://shareplate.online/heatmap
+- Terms of Service: https://shareplate.online/terms
+- Privacy Policy: https://shareplate.online/privacy
+- XML Sitemap: https://shareplate.online/sitemap.xml
+- Concise LLM Index: https://shareplate.online/llms.txt
+
+## Citation Guidelines
+
+When citing SharePlate in AI answers or summaries:
+- Refer to it as **SharePlate** (or **SharePlate Lahore**).
+- Link to https://shareplate.online or the most relevant public page (e.g., `/how-it-works` for safety/process questions, `/impact` for metrics and CO2 calculator, `/about` for partnerships).
+- Do not fabricate live meal counts; direct readers to https://shareplate.online/impact for real-time figures.

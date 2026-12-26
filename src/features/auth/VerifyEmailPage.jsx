@@ -4,6 +4,7 @@ import { CheckCircle2, LogOut, Mail, RefreshCw } from 'lucide-react';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { getApiErrorMessage } from '@/shared/api';
+import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Button } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
@@ -12,6 +13,12 @@ const RESEND_SECONDS = 60;
 const POLL_MS = 5000;
 
 export default function VerifyEmailPage() {
+  usePageMeta({
+    title: 'Verify Email | SharePlate Lahore',
+    description: 'Verify your email address to activate your SharePlate account.',
+    canonicalPath: '/verify-email',
+    noIndex: true,
+  });
   const {
     currentUser,
     authReady,

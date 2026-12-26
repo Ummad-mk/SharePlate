@@ -18,6 +18,10 @@ export default function TermsPage() {
     description:
       'Terms of service governing food donors, verified shelters, and volunteer riders using SharePlate across Lahore.',
     canonicalPath: '/terms',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Terms of Service', path: '/terms' },
+    ],
   });
   return (
     <PublicLayout>
