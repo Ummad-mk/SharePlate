@@ -4040,13 +4040,18 @@
     gap: 0.85rem;
   }
 
-  /* Declutter mobile hero: hide large circular plate and bottom monument watermark (desktop untouched) */
+  /* Declutter mobile hero: hide large circular plate and Lahore Fort watermark; keep Badshahi Mosque */
   .sp-editorial-hero .sp-plate-medallion {
     display: none;
   }
 
-  .sp-editorial-hero .sp-monument-watermark {
+  .sp-editorial-hero .sp-monument-watermark--end {
     display: none;
+  }
+
+  .sp-editorial-hero .sp-monument-watermark--badshahi {
+    display: block;
+    width: clamp(230px, 62vw, 340px);
   }
 
   .sp-editorial-hero .sp-dispatch-board {
