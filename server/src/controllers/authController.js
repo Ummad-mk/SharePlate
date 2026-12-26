@@ -124,9 +124,9 @@ async function issueOtp(user, field, buildEmail) {
   try {
     const result = await sendMail({ to: user.email, ...message });
     if (result?.skipped) {
-      if (env.nodeEnv !== 'production') {
-        console.warn(`[auth] No email provider configured. Skipped sending ${field} email to ${redactEmail(user.email)}.`);
-      }
+      console.warn(
+        `[auth] No email provider configured (set RESEND_API_KEY, BREVO_API_KEY, or SMTP_*). Skipped sending ${field} email to ${redactEmail(user.email)}.`
+      );
       return { delivered: false };
     }
     return { delivered: true };
@@ -271,6 +271,16 @@ export async function googleLogin(req, res, next) {
     let user = await User.findOne({ email });
     if (!user) {
       const isAdminEmail = env.adminEmails.includes(email);
+      if (!isAdminEmail && !role) {
+        return res.json({
+          requiresRole: true,
+          googleProfile: {
+            name: payload.name || email.split('@')[0],
+            email,
+            avatar: payload.picture || ''
+          }
+        });
+      }
       user = await User.create({
         name: payload.name || email.split('@')[0],
         email,
@@ -278,7 +288,7 @@ export async function googleLogin(req, res, next) {
         authProvider: 'google',
         googleId: payload.sub || '',
         avatar: payload.picture || '',
-        role: isAdminEmail ? 'admin' : role || 'donor',
+        role: isAdminEmail ? 'admin' : role,
         isVerified: isAdminEmail || role === 'donor',
         emailVerified: true,
         termsAcceptedAt: new Date()

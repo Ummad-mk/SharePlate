@@ -81,12 +81,16 @@ export function AuthProvider({ children }) {
   }, []);
 
   const loginWithGoogle = useCallback(async (idToken, role) => {
-    const { user, token } = await authApi.googleLogin({ idToken, role });
+    const res = await authApi.googleLogin(role ? { idToken, role } : { idToken });
+    if (res?.requiresRole) {
+      return { requiresRole: true, googleProfile: res.googleProfile || null };
+    }
+    const { user, token } = res;
     if (token) setAuthToken(token);
     const normalized = normalizeUser(user);
     setCurrentUser(normalized);
     const redirectPath = ROLE_DASHBOARD_ROUTES[normalized.role] || '/';
-    return { user: normalized, redirectPath };
+    return { user: normalized, redirectPath, requiresRole: false };
   }, []);
 
   const signupWithApi = useCallback(async (payload) => {

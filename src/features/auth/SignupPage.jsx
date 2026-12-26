@@ -10,6 +10,7 @@ import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Button, Chip, Field, FilterBar, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
 import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
+import { GoogleRolePicker } from './GoogleRolePicker.jsx';
 
 const QUICK_AREAS = ['Gulberg III', 'Model Town', 'DHA Phase 5', 'Johar Town'];
 
@@ -26,6 +27,8 @@ export default function SignupPage() {
   const navigate = useNavigate();
 
   const [role, setRole] = useState('volunteer');
+  const [rolePicked, setRolePicked] = useState(false);
+  const [pendingGoogle, setPendingGoogle] = useState(null);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -62,11 +65,18 @@ export default function SignupPage() {
     }
   };
 
-  const handleGoogleCredential = async (idToken) => {
+  const handleGoogleCredential = async (idToken, explicitRole) => {
     setError('');
     setSubmitting(true);
     try {
-      const { redirectPath, user } = await loginWithGoogle(idToken, role);
+      const roleToSend = explicitRole || (rolePicked ? role : undefined);
+      const result = await loginWithGoogle(idToken, roleToSend);
+      if (result?.requiresRole) {
+        setPendingGoogle({ idToken, profile: result.googleProfile });
+        return;
+      }
+      setPendingGoogle(null);
+      const { redirectPath, user } = result;
       toast(`Welcome to SharePlate, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 3000);
       navigate(redirectPath, { replace: true });
     } catch (err) {
@@ -140,6 +150,21 @@ export default function SignupPage() {
         </div>
       </div>
 
+      {pendingGoogle ? (
+        <GoogleRolePicker
+          profile={pendingGoogle.profile}
+          submitting={submitting}
+          onConfirm={(selectedRole) => {
+            setRole(selectedRole);
+            setRolePicked(true);
+            handleGoogleCredential(pendingGoogle.idToken, selectedRole);
+          }}
+          onCancel={() => {
+            setPendingGoogle(null);
+            setError('');
+          }}
+        />
+      ) : (
       <form onSubmit={handleSubmit} className="sp-auth-form">
         <Field label="I want to join as">
           <div className="sp-auth-role-grid">
@@ -147,7 +172,10 @@ export default function SignupPage() {
               type="button"
               className="sp-role-card"
               aria-pressed={role === 'donor'}
-              onClick={() => setRole('donor')}
+              onClick={() => {
+                setRole('donor');
+                setRolePicked(true);
+              }}
             >
               <span className="sp-role-card-icon" aria-hidden="true">
                 <Utensils size={16} strokeWidth={1.85} />
@@ -167,7 +195,10 @@ export default function SignupPage() {
               type="button"
               className="sp-role-card"
               aria-pressed={role === 'volunteer'}
-              onClick={() => setRole('volunteer')}
+              onClick={() => {
+                setRole('volunteer');
+                setRolePicked(true);
+              }}
             >
               <span className="sp-role-card-icon" aria-hidden="true">
                 <Building2 size={16} strokeWidth={1.85} />
@@ -410,6 +441,7 @@ export default function SignupPage() {
           </Link>
         </p>
       </form>
+      )}
     </AuthLayout>
   );
 }

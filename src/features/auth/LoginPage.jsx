@@ -9,6 +9,7 @@ import AuthLayout from '@/shared/layouts/AuthLayout.jsx';
 import { Field, Input } from '@/shared/components/ui';
 import { HeritageButton } from '@/shared/components/heritage';
 import { GoogleSignInButton } from '@/shared/components/GoogleSignInButton.jsx';
+import { GoogleRolePicker } from './GoogleRolePicker.jsx';
 import { DemoAccessPanel } from './DemoAccessPanel.jsx';
 
 const DEMO_ENABLED = import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO === 'true';
@@ -33,6 +34,7 @@ export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+  const [pendingGoogle, setPendingGoogle] = useState(null);
 
   // Already signed in? Skip the form.
   useEffect(() => {
@@ -75,11 +77,17 @@ export default function LoginPage() {
     }
   };
 
-  const handleGoogleCredential = async (idToken) => {
+  const handleGoogleCredential = async (idToken, chosenRole) => {
     setError('');
     setSubmitting(true);
     try {
-      const { redirectPath, user } = await loginWithGoogle(idToken);
+      const result = await loginWithGoogle(idToken, chosenRole);
+      if (result?.requiresRole) {
+        setPendingGoogle({ idToken, profile: result.googleProfile });
+        return;
+      }
+      setPendingGoogle(null);
+      const { redirectPath, user } = result;
       toast(`Welcome, ${user.name?.split(' ')[0] || 'friend'}!`, 'success', 2500);
       navigate(redirectTarget || redirectPath, { replace: true });
     } catch (err) {
@@ -119,6 +127,18 @@ export default function LoginPage() {
         </div>
       </div>
 
+      {pendingGoogle ? (
+        <GoogleRolePicker
+          profile={pendingGoogle.profile}
+          submitting={submitting}
+          onConfirm={(selectedRole) => handleGoogleCredential(pendingGoogle.idToken, selectedRole)}
+          onCancel={() => {
+            setPendingGoogle(null);
+            setError('');
+          }}
+        />
+      ) : (
+        <>
       <form onSubmit={handleSubmit} className="sp-auth-form" noValidate>
         {error ? (
           <div className="sp-auth-alert" role="alert">
@@ -201,6 +221,8 @@ export default function LoginPage() {
       />
 
       {DEMO_ENABLED ? <DemoAccessPanel onSelect={handleDemo} /> : null}
+        </>
+      )}
 
       <p className="sp-auth-footer-note">
         New to SharePlate?{' '}
