@@ -40,7 +40,7 @@ export default function HowItWorksPage() {
   usePageMeta({
     title: 'How SharePlate Works | Lahore Food Rescue Pipeline',
     description:
-      'See how donors post surplus food, shelters claim verified meals with a 4-digit OTP, and volunteer riders deliver in under 60 minutes.',
+      'See how donors post surplus food, shelters claim verified meals with a 4-digit OTP, and volunteer riders deliver in under 45 minutes.',
     canonicalPath: '/how-it-works',
   });
 
@@ -67,7 +67,7 @@ export default function HowItWorksPage() {
             How SharePlate rescues food
           </h1>
           <p className="sp-muted-sm" style={{ maxWidth: '60ch', marginInline: 'auto' }}>
-            Our hyper-local digital pipeline ensures surplus meals go from commercial kitchens and homes directly to families in under 60 minutes.
+            Our hyper-local digital pipeline ensures surplus meals go from commercial kitchens and homes directly to families in under 45 minutes.
           </p>
         </div>
       </section>

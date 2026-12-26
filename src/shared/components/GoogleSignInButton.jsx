@@ -70,14 +70,19 @@ export function GoogleSignInButton({
           },
         });
         containerRef.current.innerHTML = '';
-        window.google.accounts.id.renderButton(containerRef.current, {
-          theme: 'outline',
-          size: 'large',
-          text,
-          shape: 'pill',
-          width: Math.min(380, containerRef.current.parentElement?.offsetWidth || 340),
-        });
-        setReady(true);
+        const maxWidth = containerRef.current.parentElement?.clientWidth || 340;
+        try {
+          window.google.accounts.id.renderButton(containerRef.current, {
+            theme: 'outline',
+            size: 'large',
+            text,
+            shape: 'pill',
+            width: Math.max(200, Math.min(380, maxWidth - 8)),
+          });
+          setReady(true);
+        } catch {
+          setReady(false);
+        }
       })
       .catch(() => {
         if (!cancelled) onError?.('Could not load Google sign-in. Check your connection.');

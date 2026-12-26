@@ -15,7 +15,7 @@ export default function AuthLayout({
   children,
 }) {
   return (
-    <div className="sp-auth-shell">
+    <div className="sp-auth-shell" style={{ overflowX: 'clip' }}>
       <header className="navbar sp-auth-navbar" role="banner">
         <div className="container nav-container">
           <Link to="/" className="brand-logo" aria-label="SharePlate Home">

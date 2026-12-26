@@ -48,11 +48,15 @@ export default function NotFoundPage() {
                 textUnderlineOffset: '3px',
                 cursor: 'pointer',
                 font: 'inherit',
+                whiteSpace: 'nowrap',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '4px',
               }}
               onClick={() => window.history.back()}
             >
-              <ArrowLeft size={13} style={{ verticalAlign: '-2px', marginRight: '4px' }} aria-hidden="true" />
-              Go back
+              <ArrowLeft size={13} aria-hidden="true" />
+              <span>Go back</span>
             </button>
           </nav>
         </div>
