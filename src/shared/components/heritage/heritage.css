@@ -1305,13 +1305,69 @@
   }
 }
 
-@media (max-width: 480px) {
-  .sp-surplus-empty-actions {
+@media (max-width: 639px) {
+  .sp-surplus-empty-actions,
+  .sp-center-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     width: 100%;
   }
 
-  .sp-surplus-empty-actions .sp-hb {
-    flex: 1 1 auto;
+  .sp-surplus-empty-actions .sp-hb,
+  .sp-center-actions .sp-hb {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-cap,
+  .sp-center-actions .sp-hb-cap {
+    width: 14px;
+    height: 100%;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-mid,
+  .sp-center-actions .sp-hb-mid {
+    padding-inline: 0.25rem;
+    min-width: 0;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-content,
+  .sp-center-actions .sp-hb-content {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-label,
+  .sp-center-actions .sp-hb-label {
+    font-size: 0.78rem;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .sp-center-actions .sp-hb-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sp-surplus-empty-actions,
+  .sp-center-actions {
+    gap: 6px;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-cap,
+  .sp-center-actions .sp-hb-cap {
+    width: 11px;
+  }
+
+  .sp-surplus-empty-actions .sp-hb-label,
+  .sp-center-actions .sp-hb-label {
+    font-size: 0.72rem;
   }
 }
 
