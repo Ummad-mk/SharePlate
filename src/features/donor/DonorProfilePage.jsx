@@ -72,8 +72,8 @@ export default function DonorProfilePage() {
           }}
         >
           <Avatar
-            src={currentUser?.avatar || 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=200&q=80'}
-            name={headChef}
+            src={currentUser?.avatar || ''}
+            name={headChef || orgName}
             size="xl"
           />
           <div style={{ flex: 1, minWidth: '220px' }}>

@@ -11,7 +11,7 @@ export const DEFAULT_USERS = {
     organization: 'Nishat Banquet & Royal Hall',
     email: 'usman@nishatbanquets.pk',
     role: 'donor',
-    avatar: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=200&q=80',
+    avatar: '',
     verified: true,
     badges: ['Verified Food Donor', 'Lahore Food Hero', 'Gold Donor']
   },
@@ -20,7 +20,7 @@ export const DEFAULT_USERS = {
     organization: 'Edhi Foundation Shelter Home Lahore',
     email: 'care@edhilahore.org',
     role: 'receiver',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=80',
+    avatar: '',
     verified: true,
     badges: ['Verified Shelter', 'Edhi Foundation Chapter']
   },
@@ -29,7 +29,7 @@ export const DEFAULT_USERS = {
     organization: 'Swift Wheels Lahore Rescue',
     email: 'hamza.malik@volunteer.pk',
     role: 'volunteer',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+    avatar: '',
     verified: true,
     badges: ['Speedy Deliverer', 'Level 4 Rescue Hero']
   },
@@ -38,7 +38,7 @@ export const DEFAULT_USERS = {
     organization: 'SharePlate Operations',
     email: 'zainab.siddiqui@shareplate.pk',
     role: 'admin',
-    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
+    avatar: '',
     verified: true,
     badges: ['Super Admin', 'Punjab Food Safety Auditor']
   }

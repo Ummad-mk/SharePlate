@@ -51,8 +51,8 @@ export default function ReceiverProfilePage() {
           }}
         >
           <Avatar
-            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=260&q=80"
-            name={shelterLead}
+            src={currentUser?.avatar || ''}
+            name={shelterLead || shelterName}
             size="xl"
           />
           <div style={{ flex: 1, minWidth: '240px' }}>
