@@ -39,19 +39,19 @@ const PILLARS = [
 
 const COMMUNITY_CARDS = [
   {
-    image: '/assets/heritage/role-donor.webp',
+    image: '/assets/heritage/role-donor.webp?v=2',
     alt: 'Chefs and banquet staff preparing surplus food trays for donation in Lahore',
     title: 'Donors & kitchens',
     body: 'Restaurants, bakeries, and wedding halls post untouched surplus in under 30 seconds.',
   },
   {
-    image: '/assets/heritage/role-shelter.webp',
+    image: '/assets/heritage/role-shelter.webp?v=2',
     alt: 'Verified shelter home team receiving fresh warm meals',
     title: 'Shelters & NGOs',
     body: 'Verified organizations claim what fits their capacity for free with 4-digit OTP handover.',
   },
   {
-    image: '/assets/heritage/role-rider.webp',
+    image: '/assets/heritage/role-rider.webp?v=2',
     alt: 'Volunteer food rescue rider carrying an insulated delivery bag',
     title: 'Volunteer riders',
     body: 'Neighborhood volunteers move warm meals across Lahore using sanitized thermal bags.',

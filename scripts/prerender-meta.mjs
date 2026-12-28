@@ -25,7 +25,7 @@ const ROUTES = [
     description:
       'Learn how SharePlate rescues surplus food in Lahore in under 60 minutes: 2-hour thermal rule, Wedding Mode, 4-digit OTP handover, and FAQs for donors, shelters, and volunteers.',
     breadcrumb: 'How It Works',
-    ogImage: `${SITE_URL}/assets/heritage/how-step-1.webp`,
+    ogImage: `${SITE_URL}/assets/heritage/how-step-1.webp?v=2`,
     ogImageAlt: 'Posting surplus food on SharePlate in Lahore',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -176,7 +176,7 @@ const ROUTES = [
     description:
       'Learn how SharePlate connects Lahore kitchens, bakeries, and wedding halls with verified shelters and volunteer riders — daily rescues 8:00 AM to 2:00 AM PKT.',
     breadcrumb: 'About',
-    ogImage: `${SITE_URL}/assets/heritage/role-shelter.webp`,
+    ogImage: `${SITE_URL}/assets/heritage/role-shelter.webp?v=2`,
     ogImageAlt: 'Verified shelter home team receiving fresh warm meals in Lahore',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -205,7 +205,7 @@ const ROUTES = [
     title: 'Community Leaderboard | SharePlate Lahore',
     description: 'Top volunteer food rescue heroes and partner kitchens across Lahore.',
     breadcrumb: 'Leaderboard',
-    ogImage: `${SITE_URL}/assets/heritage/role-rider.webp`,
+    ogImage: `${SITE_URL}/assets/heritage/role-rider.webp?v=2`,
     ogImageAlt: 'Volunteer food rescue rider delivering meals in Lahore',
     bodyHtml: `
       <main>
