@@ -201,7 +201,7 @@ export default function ReceiverFeedPage() {
         </div>
 
         {/* Food Cards Grid */}
-        <div ref={gridRef} className="grid-cols-3">
+        <div ref={gridRef} className="sp-receiver-feed-grid">
           {filteredDonations.length === 0 ? (
             <div
               style={{

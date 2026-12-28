@@ -3137,8 +3137,33 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   background: #fcfaf6;
 }
 
+.sp-receiver-feed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 285px));
+  gap: 1.15rem;
+  justify-content: start;
+}
+
+.sp-food-card-mehrab {
+  padding: 10px 10px 0;
+  border-radius: 16px;
+  max-width: 295px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.sp-food-card-mehrab .card-body {
+  padding: 0.7rem 0.35rem 0.65rem;
+}
+
+.sp-food-card-mehrab .card-footer {
+  margin: 0 -10px;
+  padding: 0.65rem 0.85rem 0.8rem;
+}
+
 @media (max-width: 768px) {
   .sp-donor-listings-grid,
+  .sp-receiver-feed-grid,
   .grid-cols-3 {
     display: flex !important;
     overflow-x: auto;
@@ -3150,19 +3175,22 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 
   .sp-donor-listings-grid::-webkit-scrollbar,
+  .sp-receiver-feed-grid::-webkit-scrollbar,
   .grid-cols-3::-webkit-scrollbar {
     display: none;
   }
 
   .sp-donor-listings-grid > .sp-donor-listing-card,
+  .sp-receiver-feed-grid > .card,
   .grid-cols-3 > .card,
   .grid-cols-3 > .sp-card,
   .grid-cols-3 > .food-card {
     flex: 0 0 82%;
-    max-width: 310px;
+    max-width: 295px;
     scroll-snap-align: start;
   }
 
+  .sp-receiver-feed-grid > [style*="grid-column"],
   .grid-cols-3 > .sp-empty,
   .grid-cols-3 > [style*="grid-column"] {
     flex: 0 0 100%;
