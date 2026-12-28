@@ -122,7 +122,7 @@ export default function PublicFeedPage() {
           borderBottom: '1px solid rgba(223, 180, 96, 0.28)',
         }}
       >
-        <HeritageBackdrop showSpandrels={false} showBotanical showMonuments />
+        <HeritageBackdrop showSpandrels={false} showBotanical={false} showMonuments />
         <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div
             style={{
