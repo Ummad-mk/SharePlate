@@ -20,6 +20,7 @@ function getCategoryLabel(item) {
 export function HeritageDonationCard({
   item,
   claimTo = '/login',
+  claimLabel = 'Claim',
   onClaim,
   className = '',
 }) {
@@ -106,7 +107,7 @@ export function HeritageDonationCard({
             className="sp-hd-claim-btn"
             onClick={() => onClaim(item)}
           >
-            Claim
+            {claimLabel}
           </HeritageButton>
         ) : (
           <HeritageButton
@@ -116,7 +117,7 @@ export function HeritageDonationCard({
             icon={<Utensils size={13} strokeWidth={1.9} />}
             className="sp-hd-claim-btn"
           >
-            Claim
+            {claimLabel}
           </HeritageButton>
         )}
       </div>

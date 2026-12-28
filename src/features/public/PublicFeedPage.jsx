@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, Plus, Search, Utensils } from 'lucide-react';
+import { Plus, Search, Utensils } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import ClaimBoxModal from '@/features/donations/components/ClaimBoxModal.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
@@ -8,9 +8,7 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { claimsApi } from '@/shared/api';
-import { formatCountdown } from '@/shared/utils/format.js';
-import { StatusPill } from '@/shared/components/ui';
-import { HeritageButton, JharokhaEmptyState } from '@/shared/components/heritage';
+import { HeritageButton, HeritageDonationCard, JharokhaEmptyState } from '@/shared/components/heritage';
 
 const CATEGORIES = [
   'All',
@@ -250,8 +248,8 @@ export default function PublicFeedPage() {
 
           {/* Grid */}
           {loading && availableDonations.length === 0 ? (
-            <div className="sp-public-feed-grid">
-              {Array.from({ length: 6 }).map((_, i) => (
+            <div className="sp-surplus-grid">
+              {Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="sp-surplus-skeleton" aria-hidden="true" />
               ))}
             </div>
@@ -288,74 +286,33 @@ export default function PublicFeedPage() {
               }
             />
           ) : (
-            <div className="sp-public-feed-grid">
+            <div className="sp-surplus-grid">
               {filtered.map((item) => {
-                const cd = formatCountdown(item.safeUntil);
-                const claimHref = `/login?redirect=${encodeURIComponent('/feed')}`;
+                if (canClaimDirectly) {
+                  return (
+                    <HeritageDonationCard
+                      key={item.id}
+                      item={item}
+                      onClaim={(d) => setClaimTarget(d)}
+                    />
+                  );
+                }
+                if (isOtherPortalRole) {
+                  return (
+                    <HeritageDonationCard
+                      key={item.id}
+                      item={item}
+                      claimTo={`/donations/${item.id}`}
+                      claimLabel="View"
+                    />
+                  );
+                }
                 return (
-                  <article key={item.id} className="sp-donor-listing-card">
-                    <div className="sp-donor-listing-media">
-                      <img src={item.photo} alt={item.title} loading="lazy" decoding="async" />
-                      <div className="sp-donor-listing-badges">
-                        <StatusPill
-                          status={item.status || 'available'}
-                          label={item.status === 'partially_claimed' ? 'Partially Claimed' : 'Fresh & safe'}
-                        />
-                        <span className="sp-donor-qty-pill">{item.quantity}</span>
-                      </div>
-                    </div>
-                    <div className="sp-donor-listing-body">
-                      <span className="sp-donor-listing-cat">{item.category || 'Surplus Food'}</span>
-                      <h2 className="sp-donor-listing-title">{item.title}</h2>
-                      <div className="sp-donor-listing-meta">
-                        <span className="sp-donor-listing-meta-item">
-                          <MapPin size={13} strokeWidth={1.7} aria-hidden="true" />
-                          <span>{item.areaName || item.address || 'Lahore'}</span>
-                        </span>
-                        <span className={`sp-donor-safe-pill${cd.isUrgent ? ' is-urgent' : ''}`}>
-                          <Clock size={12} strokeWidth={1.75} aria-hidden="true" />
-                          <span>{cd.text}</span>
-                        </span>
-                      </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)', marginTop: '2px' }}>
-                        Donor:{' '}
-                        <strong style={{ color: 'var(--color-text-main)' }}>
-                          {item.donor?.name || 'Partner Kitchen'}
-                        </strong>
-                      </div>
-                    </div>
-                    <div className="sp-donor-listing-actions">
-                      <Link to={`/donations/${item.id}`} className="btn btn-outline btn-sm">
-                        Details
-                      </Link>
-                      {canClaimDirectly ? (
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          style={{ flex: 1 }}
-                          onClick={() => setClaimTarget(item)}
-                        >
-                          Claim
-                        </button>
-                      ) : isOtherPortalRole ? (
-                        <Link
-                          to={`/donations/${item.id}`}
-                          className="btn btn-primary btn-sm"
-                          style={{ flex: 1 }}
-                        >
-                          View listing
-                        </Link>
-                      ) : (
-                        <Link
-                          to={claimHref}
-                          className="btn btn-primary btn-sm"
-                          style={{ flex: 1 }}
-                        >
-                          Sign in to Claim
-                        </Link>
-                      )}
-                    </div>
-                  </article>
+                  <HeritageDonationCard
+                    key={item.id}
+                    item={item}
+                    claimTo="/login?redirect=%2Ffeed"
+                  />
                 );
               })}
             </div>
