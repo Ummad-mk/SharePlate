@@ -8,6 +8,7 @@ import { User } from '../models/User.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { buildPasswordResetEmail, buildVerificationEmail } from '../services/emailTemplates.js';
 import { logSecurityEvent, redactEmail } from '../utils/auditLog.js';
+import { resolveOrganizationForEmail } from '../utils/orgDomain.js';
 
 const LOGIN_MAX_FAILURES = 10;
 const LOGIN_LOCK_MS = 15 * 60 * 1000;
@@ -179,22 +180,28 @@ export async function signup(req, res, next) {
     if (locationVerified === false) {
       throw new AppError('Please verify a valid neighborhood location before signing up.', 400, 'INVALID_LOCATION');
     }
-    const existing = await User.findOne({ email: email.toLowerCase() });
+    const normalizedEmail = email.toLowerCase();
+    const existing = await User.findOne({ email: normalizedEmail });
     if (existing) {
       throw new AppError('Email is already registered', 409, 'EMAIL_EXISTS');
     }
+    const orgInfo = await resolveOrganizationForEmail({
+      email: normalizedEmail,
+      requestedOrgName: orgName
+    });
     const passwordHash = await bcrypt.hash(password, 10);
     const needsVerification = env.requireEmailVerification;
     const user = await User.create({
       name,
-      email: email.toLowerCase(),
+      email: normalizedEmail,
       passwordHash,
       role,
       phone,
-      orgName,
+      orgName: orgInfo.orgName || orgName,
+      orgDomain: orgInfo.orgDomain,
       baseLocation: baseLocation || { type: 'Point', coordinates: [74.3587, 31.5204] },
       radiusKm: radiusKm || 5,
-      isVerified: role === 'donor',
+      isVerified: role === 'donor' || orgInfo.inheritedVerified,
       emailVerified: !needsVerification,
       termsAcceptedAt: new Date()
     });
@@ -232,6 +239,20 @@ export async function login(req, res, next) {
       throw new AppError('Invalid email or password', 401, 'INVALID_CREDENTIALS');
     }
     clearFailedLogin(normalizedEmail);
+    if (!user.orgDomain) {
+      const orgInfo = await resolveOrganizationForEmail({
+        email: user.email,
+        requestedOrgName: user.orgName
+      });
+      if (orgInfo.orgDomain) {
+        user.orgDomain = orgInfo.orgDomain;
+        user.orgName = user.orgName || orgInfo.orgName;
+        if (orgInfo.inheritedVerified && !user.isVerified) {
+          user.isVerified = true;
+        }
+        await user.save();
+      }
+    }
     if (user.emailVerified !== false) {
       await promoteAdminIfAllowed(user);
     }
@@ -274,7 +295,12 @@ export async function googleLogin(req, res, next) {
     let user = await User.findOne({ email });
     if (!user) {
       const isAdminEmail = env.adminEmails.includes(email);
-      if (!isAdminEmail && !role) {
+      const orgInfo = await resolveOrganizationForEmail({ email, requestedOrgName: '' });
+      let resolvedRole = isAdminEmail ? 'admin' : role;
+      if (!resolvedRole && orgInfo.existingOrgFound) {
+        resolvedRole = 'volunteer';
+      }
+      if (!resolvedRole) {
         return res.json({
           requiresRole: true,
           googleProfile: {
@@ -291,8 +317,10 @@ export async function googleLogin(req, res, next) {
         authProvider: 'google',
         googleId: payload.sub || '',
         avatar: payload.picture || '',
-        role: isAdminEmail ? 'admin' : role,
-        isVerified: isAdminEmail || role === 'donor',
+        role: resolvedRole,
+        orgName: orgInfo.orgName,
+        orgDomain: orgInfo.orgDomain,
+        isVerified: isAdminEmail || resolvedRole === 'donor' || orgInfo.inheritedVerified,
         emailVerified: true,
         termsAcceptedAt: new Date()
       });
@@ -301,6 +329,20 @@ export async function googleLogin(req, res, next) {
         throw new AppError('Google account mismatch for this email.', 401, 'GOOGLE_MISMATCH');
       }
       let dirty = false;
+      if (!user.orgDomain) {
+        const orgInfo = await resolveOrganizationForEmail({
+          email: user.email,
+          requestedOrgName: user.orgName
+        });
+        if (orgInfo.orgDomain) {
+          user.orgDomain = orgInfo.orgDomain;
+          user.orgName = user.orgName || orgInfo.orgName;
+          if (orgInfo.inheritedVerified && !user.isVerified) {
+            user.isVerified = true;
+          }
+          dirty = true;
+        }
+      }
       if (!user.googleId && payload.sub) {
         user.googleId = payload.sub;
         dirty = true;

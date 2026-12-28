@@ -3,6 +3,7 @@ import { Claim } from '../models/Claim.js';
 import { Dispatch } from '../models/Dispatch.js';
 import { Donation } from '../models/Donation.js';
 import { Report } from '../models/Report.js';
+import { User } from '../models/User.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { createAtomicClaim } from '../services/claimService.js';
 import { recomputeDonationStatus } from '../services/statusService.js';
@@ -12,6 +13,14 @@ function toPublicClaim(claim) {
   const obj = claim?.toObject ? claim.toObject() : { ...claim };
   delete obj.pickupCode;
   return obj;
+}
+
+async function canAccessOrgClaim(user, claim) {
+  if (!user || !claim) return false;
+  if (claim.claimantId.toString() === user._id.toString()) return true;
+  if (!user.orgDomain) return false;
+  const claimant = await User.findById(claim.claimantId).select('orgDomain').lean();
+  return Boolean(claimant?.orgDomain && claimant.orgDomain === user.orgDomain);
 }
 
 export async function createClaim(req, res, next) {
@@ -31,7 +40,12 @@ export async function createClaim(req, res, next) {
 
 export async function listMyClaims(req, res, next) {
   try {
-    const claims = await Claim.find({ claimantId: req.user._id })
+    let claimantFilter = req.user._id;
+    if (req.user.orgDomain) {
+      const members = await User.find({ orgDomain: req.user.orgDomain }).select('_id').lean();
+      claimantFilter = { $in: members.map((m) => m._id) };
+    }
+    const claims = await Claim.find({ claimantId: claimantFilter })
       .select('+pickupCode')
       .populate('donationId')
       .sort({ createdAt: -1 });
@@ -45,12 +59,12 @@ export async function markCollected(req, res, next) {
   try {
     const existing = await Claim.findById(req.params.id);
     if (!existing) throw new AppError('Claim not found', 404, 'NOT_FOUND');
-    if (existing.claimantId.toString() !== req.user._id.toString()) {
+    if (!(await canAccessOrgClaim(req.user, existing))) {
       throw new AppError('Only the claimant can mark collected', 403, 'FORBIDDEN');
     }
 
     const claim = await Claim.findOneAndUpdate(
-      { _id: req.params.id, claimantId: req.user._id, status: 'claimed' },
+      { _id: req.params.id, status: 'claimed' },
       { $set: { status: 'collected', collectedAt: new Date() } },
       { returnDocument: 'after' }
     );
@@ -173,13 +187,13 @@ export async function cancelClaim(req, res, next) {
   try {
     const existing = await Claim.findById(req.params.id);
     if (!existing) throw new AppError('Claim not found', 404, 'NOT_FOUND');
-    if (existing.claimantId.toString() !== req.user._id.toString()) {
+    if (!(await canAccessOrgClaim(req.user, existing))) {
       throw new AppError('Only the claimant can cancel this claim', 403, 'FORBIDDEN');
     }
 
     const previousStatus = existing.status;
     const claim = await Claim.findOneAndUpdate(
-      { _id: req.params.id, claimantId: req.user._id, status: { $in: ['claimed', 'collected'] } },
+      { _id: req.params.id, status: { $in: ['claimed', 'collected'] } },
       { $set: { status: 'cancelled' } },
       { returnDocument: 'after' }
     );
@@ -234,7 +248,7 @@ export async function reportClaim(req, res, next) {
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
-    const isClaimant = claim.claimantId.toString() === req.user._id.toString();
+    const isClaimant = await canAccessOrgClaim(req.user, claim);
     const isDonor = claim.donationId.donorId.toString() === req.user._id.toString();
     if (!isClaimant && !isDonor && req.user.role !== 'admin') {
       throw new AppError('Not allowed to report this claim', 403, 'FORBIDDEN');
@@ -269,7 +283,7 @@ export async function recordHandoverProof(req, res, next) {
     if (!claim) throw new AppError('Claim not found', 404, 'NOT_FOUND');
 
     if (!claim.donationId) throw new AppError('Associated donation not found', 404, 'NOT_FOUND');
-    const isClaimant = claim.claimantId.toString() === req.user._id.toString();
+    const isClaimant = await canAccessOrgClaim(req.user, claim);
     const isDonor = claim.donationId.donorId.toString() === req.user._id.toString();
     if (!isClaimant && !isDonor && req.user.role !== 'admin') {
       throw new AppError('Not allowed to record handover for this claim', 403, 'FORBIDDEN');

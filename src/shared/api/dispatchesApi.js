@@ -9,6 +9,10 @@ export const dispatchesApi = {
     const { data } = await apiClient.post(`/dispatches/${id}/accept`);
     return data;
   },
+  async decline(id) {
+    const { data } = await apiClient.post(`/dispatches/${id}/decline`);
+    return data;
+  },
   async updateStatus(id, status, code) {
     const body = code ? { status, code } : { status };
     const { data } = await apiClient.patch(`/dispatches/${id}/status`, body);

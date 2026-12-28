@@ -11,7 +11,7 @@ import { useToast } from '@/shared/context/ToastContext.jsx';
 import { Button, PageHeader, StatusPill } from '@/shared/components/ui';
 
 export default function VolunteerTasksPage() {
-  const { donations, tasks, claims, acceptTask, updateTaskStatus, broadcastRiderLocation } = useDonations();
+  const { donations, tasks, claims, acceptTask, declineTask, updateTaskStatus, broadcastRiderLocation } = useDonations();
   const { currentUser } = useAuth();
   const { toast } = useToast();
 
@@ -94,6 +94,11 @@ export default function VolunteerTasksPage() {
     setMissionCompleted(false);
     setPickedUp(false);
     toast('Mission accepted. Opening navigation route...', 'success', 3000);
+  };
+
+  const handleDeclineMission = (taskId) => {
+    declineTask(taskId);
+    toast('Delivery declined. Other nearby riders can still accept it.', 'info', 3000);
   };
 
   const handleVerifyOtp = async (e) => {
@@ -425,15 +430,24 @@ export default function VolunteerTasksPage() {
                       </div>
                     </div>
 
-                    <div className="flex-between">
+                    <div className="flex-between" style={{ gap: 'var(--space-xs)', flexWrap: 'wrap' }}>
                       <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Open for riders</span>
-                      <button
-                        type="button"
-                        className="btn btn-primary btn-sm"
-                        onClick={() => handleAcceptMission(t.taskId)}
-                      >
-                        Accept Pickup &rarr;
-                      </button>
+                      <div style={{ display: 'flex', gap: 'var(--space-xs)' }}>
+                        <button
+                          type="button"
+                          className="btn btn-outline btn-sm"
+                          onClick={() => handleDeclineMission(t.taskId)}
+                        >
+                          Decline
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => handleAcceptMission(t.taskId)}
+                        >
+                          Agree to Deliver &rarr;
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ))

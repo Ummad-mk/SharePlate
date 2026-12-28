@@ -42,11 +42,30 @@ async function notifyParty(io, { userId, type, title, message, link }) {
 router.get('/', async (req, res, next) => {
   try {
     const dispatches = await Dispatch.find({
-      $or: [{ status: 'open' }, { volunteerId: req.user._id }]
+      $or: [
+        { status: 'open', declinedBy: { $ne: req.user._id } },
+        { volunteerId: req.user._id }
+      ]
     })
       .sort({ createdAt: -1 })
       .limit(50);
     res.json({ dispatches });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.post('/:id/decline', async (req, res, next) => {
+  try {
+    const dispatch = await Dispatch.findOneAndUpdate(
+      { _id: req.params.id, status: 'open' },
+      { $addToSet: { declinedBy: req.user._id } },
+      { returnDocument: 'after' }
+    );
+    if (!dispatch) {
+      throw new AppError('Dispatch not found or no longer open', 404, 'NOT_FOUND');
+    }
+    res.json({ ok: true, dispatchId: dispatch._id });
   } catch (err) {
     next(err);
   }

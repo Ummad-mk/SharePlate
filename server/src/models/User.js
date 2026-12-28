@@ -30,6 +30,7 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ['donor', 'volunteer', 'admin'], required: true, default: 'donor' },
     phone: { type: String, trim: true, default: '' },
     orgName: { type: String, trim: true, default: '' },
+    orgDomain: { type: String, trim: true, lowercase: true, default: '', index: true },
     isVerified: { type: Boolean, default: false },
     // Defaults to true so accounts created before email verification existed keep working.
     emailVerified: { type: Boolean, default: true },

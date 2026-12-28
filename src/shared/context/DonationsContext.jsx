@@ -470,6 +470,15 @@ export function DonationsProvider({ children }) {
     }
   }, []);
 
+  const declineTask = useCallback(async (taskId) => {
+    setTasks((prev) => prev.filter((t) => t.taskId !== taskId));
+    try {
+      await dispatchesApi.decline(taskId);
+    } catch {
+      // ignore for fallback sample tasks
+    }
+  }, []);
+
   const updateTaskStatus = useCallback(async (taskId, newStatus, code) => {
     let previousStatus = null;
     setTasks((prev) =>
@@ -555,6 +564,7 @@ export function DonationsProvider({ children }) {
         claimDonation,
         updateClaim,
         acceptTask,
+        declineTask,
         updateTaskStatus,
         broadcastRiderLocation,
         addNotification,

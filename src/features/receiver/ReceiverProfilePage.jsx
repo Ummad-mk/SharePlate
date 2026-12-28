@@ -68,6 +68,9 @@ export default function ReceiverProfilePage() {
               <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Users size={12} /> {Number(capacity) > 0 ? `${capacity} residents capacity` : 'Capacity not set'}</span>} />
               <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> {completedClaimsCount} {completedClaimsCount === 1 ? 'rescue received' : 'rescues received'}</span>} />
               <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><ShieldCheck size={12} /> Safety-checked pantry</span>} />
+              {currentUser?.orgDomain && (
+                <StatusPill status="available" showDot={false} label={<span>Shared NGO: @{currentUser.orgDomain}</span>} />
+              )}
             </div>
           </div>
         </div>

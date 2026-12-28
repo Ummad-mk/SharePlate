@@ -36,6 +36,15 @@ export function isAllowedOrigin(origin) {
   });
 }
 
+const PUBLIC_AUTH_PATHS = new Set([
+  '/api/auth/login',
+  '/api/auth/signup',
+  '/api/auth/google',
+  '/api/auth/forgot-password',
+  '/api/auth/reset-password',
+  '/api/auth/verify-email'
+]);
+
 export function createApp() {
   const app = express();
 
@@ -54,14 +63,12 @@ export function createApp() {
   app.use(express.json({ limit: '2mb' }));
   app.use(cookieParser());
   // CSRF defense for cookie-authenticated state-changing requests.
+  // Allows trusted cross-site origins (e.g. shareplate.online -> *.onrender.com)
+  // while blocking untrusted origins and missing Origin/Referer headers.
   app.use((req, _res, next) => {
     const isMutating = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
     const hasCookieAuth = Boolean(req.cookies?.sp_token) && !req.headers.authorization;
-    if (isMutating && hasCookieAuth) {
-      if (req.headers['sec-fetch-site'] === 'cross-site') {
-        logSecurityEvent('csrf.blocked', req, { reason: 'sec_fetch_site' });
-        return next(new AppError('Cross-site request blocked', 403, 'CSRF_BLOCKED'));
-      }
+    if (isMutating && hasCookieAuth && !PUBLIC_AUTH_PATHS.has(req.path)) {
       if (req.headers.origin) {
         if (!isAllowedOrigin(req.headers.origin)) {
           logSecurityEvent('csrf.blocked', req, { reason: 'origin_mismatch' });

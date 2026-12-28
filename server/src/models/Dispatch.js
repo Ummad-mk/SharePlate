@@ -6,6 +6,7 @@ const dispatchSchema = new mongoose.Schema(
     claimId: { type: mongoose.Schema.Types.ObjectId, ref: 'Claim' },
     volunteerId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
     volunteerName: { type: String, default: '' },
+    declinedBy: { type: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }], default: [] },
     title: { type: String, required: true, trim: true },
     pickupAddress: { type: String, required: true, trim: true },
     dropoffAddress: { type: String, required: true, trim: true },
