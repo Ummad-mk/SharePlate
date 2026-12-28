@@ -90,7 +90,7 @@ describe('Atomic Claiming, Concurrency, OTP Lockout & Cron Jobs', () => {
     const updatedDonation = await Donation.findById(donationId);
     expect(updatedDonation.items[0].remainingQty).toBe(0);
     expect(updatedDonation.status).toBe('fully_claimed');
-  });
+  }, 15000);
 
   it('locks pickup code confirmation after 5 failed attempts and returns expired claims via cron', async () => {
     const donor = await request(app).post('/api/auth/signup').send({

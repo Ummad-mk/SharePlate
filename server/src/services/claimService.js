@@ -4,6 +4,8 @@ import { Donation } from '../models/Donation.js';
 import { Claim } from '../models/Claim.js';
 import { Notification } from '../models/Notification.js';
 import { Dispatch } from '../models/Dispatch.js';
+import { User } from '../models/User.js';
+import { sendMail } from '../config/mailer.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { recomputeDonationStatus } from './statusService.js';
 
@@ -131,13 +133,17 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
 
   const updatedDonation = await recomputeDonationStatus(await Donation.findById(donationId));
 
+  const itemTitle = updatedDonation.items?.[0]?.name || 'Surplus Food Pickup';
+  const claimantName = claimant.orgName || claimant.name || 'Verified Shelter';
+
+  let dispatch = null;
   try {
-    await Dispatch.create({
+    dispatch = await Dispatch.create({
       donationId: updatedDonation._id,
       claimId: claim._id,
-      title: updatedDonation.items?.[0]?.name || 'Surplus Food Pickup',
+      title: itemTitle,
       pickupAddress: updatedDonation.areaName,
-      dropoffAddress: claimant.orgName || claimant.name || 'Verified Shelter',
+      dropoffAddress: claimantName,
       status: 'open',
       safeUntil: updatedDonation.pickupWindowEnd
     });
@@ -148,8 +154,8 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
   const notif = await Notification.create({
     userId: updatedDonation.donorId,
     type: 'claim_created',
-    title: 'Food Claimed',
-    message: `${claimant.orgName || claimant.name} claimed food from ${updatedDonation.areaName}.`,
+    title: 'Food Claimed by Shelter',
+    message: `${claimantName} claimed ${itemTitle} from ${updatedDonation.areaName}. Riders have been alerted for pickup.`,
     link: '/donor/track'
   });
 
@@ -163,7 +169,50 @@ export async function createAtomicClaim({ donationId, claimant, lines, io }) {
       io.to('browse').emit('donation:updated', publicCopy);
     }
     io.to(`user:${updatedDonation.donorId}`).emit('notification:new', notif);
+    if (dispatch) {
+      io.to('browse').emit('dispatch:new', dispatch);
+    }
   }
 
-  return { claim, donation: updatedDonation };
+  // Advertise the newly claimed pickup to all volunteer riders so anyone can accept & deliver
+  if (dispatch) {
+    try {
+      const riders = await User.find({
+        role: 'volunteer',
+        _id: { $ne: claimant._id }
+      })
+        .select('_id email preferences')
+        .lean();
+
+      if (riders.length > 0) {
+        const riderNotifs = await Notification.insertMany(
+          riders.map((rider) => ({
+            userId: rider._id,
+            type: 'new_dispatch',
+            title: 'Pickup Ready for Rider',
+            message: `${itemTitle} claimed by ${claimantName} (${updatedDonation.areaName}). Tap to accept pickup & deliver.`,
+            link: '/volunteer/tasks'
+          }))
+        );
+
+        riders.forEach((rider, idx) => {
+          if (io) {
+            io.to(`user:${rider._id}`).emit('notification:new', riderNotifs[idx]);
+            io.to(`user:${rider._id}`).emit('dispatch:new', dispatch);
+          }
+          if (rider.preferences?.emailAlerts && rider.email) {
+            sendMail({
+              to: rider.email,
+              subject: `SharePlate Rider Pickup: ${itemTitle} (${updatedDonation.areaName})`,
+              text: `${claimantName} claimed ${itemTitle} in ${updatedDonation.areaName}. Open SharePlate Volunteer Tasks to accept pickup and deliver.`
+            }).catch(() => {});
+          }
+        });
+      }
+    } catch {
+      // non-fatal rider broadcast failure
+    }
+  }
+
+  return { claim, donation: updatedDonation, dispatch };
 }

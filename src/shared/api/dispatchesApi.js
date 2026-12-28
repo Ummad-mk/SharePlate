@@ -9,8 +9,9 @@ export const dispatchesApi = {
     const { data } = await apiClient.post(`/dispatches/${id}/accept`);
     return data;
   },
-  async updateStatus(id, status) {
-    const { data } = await apiClient.patch(`/dispatches/${id}/status`, { status });
+  async updateStatus(id, status, code) {
+    const body = code ? { status, code } : { status };
+    const { data } = await apiClient.patch(`/dispatches/${id}/status`, body);
     return data;
   },
   async updateLocation(id, lat, lng) {

@@ -29,22 +29,8 @@ export default function VolunteerTasksPage() {
   }, [tasks]);
 
   const openDispatches = useMemo(() => {
-    const liveListings = donations
-      .filter((d) => d.status === 'available' || d.status === 'partially_claimed')
-      .map((d) => ({
-        taskId: d._id || d.id,
-        donationId: d._id || d.id,
-        title: d.title,
-        pickup: d.areaName ? `${d.areaName}, Lahore` : 'Lahore',
-        dropoff: 'Open to any verified shelter or rider',
-        distance: d.distance || 'Nearby',
-        quantity: d.quantity,
-        safeUntil: d.safeUntil,
-        isListing: true,
-      }));
-    const openTasks = tasks.filter((t) => t.status === 'available' || t.status === 'Claimed');
-    return liveListings.length > 0 ? liveListings : openTasks;
-  }, [donations, tasks]);
+    return tasks.filter((t) => t.status === 'available' || t.status === 'open');
+  }, [tasks]);
 
   useEffect(() => {
     if (!activeTask || missionCompleted || !routeMapContainerRef.current) return;
@@ -110,22 +96,23 @@ export default function VolunteerTasksPage() {
     toast('Mission accepted. Opening navigation route...', 'success', 3000);
   };
 
-  const handleVerifyOtp = (e) => {
+  const handleVerifyOtp = async (e) => {
     e.preventDefault();
     const code = otpInput.trim();
-    const issuedOtps = claims.map((c) => String(c.otpCode));
-    const hasRealClaims = issuedOtps.some((c) => /^\d{4}$/.test(c));
-
-    if (/^\d{4}$/.test(code) && (issuedOtps.includes(code) || (!hasRealClaims && code === '4928'))) {
+    if (!/^\d{4}$/.test(code)) {
+      toast('Enter a valid 4-digit OTP code from the shelter or donor.', 'danger', 3000);
+      return;
+    }
+    try {
+      if (activeTask?.taskId) {
+        await updateTaskStatus(activeTask.taskId, 'delivered', code);
+      }
       setOtpModalOpen(false);
       setOtpInput('');
       setMissionCompleted(true);
-      if (activeTask?.taskId) {
-        updateTaskStatus(activeTask.taskId, 'delivered');
-      }
-      toast('Mission completed. Meals handed over to recipient.', 'success', 4000);
-    } else {
-      toast('Invalid 4-digit OTP. Please ask the recipient for the handover code.', 'danger', 3000);
+      toast('Delivery confirmed! Donor and shelter have been notified.', 'success', 4000);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Invalid 4-digit OTP. Please confirm the handover code.', 'danger', 3500);
     }
   };
 
@@ -411,9 +398,9 @@ export default function VolunteerTasksPage() {
             <div>
               {openDispatches.length === 0 ? (
                 <div className="card" style={{ textAlign: 'center', padding: 'var(--space-xl)', borderStyle: 'dashed' }}>
-                  <strong style={{ display: 'block', marginBottom: '4px' }}>No open rescues right now</strong>
+                  <strong style={{ display: 'block', marginBottom: '4px' }}>No claimed pickups waiting for riders</strong>
                   <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
-                    Whenever a donor posts surplus food, you will be notified immediately so you can claim it here.
+                    Once a shelter or NGO claims a donor&rsquo;s surplus listing, the pickup dispatch appears here live for riders to accept and deliver.
                   </span>
                 </div>
               ) : (
@@ -422,16 +409,16 @@ export default function VolunteerTasksPage() {
                     <div className="flex-between" style={{ marginBottom: 'var(--space-xs)' }}>
                       <strong style={{ fontSize: '14px' }}>{t.title}</strong>
                       <span className="mission-badge-urgent" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <Clock size={12} strokeWidth={1.75} /> {t.quantity || 'Available now'}
+                        <Clock size={12} strokeWidth={1.75} /> Ready for pickup
                       </span>
                     </div>
 
                     <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-sm)' }}>
                       <div>
-                        <strong>From:</strong> {t.pickup}
+                        <strong>Pickup:</strong> {t.pickup}
                       </div>
                       <div>
-                        <strong>Status:</strong> {t.dropoff}
+                        <strong>Deliver to:</strong> {t.dropoff}
                       </div>
                       <div className="tabular-nums" style={{ marginTop: '4px', fontWeight: 500, color: 'var(--color-primary)' }}>
                         {t.distance || 'Nearby'}
@@ -439,20 +426,14 @@ export default function VolunteerTasksPage() {
                     </div>
 
                     <div className="flex-between">
-                      <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Open to claim</span>
-                      {t.isListing ? (
-                        <Link to={`/donations/${t.donationId}`} className="btn btn-primary btn-sm">
-                          Claim Rescue &rarr;
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          className="btn btn-primary btn-sm"
-                          onClick={() => handleAcceptMission(t.taskId)}
-                        >
-                          Accept Rescue &rarr;
-                        </button>
-                      )}
+                      <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Open for riders</span>
+                      <button
+                        type="button"
+                        className="btn btn-primary btn-sm"
+                        onClick={() => handleAcceptMission(t.taskId)}
+                      >
+                        Accept Pickup &rarr;
+                      </button>
                     </div>
                   </div>
                 ))

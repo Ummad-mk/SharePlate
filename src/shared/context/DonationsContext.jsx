@@ -10,6 +10,7 @@ import {
 } from '@/shared/api';
 import { useAuth } from './AuthContext.jsx';
 import { useSocket } from './SocketContext.jsx';
+import { useToast } from './ToastContext.jsx';
 
 const DonationsContext = createContext(null);
 
@@ -110,6 +111,7 @@ export function DonationsProvider({ children }) {
   const { currentUser } = useAuth();
   const socketCtx = useSocket();
   const socket = socketCtx?.socket;
+  const { toast } = useToast();
 
   const [donations, setDonations] = useState([]);
   const [claims, setClaims] = useState([]);
@@ -162,7 +164,7 @@ export function DonationsProvider({ children }) {
           backendRole === 'volunteer' || backendRole === 'receiver' || backendRole === 'admin'
             ? claimsApi.mine()
             : Promise.resolve(null),
-          backendRole === 'admin' || (backendRole === 'volunteer' && currentUser.isVerified)
+          backendRole === 'admin' || backendRole === 'volunteer' || backendRole === 'receiver'
             ? dispatchesApi.list()
             : Promise.resolve(null),
           notificationsApi.list(),
@@ -178,7 +180,7 @@ export function DonationsProvider({ children }) {
           baseList = Array.from(merged.values());
         }
 
-        if (dispatchesRes.status === 'fulfilled' && Array.isArray(dispatchesRes.value?.dispatches) && dispatchesRes.value.dispatches.length > 0) {
+        if (dispatchesRes.status === 'fulfilled' && Array.isArray(dispatchesRes.value?.dispatches)) {
           setTasks(
             dispatchesRes.value.dispatches.map((d) => ({
               taskId: d._id,
@@ -192,22 +194,6 @@ export function DonationsProvider({ children }) {
               volunteerName: d.volunteerName,
               riderLocation: d.riderLocation,
               safeUntil: d.safeUntil,
-            }))
-          );
-        } else if (mineClaimsRes.status === 'fulfilled' && Array.isArray(mineClaimsRes.value?.claims)) {
-          const normalizedClaims = mineClaimsRes.value.claims.map(normalizeClaim);
-          setClaims(normalizedClaims);
-          setTasks(
-            normalizedClaims.map((c) => ({
-              taskId: c.claimId,
-              donationId: c.donationId,
-              title: c.title,
-              pickup: c.address,
-              dropoff: currentUser.organization || currentUser.orgName || 'Verified Shelter',
-              distance: '2.4 km',
-              status: c.status === 'collected' ? 'in_transit' : c.status === 'picked_up' ? 'delivered' : 'assigned',
-              volunteerName: currentUser.name,
-              safeUntil: c.claimedAt,
             }))
           );
         }
@@ -264,15 +250,50 @@ export function DonationsProvider({ children }) {
     };
 
     const onNotificationNew = (notif) => {
-      setNotifications((prev) => [
-        { unread: true, ...notif, id: notif._id || notif.id || `notif-${Date.now()}` },
-        ...prev,
-      ]);
+      const id = notif._id || notif.id || `notif-${Date.now()}`;
+      setNotifications((prev) => {
+        if (prev.some((n) => n.id === id)) return prev;
+        return [{ unread: true, ...notif, id }, ...prev];
+      });
+      // Display a live web toast immediately whenever the web app is open
+      const tone =
+        notif.type === 'urgent_donation' || notif.type === 'donation_cancelled'
+          ? 'warning'
+          : notif.type === 'rescue_completed' || notif.type === 'claim_created' || notif.type === 'dispatch_assigned'
+            ? 'success'
+            : 'info';
+      const label = notif.title ? `${notif.title}: ${notif.message}` : notif.message;
+      if (label) {
+        toast(label, tone, 5000);
+      }
+    };
+
+    const onDispatchNew = (d) => {
+      if (!d?._id) return;
+      const mapped = {
+        taskId: d._id,
+        donationId: d.donationId,
+        claimId: d.claimId,
+        title: d.title,
+        pickup: d.pickupAddress,
+        dropoff: d.dropoffAddress,
+        distance: `${d.distanceKm || 2.5} km`,
+        status: d.status === 'open' ? 'available' : d.status,
+        volunteerName: d.volunteerName,
+        riderLocation: d.riderLocation,
+        safeUntil: d.safeUntil,
+      };
+      setTasks((prev) => {
+        if (prev.some((t) => t.taskId === mapped.taskId)) return prev;
+        return [mapped, ...prev];
+      });
     };
 
     const onDispatchUpdated = (d) => {
-      setTasks((prev) =>
-        prev.map((t) =>
+      setTasks((prev) => {
+        const exists = prev.some((t) => t.taskId === d._id);
+        if (!exists) return prev;
+        return prev.map((t) =>
           t.taskId === d._id
             ? {
                 ...t,
@@ -281,8 +302,8 @@ export function DonationsProvider({ children }) {
                 riderLocation: d.riderLocation,
               }
             : t
-        )
-      );
+        );
+      });
     };
 
     const onRiderLocation = ({ dispatchId, lat, lng, updatedAt }) => {
@@ -299,6 +320,7 @@ export function DonationsProvider({ children }) {
     socket.on('donation:updated', onDonationUpdated);
     socket.on('donation:removed', onDonationRemoved);
     socket.on('notification:new', onNotificationNew);
+    socket.on('dispatch:new', onDispatchNew);
     socket.on('dispatch:updated', onDispatchUpdated);
     socket.on('rider:location', onRiderLocation);
 
@@ -307,10 +329,11 @@ export function DonationsProvider({ children }) {
       socket.off('donation:updated', onDonationUpdated);
       socket.off('donation:removed', onDonationRemoved);
       socket.off('notification:new', onNotificationNew);
+      socket.off('dispatch:new', onDispatchNew);
       socket.off('dispatch:updated', onDispatchUpdated);
       socket.off('rider:location', onRiderLocation);
     };
-  }, [socket]);
+  }, [socket, toast]);
 
   const addNotification = useCallback((notif) => {
     setNotifications((prev) => [{ id: `notif-${Date.now()}`, unread: true, ...notif }, ...prev]);
@@ -447,11 +470,28 @@ export function DonationsProvider({ children }) {
     }
   }, []);
 
-  const updateTaskStatus = useCallback(async (taskId, newStatus) => {
-    setTasks((prev) => prev.map((t) => (t.taskId === taskId ? { ...t, status: newStatus } : t)));
+  const updateTaskStatus = useCallback(async (taskId, newStatus, code) => {
+    let previousStatus = null;
+    setTasks((prev) =>
+      prev.map((t) => {
+        if (t.taskId === taskId) {
+          previousStatus = t.status;
+          return { ...t, status: newStatus };
+        }
+        return t;
+      })
+    );
     try {
-      await dispatchesApi.updateStatus(taskId, newStatus);
-    } catch {
+      await dispatchesApi.updateStatus(taskId, newStatus, code);
+    } catch (err) {
+      if (code) {
+        if (previousStatus !== null) {
+          setTasks((prev) =>
+            prev.map((t) => (t.taskId === taskId ? { ...t, status: previousStatus } : t))
+          );
+        }
+        throw err;
+      }
       if (newStatus === 'in_transit') {
         try {
           await claimsApi.collect(taskId);
