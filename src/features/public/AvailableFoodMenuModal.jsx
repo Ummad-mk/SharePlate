@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { Clock, MapPin, Search, Utensils, X } from 'lucide-react';
 import ClaimBoxModal from '@/features/donations/components/ClaimBoxModal.jsx';
@@ -85,7 +86,7 @@ export default function AvailableFoodMenuModal({ open, onClose, donations = [] }
     }
   };
 
-  return (
+  const modalContent = (
     <div
       className="modal-backdrop open"
       role="dialog"
@@ -230,7 +231,7 @@ export default function AvailableFoodMenuModal({ open, onClose, donations = [] }
               </span>
             </div>
           ) : (
-            <div className="sp-donor-listings-grid">
+            <div className="sp-food-menu-grid">
               {filtered.map((item) => {
                 const cd = formatCountdown(item.safeUntil);
                 const claimHref = `/login?redirect=${encodeURIComponent(`/receiver/feed?highlight=${item.id}`)}`;
@@ -330,4 +331,6 @@ export default function AvailableFoodMenuModal({ open, onClose, donations = [] }
       )}
     </div>
   );
+
+  return typeof document !== 'undefined' ? createPortal(modalContent, document.body) : modalContent;
 }

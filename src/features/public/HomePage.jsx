@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -1065,128 +1066,131 @@ export default function HomePage() {
         donations={availableDonations}
       />
 
-      {storyModalOpen && (
-        <div
-          className="modal-backdrop open"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="post-story-title"
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(15, 23, 42, 0.58)',
-            backdropFilter: 'blur(4px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            zIndex: 1850,
-            padding: 'var(--space-md)',
-          }}
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setStoryModalOpen(false);
-          }}
-        >
+      {storyModalOpen &&
+        typeof document !== 'undefined' &&
+        createPortal(
           <div
+            className="modal-backdrop open"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="post-story-title"
             style={{
-              background: 'var(--color-surface, #ffffff)',
-              borderRadius: '18px',
-              border: '1px solid var(--color-border, #e2d9c8)',
-              width: '100%',
-              maxWidth: '520px',
-              overflow: 'hidden',
-              boxShadow: '0 24px 64px rgba(11, 59, 46, 0.22)',
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(15, 23, 42, 0.58)',
+              backdropFilter: 'blur(4px)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 1850,
+              padding: 'var(--space-md)',
+            }}
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setStoryModalOpen(false);
             }}
           >
             <div
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '1rem 1.25rem',
-                borderBottom: '1px solid var(--color-border, #e2d9c8)',
-                background: '#fbf9f5',
+                background: 'var(--color-surface, #ffffff)',
+                borderRadius: '18px',
+                border: '1px solid var(--color-border, #e2d9c8)',
+                width: '100%',
+                maxWidth: '520px',
+                overflow: 'hidden',
+                boxShadow: '0 24px 64px rgba(11, 59, 46, 0.22)',
               }}
             >
-              <h2 id="post-story-title" style={{ margin: 0, fontSize: '1.1rem', color: '#0b3b2e' }}>
-                Share a Story of Hope
-              </h2>
-              <button
-                type="button"
-                className="btn-icon"
-                onClick={() => setStoryModalOpen(false)}
-                aria-label="Close modal"
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '1rem 1.25rem',
+                  borderBottom: '1px solid var(--color-border, #e2d9c8)',
+                  background: '#fbf9f5',
+                }}
               >
-                <X size={20} />
-              </button>
-            </div>
-            <form onSubmit={handleSubmitStory} style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
-              <div className="form-group" style={{ margin: 0 }}>
-                <label className="form-label" htmlFor="story-quote-input">
-                  Your story
-                </label>
-                <textarea
-                  id="story-quote-input"
-                  className="form-control"
-                  rows={4}
-                  maxLength={500}
-                  minLength={15}
-                  required
-                  placeholder="Share how SharePlate helped you rescue food, feed neighbors, or support a shelter…"
-                  value={storyQuote}
-                  onChange={(e) => setStoryQuote(e.target.value)}
-                />
-                <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textAlign: 'right', marginTop: '4px' }}>
-                  {storyQuote.length}/500
-                </div>
-              </div>
-              <div className="form-group" style={{ margin: 0 }}>
-                <label className="form-label" htmlFor="story-role-input">
-                  Role or organization (optional)
-                </label>
-                <input
-                  id="story-role-input"
-                  type="text"
-                  className="form-control"
-                  maxLength={80}
-                  placeholder="e.g. Volunteer Rider, Kitchen Manager, Shelter Lead"
-                  value={storyRole}
-                  onChange={(e) => setStoryRole(e.target.value)}
-                />
-              </div>
-              <div className="form-group" style={{ margin: 0 }}>
-                <label className="form-label" htmlFor="story-area-input">
-                  Neighborhood / Hub (optional)
-                </label>
-                <input
-                  id="story-area-input"
-                  type="text"
-                  className="form-control"
-                  maxLength={80}
-                  placeholder="e.g. Gulberg III, Lahore"
-                  value={storyArea}
-                  onChange={(e) => setStoryArea(e.target.value)}
-                />
-              </div>
-              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
+                <h2 id="post-story-title" style={{ margin: 0, fontSize: '1.1rem', color: '#0b3b2e' }}>
+                  Share a Story of Hope
+                </h2>
                 <button
                   type="button"
-                  className="btn btn-outline btn-sm"
+                  className="btn-icon"
                   onClick={() => setStoryModalOpen(false)}
+                  aria-label="Close modal"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="btn btn-primary btn-sm"
-                  disabled={submittingStory || storyQuote.trim().length < 15}
-                >
-                  {submittingStory ? 'Posting…' : 'Post Story of Hope'}
+                  <X size={20} />
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <form onSubmit={handleSubmitStory} style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+                <div className="form-group" style={{ margin: 0 }}>
+                  <label className="form-label" htmlFor="story-quote-input">
+                    Your story
+                  </label>
+                  <textarea
+                    id="story-quote-input"
+                    className="form-control"
+                    rows={4}
+                    maxLength={500}
+                    minLength={15}
+                    required
+                    placeholder="Share how SharePlate helped you rescue food, feed neighbors, or support a shelter…"
+                    value={storyQuote}
+                    onChange={(e) => setStoryQuote(e.target.value)}
+                  />
+                  <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textAlign: 'right', marginTop: '4px' }}>
+                    {storyQuote.length}/500
+                  </div>
+                </div>
+                <div className="form-group" style={{ margin: 0 }}>
+                  <label className="form-label" htmlFor="story-role-input">
+                    Role or organization (optional)
+                  </label>
+                  <input
+                    id="story-role-input"
+                    type="text"
+                    className="form-control"
+                    maxLength={80}
+                    placeholder="e.g. Volunteer Rider, Kitchen Manager, Shelter Lead"
+                    value={storyRole}
+                    onChange={(e) => setStoryRole(e.target.value)}
+                  />
+                </div>
+                <div className="form-group" style={{ margin: 0 }}>
+                  <label className="form-label" htmlFor="story-area-input">
+                    Neighborhood / Hub (optional)
+                  </label>
+                  <input
+                    id="story-area-input"
+                    type="text"
+                    className="form-control"
+                    maxLength={80}
+                    placeholder="e.g. Gulberg III, Lahore"
+                    value={storyArea}
+                    onChange={(e) => setStoryArea(e.target.value)}
+                  />
+                </div>
+                <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
+                  <button
+                    type="button"
+                    className="btn btn-outline btn-sm"
+                    onClick={() => setStoryModalOpen(false)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-sm"
+                    disabled={submittingStory || storyQuote.trim().length < 15}
+                  >
+                    {submittingStory ? 'Posting…' : 'Post Story of Hope'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </PublicLayout>
   );
 }
