@@ -12,17 +12,22 @@ import {
   Map,
   MapPin,
   Package,
+  PenLine,
   ShieldCheck,
   Thermometer,
+  Trash2,
   User,
   Utensils,
+  X,
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
 import AvailableFoodMenuModal from '@/features/public/AvailableFoodMenuModal.jsx';
+import { storiesApi } from '@/shared/api';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
+import { useToast } from '@/shared/context/ToastContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { useScrollReveal } from '@/shared/hooks/useScrollReveal.js';
 import { formatCountdown } from '@/shared/utils/format.js';
@@ -181,10 +186,53 @@ export default function HomePage() {
   const { currentUser } = useAuth();
   const { donations, impact, impactLoaded, loading: donationsLoading } = useDonations();
   const { t } = useLanguage();
+  const { toast } = useToast();
   const availableDonations = donations.filter(
     (d) => d.status === 'available' || d.status === 'partially_claimed'
   );
   const [allFeedOpen, setAllFeedOpen] = useState(false);
+
+  const [communityStories, setCommunityStories] = useState([]);
+  const [storyModalOpen, setStoryModalOpen] = useState(false);
+  const [storyQuote, setStoryQuote] = useState('');
+  const [storyRole, setStoryRole] = useState('');
+  const [storyArea, setStoryArea] = useState('');
+  const [submittingStory, setSubmittingStory] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    storiesApi
+      .list()
+      .then((res) => {
+        if (active && Array.isArray(res?.stories)) {
+          setCommunityStories(res.stories);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (storyModalOpen && currentUser && !storyRole) {
+      setStoryRole(currentUser.organization || currentUser.orgName || '');
+    }
+  }, [storyModalOpen, currentUser, storyRole]);
+
+  const mappedCommunityStories = communityStories.map((s) => ({
+    id: s._id || s.id,
+    authorId: s.authorId,
+    quote: s.quote,
+    name: s.authorName || 'Community Member',
+    role: s.authorRole || 'SharePlate Member',
+    badge: s.verified ? 'Verified Member · Community Story' : 'Community Story',
+    hub: s.areaName || 'Lahore',
+    avatar: s.avatar || '',
+    isCommunity: true,
+  }));
+
+  const allStories = [...mappedCommunityStories, ...TESTIMONIALS];
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [counts, setCounts] = useState({
@@ -198,12 +246,64 @@ export default function HomePage() {
   const animatedSigRef = useRef('');
 
   useEffect(() => {
+    if (slideIdx >= allStories.length) {
+      setSlideIdx(0);
+    }
+  }, [allStories.length, slideIdx]);
+
+  useEffect(() => {
     const timer = setInterval(() => {
       if (typeof document !== 'undefined' && document.hidden) return;
-      setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length);
+      setSlideIdx((prev) => (prev + 1) % allStories.length);
     }, 7000);
     return () => clearInterval(timer);
-  }, []);
+  }, [allStories.length]);
+
+  const handleOpenStoryModal = () => {
+    setStoryRole(currentUser?.organization || currentUser?.orgName || '');
+    setStoryModalOpen(true);
+  };
+
+  const handleSubmitStory = async (e) => {
+    e.preventDefault();
+    const trimmed = storyQuote.trim();
+    if (trimmed.length < 15) {
+      toast('Please write at least 15 characters for your story.', 'warning', 3000);
+      return;
+    }
+    setSubmittingStory(true);
+    try {
+      const res = await storiesApi.create({
+        quote: trimmed,
+        roleLabel: storyRole.trim() || undefined,
+        areaName: storyArea.trim() || undefined,
+      });
+      if (res?.story) {
+        setCommunityStories((prev) => [res.story, ...prev]);
+        setSlideIdx(0);
+      }
+      setStoryQuote('');
+      setStoryArea('');
+      setStoryModalOpen(false);
+      toast('Your story of hope is now live!', 'success', 4000);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Could not post your story right now.', 'danger', 3500);
+    } finally {
+      setSubmittingStory(false);
+    }
+  };
+
+  const handleDeleteStory = async (storyId) => {
+    if (!storyId) return;
+    if (!window.confirm('Delete your story of hope?')) return;
+    try {
+      await storiesApi.remove(storyId);
+      setCommunityStories((prev) => prev.filter((s) => (s._id || s.id) !== storyId));
+      toast('Story deleted.', 'info', 2500);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Could not delete story.', 'danger', 3000);
+    }
+  };
 
   useEffect(() => {
     const el = impactRef.current;
@@ -738,8 +838,30 @@ export default function HomePage() {
               Stories of hope
             </h2>
             <p className="sp-how-subtitle">
-              Illustrative pilot stories showing how donors, shelters, and riders collaborate across Lahore.
+              Real community stories and pilot examples showing how donors, shelters, and riders collaborate across Lahore.
             </p>
+            <div style={{ marginTop: '0.85rem', display: 'flex', justifyContent: 'center' }}>
+              {currentUser ? (
+                <HeritageButton
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  icon={<PenLine size={15} strokeWidth={1.85} />}
+                  onClick={handleOpenStoryModal}
+                >
+                  Share your story
+                </HeritageButton>
+              ) : (
+                <HeritageButton
+                  to="/login?redirect=%2F%23stories-heading"
+                  variant="outline"
+                  size="sm"
+                  icon={<PenLine size={15} strokeWidth={1.85} />}
+                >
+                  Sign in to share your story
+                </HeritageButton>
+              )}
+            </div>
           </div>
 
           <div className="sp-stories-carousel-shell" data-reveal="media" data-delay="1">
@@ -747,7 +869,7 @@ export default function HomePage() {
               type="button"
               className="sp-story-arrow sp-story-arrow--prev"
               aria-label="Previous Testimonial"
-              onClick={() => setSlideIdx((prev) => (prev - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
+              onClick={() => setSlideIdx((prev) => (prev - 1 + allStories.length) % allStories.length)}
             >
               <ArrowLeft size={16} strokeWidth={1.85} />
             </button>
@@ -762,39 +884,65 @@ export default function HomePage() {
                   className="sp-story-track"
                   style={{ transform: `translateX(-${slideIdx * 100}%)` }}
                 >
-                  {TESTIMONIALS.map((tItem) => (
-                    <div key={tItem.name} className="sp-story-slide">
-                      <div className="sp-story-quote-wrap">
-                        <span className="sp-story-quotemark sp-story-quotemark--open" aria-hidden="true">
-                          &ldquo;
-                        </span>
-                        <p className="sp-story-quote">
-                          &ldquo;{tItem.quote}&rdquo;
-                        </p>
-                        <span className="sp-story-quotemark sp-story-quotemark--close" aria-hidden="true">
-                          &rdquo;
-                        </span>
-                      </div>
+                  {allStories.map((tItem) => {
+                    const currentUserId = String(currentUser?.id || currentUser?._id || '');
+                    const canDelete =
+                      tItem.isCommunity &&
+                      currentUser &&
+                      (currentUser.role === 'admin' ||
+                        currentUser.backendRole === 'admin' ||
+                        (currentUserId && String(tItem.authorId) === currentUserId));
+                    return (
+                      <div key={tItem.id || tItem.name} className="sp-story-slide">
+                        <div className="sp-story-quote-wrap">
+                          <span className="sp-story-quotemark sp-story-quotemark--open" aria-hidden="true">
+                            &ldquo;
+                          </span>
+                          <p className="sp-story-quote">
+                            &ldquo;{tItem.quote}&rdquo;
+                          </p>
+                          <span className="sp-story-quotemark sp-story-quotemark--close" aria-hidden="true">
+                            &rdquo;
+                          </span>
+                        </div>
 
-                      <div className="sp-story-author">
-                        <div className="sp-story-avatar-ring">
-                          <Avatar src={tItem.avatar} name={tItem.name} size="lg" />
-                        </div>
-                        <div className="sp-story-author-info">
-                          <strong className="sp-story-name">{tItem.name}</strong>
-                          <span className="sp-story-role">{tItem.role}</span>
-                          <span className="sp-story-milestone-pill">
-                            <ShieldCheck size={12} strokeWidth={2} aria-hidden="true" />
-                            {tItem.badge}
-                          </span>
-                          <span className="sp-story-hub">
-                            <CheckCircle2 size={12} strokeWidth={2} aria-hidden="true" />
-                            {tItem.hub}
-                          </span>
+                        <div className="sp-story-author">
+                          <div className="sp-story-avatar-ring">
+                            <Avatar src={tItem.avatar} name={tItem.name} size="lg" />
+                          </div>
+                          <div className="sp-story-author-info">
+                            <strong className="sp-story-name">{tItem.name}</strong>
+                            <span className="sp-story-role">{tItem.role}</span>
+                            <span className="sp-story-milestone-pill">
+                              <ShieldCheck size={12} strokeWidth={2} aria-hidden="true" />
+                              {tItem.badge}
+                            </span>
+                            <span className="sp-story-hub">
+                              <CheckCircle2 size={12} strokeWidth={2} aria-hidden="true" />
+                              {tItem.hub}
+                            </span>
+                            {canDelete && (
+                              <button
+                                type="button"
+                                className="btn btn-outline btn-sm"
+                                onClick={() => handleDeleteStory(tItem.id)}
+                                style={{
+                                  marginTop: '6px',
+                                  alignSelf: 'flex-start',
+                                  color: 'var(--color-danger, #b91c1c)',
+                                  padding: '3px 10px',
+                                  fontSize: '12px',
+                                }}
+                              >
+                                <Trash2 size={12} strokeWidth={1.8} />
+                                <span>Delete</span>
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -803,7 +951,7 @@ export default function HomePage() {
               type="button"
               className="sp-story-arrow sp-story-arrow--next"
               aria-label="Next Testimonial"
-              onClick={() => setSlideIdx((prev) => (prev + 1) % TESTIMONIALS.length)}
+              onClick={() => setSlideIdx((prev) => (prev + 1) % allStories.length)}
             >
               <ArrowRight size={16} strokeWidth={1.85} />
             </button>
@@ -811,9 +959,9 @@ export default function HomePage() {
 
           <div className="sp-story-dots-wrap">
             <div className="sp-story-dots" role="tablist" aria-label="Testimonial slides">
-              {TESTIMONIALS.map((tItem, idx) => (
+              {allStories.map((tItem, idx) => (
                 <button
-                  key={tItem.name}
+                  key={tItem.id || tItem.name}
                   type="button"
                   role="tab"
                   className={`sp-story-dot${slideIdx === idx ? ' active' : ''}`}
@@ -825,7 +973,7 @@ export default function HomePage() {
               ))}
             </div>
             <div className="sp-story-counter tabular-nums">
-              {slideIdx + 1} of {TESTIMONIALS.length} stories
+              {slideIdx + 1} of {allStories.length} stories
             </div>
           </div>
         </div>
@@ -916,6 +1064,129 @@ export default function HomePage() {
         onClose={() => setAllFeedOpen(false)}
         donations={availableDonations}
       />
+
+      {storyModalOpen && (
+        <div
+          className="modal-backdrop open"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="post-story-title"
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(15, 23, 42, 0.58)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            zIndex: 1850,
+            padding: 'var(--space-md)',
+          }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setStoryModalOpen(false);
+          }}
+        >
+          <div
+            style={{
+              background: 'var(--color-surface, #ffffff)',
+              borderRadius: '18px',
+              border: '1px solid var(--color-border, #e2d9c8)',
+              width: '100%',
+              maxWidth: '520px',
+              overflow: 'hidden',
+              boxShadow: '0 24px 64px rgba(11, 59, 46, 0.22)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '1rem 1.25rem',
+                borderBottom: '1px solid var(--color-border, #e2d9c8)',
+                background: '#fbf9f5',
+              }}
+            >
+              <h2 id="post-story-title" style={{ margin: 0, fontSize: '1.1rem', color: '#0b3b2e' }}>
+                Share a Story of Hope
+              </h2>
+              <button
+                type="button"
+                className="btn-icon"
+                onClick={() => setStoryModalOpen(false)}
+                aria-label="Close modal"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <form onSubmit={handleSubmitStory} style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+              <div className="form-group" style={{ margin: 0 }}>
+                <label className="form-label" htmlFor="story-quote-input">
+                  Your story
+                </label>
+                <textarea
+                  id="story-quote-input"
+                  className="form-control"
+                  rows={4}
+                  maxLength={500}
+                  minLength={15}
+                  required
+                  placeholder="Share how SharePlate helped you rescue food, feed neighbors, or support a shelter…"
+                  value={storyQuote}
+                  onChange={(e) => setStoryQuote(e.target.value)}
+                />
+                <div style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)', textAlign: 'right', marginTop: '4px' }}>
+                  {storyQuote.length}/500
+                </div>
+              </div>
+              <div className="form-group" style={{ margin: 0 }}>
+                <label className="form-label" htmlFor="story-role-input">
+                  Role or organization (optional)
+                </label>
+                <input
+                  id="story-role-input"
+                  type="text"
+                  className="form-control"
+                  maxLength={80}
+                  placeholder="e.g. Volunteer Rider, Kitchen Manager, Shelter Lead"
+                  value={storyRole}
+                  onChange={(e) => setStoryRole(e.target.value)}
+                />
+              </div>
+              <div className="form-group" style={{ margin: 0 }}>
+                <label className="form-label" htmlFor="story-area-input">
+                  Neighborhood / Hub (optional)
+                </label>
+                <input
+                  id="story-area-input"
+                  type="text"
+                  className="form-control"
+                  maxLength={80}
+                  placeholder="e.g. Gulberg III, Lahore"
+                  value={storyArea}
+                  onChange={(e) => setStoryArea(e.target.value)}
+                />
+              </div>
+              <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'flex-end', marginTop: '0.25rem' }}>
+                <button
+                  type="button"
+                  className="btn btn-outline btn-sm"
+                  onClick={() => setStoryModalOpen(false)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary btn-sm"
+                  disabled={submittingStory || storyQuote.trim().length < 15}
+                >
+                  {submittingStory ? 'Posting…' : 'Post Story of Hope'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </PublicLayout>
   );
 }

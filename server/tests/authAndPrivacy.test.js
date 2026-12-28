@@ -287,4 +287,51 @@ describe('Auth, Role Guards, Validation & Location Privacy', () => {
     expect(acceptRes.status).toBe(200);
     expect(acceptRes.body.dispatch.status).toBe('assigned');
   });
+
+  it('allows any logged-in user to post a Story of Hope and only the author/admin to delete it', async () => {
+    const unauth = await request(app)
+      .post('/api/stories')
+      .send({ quote: 'This story should fail without authentication.' });
+    expect(unauth.status).toBe(401);
+
+    const author = await request(app).post('/api/auth/signup').send({
+      name: 'Story Author',
+      email: 'story-author@shareplate.pk',
+      password: 'password123',
+      acceptTerms: true,
+      role: 'donor',
+      orgName: 'Hope Kitchen'
+    });
+    const other = await request(app).post('/api/auth/signup').send({
+      name: 'Other User',
+      email: 'story-other@shareplate.pk',
+      password: 'password123',
+      acceptTerms: true,
+      role: 'volunteer'
+    });
+
+    const createRes = await request(app)
+      .post('/api/stories')
+      .set('Authorization', `Bearer ${author.body.token}`)
+      .send({
+        quote: 'We shared 50 warm meals from our family dinner and a rider delivered them in 25 minutes.',
+        areaName: 'Model Town, Lahore'
+      });
+    expect(createRes.status).toBe(201);
+    const storyId = createRes.body.story._id;
+
+    const listRes = await request(app).get('/api/stories');
+    expect(listRes.status).toBe(200);
+    expect(listRes.body.stories.some((s) => s._id === storyId)).toBe(true);
+
+    const forbiddenDelete = await request(app)
+      .delete(`/api/stories/${storyId}`)
+      .set('Authorization', `Bearer ${other.body.token}`);
+    expect(forbiddenDelete.status).toBe(403);
+
+    const okDelete = await request(app)
+      .delete(`/api/stories/${storyId}`)
+      .set('Authorization', `Bearer ${author.body.token}`);
+    expect(okDelete.status).toBe(200);
+  });
 });
