@@ -104,12 +104,14 @@ export default function SignupPage() {
     }
   };
 
-  const handleGoogleCredential = async (idToken, explicitRole) => {
+  const handleGoogleCredential = async (idToken, explicitRole, explicitAccountType) => {
     setError('');
     setSubmitting(true);
     try {
       const roleToSend = explicitRole || (rolePicked ? role : undefined);
-      const result = await loginWithGoogle(idToken, roleToSend);
+      const accountTypeToSend =
+        explicitAccountType || (rolePicked ? (accountType === 'shelter' ? 'receiver' : accountType) : undefined);
+      const result = await loginWithGoogle(idToken, roleToSend, accountTypeToSend);
       if (result?.requiresRole) {
         setPendingGoogle({ idToken, profile: result.googleProfile });
         return;
@@ -151,11 +153,13 @@ export default function SignupPage() {
     setError('');
     setSubmitting(true);
     try {
+      const resolvedAccountType = accountType === 'shelter' ? 'receiver' : accountType;
       const payload = {
         name: name.trim(),
         email: email.trim(),
         password,
         role,
+        accountType: resolvedAccountType,
         phone: phone.trim(),
         orgName: orgName.trim(),
         baseLocation: { type: 'Point', coordinates: [coords.lng, coords.lat] },
@@ -206,10 +210,16 @@ export default function SignupPage() {
         <GoogleRolePicker
           profile={pendingGoogle.profile}
           submitting={submitting}
-          onConfirm={(selectedRole) => {
-            setAccountType(selectedRole === 'donor' ? 'donor' : 'shelter');
+          onConfirm={(selectedRole, selectedAccountType) => {
+            setAccountType(
+              selectedAccountType === 'receiver'
+                ? 'shelter'
+                : selectedAccountType === 'volunteer'
+                  ? 'rider'
+                  : 'donor'
+            );
             setRolePicked(true);
-            handleGoogleCredential(pendingGoogle.idToken, selectedRole);
+            handleGoogleCredential(pendingGoogle.idToken, selectedRole, selectedAccountType);
           }}
           onCancel={() => {
             setPendingGoogle(null);
@@ -291,7 +301,7 @@ export default function SignupPage() {
           </div>
           {accountType !== 'donor' ? (
             <p className="sp-muted-xs" style={{ marginTop: '6px' }}>
-              NGOs and volunteer riders share the Rescue Portal after admin verification — you can claim meals or accept deliveries anytime.
+              Each role — Food Donors, NGOs / Shelters, and Volunteer Riders — has its own dedicated portal.
             </p>
           ) : null}
         </Field>

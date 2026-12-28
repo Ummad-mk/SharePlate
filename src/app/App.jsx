@@ -186,7 +186,7 @@ export default function App() {
           <Route
             path="/receiver/feed"
             element={
-              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverFeedPage />
               </ProtectedRoute>
             }
@@ -194,7 +194,7 @@ export default function App() {
           <Route
             path="/receiver/map"
             element={
-              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverMapPage />
               </ProtectedRoute>
             }
@@ -202,7 +202,7 @@ export default function App() {
           <Route
             path="/receiver/claims"
             element={
-              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverClaimsPage />
               </ProtectedRoute>
             }
@@ -210,7 +210,7 @@ export default function App() {
           <Route
             path="/receiver/profile"
             element={
-              <ProtectedRoute allowedRoles={['receiver', 'volunteer']}>
+              <ProtectedRoute allowedRoles={['receiver']}>
                 <ReceiverProfilePage />
               </ProtectedRoute>
             }

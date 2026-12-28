@@ -176,7 +176,7 @@ async function consumeOtp(user, field, { token, code }) {
 
 export async function signup(req, res, next) {
   try {
-    const { name, email, password, role, phone, orgName, baseLocation, locationVerified, radiusKm } = req.body;
+    const { name, email, password, role, accountType, phone, orgName, baseLocation, locationVerified, radiusKm } = req.body;
     if (locationVerified === false) {
       throw new AppError('Please verify a valid neighborhood location before signing up.', 400, 'INVALID_LOCATION');
     }
@@ -191,11 +191,15 @@ export async function signup(req, res, next) {
     });
     const passwordHash = await bcrypt.hash(password, 10);
     const needsVerification = env.requireEmailVerification;
+    const resolvedAccountType =
+      accountType ||
+      (role === 'donor' ? 'donor' : orgInfo.orgDomain ? 'receiver' : 'volunteer');
     const user = await User.create({
       name,
       email: normalizedEmail,
       passwordHash,
       role,
+      accountType: resolvedAccountType,
       phone,
       orgName: orgInfo.orgName || orgName,
       orgDomain: orgInfo.orgDomain,
@@ -274,7 +278,7 @@ export async function googleLogin(req, res, next) {
     if (!env.googleClientId) {
       throw new AppError('Google sign-in is not configured on the server yet.', 503, 'GOOGLE_NOT_CONFIGURED');
     }
-    const { idToken, role } = req.body;
+    const { idToken, role, accountType } = req.body;
     const oauthClient = new OAuth2Client(env.googleClientId);
     let ticket;
     try {
@@ -310,6 +314,14 @@ export async function googleLogin(req, res, next) {
           }
         });
       }
+      const resolvedAccountType = isAdminEmail
+        ? 'admin'
+        : accountType ||
+          (resolvedRole === 'donor'
+            ? 'donor'
+            : orgInfo.existingOrgFound || orgInfo.orgDomain
+              ? 'receiver'
+              : 'volunteer');
       user = await User.create({
         name: payload.name || email.split('@')[0],
         email,
@@ -318,6 +330,7 @@ export async function googleLogin(req, res, next) {
         googleId: payload.sub || '',
         avatar: payload.picture || '',
         role: resolvedRole,
+        accountType: resolvedAccountType,
         orgName: orgInfo.orgName,
         orgDomain: orgInfo.orgDomain,
         isVerified: isAdminEmail || resolvedRole === 'donor' || orgInfo.inheritedVerified,

@@ -93,7 +93,7 @@ export function GoogleRolePicker({ profile, submitting, onConfirm, onCancel }) {
         size="md"
         fullWidth
         disabled={!backendRole || submitting}
-        onClick={() => onConfirm(backendRole)}
+        onClick={() => onConfirm(backendRole, accountType === 'shelter' ? 'receiver' : accountType)}
       >
         {submitting
           ? 'Creating account...'

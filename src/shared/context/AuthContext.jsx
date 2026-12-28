@@ -8,11 +8,21 @@ function normalizeUser(rawUser, preferredRole) {
   if (!rawUser) return null;
   const org = rawUser.orgName || rawUser.organization || rawUser.name;
   const email = String(rawUser.email || '').toLowerCase();
+  const explicitAccountType =
+    rawUser.accountType === 'donor' ||
+    rawUser.accountType === 'receiver' ||
+    rawUser.accountType === 'volunteer'
+      ? rawUser.accountType
+      : '';
   const inferredUiRole =
-    preferredRole ||
-    (rawUser.role === 'volunteer' && (email.includes('edhi') || email.includes('saylani'))
-      ? 'receiver'
-      : rawUser.role);
+    rawUser.role === 'admin'
+      ? 'admin'
+      : explicitAccountType ||
+        preferredRole ||
+        (rawUser.role === 'volunteer' &&
+        (rawUser.orgDomain || email.includes('edhi') || email.includes('saylani'))
+          ? 'receiver'
+          : rawUser.role);
 
   return {
     ...rawUser,
@@ -80,8 +90,11 @@ export function AuthProvider({ children }) {
     return { user: normalized, redirectPath, requiresVerification: Boolean(requiresVerification) };
   }, []);
 
-  const loginWithGoogle = useCallback(async (idToken, role) => {
-    const res = await authApi.googleLogin(role ? { idToken, role } : { idToken });
+  const loginWithGoogle = useCallback(async (idToken, role, accountType) => {
+    const payload = { idToken };
+    if (role) payload.role = role;
+    if (accountType) payload.accountType = accountType;
+    const res = await authApi.googleLogin(payload);
     if (res?.requiresRole) {
       return { requiresRole: true, googleProfile: res.googleProfile || null };
     }

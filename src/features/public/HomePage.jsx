@@ -388,7 +388,8 @@ export default function HomePage() {
                   {t('hero.donate', 'Donate food')}
                 </HeritageButton>
                 <HeritageButton
-                  to="/receiver/feed"
+                  type="button"
+                  onClick={() => setAllFeedOpen(true)}
                   variant="outline"
                   size="lg"
                   appearance="hero"

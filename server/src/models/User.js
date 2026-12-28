@@ -28,6 +28,7 @@ const userSchema = new mongoose.Schema(
     googleId: { type: String, default: '', index: true },
     avatar: { type: String, default: '' },
     role: { type: String, enum: ['donor', 'volunteer', 'admin'], required: true, default: 'donor' },
+    accountType: { type: String, enum: ['', 'donor', 'receiver', 'volunteer', 'admin'], default: '' },
     phone: { type: String, trim: true, default: '' },
     orgName: { type: String, trim: true, default: '' },
     orgDomain: { type: String, trim: true, lowercase: true, default: '', index: true },

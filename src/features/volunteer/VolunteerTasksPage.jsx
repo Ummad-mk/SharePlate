@@ -258,8 +258,8 @@ export default function VolunteerTasksPage() {
                 >
                   All new food donations are broadcast openly to every rescue hero. Claim one from the live dispatches list to start a rescue.
                 </p>
-                <Link to="/receiver/feed" className="btn btn-primary btn-sm">
-                  Browse Live Surplus Feed
+                <Link to="/flow-map" className="btn btn-primary btn-sm">
+                  View Live Food Flow Map
                 </Link>
               </div>
             ) : missionCompleted ? (

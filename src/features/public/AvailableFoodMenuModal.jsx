@@ -66,13 +66,12 @@ export default function AvailableFoodMenuModal({ open, onClose, donations = [] }
 
   const canClaimDirectly =
     currentUser &&
-    (currentUser.role === 'receiver' ||
-      currentUser.role === 'volunteer' ||
-      currentUser.role === 'admin' ||
-      currentUser.backendRole === 'volunteer' ||
-      currentUser.backendRole === 'admin');
+    (currentUser.role === 'receiver' || currentUser.role === 'admin' || currentUser.backendRole === 'admin');
 
-  const isDonor = currentUser && currentUser.role === 'donor' && currentUser.backendRole !== 'admin';
+  const isOtherPortalRole =
+    currentUser &&
+    !canClaimDirectly &&
+    (currentUser.role === 'donor' || currentUser.role === 'volunteer');
 
   const handleConfirmClaim = async (selectedLines) => {
     if (!claimTarget) return;
@@ -281,7 +280,7 @@ export default function AvailableFoodMenuModal({ open, onClose, donations = [] }
                         >
                           Claim
                         </button>
-                      ) : isDonor ? (
+                      ) : isOtherPortalRole ? (
                         <Link
                           to={`/donations/${item.id}`}
                           className="btn btn-primary btn-sm"

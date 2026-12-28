@@ -38,7 +38,7 @@ const PORTAL_MENUS = {
   ],
   volunteer: [
     { to: '/volunteer/tasks', label: 'Rescue Tasks', mobileLabel: 'Rescue Tasks', Icon: Bike },
-    { to: '/receiver/map', label: 'Live Map', mobileLabel: 'Live Map', Icon: MapPin },
+    { to: '/flow-map', label: 'Live Map', mobileLabel: 'Live Map', Icon: MapPin },
     { to: '/messages', label: 'Messages', mobileLabel: 'Messages', Icon: MessageSquare },
     { to: '/notifications', label: 'Alerts', mobileLabel: 'Notifications', Icon: Bell },
   ],

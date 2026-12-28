@@ -29,6 +29,7 @@ export const signupSchema = z.object({
   email: z.string().trim().email(),
   password: z.string().min(8).max(128),
   role: z.enum(['donor', 'volunteer']).default('donor'),
+  accountType: z.enum(['donor', 'receiver', 'volunteer']).optional(),
   phone: z.string().trim().max(30).optional().default(''),
   orgName: z.string().trim().max(120).optional().default(''),
   baseLocation: geoPoint
@@ -75,7 +76,8 @@ export const loginSchema = z.object({
 
 export const googleAuthSchema = z.object({
   idToken: z.string().min(20),
-  role: z.enum(['donor', 'volunteer']).optional()
+  role: z.enum(['donor', 'volunteer']).optional(),
+  accountType: z.enum(['donor', 'receiver', 'volunteer']).optional()
 });
 
 export const updateProfileSchema = z.object({
