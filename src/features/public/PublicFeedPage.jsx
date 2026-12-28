@@ -8,7 +8,7 @@ import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { usePageMeta } from '@/shared/hooks/usePageMeta.js';
 import { claimsApi } from '@/shared/api';
-import { HeritageButton, HeritageDonationCard, JharokhaEmptyState } from '@/shared/components/heritage';
+import { HeritageBackdrop, HeritageButton, HeritageDonationCard, JharokhaEmptyState } from '@/shared/components/heritage';
 
 const CATEGORIES = [
   'All',
@@ -114,14 +114,16 @@ export default function PublicFeedPage() {
     <PublicLayout>
       {/* Heritage Header Band */}
       <section
+        className="sp-editorial-hero"
         style={{
-          background: 'linear-gradient(180deg, #0b3b2e 0%, #104938 100%)',
-          color: '#fffdf8',
-          paddingBlock: 'clamp(2rem, 4vw, 3rem)',
+          paddingBlock: 'clamp(2.25rem, 4.5vw, 3.25rem)',
+          position: 'relative',
+          overflow: 'hidden',
           borderBottom: '1px solid rgba(223, 180, 96, 0.28)',
         }}
       >
-        <div className="container">
+        <HeritageBackdrop showSpandrels={false} showBotanical showMonuments />
+        <div className="container" style={{ position: 'relative', zIndex: 2 }}>
           <div
             style={{
               display: 'flex',
