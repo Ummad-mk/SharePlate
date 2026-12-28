@@ -43,6 +43,7 @@ function lazyWithRetry(importer) {
 }
 
 const HowItWorksPage = lazyWithRetry(() => import('@/features/public/HowItWorksPage.jsx'));
+const PublicFeedPage = lazyWithRetry(() => import('@/features/public/PublicFeedPage.jsx'));
 const ImpactPage = lazyWithRetry(() => import('@/features/public/ImpactPage.jsx'));
 const AboutPage = lazyWithRetry(() => import('@/features/public/AboutPage.jsx'));
 const TermsPage = lazyWithRetry(() => import('@/features/legal/TermsPage.jsx'));
@@ -83,6 +84,7 @@ function PageFallback() {
 }
 
 const ROUTE_TITLES = {
+  '/feed': 'Live Surplus Feed | SharePlate Lahore',
   '/donor/dashboard': 'Donor Dashboard | SharePlate Lahore',
   '/donor/post-food': 'Post Surplus Food | SharePlate Lahore',
   '/donor/track': 'Track Donation | SharePlate Lahore',
@@ -117,6 +119,7 @@ export default function App() {
       <Suspense fallback={<PageFallback />}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/feed" element={<PublicFeedPage />} />
           <Route path="/how-it-works" element={<HowItWorksPage />} />
           <Route path="/impact" element={<ImpactPage />} />
           <Route path="/about" element={<AboutPage />} />

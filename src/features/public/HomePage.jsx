@@ -23,7 +23,6 @@ import {
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
-import AvailableFoodMenuModal from '@/features/public/AvailableFoodMenuModal.jsx';
 import { storiesApi } from '@/shared/api';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
@@ -191,7 +190,6 @@ export default function HomePage() {
   const availableDonations = donations.filter(
     (d) => d.status === 'available' || d.status === 'partially_claimed'
   );
-  const [allFeedOpen, setAllFeedOpen] = useState(false);
 
   const [communityStories, setCommunityStories] = useState([]);
   const [storyModalOpen, setStoryModalOpen] = useState(false);
@@ -388,8 +386,7 @@ export default function HomePage() {
                   {t('hero.donate', 'Donate food')}
                 </HeritageButton>
                 <HeritageButton
-                  type="button"
-                  onClick={() => setAllFeedOpen(true)}
+                  to="/feed"
                   variant="outline"
                   size="lg"
                   appearance="hero"
@@ -506,7 +503,7 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <HeritageButton type="button" onClick={() => setAllFeedOpen(true)} variant="outline" size="sm">
+            <HeritageButton to="/feed" variant="outline" size="sm">
               View All Feed &rarr;
             </HeritageButton>
           </div>
@@ -1061,12 +1058,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <AvailableFoodMenuModal
-        open={allFeedOpen}
-        onClose={() => setAllFeedOpen(false)}
-        donations={availableDonations}
-      />
-
       {storyModalOpen &&
         typeof document !== 'undefined' &&
         createPortal(
