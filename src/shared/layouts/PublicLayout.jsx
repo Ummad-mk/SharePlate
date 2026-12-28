@@ -107,13 +107,9 @@ export default function PublicLayout({ children }) {
             <div className="footer-col">
               <h4>Organization</h4>
               <ul className="footer-links">
-                <li><Link to="/about">About us</Link></li>
                 <li><Link to="/login" rel="nofollow">Sign in / Switch role</Link></li>
                 <li><Link to="/donor/post-food" rel="nofollow">Post surplus food</Link></li>
                 <li><Link to="/how-it-works">Safety protocols</Link></li>
-                <li><Link to="/terms">Terms of Service</Link></li>
-                <li><Link to="/privacy">Privacy Policy</Link></li>
-                <li><a href="/llms.txt">AI Guide (llms.txt)</a></li>
                 <li><a href="/feed.xml">RSS Feed</a></li>
               </ul>
             </div>
@@ -129,6 +125,11 @@ export default function PublicLayout({ children }) {
             <span>
               &copy; {new Date().getFullYear()} SharePlate Lahore. SharePlate connects donors and shelters; recipients verify food on handover.
             </span>
+            <nav className="sp-footer-legal" aria-label="Legal and organization">
+              <Link to="/about">About us</Link>
+              <Link to="/terms">Terms of Service</Link>
+              <Link to="/privacy">Privacy Policy</Link>
+            </nav>
           </div>
         </div>
       </footer>
