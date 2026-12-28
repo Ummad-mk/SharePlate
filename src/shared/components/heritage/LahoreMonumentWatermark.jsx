@@ -1,6 +1,6 @@
 /**
  * Reusable Lahore monument etching watermark (Badshahi Mosque or Lahore Fort / Alamgiri Gate).
- * Blends seamlessly into the warm sandstone canvas with multiply mode.
+ * Rendered as a CSS background layer so search engines never pick the pale etching as a page thumbnail.
  */
 export function LahoreMonumentWatermark({
   monument = 'badshahi',
@@ -13,15 +13,16 @@ export function LahoreMonumentWatermark({
       : '/assets/heritage/badshahi-mosque.png';
 
   return (
-    <img
-      src={src}
-      alt=""
+    <span
       aria-hidden="true"
       className={`sp-monument-watermark sp-monument-watermark--${side} sp-monument-watermark--${monument} ${className}`.trim()}
-      width="420"
-      height="240"
-      loading="lazy"
-      decoding="async"
+      style={{
+        aspectRatio: '16 / 9',
+        backgroundImage: `url("${src}")`,
+        backgroundSize: 'contain',
+        backgroundRepeat: 'no-repeat',
+        backgroundPosition: 'bottom center',
+      }}
     />
   );
 }

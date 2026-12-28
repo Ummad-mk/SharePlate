@@ -52,12 +52,12 @@ export default defineConfig({
         start_url: '/',
         icons: [
           {
-            src: '/assets/shareplate_logo.png?v=2',
+            src: '/favicon-192x192.png',
             sizes: '192x192',
             type: 'image/png'
           },
           {
-            src: '/assets/shareplate_logo.png?v=2',
+            src: '/assets/shareplate_logo.png',
             sizes: '512x512',
             type: 'image/png'
           }

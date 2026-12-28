@@ -63,6 +63,12 @@
       ]
     },
     {
+      "source": "/(favicon\\.ico|favicon-48x48\\.png|favicon-192x192\\.png|apple-touch-icon\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }
+      ]
+    },
+    {
       "source": "/assets/shareplate_logo\\.(png|jpg|ico)",
       "headers": [
         { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
