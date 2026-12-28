@@ -1,11 +1,13 @@
 import { Router } from 'express';
 import { Claim } from '../models/Claim.js';
 import { Message } from '../models/Message.js';
+import { Notification } from '../models/Notification.js';
 import { requireAuth } from '../middleware/auth.js';
 import { chatLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import { messageSchema } from '../validators/schemas.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { notifyMessageRecipientByEmail } from '../services/chatEmailService.js';
 
 const router = Router({ mergeParams: true });
 
@@ -50,9 +52,36 @@ router.post('/', requireAuth, chatLimiter, validate(messageSchema), async (req, 
     });
 
     const populated = await msg.populate('senderId', 'name orgName role');
+    const donorId = claim.donationId?.donorId?.toString();
+    const claimantId = claim.claimantId?.toString();
+    const recipientId = req.user._id.toString() === donorId ? claimantId : donorId;
+    const senderLabel = req.user.orgName || req.user.name || 'SharePlate User';
+    const itemLabel = claim.donationId?.items?.[0]?.name || claim.donationId?.areaName || 'your claim';
+    const notifLink = `/messages?tab=claim&claimId=${claim._id}`;
+
     const io = req.app.get('io');
     if (io) {
       io.to(`claim:${claim._id}`).emit('message:new', populated);
+    }
+
+    if (recipientId) {
+      const notif = await Notification.create({
+        userId: recipientId,
+        type: 'new_message',
+        title: 'New Claim Message',
+        message: `${senderLabel} messaged you about ${itemLabel}.`,
+        link: notifLink
+      });
+      if (io) {
+        io.to(`user:${recipientId}`).emit('notification:new', notif);
+      }
+      notifyMessageRecipientByEmail({
+        recipientId,
+        senderName: senderLabel,
+        contextLabel: itemLabel,
+        messageText: req.body.text,
+        link: notifLink
+      }).catch(() => {});
     }
 
     res.status(201).json({ message: populated });

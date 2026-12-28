@@ -7,6 +7,7 @@ import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { compressImageFile } from '@/shared/utils/imageCompress.js';
 import { geocodeLahoreArea, reverseGeocodeLahore } from '@/shared/utils/geocode.js';
+import { LocationPickerMap } from '@/shared/components/map';
 import { aiApi, donationsApi } from '@/shared/api';
 
 const DEFAULT_PHOTO =
@@ -42,7 +43,7 @@ export default function DonorPostFoodPage() {
   const fileInputRef = useRef(null);
   const repostHandledRef = useRef(false);
 
-  const { coords, setCoords, loading: locating, locate } = useGeolocation();
+  const { coords, setCoords, accuracy, setAccuracy, loading: locating, locate } = useGeolocation();
   const [isWedding, setIsWedding] = useState(searchParams.get('mode') === 'wedding');
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Cooked Meals');
@@ -54,7 +55,7 @@ export default function DonorPostFoodPage() {
   const [pickupStart, setPickupStart] = useState(() => toLocalInputIso(0));
   const [activeHourPreset, setActiveHourPreset] = useState(4);
   const [areaName, setAreaName] = useState('Gulberg III');
-  const [address, setAddress] = useState('Nishat Banquet & Royal Hall, MM Alam Road, Gulberg III, Lahore');
+  const [address, setAddress] = useState('');
   const [notes, setNotes] = useState('');
   const [safetyCert, setSafetyCert] = useState(false);
   const [mediaItems, setMediaItems] = useState([]);
@@ -174,6 +175,14 @@ export default function DonorPostFoodPage() {
     setAddress(geo.address);
     setAreaName(geo.areaName);
     toast('Pin updated from GPS.', 'success', 2000);
+  };
+
+  const handleMapPinChange = async (next) => {
+    setCoords(next);
+    setAccuracy(null);
+    const geo = await reverseGeocodeLahore(next.lat, next.lng);
+    if (geo?.address) setAddress(geo.address);
+    if (geo?.areaName) setAreaName(geo.areaName);
   };
 
   const handleFindArea = async () => {
@@ -678,9 +687,16 @@ export default function DonorPostFoodPage() {
                   <span>{locating ? 'Locating...' : 'Use My Location'}</span>
                 </button>
               </div>
-              <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: 'var(--space-sm)' }}>
-                Exact pin: {coords.lat.toFixed(4)}, {coords.lng.toFixed(4)} (Public map only shows ~300 m area)
+              <div className="tabular-nums" style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: 'var(--space-xs)' }}>
+                Exact pin: {coords.lat.toFixed(5)}, {coords.lng.toFixed(5)}
+                {accuracy ? ` (±${accuracy} m GPS)` : ''} — drag the pin or tap the map to adjust
               </div>
+              <LocationPickerMap
+                lat={coords.lat}
+                lng={coords.lng}
+                onChange={handleMapPinChange}
+                height="220px"
+              />
 
               <label className="form-label" htmlFor="food-address">
                 Private Pickup Address &amp; Landmark <span className="required">*</span>

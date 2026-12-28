@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Building2, Clock, MapPin, Package, Star } from 'lucide-react';
+import { Building2, Clock, MapPin, Package, Star, Trash2 } from 'lucide-react';
 import { formatCountdown, getStatusBadge } from '@/shared/utils/format.js';
 
 export default function FoodCard({
@@ -9,6 +9,7 @@ export default function FoodCard({
   showTrackBtn = false,
   trackUrl = '/donor/track',
   onClaim,
+  onDelete,
   extraClass = ''
 }) {
   const [countdown, setCountdown] = useState(() => formatCountdown(donation.safeUntil));
@@ -93,6 +94,18 @@ export default function FoodCard({
           )}
         </span>
         <div className="flex-center" style={{ gap: 'var(--space-xs)' }}>
+          {onDelete && donation.status !== 'cancelled' && donation.status !== 'completed' ? (
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              aria-label={`Delete ${donation.title}`}
+              title="Delete listing"
+              onClick={() => onDelete(donation)}
+              style={{ color: 'var(--color-danger, #B91C1C)', borderColor: 'rgba(185, 28, 28, 0.35)' }}
+            >
+              <Trash2 size={14} strokeWidth={1.7} />
+            </button>
+          ) : null}
           <Link to={`/donations/${donation._id || donation.id}`} className="btn btn-outline btn-sm">
             Details
           </Link>

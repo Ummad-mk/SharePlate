@@ -205,6 +205,7 @@ export function MiniArch({
             height={height}
             preserveAspectRatio="xMidYMid slice"
             clipPath={`url(#${clipId})`}
+            style={{ imageRendering: 'auto' }}
           />
         ) : null}
         <path

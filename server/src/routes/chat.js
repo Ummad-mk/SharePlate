@@ -10,6 +10,7 @@ import { chatLimiter } from '../middleware/rateLimit.js';
 import { validate } from '../middleware/validate.js';
 import { itemMessageSchema, messageSchema } from '../validators/schemas.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { notifyMessageRecipientByEmail } from '../services/chatEmailService.js';
 
 const router = Router();
 
@@ -262,6 +263,14 @@ router.post(
         io.to(`user:${ctx.recipientId}`).emit('chat:item:new', populated);
         io.to(`user:${ctx.recipientId}`).emit('notification:new', notif);
       }
+
+      notifyMessageRecipientByEmail({
+        recipientId: ctx.recipientId,
+        senderName: senderLabel,
+        contextLabel: itemLabel,
+        messageText: req.body.text,
+        link: notifLink
+      }).catch(() => {});
 
       res.status(201).json({
         message: populated,

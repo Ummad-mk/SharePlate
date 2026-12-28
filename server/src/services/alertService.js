@@ -13,18 +13,19 @@ function isWithinQuietHours(quietHours) {
 }
 
 export async function notifyNearbyVolunteers(donation, io, radiusOverrideKm = null) {
+  // Broadcast to all registered heroes/NGOs (never silently drop new/distant volunteers).
+  // Radius override is only used for escalated reminders.
   const coords = donation.location?.coordinates || [74.3587, 31.5204];
-  const maxKm = radiusOverrideKm || 10;
-
-  const volunteers = await User.find({
-    role: 'volunteer',
-    isVerified: true,
-    baseLocation: {
+  const query = { role: 'volunteer' };
+  if (radiusOverrideKm) {
+    query.baseLocation = {
       $geoWithin: {
-        $centerSphere: [coords, maxKm / 6378.1]
+        $centerSphere: [coords, radiusOverrideKm / 6378.1]
       }
-    }
-  });
+    };
+  }
+
+  const volunteers = await User.find(query);
 
   const itemTypes = donation.items.map((i) => i.foodType);
   const soonestBestBefore = donation.items.reduce(

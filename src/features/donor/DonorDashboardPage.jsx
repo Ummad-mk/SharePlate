@@ -6,7 +6,7 @@ import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
-import { schedulesApi } from '@/shared/api';
+import { donationsApi, schedulesApi } from '@/shared/api';
 import {
   Button,
   Card,
@@ -24,7 +24,7 @@ import { JharokhaEmptyState } from '@/shared/components/heritage';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
-  const { donations } = useDonations();
+  const { donations, refreshData } = useDonations();
   const { toast } = useToast();
 
   const [schedules, setSchedules] = useState([]);
@@ -76,6 +76,21 @@ export default function DonorDashboardPage() {
       toast('Schedule deleted.', 'info', 2000);
     } catch {
       toast('Unable to delete schedule.', 'danger');
+    }
+  };
+
+  const handleDeleteDonation = async (item) => {
+    const id = item._id || item.id;
+    if (!id) return;
+    if (!window.confirm(`Delete "${item.title}"? This will remove it from the live feed and cancel any active claims.`)) {
+      return;
+    }
+    try {
+      await donationsApi.cancel(id);
+      await refreshData?.();
+      toast('Listing deleted and removed from the live feed.', 'success', 3000);
+    } catch (err) {
+      toast(err?.response?.data?.message || 'Unable to delete listing.', 'danger');
     }
   };
 
@@ -187,7 +202,13 @@ export default function DonorDashboardPage() {
           ) : (
             <div className="grid-cols-2" style={{ gap: 'var(--space-md)' }}>
               {displayDonations.slice(0, 4).map((item) => (
-                <FoodCard key={item.id} donation={item} showTrackBtn trackUrl="/donor/track" />
+                <FoodCard
+                  key={item.id}
+                  donation={item}
+                  showTrackBtn
+                  trackUrl="/donor/track"
+                  onDelete={handleDeleteDonation}
+                />
               ))}
             </div>
           )}

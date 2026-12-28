@@ -1613,9 +1613,52 @@
 
 .sp-hd-claim-btn {
   flex-shrink: 0;
-  border-radius: 8px;
-  gap: 0.35rem;
-  padding-inline: 0.9rem;
+  gap: 0;
+  padding-inline: 0;
+}
+
+@media (max-width: 639px) {
+  .sp-hd-card {
+    border-radius: 12px;
+    padding: 4px;
+    max-width: 300px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .sp-hd-body {
+    padding: 0.6rem 0.7rem 0.55rem;
+    gap: 0.3rem;
+  }
+
+  .sp-hd-cat-pill,
+  .sp-hd-area-pill,
+  .sp-hd-safe-pill {
+    font-size: 0.68rem;
+    padding: 0.16rem 0.5rem;
+  }
+
+  .sp-hd-title {
+    font-size: 0.96rem;
+    margin-top: 0.1rem;
+  }
+
+  .sp-hd-meta {
+    font-size: 0.74rem;
+  }
+
+  .sp-hd-footer {
+    padding: 0.5rem 0.7rem;
+  }
+
+  .sp-hd-claim-btn {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  .sp-hd-claim-btn .sp-hb-cap {
+    width: 16px;
+  }
 }
 
 /* ==========================================================================

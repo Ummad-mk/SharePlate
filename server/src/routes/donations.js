@@ -22,6 +22,7 @@ router.get('/:id', optionalAuth, getDonationById);
 router.post('/', requireAuth, requireRole('donor', 'admin'), validate(createDonationSchema), createDonation);
 router.patch('/:id', requireAuth, requireRole('donor', 'admin'), validate(updateDonationSchema), updateDonation);
 router.post('/:id/cancel', requireAuth, requireRole('donor', 'admin'), cancelDonation);
+router.delete('/:id', requireAuth, requireRole('donor', 'admin'), cancelDonation);
 router.post('/:id/claims', requireAuth, requireRole('volunteer', 'admin'), claimLimiter, validate(createClaimSchema), createClaim);
 
 export default router;

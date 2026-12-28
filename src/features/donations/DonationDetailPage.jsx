@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, MessageSquare, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Clock, ExternalLink, Lock, MapPin, MessageSquare, ShieldCheck, Trash2 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth, useDonations, useToast } from '@/shared/context';
@@ -362,6 +362,32 @@ export default function DonationDetailPage() {
                   disabled={items.every((i) => (i.remainingQty ?? 0) <= 0)}
                 >
                   Claim Items
+                </button>
+              )}
+              {(isOwner || currentUser?.role === 'admin') &&
+                donation.status !== 'cancelled' &&
+                donation.status !== 'completed' && (
+                <button
+                  type="button"
+                  className="btn btn-outline btn-md"
+                  style={{ color: 'var(--color-danger, #B91C1C)', borderColor: 'rgba(185, 28, 28, 0.4)' }}
+                  onClick={async () => {
+                    const targetId = donation._id || donation.id;
+                    if (!window.confirm('Delete this listing? It will be removed from the live feed and any active claims cancelled.')) {
+                      return;
+                    }
+                    try {
+                      await donationsApi.cancel(targetId);
+                      await refreshData?.();
+                      toast('Listing deleted.', 'success', 3000);
+                      navigate(currentUser?.role === 'admin' ? '/admin/dashboard' : '/donor/dashboard');
+                    } catch (err) {
+                      toast(err?.response?.data?.message || 'Unable to delete listing.', 'danger');
+                    }
+                  }}
+                >
+                  <Trash2 size={15} strokeWidth={1.7} />
+                  <span>Delete Listing</span>
                 </button>
               )}
             </div>

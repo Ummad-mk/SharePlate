@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Award, Bike, CheckCircle2, Clock, Handshake, MapPin, Navigation, Package, Utensils, Zap } from 'lucide-react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -9,29 +10,8 @@ import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { Button, PageHeader, StatusPill } from '@/shared/components/ui';
 
-const SAMPLE_DISPATCHES = [
-  {
-    taskId: 'TSK-402',
-    title: '40 Fresh Sourdough Loaves & Pastries',
-    pickup: 'Jalal Sons Bakery, Main Market Gulberg',
-    dropoff: "SOS Children's Village, Ferozepur Road",
-    distance: '2.4 km route',
-    status: 'available',
-    safeUntil: new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString()
-  },
-  {
-    taskId: 'TSK-403',
-    title: '50 Plates Chicken Dum Biryani & Raita',
-    pickup: 'Nishat Banquet, MM Alam Road, Gulberg III',
-    dropoff: 'Saylani Welfare Trust, Ferozepur Road',
-    distance: '3.1 km route',
-    status: 'available',
-    safeUntil: new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString()
-  }
-];
-
 export default function VolunteerTasksPage() {
-  const { tasks, claims, acceptTask, updateTaskStatus, broadcastRiderLocation } = useDonations();
+  const { donations, tasks, claims, acceptTask, updateTaskStatus, broadcastRiderLocation } = useDonations();
   const { currentUser } = useAuth();
   const { toast } = useToast();
 
@@ -45,26 +25,29 @@ export default function VolunteerTasksPage() {
   const routeMapRef = useRef(null);
 
   const activeTask = useMemo(() => {
-    const assigned = tasks.find((t) => t.status === 'assigned' || t.status === 'in_transit');
-    return (
-      assigned || {
-        taskId: 'TSK-301',
-        title: '65 Boxed Club Sandwiches & Fresh Juices',
-        pickup: 'Arfa Tower Tech Cafeteria, Ferozepur Road, Lahore',
-        dropoff: 'Edhi Foundation Shelter Home, Allama Iqbal Town, Lahore',
-        distance: '4.1 km route',
-        status: 'assigned'
-      }
-    );
+    return tasks.find((t) => t.status === 'assigned' || t.status === 'in_transit') || null;
   }, [tasks]);
 
   const openDispatches = useMemo(() => {
-    const open = tasks.filter((t) => t.status === 'available' || t.status === 'Claimed');
-    return open.length > 0 ? open : SAMPLE_DISPATCHES;
-  }, [tasks]);
+    const liveListings = donations
+      .filter((d) => d.status === 'available' || d.status === 'partially_claimed')
+      .map((d) => ({
+        taskId: d._id || d.id,
+        donationId: d._id || d.id,
+        title: d.title,
+        pickup: d.areaName ? `${d.areaName}, Lahore` : 'Lahore',
+        dropoff: 'Open to any verified shelter or rider',
+        distance: d.distance || 'Nearby',
+        quantity: d.quantity,
+        safeUntil: d.safeUntil,
+        isListing: true,
+      }));
+    const openTasks = tasks.filter((t) => t.status === 'available' || t.status === 'Claimed');
+    return liveListings.length > 0 ? liveListings : openTasks;
+  }, [donations, tasks]);
 
   useEffect(() => {
-    if (missionCompleted || !routeMapContainerRef.current) return;
+    if (!activeTask || missionCompleted || !routeMapContainerRef.current) return;
 
     const map = L.map(routeMapContainerRef.current, {
       center: [31.49, 74.32],
@@ -109,7 +92,7 @@ export default function VolunteerTasksPage() {
       map.remove();
       routeMapRef.current = null;
     };
-  }, [missionCompleted]);
+  }, [activeTask, missionCompleted]);
 
   const handleMarkPickedUp = () => {
     setPickedUp(true);
@@ -268,7 +251,26 @@ export default function VolunteerTasksPage() {
               </span>
             </div>
 
-            {missionCompleted ? (
+            {!activeTask ? (
+              <div className="card" style={{ textAlign: 'center', padding: 'var(--space-2xl)', borderStyle: 'dashed' }}>
+                <div style={{ color: 'var(--color-text-muted)', display: 'flex', justifyContent: 'center' }}>
+                  <Package size={34} strokeWidth={1.6} />
+                </div>
+                <h3 style={{ marginTop: 'var(--space-xs)' }}>No active rescue assigned</h3>
+                <p
+                  style={{
+                    fontSize: 'var(--font-size-sm)',
+                    color: 'var(--color-text-secondary)',
+                    marginBottom: 'var(--space-md)'
+                  }}
+                >
+                  All new food donations are broadcast openly to every rescue hero. Claim one from the live dispatches list to start a rescue.
+                </p>
+                <Link to="/receiver/feed" className="btn btn-primary btn-sm">
+                  Browse Live Surplus Feed
+                </Link>
+              </div>
+            ) : missionCompleted ? (
               <div className="card" style={{ textAlign: 'center', padding: 'var(--space-2xl)', borderStyle: 'dashed' }}>
                 <div style={{ color: 'var(--color-success)', display: 'flex', justifyContent: 'center' }}>
                   <CheckCircle2 size={36} strokeWidth={1.6} />
@@ -407,39 +409,54 @@ export default function VolunteerTasksPage() {
             </div>
 
             <div>
-              {openDispatches.map((t) => (
-                <div key={t.taskId} className="volunteer-mission-card">
-                  <div className="flex-between" style={{ marginBottom: 'var(--space-xs)' }}>
-                    <strong style={{ fontSize: '14px' }}>{t.title}</strong>
-                    <span className="mission-badge-urgent" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                      <Clock size={12} strokeWidth={1.75} /> Safe for 2-3h
-                    </span>
-                  </div>
-
-                  <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-sm)' }}>
-                    <div>
-                      <strong>From:</strong> {t.pickup}
-                    </div>
-                    <div>
-                      <strong>To:</strong> {t.dropoff}
-                    </div>
-                    <div className="tabular-nums" style={{ marginTop: '4px', fontWeight: 500, color: 'var(--color-primary)' }}>
-                      {t.distance || '3.2 km'}
-                    </div>
-                  </div>
-
-                  <div className="flex-between">
-                    <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Verified Donor</span>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      onClick={() => handleAcceptMission(t.taskId)}
-                    >
-                      Accept Rescue &rarr;
-                    </button>
-                  </div>
+              {openDispatches.length === 0 ? (
+                <div className="card" style={{ textAlign: 'center', padding: 'var(--space-xl)', borderStyle: 'dashed' }}>
+                  <strong style={{ display: 'block', marginBottom: '4px' }}>No open rescues right now</strong>
+                  <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+                    Whenever a donor posts surplus food, you will be notified immediately so you can claim it here.
+                  </span>
                 </div>
-              ))}
+              ) : (
+                openDispatches.map((t) => (
+                  <div key={t.taskId} className="volunteer-mission-card">
+                    <div className="flex-between" style={{ marginBottom: 'var(--space-xs)' }}>
+                      <strong style={{ fontSize: '14px' }}>{t.title}</strong>
+                      <span className="mission-badge-urgent" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                        <Clock size={12} strokeWidth={1.75} /> {t.quantity || 'Available now'}
+                      </span>
+                    </div>
+
+                    <div style={{ fontSize: '12px', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-sm)' }}>
+                      <div>
+                        <strong>From:</strong> {t.pickup}
+                      </div>
+                      <div>
+                        <strong>Status:</strong> {t.dropoff}
+                      </div>
+                      <div className="tabular-nums" style={{ marginTop: '4px', fontWeight: 500, color: 'var(--color-primary)' }}>
+                        {t.distance || 'Nearby'}
+                      </div>
+                    </div>
+
+                    <div className="flex-between">
+                      <span style={{ fontSize: '11px', color: 'var(--color-text-muted)' }}>Open to claim</span>
+                      {t.isListing ? (
+                        <Link to={`/donations/${t.donationId}`} className="btn btn-primary btn-sm">
+                          Claim Rescue &rarr;
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn btn-primary btn-sm"
+                          onClick={() => handleAcceptMission(t.taskId)}
+                        >
+                          Accept Rescue &rarr;
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))
+              )}
             </div>
           </div>
         </div>
