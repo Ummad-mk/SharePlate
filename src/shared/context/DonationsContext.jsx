@@ -114,6 +114,7 @@ export function DonationsProvider({ children }) {
   const { toast } = useToast();
 
   const [donations, setDonations] = useState([]);
+  const [myDonations, setMyDonations] = useState([]);
   const [claims, setClaims] = useState([]);
   const [tasks, setTasks] = useState([]);
   const [notifications, setNotifications] = useState([]);
@@ -173,11 +174,14 @@ export function DonationsProvider({ children }) {
 
         if (mineDonRes.status === 'fulfilled' && Array.isArray(mineDonRes.value?.donations)) {
           const mineNormalized = mineDonRes.value.donations.map(normalizeDonation);
+          setMyDonations(mineNormalized);
           const merged = new Map();
           [...mineNormalized, ...baseList].forEach((item) => {
             if (item?.id) merged.set(item.id, item);
           });
           baseList = Array.from(merged.values());
+        } else if (backendRole !== 'donor' && backendRole !== 'admin') {
+          setMyDonations([]);
         }
 
         if (dispatchesRes.status === 'fulfilled' && Array.isArray(dispatchesRes.value?.dispatches)) {
@@ -215,6 +219,11 @@ export function DonationsProvider({ children }) {
         if (reportsRes.status === 'fulfilled' && Array.isArray(reportsRes.value?.reports)) {
           setReports(reportsRes.value.reports);
         }
+      } else {
+        setMyDonations([]);
+        setClaims([]);
+        setTasks([]);
+        setNotifications([]);
       }
 
       setDonations(baseList);
@@ -403,16 +412,19 @@ export function DonationsProvider({ children }) {
     const { donation } = await donationsApi.create(payload);
     const normalized = normalizeDonation(donation);
     setDonations((prev) => [normalized, ...prev.filter((d) => d.id !== normalized.id)]);
+    setMyDonations((prev) => [normalized, ...prev.filter((d) => d.id !== normalized.id)]);
     return normalized;
   }, []);
 
   const updateDonation = useCallback(async (id, updates) => {
     setDonations((prev) => prev.map((d) => (d.id === id ? { ...d, ...updates } : d)));
+    setMyDonations((prev) => prev.map((d) => (d.id === id ? { ...d, ...updates } : d)));
     try {
       const data = await donationsApi.update(id, updates);
       if (data?.donation) {
         const norm = normalizeDonation(data.donation);
         setDonations((prev) => prev.map((d) => (d.id === id ? norm : d)));
+        setMyDonations((prev) => prev.map((d) => (d.id === id ? norm : d)));
         return norm;
       }
     } catch {
@@ -551,6 +563,7 @@ export function DonationsProvider({ children }) {
     <DonationsContext.Provider
       value={{
         donations,
+        myDonations,
         claims,
         tasks,
         notifications,

@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, CheckCircle2, MessageSquare, Phone, Star } from 'lucide-react';
+import { AlertTriangle, Bike, CheckCircle2, Handshake, MessageSquare, Package } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
+import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { chatApi, claimsApi } from '@/shared/api';
@@ -24,14 +25,26 @@ const STATUS_LABELS = {
 };
 
 export default function DonorTrackPage() {
-  const { donations, updateDonation, saveReport } = useDonations();
+  const { currentUser } = useAuth();
+  const { myDonations, donations, tasks, updateDonation, saveReport } = useDonations();
   const { toast } = useToast();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
 
-  const donationId = searchParams.get('id') || 'food-101';
-  const donation = donations.find((d) => d.id === donationId) || donations[0];
+  const currentUserId = String(currentUser?.id || currentUser?._id || '');
+  const ownDonations = useMemo(() => {
+    if (!currentUserId) return [];
+    const getDonorId = (d) =>
+      String(d?.donor?.id || d?.donorId?._id || d?.donorId || '');
+    const source = myDonations.length > 0 ? myDonations : donations;
+    return source.filter((d) => getDonorId(d) === currentUserId);
+  }, [myDonations, donations, currentUserId]);
 
-  const [step, setStep] = useState(donation?.status || 'assigned');
+  const requestedId = searchParams.get('id');
+  const donation =
+    ownDonations.find((d) => String(d.id) === String(requestedId)) || ownDonations[0] || null;
+  const donationId = donation?.id || requestedId || '';
+
+  const [step, setStep] = useState(donation?.status || 'available');
   const [countdown, setCountdown] = useState(() => formatCountdown(donation?.safeUntil));
   const [reportOpen, setReportOpen] = useState(false);
   const [reportType, setReportType] = useState('volunteer_delay');
@@ -65,6 +78,20 @@ export default function DonorTrackPage() {
     if (step === 'partially_claimed' || step === 'fully_claimed') return 'claimed';
     return step;
   }, [donationClaims, step]);
+
+  const activeClaim = donationClaims[0] || null;
+  const activeDispatch = useMemo(() => {
+    if (!donation) return null;
+    const targetDonId = String(donation._id || donation.id || '');
+    const targetClaimId = activeClaim ? String(activeClaim._id || activeClaim.claimId || '') : '';
+    return (
+      tasks.find(
+        (t) =>
+          (targetDonId && String(t.donationId) === targetDonId) ||
+          (targetClaimId && String(t.claimId) === targetClaimId)
+      ) || null
+    );
+  }, [tasks, donation, activeClaim]);
 
   const handleConfirmOtp = async (claimId) => {
     const code = String(otpInputs[claimId] || '').trim();
@@ -127,12 +154,80 @@ export default function DonorTrackPage() {
       <div className="container" style={{ maxWidth: '860px', paddingTop: 'var(--space-lg)' }}>
         <div className="flex-between" style={{ marginBottom: 'var(--space-md)', flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
           <Link to="/donor/dashboard" className="btn btn-outline btn-sm">&larr; Back to Dashboard</Link>
-          <button type="button" className="btn btn-terracotta btn-sm" onClick={() => setReportOpen(true)}>
-            <AlertTriangle size={14} strokeWidth={1.6} />
-            <span>Report Issue</span>
-          </button>
+          {donation && (
+            <button type="button" className="btn btn-terracotta btn-sm" onClick={() => setReportOpen(true)}>
+              <AlertTriangle size={14} strokeWidth={1.6} />
+              <span>Report Issue</span>
+            </button>
+          )}
         </div>
 
+        {ownDonations.length > 0 && (
+          <div style={{ marginBottom: 'var(--space-md)' }}>
+            <div
+              style={{
+                fontSize: 'var(--font-size-xs)',
+                fontWeight: 600,
+                color: 'var(--color-text-muted)',
+                marginBottom: '6px'
+              }}
+            >
+              Switch donation to track ({ownDonations.length})
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                gap: '0.5rem',
+                overflowX: 'auto',
+                paddingBottom: '4px',
+                scrollbarWidth: 'none',
+                WebkitOverflowScrolling: 'touch'
+              }}
+            >
+              {ownDonations.map((d) => {
+                const isSelected = String(d.id) === String(donation?.id);
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    onClick={() => setSearchParams({ id: d.id })}
+                    className={`btn btn-sm ${isSelected ? 'btn-primary' : 'btn-outline'}`}
+                    style={{
+                      flex: '0 0 auto',
+                      whiteSpace: 'nowrap',
+                      gap: '6px'
+                    }}
+                  >
+                    <span>{d.title}</span>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        opacity: isSelected ? 0.9 : 0.7
+                      }}
+                    >
+                      &middot; {d.quantity}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {!donation ? (
+          <div className="card" style={{ padding: 'var(--space-2xl)', textAlign: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--color-text-muted)', marginBottom: 'var(--space-sm)' }}>
+              <Package size={36} strokeWidth={1.5} />
+            </div>
+            <h1 style={{ fontSize: 'var(--font-size-xl)', marginBottom: '6px' }}>No active donations to track</h1>
+            <p style={{ fontSize: 'var(--font-size-sm)', color: 'var(--color-text-secondary)', marginBottom: 'var(--space-md)' }}>
+              Post a surplus meal batch to track NGO claims, rider dispatch, and OTP handover live here.
+            </p>
+            <Link to="/donor/post-food" className="btn btn-primary btn-md">
+              + Post food surplus
+            </Link>
+          </div>
+        ) : (
         <div className="card" style={{ padding: 'var(--space-xl)' }}>
           <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)', marginBottom: 'var(--space-lg)' }}>
             <div>
@@ -176,44 +271,69 @@ export default function DonorTrackPage() {
               padding: 'var(--space-md)',
               borderRadius: 'var(--radius-lg)',
               marginTop: 'var(--space-lg)',
-              border: '1px solid var(--color-border)'
+              border: '1px solid var(--color-border)',
+              gap: 'var(--space-md)'
             }}
           >
             <div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                Receiver NGO
+              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <Handshake size={13} strokeWidth={1.75} aria-hidden="true" />
+                <span>Receiver NGO / Shelter</span>
               </div>
-              <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
-                {donation?.claimedBy || 'Edhi Foundation Shelter Home'}
-              </div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}>
-                120 shelter residents • Allama Iqbal Town Center, Lahore
-              </div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, marginTop: '4px' }}>
-                OTP Handover Code: <strong className="tabular-nums">{donation?.claimOtp || '8821'}</strong>
-              </div>
+              {activeClaim ? (
+                <>
+                  <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
+                    {activeClaim.receiverName || 'Verified Shelter / NGO'}
+                  </div>
+                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+                    Claim status: <strong>{activeClaim.status}</strong>
+                  </div>
+                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary)', fontWeight: 500, marginTop: '4px' }}>
+                    Verify the shelter&rsquo;s 4-digit handover OTP below when handing over.
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
+                    Awaiting NGO / Shelter Claim
+                  </div>
+                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+                    Your listing is live on the feed. Nearby verified shelters have been notified.
+                  </div>
+                </>
+              )}
             </div>
 
             <div>
-              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 500 }}>
-                Assigned Food Hero
+              <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-muted)', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <Bike size={13} strokeWidth={1.75} aria-hidden="true" />
+                <span>Assigned Food Hero</span>
               </div>
-              <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '2px' }}>
-                {donation?.assignedVolunteer || 'Hamza Malik'} (Honda CD-70 LE-2023-8819)
-              </div>
-              <div
-                className="tabular-nums"
-                style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)' }}
-              >
-                <Star size={12} strokeWidth={1.75} style={{ color: 'var(--color-saffron-dark)' }} />
-                <span>4.98 (184 deliveries) • 0.8 km away in Gulberg</span>
-              </div>
-              <div style={{ marginTop: '6px' }}>
-                <a href="tel:+923008472911" className="btn btn-outline btn-sm" style={{ padding: '2px 10px', fontSize: '11px' }}>
-                  <Phone size={12} strokeWidth={1.6} />
-                  <span>Call Volunteer</span>
-                </a>
-              </div>
+              {activeDispatch?.volunteerName ? (
+                <>
+                  <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
+                    {activeDispatch.volunteerName}
+                  </div>
+                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+                    Dispatch status: <strong>{activeDispatch.status}</strong>
+                  </div>
+                  <div style={{ marginTop: '6px' }}>
+                    <Link to="/messages?tab=claim" className="btn btn-outline btn-sm" style={{ padding: '2px 10px', fontSize: '11px' }}>
+                      <MessageSquare size={12} strokeWidth={1.6} />
+                      <span>Message Rider</span>
+                    </Link>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', marginTop: '4px' }}>
+                    Awaiting Volunteer Rider
+                  </div>
+                  <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
+                    Once claimed by a shelter, nearby riders are notified to agree to deliver.
+                  </div>
+                </>
+              )}
             </div>
           </div>
 
@@ -335,7 +455,7 @@ export default function DonorTrackPage() {
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
-                  onClick={() => toast('5-star rating recorded for volunteer Hamza Malik.', 'success', 3500)}
+                  onClick={() => toast('Thank you! Your 5-star rescue rating has been recorded.', 'success', 3500)}
                 >
                   Submit 5-Star Rating
                 </button>
@@ -343,6 +463,7 @@ export default function DonorTrackPage() {
             </div>
           )}
         </div>
+        )}
       </div>
 
       {reportOpen && (

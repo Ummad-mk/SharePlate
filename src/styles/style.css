@@ -2963,6 +2963,170 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 }
 
+/* Donor & Food Menu Listing Cards (2-col grid on PC, horizontal carousel on mobile) */
+.sp-donor-listings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+}
+
+.sp-donor-listing-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface, #ffffff);
+  border: 1px solid var(--color-border, #e2d9c8);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(11, 59, 46, 0.05);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-donor-listing-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(11, 59, 46, 0.1);
+    border-color: #d1c4ad;
+  }
+}
+
+.sp-donor-listing-media {
+  position: relative;
+  height: 156px;
+  background: #f4efe6;
+  overflow: hidden;
+}
+
+.sp-donor-listing-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sp-donor-listing-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.sp-donor-qty-pill {
+  background: rgba(11, 59, 46, 0.88);
+  color: #fffdf8;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  backdrop-filter: blur(4px);
+}
+
+.sp-donor-listing-body {
+  padding: 0.85rem 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.sp-donor-listing-cat {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary, #b84a26);
+}
+
+.sp-donor-listing-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--color-text-main, #0b3b2e);
+  line-height: 1.3;
+}
+
+.sp-donor-listing-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.sp-donor-listing-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+}
+
+.sp-donor-safe-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #f5efe3;
+  color: #5a4630;
+  white-space: nowrap;
+}
+
+.sp-donor-safe-pill.is-urgent {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.sp-donor-listing-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem 0.85rem;
+  border-top: 1px solid #f0e8da;
+  background: #fcfaf6;
+}
+
+@media (max-width: 768px) {
+  .sp-donor-listings-grid,
+  .grid-cols-3 {
+    display: flex !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.85rem;
+    padding: 0.25rem 0 0.9rem;
+    scrollbar-width: none;
+  }
+
+  .sp-donor-listings-grid::-webkit-scrollbar,
+  .grid-cols-3::-webkit-scrollbar {
+    display: none;
+  }
+
+  .sp-donor-listings-grid > .sp-donor-listing-card,
+  .grid-cols-3 > .card,
+  .grid-cols-3 > .sp-card,
+  .grid-cols-3 > .food-card {
+    flex: 0 0 82%;
+    max-width: 310px;
+    scroll-snap-align: start;
+  }
+
+  .grid-cols-3 > .sp-empty,
+  .grid-cols-3 > [style*="grid-column"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
 /* Print Styles */
 @media print {
   .navbar, .bottom-tab-bar, .admin-sidebar, .btn, .filter-toolbar, .mobile-nav-backdrop, .mobile-nav-drawer {

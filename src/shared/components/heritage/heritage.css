@@ -4384,7 +4384,8 @@
     min-height: 44px;
   }
 
-  /* Built for every part of the rescue & How SharePlate works: left-to-right scroll-snap on mobile */
+  /* Surplus strip, Built for every part of the rescue & How SharePlate works: left-to-right scroll-snap on mobile */
+  .sp-surplus-grid,
   .sp-roles-grid,
   .sp-how-grid {
     display: flex;
@@ -4397,16 +4398,24 @@
     scrollbar-width: none;
   }
 
+  .sp-surplus-grid::-webkit-scrollbar,
   .sp-roles-grid::-webkit-scrollbar,
   .sp-how-grid::-webkit-scrollbar {
     display: none;
   }
 
+  .sp-surplus-grid > .sp-hd-card,
+  .sp-surplus-grid > .sp-surplus-skeleton,
   .sp-roles-grid > .sp-role-portal-card,
   .sp-how-grid > .sp-how-step-wrap {
     flex: 0 0 82%;
     max-width: 310px;
     scroll-snap-align: start;
+  }
+
+  .sp-surplus-grid > .sp-surplus-empty {
+    flex: 0 0 100%;
+    max-width: 100%;
   }
 
   .sp-how-grid .sp-how-connector {

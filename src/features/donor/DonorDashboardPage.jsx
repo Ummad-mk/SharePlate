@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, Package, Plus, RotateCcw, Star, Trash2, Utensils } from 'lucide-react';
+import { CalendarClock, Clock, MapPin, Package, Plus, RotateCcw, Star, Trash2, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import FoodCard from '@/shared/components/FoodCard.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
 import { donationsApi, schedulesApi } from '@/shared/api';
+import { formatCountdown } from '@/shared/utils/format.js';
 import {
   Button,
   Card,
@@ -24,7 +24,7 @@ import { JharokhaEmptyState } from '@/shared/components/heritage';
 
 export default function DonorDashboardPage() {
   const { currentUser } = useAuth();
-  const { donations, refreshData } = useDonations();
+  const { myDonations, refreshData } = useDonations();
   const { toast } = useToast();
 
   const [schedules, setSchedules] = useState([]);
@@ -95,15 +95,12 @@ export default function DonorDashboardPage() {
   };
 
   const orgName = currentUser?.organization || 'Your Kitchen';
-  const currentUserId = currentUser?.id || currentUser?._id;
-  const ownDonations = donations.filter(
-    (d) =>
-      !currentUserId ||
-      d.donor?.id === currentUserId ||
-      d.donorId === currentUserId ||
-      d.donorId?._id === currentUserId ||
-      (orgName !== 'Your Kitchen' && d.donor?.name === orgName)
-  );
+  const currentUserId = String(currentUser?.id || currentUser?._id || '');
+  const getDonorId = (d) =>
+    String(d?.donor?.id || d?.donorId?._id || d?.donorId || '');
+  const ownDonations = currentUserId
+    ? myDonations.filter((d) => getDonorId(d) === currentUserId)
+    : [];
   const displayDonations = ownDonations;
   const showingSample = false;
   const activeCount = displayDonations.filter((d) => d.status === 'available' || d.status === 'partially_claimed').length;
@@ -200,16 +197,78 @@ export default function DonorDashboardPage() {
               }
             />
           ) : (
-            <div className="grid-cols-2" style={{ gap: 'var(--space-md)' }}>
-              {displayDonations.slice(0, 4).map((item) => (
-                <FoodCard
-                  key={item.id}
-                  donation={item}
-                  showTrackBtn
-                  trackUrl="/donor/track"
-                  onDelete={handleDeleteDonation}
-                />
-              ))}
+            <div className="sp-donor-listings-grid">
+              {displayDonations.slice(0, 6).map((item) => {
+                const cd = formatCountdown(item.safeUntil);
+                const statusLabel =
+                  item.status === 'available'
+                    ? 'Available Now'
+                    : item.status === 'partially_claimed'
+                      ? 'Partially Claimed'
+                      : item.status === 'fully_claimed' || item.status === 'claimed'
+                        ? 'Claimed'
+                        : item.status === 'delivered'
+                          ? 'Delivered'
+                          : item.status || 'Active';
+                const area = item.areaName || item.address || 'Lahore';
+                return (
+                  <article key={item.id} className="sp-donor-listing-card">
+                    <div className="sp-donor-listing-media">
+                      <img
+                        src={item.photo}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="sp-donor-listing-badges">
+                        <StatusPill status={item.status || 'available'} label={statusLabel} />
+                        <span className="sp-donor-qty-pill">{item.quantity}</span>
+                      </div>
+                    </div>
+                    <div className="sp-donor-listing-body">
+                      <span className="sp-donor-listing-cat">{item.category || 'Surplus Food'}</span>
+                      <h3 className="sp-donor-listing-title">{item.title}</h3>
+                      <div className="sp-donor-listing-meta">
+                        <span className="sp-donor-listing-meta-item">
+                          <MapPin size={13} strokeWidth={1.7} aria-hidden="true" />
+                          <span>{area}</span>
+                        </span>
+                        <span
+                          className={`sp-donor-safe-pill${cd.isUrgent ? ' is-urgent' : ''}`}
+                        >
+                          <Clock size={12} strokeWidth={1.75} aria-hidden="true" />
+                          <span>{cd.text}</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div className="sp-donor-listing-actions">
+                      <Link
+                        to={`/donor/track?id=${item.id}`}
+                        className="btn btn-primary btn-sm"
+                        style={{ flex: 1 }}
+                      >
+                        Track
+                      </Link>
+                      <Link
+                        to={`/donations/${item.id}`}
+                        className="btn btn-outline btn-sm"
+                      >
+                        Details
+                      </Link>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => handleDeleteDonation(item)}
+                        aria-label={`Delete ${item.title}`}
+                        title="Delete listing"
+                        style={{ paddingInline: '0.6rem', color: 'var(--color-danger, #b91c1c)' }}
+                      >
+                        <Trash2 size={15} strokeWidth={1.75} />
+                      </button>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           )}
         </section>

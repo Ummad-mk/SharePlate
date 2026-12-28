@@ -609,6 +609,8 @@ textarea {
 
 /* Momentum scrolling for horizontal mobile card carousels */
 @media (max-width: 959px) {
+  .sp-surplus-grid,
+  .sp-donor-listings-grid,
   .sp-roles-grid,
   .sp-how-grid {
     -webkit-overflow-scrolling: touch;

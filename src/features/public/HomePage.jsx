@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import PublicLayout from '@/shared/layouts/PublicLayout.jsx';
 import MapView from '@/shared/components/MapView.jsx';
+import AvailableFoodMenuModal from '@/features/public/AvailableFoodMenuModal.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useLanguage } from '@/shared/context/LanguageContext.jsx';
@@ -180,7 +181,10 @@ export default function HomePage() {
   const { currentUser } = useAuth();
   const { donations, impact, impactLoaded, loading: donationsLoading } = useDonations();
   const { t } = useLanguage();
-  const availableDonations = donations.filter((d) => d.status === 'available');
+  const availableDonations = donations.filter(
+    (d) => d.status === 'available' || d.status === 'partially_claimed'
+  );
+  const [allFeedOpen, setAllFeedOpen] = useState(false);
 
   const [slideIdx, setSlideIdx] = useState(0);
   const [counts, setCounts] = useState({
@@ -400,7 +404,7 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <HeritageButton to="/receiver/feed" variant="outline" size="sm">
+            <HeritageButton type="button" onClick={() => setAllFeedOpen(true)} variant="outline" size="sm">
               View All Feed &rarr;
             </HeritageButton>
           </div>
@@ -434,13 +438,20 @@ export default function HomePage() {
                 </div>
               </div>
             ) : (
-              availableDonations.map((item) => (
-                <HeritageDonationCard
-                  key={item.id}
-                  item={item}
-                  claimTo={currentUser ? `/receiver/feed?highlight=${item.id}` : '/login'}
-                />
-              ))
+              availableDonations.map((item) => {
+                const claimTo = !currentUser
+                  ? `/login?redirect=${encodeURIComponent(`/receiver/feed?highlight=${item.id}`)}`
+                  : currentUser.role === 'donor' && currentUser.backendRole !== 'admin'
+                    ? `/donations/${item.id}`
+                    : `/receiver/feed?highlight=${item.id}`;
+                return (
+                  <HeritageDonationCard
+                    key={item.id}
+                    item={item}
+                    claimTo={claimTo}
+                  />
+                );
+              })
             )}
           </div>
         </div>
@@ -900,6 +911,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <AvailableFoodMenuModal
+        open={allFeedOpen}
+        onClose={() => setAllFeedOpen(false)}
+        donations={availableDonations}
+      />
     </PublicLayout>
   );
 }
