@@ -18,6 +18,7 @@ export default function DonationDetailPage() {
   const [fetchedDonation, setFetchedDonation] = useState(null);
   const [hasPrivateAccess, setHasPrivateAccess] = useState(false);
   const [loadingDetail, setLoadingDetail] = useState(false);
+  const [activeMediaIdx, setActiveMediaIdx] = useState(0);
 
   const contextDonation = useMemo(
     () => donations.find((d) => (d._id || d.id) === id),
@@ -62,6 +63,16 @@ export default function DonationDetailPage() {
 
   const soonest = items[0]?.bestBefore || donation?.safeUntil;
   const countdown = useCountdown(soonest);
+
+  const galleryMedia = useMemo(() => {
+    if (!donation) return [];
+    if (Array.isArray(donation.media) && donation.media.length > 0) {
+      return donation.media.filter((m) => m && m.url);
+    }
+    const fallbackUrl = donation.photo || items[0]?.photoUrl;
+    return fallbackUrl ? [{ url: fallbackUrl, type: 'image' }] : [];
+  }, [donation, items]);
+  const activeMedia = galleryMedia[activeMediaIdx] || galleryMedia[0] || null;
 
   const currentUserId = currentUser?._id || currentUser?.id;
   const donationOwnerId = (donation?.donorId?._id || donation?.donorId || '').toString();
@@ -169,6 +180,102 @@ export default function DonationDetailPage() {
               <span>{countdown.text}</span>
             </div>
           </div>
+
+          {activeMedia ? (
+            <div style={{ marginBottom: 'var(--space-lg)' }}>
+              <div
+                style={{
+                  borderRadius: 'var(--radius-md)',
+                  overflow: 'hidden',
+                  border: '1px solid var(--color-border)',
+                  background: '#0F2A22',
+                  maxHeight: '420px',
+                }}
+              >
+                {activeMedia.type === 'video' ? (
+                  <video
+                    src={activeMedia.url}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    style={{ width: '100%', maxHeight: '420px', display: 'block', objectFit: 'contain' }}
+                  />
+                ) : (
+                  <img
+                    src={activeMedia.url}
+                    alt={donation.title || 'Surplus food'}
+                    style={{ width: '100%', maxHeight: '420px', display: 'block', objectFit: 'cover' }}
+                  />
+                )}
+              </div>
+
+              {galleryMedia.length > 1 ? (
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: '8px',
+                    marginTop: '10px',
+                    overflowX: 'auto',
+                    paddingBottom: '4px',
+                  }}
+                >
+                  {galleryMedia.map((m, idx) => (
+                    <button
+                      key={`${m.url}-${idx}`}
+                      type="button"
+                      onClick={() => setActiveMediaIdx(idx)}
+                      aria-label={`View ${m.type === 'video' ? 'video' : 'photo'} ${idx + 1}`}
+                      aria-pressed={idx === activeMediaIdx}
+                      style={{
+                        position: 'relative',
+                        flex: '0 0 76px',
+                        height: '58px',
+                        padding: 0,
+                        borderRadius: '8px',
+                        overflow: 'hidden',
+                        border: idx === activeMediaIdx ? '2px solid var(--color-terracotta)' : '1px solid var(--color-border)',
+                        background: '#0F2A22',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {m.type === 'video' ? (
+                        <video
+                          src={m.url}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      ) : (
+                        <img
+                          src={m.url}
+                          alt={`Thumbnail ${idx + 1}`}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      )}
+                      {m.type === 'video' ? (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            insetInlineEnd: '4px',
+                            bottom: '4px',
+                            padding: '1px 4px',
+                            borderRadius: '4px',
+                            fontSize: '9px',
+                            fontWeight: 700,
+                            background: 'rgba(11, 59, 46, 0.9)',
+                            color: '#FFF',
+                          }}
+                        >
+                          VID
+                        </span>
+                      ) : null}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
 
           {/* Items with Progress Bars */}
           <h2 style={{ fontSize: 'var(--font-size-lg)', marginBottom: 'var(--space-sm)' }}>

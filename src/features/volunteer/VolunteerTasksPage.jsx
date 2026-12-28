@@ -206,23 +206,27 @@ export default function VolunteerTasksPage() {
           <div className="kpi-card">
             <div className="kpi-icon-wrap kpi-icon-green"><Bike size={22} strokeWidth={1.6} /></div>
             <div>
-              <div className="kpi-value">{missionCompleted ? '0 Active' : '1 Active'}</div>
-              <div className="kpi-label">Current Assigned Mission</div>
+              <div className="kpi-value">
+                {tasks.filter((t) => t.status === 'assigned' || t.status === 'in_transit').length} Active
+              </div>
+              <div className="kpi-label">Current Assigned Missions</div>
             </div>
           </div>
 
           <div className="kpi-card">
             <div className="kpi-icon-wrap kpi-icon-saffron"><Utensils size={22} strokeWidth={1.6} /></div>
             <div>
-              <div className="kpi-value">{missionCompleted ? '1,345' : '1,280'}</div>
-              <div className="kpi-label">Meals Safely Delivered</div>
+              <div className="kpi-value">
+                {tasks.filter((t) => t.status === 'delivered').length + (missionCompleted ? 1 : 0)}
+              </div>
+              <div className="kpi-label">Rescues Safely Delivered</div>
             </div>
           </div>
 
           <div className="kpi-card">
             <div className="kpi-icon-wrap kpi-icon-blue"><Zap size={22} strokeWidth={1.6} /></div>
             <div>
-              <div className="kpi-value">22 min</div>
+              <div className="kpi-value">—</div>
               <div className="kpi-label">Avg. Rescue Transit Time</div>
             </div>
           </div>
@@ -230,8 +234,16 @@ export default function VolunteerTasksPage() {
           <div className="kpi-card">
             <div className="kpi-icon-wrap kpi-icon-terracotta"><Award size={22} strokeWidth={1.6} /></div>
             <div>
-              <div className="kpi-value">Level 4</div>
-              <div className="kpi-label">Verified Rescue Hero Badge</div>
+              <div className="kpi-value">
+                {(() => {
+                  const done = tasks.filter((t) => t.status === 'delivered').length + (missionCompleted ? 1 : 0);
+                  if (done >= 10) return 'Level 3';
+                  if (done >= 3) return 'Level 2';
+                  if (done >= 1) return 'Level 1';
+                  return 'New Rider';
+                })()}
+              </div>
+              <div className="kpi-label">Rescue Hero Tier</div>
             </div>
           </div>
         </div>

@@ -118,6 +118,22 @@ const itemSchema = z.object({
   })
 });
 
+const safeMediaItemSchema = z.object({
+  url: z
+    .string()
+    .trim()
+    .max(8_000_000)
+    .refine(
+      (val) =>
+        val.startsWith('https://') ||
+        val.startsWith('http://') ||
+        val.startsWith('/') ||
+        /^data:(image\/(jpeg|jpg|png|webp)|video\/(mp4|webm|quicktime));base64,/i.test(val),
+      'Media URL must be an http(s) link, relative path, or base64 image/video'
+    ),
+  type: z.enum(['image', 'video']).default('image')
+});
+
 const futureDateString = validDateString.refine(
   (val) => new Date(val).getTime() > Date.now(),
   'Must be a future date'
@@ -133,6 +149,7 @@ export const createDonationSchema = z
     allowPartial: z.boolean().optional().default(true),
     minPortion: z.number().int().min(1).optional().default(1),
     isWeddingSurplus: z.boolean().optional().default(false),
+    media: z.array(safeMediaItemSchema).max(10).optional().default([]),
     items: z
       .array(itemSchema.extend({ bestBefore: futureDateString }))
       .min(1)
@@ -153,6 +170,7 @@ export const updateDonationSchema = z
     allowPartial: z.boolean().optional(),
     minPortion: z.number().int().min(1).optional(),
     isWeddingSurplus: z.boolean().optional(),
+    media: z.array(safeMediaItemSchema).max(10).optional(),
     items: z
       .array(itemSchema.extend({ bestBefore: futureDateString }))
       .min(1)

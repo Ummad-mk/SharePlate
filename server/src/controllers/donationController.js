@@ -109,6 +109,7 @@ export async function createDonation(req, res, next) {
       allowPartial,
       minPortion,
       isWeddingSurplus,
+      media = [],
       items
     } = req.body;
 
@@ -134,6 +135,7 @@ export async function createDonation(req, res, next) {
       allowPartial,
       minPortion,
       isWeddingSurplus,
+      media,
       totalMealsEstimate,
       items: formattedItems
     });

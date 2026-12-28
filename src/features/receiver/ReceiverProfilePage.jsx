@@ -1,24 +1,24 @@
 import { useState } from 'react';
 import { Check, MapPin, Navigation, ShieldCheck, Users, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
-import { useAuth, useToast } from '@/shared/context';
+import { useAuth, useDonations, useToast } from '@/shared/context';
 import { useGeolocation } from '@/shared/hooks/useGeolocation.js';
 import { Avatar, StatusPill } from '@/shared/components/ui';
 
 export default function ReceiverProfilePage() {
-  const { updateProfile } = useAuth();
+  const { currentUser, updateProfile } = useAuth();
   const { toast } = useToast();
   const { coords, locate, loading: locating } = useGeolocation();
-  const [shelterName, setShelterName] = useState('Edhi Foundation Shelter Home Lahore');
-  const [shelterLead, setShelterLead] = useState('Fatima Begum & Care Team');
-  const [capacity, setCapacity] = useState(120);
+  const { claims = [] } = useDonations();
+  const [shelterName, setShelterName] = useState(currentUser?.organization || currentUser?.orgName || '');
+  const [shelterLead, setShelterLead] = useState(currentUser?.name || '');
+  const [capacity, setCapacity] = useState(currentUser?.capacity || 0);
   const [dietaryPref, setDietaryPref] = useState('all');
-  const [radiusKm, setRadiusKm] = useState(8);
+  const [radiusKm, setRadiusKm] = useState(currentUser?.radiusKm || 8);
   const [quietStart, setQuietStart] = useState('23:00');
   const [quietEnd, setQuietEnd] = useState('06:00');
-  const [address, setAddress] = useState(
-    'Gate 1 Relief Intake Desk, Edhi Home, Main Boulevard, Allama Iqbal Town, Lahore'
-  );
+  const [address, setAddress] = useState(currentUser?.address || '');
+  const completedClaimsCount = claims.filter((c) => c.status === 'picked_up').length;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,16 +57,16 @@ export default function ReceiverProfilePage() {
           />
           <div style={{ flex: 1, minWidth: '240px' }}>
             <div className="flex-between" style={{ flexWrap: 'wrap', gap: '4px' }}>
-              <h1 style={{ fontSize: 'var(--font-size-xl)', margin: 0 }}>{shelterName}</h1>
-              <StatusPill status="available" label={<span className="sp-inline-gap-xs"><Check size={12} /> Verified non-profit NGO</span>} showDot={false} />
+              <h1 style={{ fontSize: 'var(--font-size-xl)', margin: 0 }}>{shelterName || shelterLead || 'Your Shelter / NGO'}</h1>
+              <StatusPill status={currentUser?.isVerified ? 'available' : 'pending'} label={<span className="sp-inline-gap-xs"><Check size={12} /> {currentUser?.isVerified ? 'Verified partner' : 'Verification pending'}</span>} showDot={false} />
             </div>
             <div className="sp-inline-gap-xs sp-muted-sm" style={{ marginTop: '4px' }}>
               <MapPin size={14} strokeWidth={1.6} />
-              <span>Allama Iqbal Town Center, Lahore &middot; Reg #EDHI-LHR-1987-04</span>
+              <span>{address || 'Lahore, Punjab'}</span>
             </div>
             <div className="sp-inline-wrap sp-mt-md">
-              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Users size={12} /> {capacity} residents capacity</span>} />
-              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 3,450 meals received</span>} />
+              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Users size={12} /> {Number(capacity) > 0 ? `${capacity} residents capacity` : 'Capacity not set'}</span>} />
+              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> {completedClaimsCount} {completedClaimsCount === 1 ? 'rescue received' : 'rescues received'}</span>} />
               <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><ShieldCheck size={12} /> Safety-checked pantry</span>} />
             </div>
           </div>

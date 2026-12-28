@@ -59,6 +59,18 @@ const donationSchema = new mongoose.Schema(
     isWeddingSurplus: { type: Boolean, default: false },
     escalationStage: { type: Number, default: 0 }, // 0=initial, 1=3km/6km, 2=10km
     cancelledAt: { type: Date, default: null },
+    media: {
+      type: [
+        new mongoose.Schema(
+          {
+            url: { type: String, required: true },
+            type: { type: String, enum: ['image', 'video'], default: 'image' }
+          },
+          { _id: false }
+        )
+      ],
+      default: []
+    },
     items: {
       type: [donationItemSchema],
       validate: [(v) => Array.isArray(v) && v.length >= 1 && v.length <= 10, 'Donation must hold 1 to 10 items']

@@ -32,5 +32,13 @@ export const donationsApi = {
       headers: { 'Content-Type': 'multipart/form-data' }
     });
     return data;
+  },
+  async uploadMedia(file) {
+    const form = new FormData();
+    form.append('file', file);
+    const { data } = await apiClient.post('/upload/media', form, {
+      headers: { 'Content-Type': 'multipart/form-data' }
+    });
+    return data;
   }
 };

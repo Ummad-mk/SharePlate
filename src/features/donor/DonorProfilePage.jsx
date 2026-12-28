@@ -10,22 +10,31 @@ import { HashiyaCard } from '@/shared/components/heritage';
 
 export default function DonorProfilePage() {
   const { currentUser, updateProfile } = useAuth();
-  const { donations, impact } = useDonations();
+  const { donations } = useDonations();
   const { toast } = useToast();
 
-  const [orgName, setOrgName] = useState(currentUser?.organization || 'Nishat Banquet & Royal Hall');
-  const [headChef, setHeadChef] = useState(currentUser?.name || 'Chef Usman Tariq');
-  const [phone, setPhone] = useState('+92 42 3575 8899');
-  const [email, setEmail] = useState(currentUser?.email || 'usman@nishatbanquets.pk');
-  const [address, setAddress] = useState('Rear Loading Gate 2, Nishat Banquet, MM Alam Road, Gulberg III, Lahore');
+  const [orgName, setOrgName] = useState(currentUser?.organization || currentUser?.orgName || '');
+  const [headChef, setHeadChef] = useState(currentUser?.name || '');
+  const [phone, setPhone] = useState(currentUser?.phone || '');
+  const [email, setEmail] = useState(currentUser?.email || '');
+  const [address, setAddress] = useState(currentUser?.address || '');
 
-  const ownMeals = donations.reduce(
+  const currentUserId = currentUser?._id || currentUser?.id;
+  const ownDonations = currentUserId
+    ? donations.filter((d) => {
+        const ownerId = d.donorId?._id || d.donorId || d.donor?.id;
+        return ownerId && String(ownerId) === String(currentUserId);
+      })
+    : [];
+  const ownMeals = ownDonations.reduce(
     (sum, d) => sum + (d.totalMealsEstimate || parseInt(d.quantity, 10) || 0),
     0
   );
-  const certMeals = ownMeals > 0 ? ownMeals : impact.mealsSaved || 850;
+  const certMeals = ownMeals;
   const certKg = Math.round(certMeals * 0.45);
   const certCo2 = Math.round(certKg * 2.5);
+  const donorTier =
+    ownMeals >= 500 ? 'Gold donor' : ownMeals >= 100 ? 'Active donor' : 'New donor';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -68,14 +77,14 @@ export default function DonorProfilePage() {
             size="xl"
           />
           <div style={{ flex: 1, minWidth: '220px' }}>
-            <h1 style={{ fontSize: 'var(--font-size-xl)', marginBottom: '2px' }}>{orgName}</h1>
+            <h1 style={{ fontSize: 'var(--font-size-xl)', marginBottom: '2px' }}>{orgName || headChef || 'Your Kitchen'}</h1>
             <p className="sp-muted-sm">
-              {headChef} &middot; Gulberg III, Lahore
+              {headChef || 'Donor contact'}{currentUser?.areaName ? ` · ${currentUser.areaName}, Lahore` : ' · Lahore'}
             </p>
             <div className="sp-inline-wrap sp-mt-md">
-              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Award size={12} /> Gold donor</span>} />
-              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> 850+ meals saved</span>} />
-              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><Star size={12} /> 4.95 donor rating</span>} />
+              <StatusPill status="claimed" showDot={false} label={<span className="sp-inline-gap-xs"><Award size={12} /> {donorTier}</span>} />
+              <StatusPill status="delivered" showDot={false} label={<span className="sp-inline-gap-xs"><Utensils size={12} /> {ownMeals.toLocaleString()} meals shared</span>} />
+              <StatusPill status="available" showDot={false} label={<span className="sp-inline-gap-xs"><Star size={12} /> {ownDonations.length} listings posted</span>} />
             </div>
           </div>
         </div>

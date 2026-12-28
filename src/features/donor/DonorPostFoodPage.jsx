@@ -57,7 +57,8 @@ export default function DonorPostFoodPage() {
   const [address, setAddress] = useState('Nishat Banquet & Royal Hall, MM Alam Road, Gulberg III, Lahore');
   const [notes, setNotes] = useState('');
   const [safetyCert, setSafetyCert] = useState(false);
-  const [photoPreview, setPhotoPreview] = useState('');
+  const [mediaItems, setMediaItems] = useState([]);
+  const [uploadingMedia, setUploadingMedia] = useState(false);
   const [shelterMatches, setShelterMatches] = useState([]);
   const [matchingShelters, setMatchingShelters] = useState(false);
   const [errors, setErrors] = useState({});
@@ -83,28 +84,84 @@ export default function DonorPostFoodPage() {
     toast('Prefilled from your last donation — please set a fresh pickup window.', 'info', 3500);
   }, [location.state, toast]);
 
-  const handlePhotoChange = async (e) => {
-    const rawFile = e.target.files?.[0];
-    if (!rawFile) return;
-    const file = await compressImageFile(rawFile);
+  const readFileAsDataUrl = (file) =>
+    new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => resolve(typeof ev.target?.result === 'string' ? ev.target.result : '');
+      reader.onerror = () => resolve('');
+      reader.readAsDataURL(file);
+    });
 
-    if (localStorage.getItem('shareplate_jwt_v1')) {
-      try {
-        const { url } = await donationsApi.uploadImage(file);
-        setPhotoPreview(url);
-        return;
-      } catch {
-        // fallback to local preview
+  const handlePhotoChange = async (e) => {
+    const selected = Array.from(e.target.files || []);
+    if (selected.length === 0) return;
+
+    const remainingSlots = Math.max(0, 10 - mediaItems.length);
+    if (remainingSlots === 0) {
+      toast('You can attach up to 10 photos/videos per listing.', 'warning', 3000);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+      return;
+    }
+
+    const batch = selected.slice(0, remainingSlots);
+    if (selected.length > remainingSlots) {
+      toast(`Only the first ${remainingSlots} file(s) were added (max 10).`, 'info', 3000);
+    }
+
+    setUploadingMedia(true);
+    const added = [];
+    const hasJwt = Boolean(localStorage.getItem('shareplate_jwt_v1'));
+
+    for (const rawFile of batch) {
+      const isVideo = rawFile.type.startsWith('video/');
+      const isImage = rawFile.type.startsWith('image/');
+      if (!isImage && !isVideo) {
+        toast(`Skipped "${rawFile.name}" (only images and videos are supported).`, 'warning', 3000);
+        continue;
+      }
+      if (isVideo && rawFile.size > 25 * 1024 * 1024) {
+        toast(`Video "${rawFile.name}" exceeds 25 MB limit.`, 'warning', 3500);
+        continue;
+      }
+
+      const processed = isImage ? await compressImageFile(rawFile) : rawFile;
+      if (hasJwt) {
+        try {
+          const res = await donationsApi.uploadMedia(processed);
+          if (res?.url) {
+            added.push({
+              id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+              url: res.url,
+              type: res.mediaType || (isVideo ? 'video' : 'image'),
+              name: rawFile.name,
+            });
+            continue;
+          }
+        } catch {
+          // fallback to local preview below for images/small videos
+        }
+      }
+
+      if (processed.size <= 6 * 1024 * 1024) {
+        const dataUrl = await readFileAsDataUrl(processed);
+        if (dataUrl) {
+          added.push({
+            id: `m-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            url: dataUrl,
+            type: isVideo ? 'video' : 'image',
+            name: rawFile.name,
+          });
+        }
+      } else {
+        toast(`Could not upload "${rawFile.name}". Check your connection and try a smaller video.`, 'warning', 3500);
       }
     }
 
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      if (typeof ev.target?.result === 'string') {
-        setPhotoPreview(ev.target.result);
-      }
-    };
-    reader.readAsDataURL(file);
+    if (added.length > 0) {
+      setMediaItems((prev) => [...prev, ...added].slice(0, 10));
+    }
+    setUploadingMedia(false);
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const handleUseGps = async () => {
@@ -208,6 +265,8 @@ export default function DonorPostFoodPage() {
     if (Object.keys(nextErrors).length > 0) return;
 
     const primaryQty = parseInt(quantity, 10) || 25;
+    const coverImageUrl = mediaItems.find((m) => m.type === 'image')?.url || DEFAULT_PHOTO;
+    const mediaPayload = mediaItems.map((m) => ({ url: m.url, type: m.type }));
     const items = [
       {
         id: `item-${Date.now()}-0`,
@@ -217,7 +276,7 @@ export default function DonorPostFoodPage() {
         totalQty: primaryQty,
         remainingQty: primaryQty,
         bestBefore: new Date(safeUntil).toISOString(),
-        photoUrl: photoPreview || DEFAULT_PHOTO
+        photoUrl: coverImageUrl
       },
       ...extraItems
         .filter((it) => it.name.trim())
@@ -229,7 +288,7 @@ export default function DonorPostFoodPage() {
           totalQty: Number(it.qty) || 10,
           remainingQty: Number(it.qty) || 10,
           bestBefore: new Date(safeUntil).toISOString(),
-          photoUrl: photoPreview || DEFAULT_PHOTO
+          photoUrl: coverImageUrl
         }))
     ];
 
@@ -239,7 +298,8 @@ export default function DonorPostFoodPage() {
         quantity: quantity.trim(),
         category,
         type: CATEGORY_TYPE_MAP[category] || 'cooked',
-        photo: photoPreview || DEFAULT_PHOTO,
+        photo: coverImageUrl,
+        media: mediaPayload,
         address: address.trim(),
         areaName: areaName.trim() || 'Lahore',
         allowPartial,
@@ -256,8 +316,8 @@ export default function DonorPostFoodPage() {
         donor: {
           name: currentUser?.organization || currentUser?.name || 'Community Donor',
           type: isWedding ? 'Wedding Hall / Caterer' : 'Restaurant / Donor',
-          rating: 4.9,
-          phone: currentUser?.phone || '+92 42 3575 8899'
+          rating: null,
+          phone: currentUser?.phone || ''
         }
       });
 
@@ -453,12 +513,13 @@ export default function DonorPostFoodPage() {
             </div>
 
             <div className="form-group">
-              <label className="form-label">Food Photo / Inspection Picture</label>
-              <div className="dropzone-box" onClick={() => fileInputRef.current?.click()}>
+              <label className="form-label">Food Photos &amp; Videos ({mediaItems.length}/10)</label>
+              <div className="dropzone-box" onClick={() => !uploadingMedia && fileInputRef.current?.click()}>
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept="image/*"
+                  multiple
+                  accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime"
                   style={{ display: 'none' }}
                   onChange={handlePhotoChange}
                 />
@@ -466,27 +527,75 @@ export default function DonorPostFoodPage() {
                   <Camera size={28} strokeWidth={1.6} />
                 </div>
                 <div style={{ fontWeight: 600, fontSize: 'var(--font-size-sm)', color: 'var(--color-primary)' }}>
-                  Click or tap to snap / upload photo
+                  {uploadingMedia ? 'Uploading media…' : 'Click or tap to add photos or videos'}
                 </div>
                 <div style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', marginTop: '2px' }}>
-                  Helps receivers verify packaging and freshness immediately
+                  Up to 10 files (JPEG/PNG/WebP up to 5 MB, MP4/WebM/MOV up to 25 MB)
                 </div>
               </div>
 
-              {photoPreview && (
-                <div className="dropzone-preview-container" style={{ display: 'block' }}>
-                  <img src={photoPreview} alt="Food Preview" />
-                  <button
-                    type="button"
-                    className="dropzone-remove-btn"
-                    title="Remove photo"
-                    onClick={() => {
-                      setPhotoPreview('');
-                      if (fileInputRef.current) fileInputRef.current.value = '';
-                    }}
-                  >
-                    &times;
-                  </button>
+              {mediaItems.length > 0 && (
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fill, minmax(110px, 1fr))',
+                    gap: '10px',
+                    marginTop: '12px',
+                  }}
+                >
+                  {mediaItems.map((m, idx) => (
+                    <div
+                      key={m.id}
+                      style={{
+                        position: 'relative',
+                        borderRadius: '10px',
+                        overflow: 'hidden',
+                        border: '1px solid var(--color-border)',
+                        background: '#0F2A22',
+                        aspectRatio: '4 / 3',
+                      }}
+                    >
+                      {m.type === 'video' ? (
+                        <video
+                          src={m.url}
+                          muted
+                          playsInline
+                          preload="metadata"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      ) : (
+                        <img
+                          src={m.url}
+                          alt={`Food media ${idx + 1}`}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                        />
+                      )}
+                      <span
+                        style={{
+                          position: 'absolute',
+                          left: '6px',
+                          bottom: '6px',
+                          padding: '2px 6px',
+                          borderRadius: '6px',
+                          fontSize: '10px',
+                          fontWeight: 600,
+                          background: 'rgba(11, 59, 46, 0.85)',
+                          color: '#FFFDF8',
+                        }}
+                      >
+                        {m.type === 'video' ? 'VIDEO' : idx === mediaItems.findIndex((x) => x.type === 'image') ? 'COVER' : 'PHOTO'}
+                      </span>
+                      <button
+                        type="button"
+                        className="dropzone-remove-btn"
+                        title={`Remove ${m.type}`}
+                        aria-label={`Remove ${m.type} ${idx + 1}`}
+                        onClick={() => setMediaItems((prev) => prev.filter((item) => item.id !== m.id))}
+                      >
+                        &times;
+                      </button>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>

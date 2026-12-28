@@ -53,6 +53,11 @@ function normalizeDonation(d) {
   const totalQty =
     remainingQtySum !== null ? remainingQtySum : d.totalMealsEstimate || 25;
 
+  const rawMedia = Array.isArray(d.media) && d.media.length > 0
+    ? d.media.filter((m) => m && m.url)
+    : (d.photo || primary?.photoUrl ? [{ url: d.photo || primary.photoUrl, type: 'image' }] : []);
+  const firstImage = rawMedia.find((m) => m.type !== 'video')?.url;
+
   return {
     ...d,
     id: d._id || d.id,
@@ -63,7 +68,8 @@ function normalizeDonation(d) {
     lng,
     safeUntil: d.safeUntil || primary?.bestBefore || d.pickupWindowEnd || new Date(Date.now() + 3 * 3600000).toISOString(),
     address: d.address || (d.areaName ? `${d.areaName}, Lahore` : 'Lahore'),
-    photo: d.photo || primary?.photoUrl || DEFAULT_PHOTO,
+    media: rawMedia,
+    photo: d.photo || firstImage || primary?.photoUrl || DEFAULT_PHOTO,
     distance:
       d.distance ||
       `${Math.max(0.2, haversineKm(LAHORE_CENTER.lat, LAHORE_CENTER.lng, lat, lng)).toFixed(1)} km`,
@@ -348,6 +354,7 @@ export function DonationsProvider({ children }) {
       allowPartial: donationData.allowPartial ?? true,
       minPortion: Number(donationData.minPortion) || 5,
       isWeddingSurplus: Boolean(donationData.isWeddingSurplus ?? donationData.isWedding),
+      media: Array.isArray(donationData.media) ? donationData.media : [],
       items: rawItems.map((it) => ({
         name: it.name || donationData.title || 'Surplus Food',
         foodType: VALID_FOOD_TYPES.has(it.foodType)

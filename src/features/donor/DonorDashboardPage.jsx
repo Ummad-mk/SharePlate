@@ -148,9 +148,8 @@ export default function DonorDashboardPage() {
           <Stat
             icon={<Star size={20} strokeWidth={1.6} />}
             tone="brick"
-            value="4.95 / 5.0"
-            label="Food quality and hygiene rating"
-            demo
+            value="—"
+            label="No ratings yet"
           />
           <Stat
             icon={<CalendarClock size={20} strokeWidth={1.6} />}
