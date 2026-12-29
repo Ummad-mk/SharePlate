@@ -19,7 +19,6 @@ export default function PublicLayout({ children }) {
     { to: '/leaderboard', label: t('nav.leaderboard', 'Leaderboard') },
     { to: '/flow-map', label: t('nav.flowMap', 'Flow map') },
     { to: '/heatmap', label: t('nav.heatmap', 'Heatmap') },
-    { to: '/about', label: t('nav.about', 'About us') },
   ];
 
   return (
