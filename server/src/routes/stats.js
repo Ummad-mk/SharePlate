@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { Claim } from '../models/Claim.js';
+import { Dispatch } from '../models/Dispatch.js';
 import { Donation } from '../models/Donation.js';
 import { User } from '../models/User.js';
 import { Badge } from '../models/Badge.js';
@@ -133,10 +134,30 @@ router.get('/flow', cacheResponse(120, 'stats'), async (req, res, next) => {
     if (since) filter.confirmedAt = { $gte: since };
 
     const claims = await Claim.find(filter)
-      .select('donationId claimantId deliveredTo lines')
-      .populate('donationId', 'areaName publicLocation items')
+      .select('donationId claimantId deliveredTo lines confirmedAt createdAt')
+      .populate('donationId', 'donorId areaName publicLocation items')
       .populate('claimantId', 'orgName name baseLocation')
+      .sort({ confirmedAt: -1 })
       .lean();
+
+    const donorIds = [
+      ...new Set(claims.map((c) => c.donationId?.donorId?.toString()).filter(Boolean))
+    ];
+    const claimIds = claims.map((c) => c._id);
+
+    const [donors, dispatches] = await Promise.all([
+      donorIds.length
+        ? User.find({ _id: { $in: donorIds } }).select('name orgName').lean()
+        : [],
+      claimIds.length
+        ? Dispatch.find({ claimId: { $in: claimIds } }).select('claimId volunteerName').lean()
+        : []
+    ]);
+
+    const donorMap = new Map(donors.map((d) => [d._id.toString(), d]));
+    const dispatchMap = new Map(
+      dispatches.map((d) => [d.claimId?.toString(), d.volunteerName || ''])
+    );
 
     const flows = claims
       .filter((c) => c.donationId?.publicLocation?.coordinates)
@@ -149,14 +170,35 @@ router.get('/flow', cacheResponse(120, 'stats'), async (req, res, next) => {
         const toCoords = c.deliveredTo?.location?.coordinates
           ? rawTo
           : toPublicLocation(rawTo).coordinates;
-        const meals = c.lines.reduce((s, l) => s + l.qty, 0);
+        const donationItems = c.donationId.items || [];
+        const lineDetails = (c.lines || []).map((l) => {
+          const matched = donationItems.find(
+            (it) => it._id?.toString() === l.itemId?.toString()
+          );
+          return {
+            name: matched?.name || 'Surplus Meals',
+            qty: l.qty,
+            unit: matched?.unit || 'meals'
+          };
+        });
+        const meals = (c.lines || []).reduce((s, l) => {
+          const matched = donationItems.find(
+            (it) => it._id?.toString() === l.itemId?.toString()
+          );
+          return s + Math.round(l.qty * (matched?.mealsPerUnit || 1));
+        }, 0);
+        const donorUser = donorMap.get(c.donationId.donorId?.toString());
         return {
           id: c._id,
-          fromArea: c.donationId.areaName,
+          fromArea: c.donationId.areaName || 'Lahore',
+          donorName: donorUser?.orgName || donorUser?.name || 'Partner Kitchen',
           from: [fromCoords[1], fromCoords[0]],
-          toName: c.deliveredTo?.name || c.claimantId?.orgName || c.claimantId?.name || 'Shelter',
+          toName: c.deliveredTo?.name || c.claimantId?.orgName || c.claimantId?.name || 'Verified Shelter',
           to: [toCoords[1], toCoords[0]],
-          meals
+          meals,
+          items: lineDetails,
+          riderName: dispatchMap.get(c._id.toString()) || '',
+          confirmedAt: c.confirmedAt || c.createdAt || null
         };
       });
 
