@@ -12,20 +12,9 @@ function isWithinQuietHours(quietHours) {
   return hhmm >= quietHours.start || hhmm <= quietHours.end;
 }
 
-export async function notifyNearbyVolunteers(donation, io, radiusOverrideKm = null) {
-  // Broadcast to all registered heroes/NGOs (never silently drop new/distant volunteers).
-  // Radius override is only used for escalated reminders.
-  const coords = donation.location?.coordinates || [74.3587, 31.5204];
-  const query = { role: 'volunteer' };
-  if (radiusOverrideKm) {
-    query.baseLocation = {
-      $geoWithin: {
-        $centerSphere: [coords, radiusOverrideKm / 6378.1]
-      }
-    };
-  }
-
-  const volunteers = await User.find(query);
+export async function notifyNearbyVolunteers(donation, io) {
+  // Broadcast immediately to all registered heroes/NGOs at once (no staged radius throttling).
+  const volunteers = await User.find({ role: 'volunteer' });
 
   const itemTypes = donation.items.map((i) => i.foodType);
   const soonestBestBefore = donation.items.reduce(

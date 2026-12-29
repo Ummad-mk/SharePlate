@@ -497,7 +497,7 @@ export default function SignupPage() {
                   <input
                     type="range"
                     min="1"
-                    max="15"
+                    max="80"
                     value={radiusKm}
                     onChange={(e) => setRadiusKm(Number(e.target.value))}
                     className="sp-auth-radius-slider"

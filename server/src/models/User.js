@@ -40,7 +40,7 @@ const userSchema = new mongoose.Schema(
     tokenVersion: { type: Number, default: 0 },
     termsAcceptedAt: { type: Date, default: null },
     baseLocation: { type: geoPointSchema, default: () => ({ type: 'Point', coordinates: [74.3587, 31.5204] }) },
-    radiusKm: { type: Number, default: 5, min: 1, max: 50 },
+    radiusKm: { type: Number, default: 5, min: 1, max: 80 },
     preferences: {
       foodTypes: { type: [String], default: [] },
       minQty: { type: Number, default: 0, min: 0 },

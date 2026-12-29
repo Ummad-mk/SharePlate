@@ -176,6 +176,9 @@ export default function ReceiverFeedPage() {
               <option value={1}>Within 1 km</option>
               <option value={5}>Within 5 km</option>
               <option value={10}>Within 10 km</option>
+              <option value={25}>Within 25 km</option>
+              <option value={50}>Within 50 km</option>
+              <option value={80}>Within 80 km</option>
             </select>
 
             <button

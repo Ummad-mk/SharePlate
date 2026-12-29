@@ -42,7 +42,7 @@ export const signupSchema = z.object({
     )
     .optional(),
   locationVerified: z.boolean().optional(),
-  radiusKm: z.number().min(1).max(50).optional().default(5),
+  radiusKm: z.number().min(1).max(80).optional().default(5),
   acceptTerms: z.literal(true, {
     errorMap: () => ({ message: 'You must accept the Terms of Service to create an account' })
   })
@@ -85,7 +85,7 @@ export const updateProfileSchema = z.object({
   phone: z.string().trim().max(30).optional(),
   orgName: z.string().trim().max(120).optional(),
   baseLocation: geoPoint.optional(),
-  radiusKm: z.number().min(1).max(50).optional(),
+  radiusKm: z.number().min(1).max(80).optional(),
   nickname: z.string().trim().max(40).optional(),
   showOnLeaderboard: z.boolean().optional(),
   preferences: z

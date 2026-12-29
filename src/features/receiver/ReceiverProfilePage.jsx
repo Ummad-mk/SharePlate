@@ -153,6 +153,9 @@ export default function ReceiverProfilePage() {
                   <option value={5}>5 km</option>
                   <option value={8}>8 km</option>
                   <option value={15}>15 km</option>
+                  <option value={25}>25 km</option>
+                  <option value={50}>50 km</option>
+                  <option value={80}>80 km</option>
                 </select>
               </div>
 

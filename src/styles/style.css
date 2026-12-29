@@ -3006,11 +3006,23 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
   }
 }
 
-/* Donor & Food Menu Listing Cards (2-col grid on PC, horizontal carousel on mobile) */
+/* Donor & Food Menu Listing Cards (3-4 col grid on PC, horizontal carousel on mobile) */
 .sp-donor-listings-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-md);
+}
+
+@media (min-width: 1080px) {
+  .sp-donor-listings-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1400px) {
+  .sp-donor-listings-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .sp-donor-listing-card {

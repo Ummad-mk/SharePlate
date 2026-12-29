@@ -96,43 +96,7 @@ export async function runMaintenanceTick(io) {
     }
   }
 
-  // 4. Alert escalation at 15 min (6 km) and 30 min (10 km)
-  const fifteenMinsAgo = new Date(now.getTime() - 15 * 60 * 1000);
-  const thirtyMinsAgo = new Date(now.getTime() - 30 * 60 * 1000);
-
-  const stage1 = await Donation.find({
-    status: { $in: ['available', 'partially_claimed'] },
-    escalationStage: 0,
-    createdAt: { $lt: fifteenMinsAgo }
-  })
-    .select('_id')
-    .lean();
-  for (const stub of stage1) {
-    const d = await Donation.findOneAndUpdate(
-      { _id: stub._id, escalationStage: 0 },
-      { $set: { escalationStage: 1 } },
-      { returnDocument: 'after' }
-    );
-    if (!d) continue;
-    await notifyNearbyVolunteers(d, io, 6);
-  }
-
-  const stage2 = await Donation.find({
-    status: { $in: ['available', 'partially_claimed'] },
-    escalationStage: 1,
-    createdAt: { $lt: thirtyMinsAgo }
-  })
-    .select('_id')
-    .lean();
-  for (const stub of stage2) {
-    const d = await Donation.findOneAndUpdate(
-      { _id: stub._id, escalationStage: 1 },
-      { $set: { escalationStage: 2 } },
-      { returnDocument: 'after' }
-    );
-    if (!d) continue;
-    await notifyNearbyVolunteers(d, io, 10);
-  }
+  // 4. Staged alert escalation removed — notifyNearbyVolunteers broadcasts everywhere immediately on post.
 
   // 5. Auto-publish due recurring surplus schedules
   const currentHour = now.getHours();

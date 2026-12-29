@@ -38,7 +38,7 @@ export async function listDonations(req, res, next) {
     if (lat !== undefined && lng !== undefined) {
       const parsedLat = Number(lat);
       const parsedLng = Number(lng);
-      const parsedRadius = Math.min(Number(radiusKm) || 10, 50);
+      const parsedRadius = Math.min(Number(radiusKm) || 10, 80);
       if (!Number.isNaN(parsedLat) && !Number.isNaN(parsedLng)) {
         filter.publicLocation = {
           $near: {
