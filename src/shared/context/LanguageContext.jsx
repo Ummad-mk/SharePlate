@@ -26,7 +26,7 @@ const TRANSLATIONS = {
     'footer.platform': 'Platform',
     'footer.tagline':
       'Good food deserves a plate, not a bin. Connecting surplus hospitality, banquet, and household food across Lahore with verified NGOs and shelters in real-time.',
-    'footer.location': 'Lahore, Punjab • PFA Food Safety Aligned',
+    'footer.location': 'Lahore, Punjab',
     'lang.toggleLabel': 'Switch language to Urdu',
     'lang.toggleText': 'اردو',
   },
@@ -53,7 +53,7 @@ const TRANSLATIONS = {
     'footer.platform': 'پلیٹ فارم',
     'footer.tagline':
       'اچھا کھانا کوڑے دان کا نہیں، پلیٹ کا حقدار ہے۔ لاہور کے ریستورانوں، شادی ہالوں اور گھروں کا اضافی کھانا تصدیق شدہ این جی اوز اور پناہ گاہوں تک فوری پہنچائیں۔',
-    'footer.location': 'لاہور، پنجاب • پنجاب فوڈ اتھارٹی سے ہم آہنگ',
+    'footer.location': 'لاہور، پنجاب',
     'lang.toggleLabel': 'Switch language to English',
     'lang.toggleText': 'EN',
   },

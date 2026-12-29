@@ -1,12 +1,10 @@
 import { useState } from 'react';
-import { Award, Download, FileText, Star, Utensils } from 'lucide-react';
+import { Award, Star, Utensils } from 'lucide-react';
 import PortalLayout from '@/shared/layouts/PortalLayout.jsx';
 import { useAuth } from '@/shared/context/AuthContext.jsx';
 import { useDonations } from '@/shared/context/DonationsContext.jsx';
 import { useToast } from '@/shared/context/ToastContext.jsx';
-import { downloadEsgCertificatePdf } from '@/shared/utils/pdfCertificate.js';
 import { Avatar, StatusPill } from '@/shared/components/ui';
-import { HashiyaCard } from '@/shared/components/heritage';
 
 export default function DonorProfilePage() {
   const { currentUser, updateProfile } = useAuth();
@@ -30,9 +28,6 @@ export default function DonorProfilePage() {
     (sum, d) => sum + (d.totalMealsEstimate || parseInt(d.quantity, 10) || 0),
     0
   );
-  const certMeals = ownMeals;
-  const certKg = Math.round(certMeals * 0.45);
-  const certCo2 = Math.round(certKg * 2.5);
   const donorTier =
     ownMeals >= 500 ? 'Gold donor' : ownMeals >= 100 ? 'Active donor' : 'New donor';
 
@@ -44,17 +39,6 @@ export default function DonorProfilePage() {
     } catch {
       toast('Kitchen profile details updated.', 'success');
     }
-  };
-
-  const handleDownloadCert = () => {
-    downloadEsgCertificatePdf({
-      orgName,
-      contactName: headChef,
-      mealsSaved: certMeals,
-      kgDiverted: certKg,
-      co2SavedKg: certCo2,
-    });
-    toast('Downloaded PDF ESG Impact Certificate.', 'success', 3000);
   };
 
   return (
@@ -156,24 +140,6 @@ export default function DonorProfilePage() {
             </button>
           </form>
         </div>
-
-        <HashiyaCard>
-          <div className="flex-between" style={{ flexWrap: 'wrap', gap: 'var(--space-sm)' }}>
-            <div>
-              <h4 style={{ fontSize: 'var(--font-size-base)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <FileText size={16} strokeWidth={1.6} style={{ color: 'var(--color-primary)' }} />
-                Annual Food Donation Impact Certificate (FY 2025-26)
-              </h4>
-              <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-text-secondary)', margin: 0 }}>
-                Statement of {certMeals.toLocaleString()} meals ({certCo2.toLocaleString()} kg CO2e offset) for corporate ESG reporting and tax deduction.
-              </p>
-            </div>
-            <button type="button" onClick={handleDownloadCert} className="btn btn-primary btn-sm">
-              <Download size={14} strokeWidth={1.6} />
-              <span>Download PDF Certificate</span>
-            </button>
-          </div>
-        </HashiyaCard>
       </div>
     </PortalLayout>
   );

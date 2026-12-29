@@ -78,7 +78,7 @@ export default function PublicLayout({ children }) {
               <p>{t('footer.tagline', 'Good food deserves a plate, not a bin. Connecting surplus hospitality, banquet, and household food across Lahore with verified NGOs and shelters in real-time.')}</p>
               <div className="sp-footer-loc">
                 <MapPin size={13} strokeWidth={1.8} aria-hidden="true" />
-                <span>{t('footer.location', 'Lahore, Punjab • PFA Food Safety Aligned')}</span>
+                <span>{t('footer.location', 'Lahore, Punjab')}</span>
               </div>
             </div>
 

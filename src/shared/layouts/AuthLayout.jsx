@@ -68,7 +68,7 @@ export default function AuthLayout({
                   <ShieldCheck size={17} strokeWidth={1.75} />
                 </span>
                 <div>
-                  <strong className="sp-auth-highlight-title">PFA food safety aligned</strong>
+                  <strong className="sp-auth-highlight-title">Food safety checks</strong>
                   <div className="sp-auth-highlight-desc">
                     4-digit OTP verification and thermal window tracking on every batch.
                   </div>
