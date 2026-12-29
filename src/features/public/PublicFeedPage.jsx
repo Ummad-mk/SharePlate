@@ -227,7 +227,8 @@ export default function PublicFeedPage() {
                 gap: '0.45rem',
                 overflowX: 'auto',
                 scrollbarWidth: 'none',
-                paddingBottom: '2px',
+                padding: '6px 4px 10px',
+                margin: '-6px -4px -10px',
               }}
               role="tablist"
               aria-label="Filter by food category"
