@@ -46,7 +46,7 @@ const FOOD_PHOTOS = {
   samosa:
     'https://images.unsplash.com/photo-1601050690294-397f3c324515?auto=format&fit=crop&w=800&q=80',
   pasta:
-    'https://images.unsplash.com/photo-1621996346565-e3d5d6281298?auto=format&fit=crop&w=800&q=80',
+    'https://upload.wikimedia.org/wikipedia/commons/c/cd/Penne_Arrabbiata.jpg',
   vegetables:
     'https://images.unsplash.com/photo-1557844352-761f2565b576?auto=format&fit=crop&w=800&q=80',
   curry:
