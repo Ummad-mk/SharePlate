@@ -69,8 +69,7 @@ const TESTIMONIALS = [
     role: 'General Manager, Nishat Banquet Complex',
     badge: 'Partner Kitchen · Illustrative',
     hub: 'Verified Donor · Gulberg III Hub',
-    avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    avatar: '',
   },
   {
     quote:
@@ -79,8 +78,7 @@ const TESTIMONIALS = [
     role: 'Administrator, Edhi Foundation Shelter',
     badge: 'Partner Shelter · Illustrative',
     hub: 'Verified Shelter · Model Town Hub',
-    avatar:
-      'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=150&q=80',
+    avatar: '',
   },
   {
     quote:
@@ -89,8 +87,7 @@ const TESTIMONIALS = [
     role: 'Volunteer Rescuer, UET Lahore',
     badge: 'Volunteer Rider · Illustrative',
     hub: 'Verified Rider · Mughalpura & Walled City Hub',
-    avatar:
-      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+    avatar: '',
   },
 ];
 
@@ -190,6 +187,38 @@ export default function HomePage() {
   const availableDonations = donations.filter(
     (d) => d.status === 'available' || d.status === 'partially_claimed'
   );
+
+  const surplusTrackRef = useRef(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+
+  const updateSurplusScrollState = () => {
+    const el = surplusTrackRef.current;
+    if (!el) return;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
+  };
+
+  useEffect(() => {
+    updateSurplusScrollState();
+    const el = surplusTrackRef.current;
+    if (!el) return;
+    const onResize = () => updateSurplusScrollState();
+    window.addEventListener('resize', onResize);
+    el.addEventListener('scroll', updateSurplusScrollState, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResize);
+      el.removeEventListener('scroll', updateSurplusScrollState);
+    };
+  }, [availableDonations.length, donationsLoading]);
+
+  const scrollSurplus = (direction) => {
+    const el = surplusTrackRef.current;
+    if (!el) return;
+    const card = el.querySelector('.sp-hd-card');
+    const step = card ? card.getBoundingClientRect().width + 20 : Math.max(280, el.clientWidth * 0.75);
+    el.scrollBy({ left: direction * step, behavior: 'smooth' });
+  };
 
   const [communityStories, setCommunityStories] = useState([]);
   const [storyModalOpen, setStoryModalOpen] = useState(false);
@@ -503,12 +532,41 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <HeritageButton to="/feed" variant="outline" size="sm">
-              View All Feed &rarr;
-            </HeritageButton>
+            <div className="sp-surplus-actions">
+              {availableDonations.length > 1 && (
+                <div className="sp-surplus-nav" aria-label="Scroll surplus cards">
+                  <button
+                    type="button"
+                    className="sp-surplus-nav-btn"
+                    onClick={() => scrollSurplus(-1)}
+                    disabled={!canScrollLeft}
+                    aria-label="Scroll surplus cards left"
+                  >
+                    <ArrowLeft size={16} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="sp-surplus-nav-btn"
+                    onClick={() => scrollSurplus(1)}
+                    disabled={!canScrollRight}
+                    aria-label="Scroll surplus cards right"
+                  >
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+              <HeritageButton to="/feed" variant="outline" size="sm">
+                View All Feed &rarr;
+              </HeritageButton>
+            </div>
           </div>
 
-          <div className="sp-surplus-grid" role="region" aria-label="Available Surplus Food">
+          <div
+            ref={surplusTrackRef}
+            className="sp-surplus-grid sp-surplus-grid--swipe"
+            role="region"
+            aria-label="Available Surplus Food"
+          >
             {donationsLoading && availableDonations.length === 0 ? (
               Array.from({ length: 4 }).map((_, i) => (
                 <div key={i} className="sp-surplus-skeleton" aria-hidden="true" />
