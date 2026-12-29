@@ -3139,15 +3139,21 @@ h1, h2, h3, h4, h5, h6, p, span, div, a, button {
 
 .sp-receiver-feed-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 285px));
-  gap: 1.15rem;
-  justify-content: start;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1080px) {
+  .sp-receiver-feed-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
 }
 
 .sp-food-card-mehrab {
   padding: 10px 10px 0;
   border-radius: 16px;
-  max-width: 295px;
   width: 100%;
   overflow: hidden;
 }
