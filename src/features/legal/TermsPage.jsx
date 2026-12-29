@@ -25,7 +25,7 @@ export default function TermsPage() {
   });
   return (
     <PublicLayout>
-      <section className="sp-legal" aria-labelledby="terms-title">
+      <section className="sp-legal sp-brick-band sp-brick-band--soft" aria-labelledby="terms-title">
         <div className="container">
           <header className="sp-legal-head">
             <h1 id="terms-title">Terms of Service</h1>

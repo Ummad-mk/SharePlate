@@ -100,7 +100,7 @@ export default function AuthLayout({
           </blockquote>
         </aside>
 
-        <main className="sp-auth-form-pane">
+        <main className="sp-auth-form-pane sp-brick-band sp-brick-band--soft">
           <div className="sp-auth-container" style={{ maxWidth }}>
             <div className="sp-auth-card fade-in">
               <AuthCardCorner corner="tl" />

@@ -15,7 +15,7 @@ export default function PrivacyPage() {
   });
   return (
     <PublicLayout>
-      <section className="sp-legal" aria-labelledby="privacy-title">
+      <section className="sp-legal sp-brick-band sp-brick-band--soft" aria-labelledby="privacy-title">
         <div className="container">
           <header className="sp-legal-head">
             <h1 id="privacy-title">Privacy Policy</h1>

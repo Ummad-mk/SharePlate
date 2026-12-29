@@ -106,7 +106,7 @@ export default function AboutPage() {
   return (
     <PublicLayout>
       {/* Hero with Image */}
-      <section className="section-wrapper sp-surface-band">
+      <section className="section-wrapper sp-surface-band sp-brick-band">
         <div className="container">
           <div className="grid-cols-2" style={{ alignItems: 'center', gap: '2rem' }}>
             <div className="sp-hero-copy">
@@ -226,7 +226,7 @@ export default function AboutPage() {
       </div>
 
       {/* Contact Form */}
-      <section className="section-wrapper" id="contact">
+      <section className="section-wrapper sp-brick-band" id="contact">
         <div className="container">
           <div className="grid-cols-2" style={{ alignItems: 'start', gap: '2rem' }}>
             <div data-reveal="">

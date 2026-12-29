@@ -43,7 +43,7 @@ export default function ImpactPage() {
 
   return (
     <PublicLayout>
-      <section className="section-wrapper sp-surface-band">
+      <section className="section-wrapper sp-surface-band sp-brick-band">
         <div className="container sp-narrow-center">
           <h1 className="sp-section-title" style={{ marginBottom: '0.5rem' }}>
             Numbers that feed families

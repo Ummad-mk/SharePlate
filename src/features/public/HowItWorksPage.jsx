@@ -97,7 +97,7 @@ export default function HowItWorksPage() {
 
   return (
     <PublicLayout>
-      <section className="section-wrapper sp-surface-band">
+      <section className="section-wrapper sp-surface-band sp-brick-band">
         <div className="container sp-narrow-center">
           <h1 className="sp-section-title" style={{ marginBottom: '0.5rem' }}>
             How SharePlate rescues food
@@ -226,7 +226,7 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <section className="section-wrapper">
+      <section className="section-wrapper sp-brick-band">
         <div className="container sp-narrow-faq">
           <SectionHeader eyebrow="Common inquiries" title="Frequently asked questions" />
 

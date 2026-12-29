@@ -178,7 +178,7 @@ export default function PublicFeedPage() {
       </section>
 
       {/* Main Feed Content */}
-      <section className="section-wrapper" style={{ paddingTop: 'var(--space-lg)', paddingBottom: 'var(--space-3xl)' }}>
+      <section className="section-wrapper sp-brick-band sp-brick-band--soft" style={{ paddingTop: 'var(--space-lg)', paddingBottom: 'var(--space-3xl)' }}>
         <div className="container">
           {/* Search, Category & Sort Toolbar */}
           <div className="sp-public-feed-toolbar">
