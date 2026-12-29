@@ -532,24 +532,36 @@ export default function HomePage() {
                 </span>
               </div>
             </div>
-            <HeritageButton to="/feed" variant="outline" size="sm">
-              View All Feed &rarr;
-            </HeritageButton>
+            <div className="sp-surplus-header-actions">
+              {availableDonations.length > 1 && (
+                <div className="sp-surplus-nav-arrows" role="group" aria-label="Scroll surplus cards">
+                  <button
+                    type="button"
+                    className="sp-story-arrow sp-story-arrow--sm"
+                    onClick={() => scrollSurplus(-1)}
+                    disabled={!canScrollLeft}
+                    aria-label="Scroll surplus cards left"
+                  >
+                    <ArrowLeft size={16} strokeWidth={1.85} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    className="sp-story-arrow sp-story-arrow--sm"
+                    onClick={() => scrollSurplus(1)}
+                    disabled={!canScrollRight}
+                    aria-label="Scroll surplus cards right"
+                  >
+                    <ArrowRight size={16} strokeWidth={1.85} aria-hidden="true" />
+                  </button>
+                </div>
+              )}
+              <HeritageButton to="/feed" variant="outline" size="sm">
+                View All Feed &rarr;
+              </HeritageButton>
+            </div>
           </div>
 
           <div className="sp-surplus-carousel">
-            {availableDonations.length > 1 && (
-              <button
-                type="button"
-                className="sp-surplus-side-btn sp-surplus-side-btn--prev"
-                onClick={() => scrollSurplus(-1)}
-                disabled={!canScrollLeft}
-                aria-label="Scroll surplus cards left"
-              >
-                <ArrowLeft size={20} strokeWidth={2.1} aria-hidden="true" />
-              </button>
-            )}
-
             <div
               ref={surplusTrackRef}
               className="sp-surplus-grid sp-surplus-grid--swipe"
@@ -600,18 +612,6 @@ export default function HomePage() {
               })
             )}
             </div>
-
-            {availableDonations.length > 1 && (
-              <button
-                type="button"
-                className="sp-surplus-side-btn sp-surplus-side-btn--next"
-                onClick={() => scrollSurplus(1)}
-                disabled={!canScrollRight}
-                aria-label="Scroll surplus cards right"
-              >
-                <ArrowRight size={20} strokeWidth={2.1} aria-hidden="true" />
-              </button>
-            )}
           </div>
         </div>
       </section>

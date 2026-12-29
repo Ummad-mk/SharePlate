@@ -1130,6 +1130,19 @@
   z-index: 1;
 }
 
+.sp-surplus-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sp-surplus-nav-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .sp-surplus-title {
   font-family: var(--font-display);
   font-size: clamp(1.9rem, 3.2vw, 2.5rem);
@@ -2691,9 +2704,19 @@
     background-color var(--dur-fast) var(--ease-out);
 }
 
-.sp-story-arrow:hover {
+.sp-story-arrow:hover:not(:disabled) {
   transform: scale(1.06);
   background: var(--terracotta-50);
+}
+
+.sp-story-arrow:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sp-story-arrow--sm {
+  width: 38px;
+  height: 38px;
 }
 
 @media (max-width: 640px) {
